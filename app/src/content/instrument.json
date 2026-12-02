@@ -1,7 +1,7 @@
 {
   "consentLine": {
-    "nb": "Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-    "en": "By sending the form, you consent to the anonymous answers being used in the research project."
+    "nb": "Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+    "en": "By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
   },
   "privacyLine": {
     "nb": "Ikke skriv opplysninger om pasienter eller andre personer.",
@@ -19,8 +19,8 @@
         "en": "Before you see ATLAS"
       },
       "intro": {
-        "nb": "Dette skjemaet spør om rollen din og arbeidet ditt før du ser ATLAS. Det finnes ingen riktige svar. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form asks about your role and your work before you see ATLAS. There are no right answers. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet spør om rollen din og arbeidet ditt før du ser ATLAS. Det finnes ingen riktige svar. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form asks about your role and your work before you see ATLAS. There are no right answers. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "rolle",
@@ -171,8 +171,8 @@
         "en": "Closing questions"
       },
       "intro": {
-        "nb": "Dette skjemaet spør om hva du synes om ATLAS etter de tre sakene, og har noen spørsmål til slutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form asks what you think of ATLAS after the three cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet spør om hva du synes om ATLAS etter sakene, og har noen spørsmål til slutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form asks what you think of ATLAS after the cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -395,8 +395,8 @@
               "type": "scale7",
               "codebook": "m_01",
               "text": {
-                "nb": "Hvordan fungerte det for deg å vurdere ATLAS på egen hånd, på nett?",
-                "en": "How did assessing ATLAS on your own, online, work for you?"
+                "nb": "Hvordan fungerte det for deg å gjøre denne studien alene på nett?",
+                "en": "How did it work for you to do this study alone online?"
               },
               "anchors": {
                 "low": {
@@ -415,8 +415,8 @@
               "type": "longtext",
               "codebook": "m_02",
               "text": {
-                "nb": "Hva var bra med å gjøre det på denne måten?",
-                "en": "What was good about doing it this way?"
+                "nb": "Var det noe som fungerte godt med å gjøre studien alene på nett?",
+                "en": "Was there anything that worked well with doing the study alone online?"
               },
               "required": false,
               "privacyLine": true
@@ -426,8 +426,19 @@
               "type": "longtext",
               "codebook": "m_02b",
               "text": {
-                "nb": "Var det noe du savnet?",
-                "en": "Was there anything you missed?"
+                "nb": "Var det noe som fungerte dårlig?",
+                "en": "Was there anything that worked badly?"
+              },
+              "required": false,
+              "privacyLine": true
+            },
+            {
+              "id": "M-02C",
+              "type": "longtext",
+              "codebook": "m_02c",
+              "text": {
+                "nb": "Var det noe du savnet i studien?",
+                "en": "Was there anything you missed in the study?"
               },
               "required": false,
               "privacyLine": true
@@ -437,8 +448,8 @@
               "type": "choice",
               "codebook": "m_03",
               "text": {
-                "nb": "Lignet sakene på henvisninger du møter i en vanlig arbeidsdag?",
-                "en": "Were the cases like the referrals you meet on an ordinary working day?"
+                "nb": "Lignet sakene på saker du møter i arbeidet ditt?",
+                "en": "Did the cases resemble cases you meet in your work?"
               },
               "options": [
                 {
@@ -517,8 +528,8 @@
         "en": "Closing questions"
       },
       "intro": {
-        "nb": "Dette skjemaet spør om hva du synes om ATLAS etter de tre sakene, og har noen spørsmål til slutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form asks what you think of ATLAS after the three cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet spør om hva du synes om ATLAS etter sakene, og har noen spørsmål til slutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form asks what you think of ATLAS after the cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -791,8 +802,8 @@
               "type": "scale7",
               "codebook": "m_01",
               "text": {
-                "nb": "Hvordan fungerte det for deg å vurdere ATLAS på egen hånd, på nett?",
-                "en": "How did assessing ATLAS on your own, online, work for you?"
+                "nb": "Hvordan fungerte det for deg å gjøre denne studien alene på nett?",
+                "en": "How did it work for you to do this study alone online?"
               },
               "anchors": {
                 "low": {
@@ -811,8 +822,8 @@
               "type": "longtext",
               "codebook": "m_02",
               "text": {
-                "nb": "Hva var bra med å gjøre det på denne måten?",
-                "en": "What was good about doing it this way?"
+                "nb": "Var det noe som fungerte godt med å gjøre studien alene på nett?",
+                "en": "Was there anything that worked well with doing the study alone online?"
               },
               "required": false,
               "privacyLine": true
@@ -822,8 +833,19 @@
               "type": "longtext",
               "codebook": "m_02b",
               "text": {
-                "nb": "Var det noe du savnet?",
-                "en": "Was there anything you missed?"
+                "nb": "Var det noe som fungerte dårlig?",
+                "en": "Was there anything that worked badly?"
+              },
+              "required": false,
+              "privacyLine": true
+            },
+            {
+              "id": "M-02C",
+              "type": "longtext",
+              "codebook": "m_02c",
+              "text": {
+                "nb": "Var det noe du savnet i studien?",
+                "en": "Was there anything you missed in the study?"
               },
               "required": false,
               "privacyLine": true
@@ -833,8 +855,8 @@
               "type": "choice",
               "codebook": "m_03",
               "text": {
-                "nb": "Lignet sakene på henvisninger du møter i en vanlig arbeidsdag?",
-                "en": "Were the cases like the referrals you meet on an ordinary working day?"
+                "nb": "Lignet sakene på saker du møter i arbeidet ditt?",
+                "en": "Did the cases resemble cases you meet in your work?"
               },
               "options": [
                 {
@@ -913,8 +935,8 @@
         "en": "Kari"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -1121,37 +1143,6 @@
               },
               "required": true,
               "privacyLine": true
-            },
-            {
-              "id": "NOTE2-V1",
-              "type": "note",
-              "codebook": "tekst_2",
-              "text": {
-                "nb": "Nå følger noen spørsmål om hvordan du opplevde ATLAS i saken til Kari.",
-                "en": "Now follow a few questions about how you experienced ATLAS in Kari’s case."
-              },
-              "required": false
-            },
-            {
-              "id": "D-V1-DS",
-              "type": "longtext",
-              "codebook": "d_v1_ds",
-              "text": {
-                "nb": "Var det tydelig hva som var dine egne vurderinger, og hva systemet viste?",
-                "en": "Was it clear what were your own assessments, and what the system showed?"
-              },
-              "required": false,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V1-05",
-              "type": "longtext",
-              "codebook": "d_v1_05",
-              "text": {
-                "nb": "Hjalp det å ta stilling til hva som var uklart i saken («Hva er uklart i saken?»)? Hvordan?",
-                "en": "Did it help to decide what was unclear in the case (‘What is unclear in the case?’)? How?"
-              },
-              "required": false
             },
             {
               "id": "studienavn",
@@ -1178,8 +1169,8 @@
         "en": "Kari"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -1398,44 +1389,27 @@
               "privacyLine": true
             },
             {
-              "id": "NOTE2-V1",
-              "type": "note",
-              "codebook": "tekst_2",
-              "text": {
-                "nb": "Nå følger noen spørsmål om hvordan du opplevde ATLAS i saken til Kari.",
-                "en": "Now follow a few questions about how you experienced ATLAS in Kari’s case."
-              },
-              "required": false
-            },
-            {
-              "id": "D-V1-DS",
-              "type": "longtext",
-              "codebook": "d_v1_ds",
-              "text": {
-                "nb": "Var det tydelig hva som var dine egne vurderinger, og hva systemet viste?",
-                "en": "Was it clear what were your own assessments, and what the system showed?"
-              },
-              "required": false,
-              "privacyLine": true
-            },
-            {
               "id": "D-V1-05",
               "type": "scale7",
               "codebook": "d_v1_05",
               "text": {
-                "nb": "I hvilken grad hjalp feltet «Hva fastlegen var usikker på» deg i vurderingen?",
-                "en": "How far did the field ‘What the GP was unsure about’ help your assessment?"
+                "nb": "Hvor nyttig var feltet «Hva fastlegen var usikker på» for vurderingen din?",
+                "en": "How useful was the field ‘What the GP was unsure about’ for your assessment?"
               },
               "required": false,
               "anchors": {
                 "low": {
-                  "nb": "Ikke i det hele tatt",
-                  "en": "Not at all"
+                  "nb": "Ikke nyttig i det hele tatt",
+                  "en": "Not useful at all"
                 },
                 "high": {
-                  "nb": "I stor grad",
-                  "en": "To a great extent"
+                  "nb": "Svært nyttig",
+                  "en": "Very useful"
                 }
+              },
+              "dontKnow": {
+                "nb": "Jeg la ikke merke til feltet",
+                "en": "I did not notice the field"
               }
             },
             {
@@ -1463,8 +1437,8 @@
         "en": "Erlend"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -1552,8 +1526,8 @@
               "type": "scale7",
               "codebook": "beskr_v3_1",
               "text": {
-                "nb": "Hvor alvorlig ville du framstille Erlends situasjon i en henvisning?",
-                "en": "How severe would you portray Erlend’s situation in a referral?"
+                "nb": "Hvis du skulle henvise Erlend til DPS, hvor alvorlig ville du beskrive situasjonen hans i henvisningen?",
+                "en": "If you were to refer Erlend to DPS, how severe would you describe his situation in the referral?"
               },
               "anchors": {
                 "low": {
@@ -1576,8 +1550,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS sier fra når du skal komme tilbake hit, før du ser «Systemets vurdering». Da trykker du «Neste side». Ikke endre svarene på sidene før.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you when to come back here, before you see ‘Systemets vurdering’. Then press ‘Next page’. Do not change the answers on the pages before."
+                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Det skjer før du ser «Systemets vurdering». Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt.",
+                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you when to come back to this form, before you see ‘Systemets vurdering’. When you are back here, press ‘Next page’. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -1590,8 +1564,8 @@
               "type": "note",
               "codebook": "tekst_3",
               "text": {
-                "nb": "Spørsmålet under handler om saken nå, etter at du har sett hva DPS ser etter. Svar på nytt, uansett hva du svarte før.",
-                "en": "The question below is about the case now, after you have seen what DPS looks for. Answer again, whatever you answered before."
+                "nb": "Spørsmålet stilles en gang til. Svar ut fra hvordan du vurderer saken nå. Det er like nyttig om svaret er det samme som sist eller et annet.",
+                "en": "The question is asked once more. Answer from how you judge the case now. It is just as useful whether the answer is the same as last time or different."
               },
               "required": false
             },
@@ -1624,8 +1598,8 @@
               "type": "scale7",
               "codebook": "beskr_v3_2",
               "text": {
-                "nb": "Hvor alvorlig ville du framstille Erlends situasjon i en henvisning?",
-                "en": "How severe would you portray Erlend’s situation in a referral?"
+                "nb": "Hvis du skulle henvise Erlend til DPS, hvor alvorlig ville du beskrive situasjonen hans i henvisningen?",
+                "en": "If you were to refer Erlend to DPS, how severe would you describe his situation in the referral?"
               },
               "anchors": {
                 "low": {
@@ -1648,8 +1622,8 @@
               "type": "stop",
               "codebook": "stopp_2",
               "text": {
-                "nb": "Gå tilbake til ATLAS og gjør ferdig saken. Når du er ferdig og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på sidene før.",
-                "en": "Go back to ATLAS and finish the case. When you have finished and come back here, press ‘Next page’. Do not change the answers on the pages before."
+                "nb": "Gå tilbake til ATLAS og gjør ferdig saken. Når du er ferdig og er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt.",
+                "en": "Go back to ATLAS and finish the case. When you are done and back here, press ‘Next page’. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -1796,8 +1770,8 @@
         "en": "Erlend"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -2077,8 +2051,8 @@
         "en": "Astrid"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -2385,8 +2359,8 @@
         "en": "Astrid"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -2604,43 +2578,6 @@
               }
             },
             {
-              "id": "D-V4-01",
-              "type": "choice",
-              "codebook": "d_v4_01",
-              "text": {
-                "nb": "Ville du ha svart fastlegen annerledes nå enn uten ATLAS?",
-                "en": "Would you have answered the GP differently now than without ATLAS?"
-              },
-              "required": true,
-              "options": [
-                {
-                  "nb": "Nei",
-                  "en": "No",
-                  "code": "nei"
-                },
-                {
-                  "nb": "Ja",
-                  "en": "Yes",
-                  "code": "ja"
-                }
-              ]
-            },
-            {
-              "id": "D-V4-01-HVORDAN",
-              "type": "longtext",
-              "codebook": "d_v4_01_hvordan",
-              "text": {
-                "nb": "Hvordan?",
-                "en": "How?"
-              },
-              "required": true,
-              "privacyLine": true,
-              "showIf": {
-                "item": "d_v4_01",
-                "option": "ja"
-              }
-            },
-            {
               "id": "studienavn",
               "type": "locked",
               "codebook": "studienavn",
@@ -2665,8 +2602,8 @@
         "en": "Torbjørn"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Torbjørn. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form is about Torbjørn’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Torbjørn. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Torbjørn’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -2889,8 +2826,8 @@
         "en": "Two GPs"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om visningen av to fastleger og én pasient, en valgfri ekstra sak. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form is about the view of two GPs and one patient, an optional extra case. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet handler om visningen av to fastleger og én pasient, en valgfri ekstra sak. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about the view of two GPs and one patient, an optional extra case. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -2945,8 +2882,8 @@
         "en": "Feedback along the way"
       },
       "intro": {
-        "nb": "Dette skjemaet gjelder delen av ATLAS du nettopp har sett. Det er frivillig og tar under ett minutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form is about the part of ATLAS you have just seen. It is voluntary and takes less than a minute. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet gjelder delen av ATLAS du nettopp har sett. Det er frivillig og tar under ett minutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about the part of ATLAS you have just seen. It is voluntary and takes less than a minute. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn",

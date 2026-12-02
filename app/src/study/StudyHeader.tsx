@@ -19,7 +19,7 @@ import { StudyMap } from './pages';
 import { useLang } from '../i18n/i18n';
 import { useStudy } from '../state/study';
 import { SrOnly, StudyNameMark } from '../patterns/basics';
-import { casesDone, partOf, partTwoLabel, type StudyPart } from './parts';
+import { casesDone, coreOf, partOf, partTwoLabel, type StudyPart } from './parts';
 
 const useStyles = makeStyles({
   role: {
@@ -134,7 +134,7 @@ export function StudyProgress({ here }: { here?: string }) {
     if (p === 1) return s('partIntro');
     if (p === 3) return s('partEnd');
     const base = s(partTwoLabel(role));
-    return now === 2 && done > 0 ? `${base} · ${s('partCasesDone', { n: done })}` : base;
+    return now === 2 && done > 0 ? `${base} · ${s('partCasesDone', { n: done, total: coreOf(st).length })}` : base;
   };
   const parts: StudyPart[] = [1, 2, 3];
   const [open, setOpen] = useState(false);

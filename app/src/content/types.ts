@@ -26,7 +26,8 @@ export interface T {
 export type Lang = 'nb' | 'en';
 export type Role = 'gp' | 'dps';
 export type CaseId = 'kari' | 'erlend' | 'astrid' | 'torbjorn' | 'sofie';
-export type CoreCaseId = 'kari' | 'erlend' | 'astrid';
+/** The study's core cases. Torbjørn is core for the GP only (3.9, B-1); DPS works the first three. */
+export type CoreCaseId = 'kari' | 'erlend' | 'astrid' | 'torbjorn';
 export type TagId = 'diagnostisk' | 'terskel' | 'epistemisk';
 /** Own confidence in five verbal steps: Lav, Nokså lav, Middels, Nokså høy, Høy. Never a number. */
 export type ConfLevel = 'lav' | 'nokssaLav' | 'middels' | 'nokssaHoy' | 'hoy';
@@ -160,6 +161,11 @@ export interface GpCase {
   referralDraft?: Record<SectionId, { text: T; fromNote: boolean }>;
   /** Astrid: the plain rejection letter for the case-only state (no reasons, tags or dialogue). Erlend: the previous refusal as a letter. */
   caseOnlyLetter?: Letter;
+  /**
+   * 3.9 (ruling B-3): in the study, «Systemets vurdering» waits until the GP has answered the second severity pair in the
+   * case's form, asked after the information guide (Erlend, DP2).
+   */
+  formPauseBeforeReading?: boolean;
   /** Astrid: the referral the GP sent on 2026-03-02 (carried into a new draft on «Henvis på nytt»). */
   firstReferral?: { sent: string; sections: Record<SectionId, T> };
   /** The DPS side, scripted for GP participants. */

@@ -32,7 +32,7 @@ import { ConfirmDialog } from '../shell/HeaderParts';
 import { HOME_PATH, useStudyController } from './controller';
 import { FormStepCard, FormWaiting } from './FormStepCard';
 import { PREVIEW_ANSWERS_KEY } from './PreviewForm';
-import { CORE, caseInProgress, casesDone, currentCase, partOf, partTwoLabel } from './parts';
+import { caseInProgress, casesDone, coreOf, currentCase, partOf, partTwoLabel } from './parts';
 
 /* ---------- 1 Velkommen ---------- */
 
@@ -412,11 +412,14 @@ function FiveSteps() {
   const v = useVelkommen();
   const { s } = useLang();
   const titleId = useId();
+  const role = useStudy().role;
+  // Four cases for the GP, three for DPS (3.9, B-1); before a role is chosen, «Sakene».
+  const casesTitle = role === 'gp' ? s('vStep4TitleGp') : role === 'dps' ? s('vStep4Title') : s('vStep4TitleAny');
   const steps: [string, string][] = [
     [s('vStep1Title'), s('vStep1Text')],
     [s('vStep2Title'), s('vStep2Text')],
     [s('vStep3Title'), s('vStep3Text')],
-    [s('vStep4Title'), s('vStep4Text')],
+    [casesTitle, s('vStep4Text')],
     [s('vStep5Title'), s('vStep5Text')],
   ];
   return (
@@ -454,7 +457,7 @@ function whereLine(study: ReturnType<typeof useStudy>, s: ReturnType<typeof useL
   if (part === 3) return s('velkommenWhereEnd');
   const c = currentCase(st);
   if (!c) return s('velkommenWhereEnd');
-  const n = CORE.indexOf(c) + 1;
+  const n = coreOf(st).indexOf(c) + 1;
   return caseInProgress(st, c) ? s('velkommenWhereCase', { n, name: cases[c].patient.name }) : s('velkommenWhereNextCase', { n, name: cases[c].patient.name });
 }
 
@@ -537,7 +540,7 @@ function ProgressCard() {
     {
       n: 2,
       title: s(partTwoLabel(role)),
-      text: now > 2 ? s('stepStatusDone') : now < 2 ? s('stepStatusLater') : c ? s('velkommenCasesDetail', { n: done, m: CORE.indexOf(c) + 1 }) : s('stepStatusDone'),
+      text: now > 2 ? s('stepStatusDone') : now < 2 ? s('stepStatusLater') : c ? s('velkommenCasesDetail', { n: done, total: coreOf(st).length, m: coreOf(st).indexOf(c) + 1 }) : s('stepStatusDone'),
     },
     { n: 3, title: s('partEnd'), text: st.furthest === 'takk' ? s('stepStatusDone') : now === 3 ? s('stepStatusNow') : s('stepStatusLater') },
   ];

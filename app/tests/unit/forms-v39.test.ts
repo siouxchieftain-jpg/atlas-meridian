@@ -84,7 +84,7 @@ describe('Erlend: the second severity pair is asked before the system\'s reading
       expect(a.required).toBe(true);
       expect({ ...b, id: '', codebook: '' }).toEqual({ ...a, id: '', codebook: '' });
     }
-    expect(item('S4.fastlege', 'BESKR-V3-1').text.nb).toBe('Hvor alvorlig ville du framstille Erlends situasjon i en henvisning?');
+    expect(item('S4.fastlege', 'BESKR-V3-1').text.nb).toBe('Hvis du skulle henvise Erlend til DPS, hvor alvorlig ville du beskrive situasjonen hans i henvisningen?');
   });
 });
 
@@ -125,7 +125,6 @@ describe('the Nettskjema routing for «Hva?» (nettskjema.mjs, ruling B-4)', () 
     expect(m.routingWanted(form('S3.fastlege'))).toEqual([{ codebook: 'hva_v1', item: 'endret_v1', option: 'ja' }]);
     expect(m.routingWanted(form('S5.dps'))).toEqual([
       { codebook: 'hva_v4', item: 'endret_v4', option: 'ja' },
-      { codebook: 'd_v4_01_hvordan', item: 'd_v4_01', option: 'ja' },
     ]);
     expect(m.routingWanted(form('S2.fastlege'))).toEqual([]);
   });

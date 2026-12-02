@@ -15,7 +15,7 @@ import { PageHeading } from '../shell/PageHeading';
 import { focusAfterOverlay, useAtlasAnnounce } from '../patterns/announce';
 import { HOME_PATH } from './controller';
 import { Deadlines } from './homeParts';
-import { CORE, caseInProgress, currentCase } from './parts';
+import { CORE_DPS, CORE_GP, caseInProgress, coreCases, currentCase } from './parts';
 import { StudyCard } from './StudyCard';
 import { CaseRemaining, ScenarioLine } from '../case/Scenario';
 import { TourStartDialog } from './TourStart';
@@ -142,7 +142,7 @@ export function ListPage() {
   const [query, setQuery] = useState('');
   const [tourCard, setTourCard] = useState(false);
   const title = s(role === 'gp' ? 'timelisteTitle' : 'navQueue');
-  const all = role === 'gp' ? [...CORE.map((c) => cases[c].patient), ...ordinary] : CORE.map((c) => cases[c].patient);
+  const all = role === 'gp' ? [...CORE_GP.map((c) => cases[c].patient), ...ordinary] : CORE_DPS.map((c) => cases[c].patient);
   const found = all.filter((p) => matches(query, p.name, p.fnr)).length;
   // How many match is said once typing pauses (G-28), through the app's one announcer (G-32).
   useEffect(() => {
@@ -153,8 +153,8 @@ export function ListPage() {
   const day = formatDateWithWeekday(role === 'gp' ? GP_TODAY : DPS_TODAY, lang);
   const sub =
     role === 'gp'
-      ? s('listSubGp', { date: day, n: CORE.length + ordinary.length, m: CORE.length })
-      : s('listSubDps', { date: day, n: CORE.length });
+      ? s('listSubGp', { date: day, n: CORE_GP.length + ordinary.length, m: CORE_GP.length })
+      : s('listSubDps', { date: day, n: CORE_DPS.length });
   return (
     <PageCard>
       <Breadcrumbs items={[{ label: s('navHome'), to: HOME_PATH }, { label: title }]} label={s('breadcrumbs')} />
@@ -201,7 +201,7 @@ function CaseFoot({ caseId, nameId }: { caseId: CoreCaseId; nameId: string }) {
   const study = useStudy();
   const role: Role = study.role ?? 'gp';
   const st = study.state;
-  const n = CORE.indexOf(caseId) + 1;
+  const n = coreCases(role).indexOf(caseId) + 1;
   if (st.phase[caseId] === 'done')
     return (
       <span className={cls.done}>
@@ -249,7 +249,7 @@ function GpCards({ query }: { query: string }) {
   const study = useStudy();
   const st = study.state;
   const now = st.tour.done ? currentCase(st) : undefined;
-  const studyCases = CORE.filter((c) => matches(query, cases[c].patient.name, cases[c].patient.fnr));
+  const studyCases = CORE_GP.filter((c) => matches(query, cases[c].patient.name, cases[c].patient.fnr));
   const routine = ordinary.filter((o) => matches(query, o.name, o.fnr));
   return (
     <>
@@ -258,7 +258,7 @@ function GpCards({ query }: { query: string }) {
         <ul className={cls.grid} aria-label={s('listCasesLabel')}>
           {studyCases.map((c) => {
             const x = cases[c];
-            const n = CORE.indexOf(c) + 1;
+            const n = CORE_GP.indexOf(c) + 1;
             const nameId = `list-name-${c}`;
             return (
               <li key={c} className={cls.item}>
@@ -338,14 +338,14 @@ function DpsCards({ query }: { query: string }) {
   const now = st.tour.done ? currentCase(st) : undefined;
   const [ref, width] = useWidth<HTMLDivElement>();
   // Newest first; the same day keeps the study's order (Meridian: the queue sorts by date received).
-  const rows = CORE.filter((c) => matches(query, cases[c].patient.name, cases[c].patient.fnr)).sort((a, b) =>
+  const rows = CORE_DPS.filter((c) => matches(query, cases[c].patient.name, cases[c].patient.fnr)).sort((a, b) =>
     cases[b].dps!.queue.received.localeCompare(cases[a].dps!.queue.received),
   );
   const items: ReactNode[] = rows.map((c) => {
     const x = cases[c];
     const q = x.dps!.queue;
     const answered = x.dps!.returnSent;
-    const n = CORE.indexOf(c) + 1;
+    const n = CORE_DPS.indexOf(c) + 1;
     const nameId = `list-name-${c}`;
     // A case the participant has done reads as done: its «Ny …» chips and its deadline go (3.4).
     const done = st.phase[c] === 'done';

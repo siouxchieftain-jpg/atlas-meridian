@@ -11,6 +11,8 @@ export interface WrittenMessage {
 
 /** The GP's own work on one case. Every judgement starts empty. */
 export interface GpWork {
+  /** 3.9 (B-3): the GP has answered the case form's second severity pair, so «Systemets vurdering» may show. */
+  severityPairDone?: boolean;
   placement?: number;
   /** The first placement, before the system's reading was shown (the debrief says if the marker moved after it). */
   placementFirst?: number;
@@ -125,6 +127,7 @@ export type StepId =
   | 'kari'
   | 'erlend'
   | 'astrid'
+  | 'torbjorn'
   | 'ekstra'
   | 'takk';
 
@@ -141,6 +144,8 @@ export const STEP_ORDER: StepId[] = [
   'kari',
   'erlend',
   'astrid',
+  // 3.9 (B-1): Torbjørn is the GP's fourth case. DPS goes from Astrid straight to «helhet» and never stops here.
+  'torbjorn',
   'helhet',
   'ekstra',
   'takk',
@@ -152,7 +157,7 @@ export type FormStep = 'S1' | 'S2' | 'S3' | 'S4' | 'S5' | 'S7' | 'S8' | 'S9';
 /** The natural breaks where ATLAS asks once for feedback: the end of the tour and the end of each case. */
 export type PromptKey = 'tour' | CoreCaseId;
 
-export const CASE_FORM: Record<CoreCaseId, FormStep> = { kari: 'S3', erlend: 'S4', astrid: 'S5' };
+export const CASE_FORM: Record<CoreCaseId, FormStep> = { kari: 'S3', erlend: 'S4', astrid: 'S5', torbjorn: 'S7' };
 export const CASE_VIGNETT: Record<CaseId, string> = { kari: 'V1', erlend: 'V3', astrid: 'V4', torbjorn: 'V2', sofie: 'P' };
 
 export interface LedgerEntry {

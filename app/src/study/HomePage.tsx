@@ -34,7 +34,7 @@ import { TourStepDialog } from '../tour/Tour';
 import { focusAfterOverlay } from '../patterns/announce';
 import { useWidth } from '../patterns/useWidth';
 import { HOME_PATH, LIST_PATH, useStudyController } from './controller';
-import { CORE, caseInProgress, casesDone, currentCase } from './parts';
+import { CORE_DPS, CORE_GP, allCasesDone, caseInProgress, casesDone, currentCase } from './parts';
 import { DeadlineStrip, Deadlines, ExampleGroup, HomeCard, NewBadge } from './homeParts';
 import { StudyCases, StudyMeta, useStudyStep } from './StudyCard';
 import { TourStartDialog } from './TourStart';
@@ -486,7 +486,7 @@ function hhmm(min: number): string {
 /** The three cases are done: part 3, where the parts that show outcomes open. */
 function useCasesDone(): boolean {
   const study = useStudy();
-  return casesDone(study.state) === CORE.length;
+  return allCasesDone(study.state);
 }
 
 /* ---------- The layout ---------- */
@@ -763,7 +763,7 @@ function GpFigures() {
   const { s, lang } = useLang();
   const study = useStudy();
   const phase = study.state.phase;
-  const times = [...CORE.map((c) => cases[c].gp.timeliste.time), ...ordinary.map((o) => o.time)].sort();
+  const times = [...CORE_GP.map((c) => cases[c].gp.timeliste.time), ...ordinary.map((o) => o.time)].sort();
   // The inbox's two study items, new as the inbox says: Kari's self-report until her case opens, DPS's reply about
   // Astrid until her case is done.
   const selfNew = (phase.kari ?? 'briefing') === 'briefing';
@@ -776,9 +776,9 @@ function GpFigures() {
       key: 'timer',
       icon: <CalendarLtr20Regular />,
       label: s('figHoursLabel'),
-      num: String(CORE.length + ordinary.length),
+      num: String(CORE_GP.length + ordinary.length),
       unit: s('figHoursUnit'),
-      sub: s('figHoursSub', { m: CORE.length, time: times[0] }),
+      sub: s('figHoursSub', { m: CORE_GP.length, time: times[0] }),
     },
     {
       key: 'innboks',
@@ -812,10 +812,10 @@ function DpsFigures() {
   const study = useStudy();
   const phase = study.state.phase;
   // The study's three referrals as they stand: new ones still to assess, the one with the GP's message, and those done.
-  const left = CORE.filter((c) => phase[c] !== 'done');
+  const left = CORE_DPS.filter((c) => phase[c] !== 'done');
   const fresh = left.filter((c) => !cases[c].dps!.returnSent).length;
   const withMessage = left.length - fresh;
-  const finished = CORE.length - left.length;
+  const finished = CORE_DPS.length - left.length;
   const standing = [
     ...(fresh ? [fresh === 1 ? s('homeNewOne') : s('homeNewCount', { n: fresh })] : []),
     ...(withMessage ? [s('figDpsWithMessage', { n: withMessage })] : []),
@@ -823,7 +823,7 @@ function DpsFigures() {
   ];
   const messageNew = phase.astrid !== 'done';
   // The deadlines still open: not answered before the study's day, and not done by the participant (as «Frister»).
-  const open = CORE.filter((c) => !cases[c].dps!.returnSent && phase[c] !== 'done');
+  const open = CORE_DPS.filter((c) => !cases[c].dps!.returnSent && phase[c] !== 'done');
   const first = open.map((c) => cases[c].dps!.queue.deadline).sort()[0];
   const meeting = startDay.dpsBlocks.find((b) => b.kind === 'other' && b.from === '11:00');
   const items: Figure[] = [
@@ -831,9 +831,9 @@ function DpsFigures() {
       key: 'henvisninger',
       icon: <Document20Regular />,
       label: s('figDpsRefLabel'),
-      num: String(CORE.length),
+      num: String(CORE_DPS.length),
       unit: s('figDpsRefUnit'),
-      sub: finished === CORE.length ? s('figDpsAllDone') : listOf(standing, lang),
+      sub: finished === CORE_DPS.length ? s('figDpsAllDone') : listOf(standing, lang),
     },
     {
       key: 'meldinger',
@@ -894,7 +894,7 @@ interface DayLegend {
 function useGpDayItems(): DayItem[] {
   const { s, t } = useLang();
   const items: DayItem[] = [
-    ...CORE.map((c, i) => {
+    ...CORE_GP.map((c, i) => {
       const x = cases[c];
       const from = minutes(x.gp.timeliste.time);
       return {
@@ -1003,7 +1003,7 @@ function DpsDayPart() {
 function useDayState() {
   const study = useStudy();
   const st = study.state;
-  const allDone = casesDone(st) === CORE.length;
+  const allDone = allCasesDone(st);
   const current = st.tour.done ? currentCase(st) : undefined;
   return (x: DayItem) => ({
     done: x.caseId ? st.phase[x.caseId] === 'done' : !!x.study && allDone,
@@ -1329,7 +1329,7 @@ function GpReferrals() {
     done: 4,
     where: s('refWhereAssessed', { date: day(astrid.gp.caseOnlyLetter!.date) }),
     status: s('refStatusReply'),
-    tag: s('listCaseTag', { n: CORE.indexOf('astrid') + 1 }),
+    tag: s('listCaseTag', { n: CORE_GP.indexOf('astrid') + 1 }),
   };
   const examples: RefRow[] = startDay.referralsWaiting.map((r) => ({
     key: r.name,
@@ -1616,7 +1616,7 @@ function DpsIntake() {
   const cls = useStyles();
   const { s, lang } = useLang();
   const study = useStudy();
-  const rows = [...CORE].sort((a, b) => cases[b].dps!.queue.received.localeCompare(cases[a].dps!.queue.received));
+  const rows = [...CORE_DPS].sort((a, b) => cases[b].dps!.queue.received.localeCompare(cases[a].dps!.queue.received));
   return (
     <HomeCard part="inntak" title={s('homeDpsTitle')} sub={s('inboxNewest')}>
       <ul className={cls.rows}>
@@ -1638,7 +1638,7 @@ function DpsIntake() {
                     ? s('intakeAnswered', { date: formatDayMonth(answered.date, lang) })
                     : s('intakeReceived', { received: formatDayMonth(q.received, lang), deadline: formatDayMonth(q.deadline, lang) })
               }
-              end={<span className={cls.tag}>{s('listCaseTag', { n: CORE.indexOf(c) + 1 })}</span>}
+              end={<span className={cls.tag}>{s('listCaseTag', { n: CORE_DPS.indexOf(c) + 1 })}</span>}
             />
           );
         })}

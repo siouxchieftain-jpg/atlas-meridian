@@ -47,7 +47,7 @@ import { HomePage } from './HomePage';
 import { RoleLabel, StudyAccount, StudyProgress } from './StudyHeader';
 import { StudyFeedbackTab, feedbackOpened, useStudyFeedback } from './StudyFeedback';
 import { StudyNoticeProvider, useStudyNotice } from './notice';
-import { CORE, casesDone, partOf, roleSeg } from './parts';
+import { allCasesDone, partOf, roleSeg } from './parts';
 import { SheenButton } from '../patterns/basics';
 import { Actions, Body, Muted } from '../patterns/layout';
 import { guide } from '../theme/constants';
@@ -417,7 +417,7 @@ function StudyTourPage({ igjen }: { igjen: boolean }) {
       </div>
     );
   // The pattern and the area's figures stay held until the three cases are done, seen again or not (G-38, 3.5.1 B1).
-  const hold = casesDone(st) < CORE.length ? 'study' : undefined;
+  const hold = !allCasesDone(st) ? 'study' : undefined;
   return (
     <>
       {replay && !justDone && <Muted>{s('tourReplayNote')}</Muted>}
@@ -462,10 +462,8 @@ function StudyRoutes({ path, igjen }: { path: string[]; igjen: boolean }) {
       return guard('omvisning') ? <ListPage /> : <Redirect to={current} />;
     case 'sak': {
       if (!isCaseId(a) || a === 'sofie') return <Redirect to={current} />;
-      if (a === 'torbjorn') {
-        if (furthest !== 'ekstra' || study.role !== 'gp') return <Redirect to={current} />;
-        return <CaseRoute caseId={a} view={b} />;
-      }
+      // Torbjørn is the GP's fourth case (3.9, B-1); DPS has none.
+      if (a === 'torbjorn' && study.role !== 'gp') return <Redirect to={current} />;
       // A case opens once the tour is done, and only in its turn.
       if (!guard(a as 'kari') || !st.tour.done) return <Redirect to={current} />;
       return (

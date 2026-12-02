@@ -28,7 +28,7 @@ import { ScenarioLine } from './Scenario';
 import { useCaseStatus } from './useCaseStatus';
 import { CaseEndPrompt } from '../study/CaseEndPrompt';
 
-const isCore = (c: CaseId): c is CoreCaseId => c === 'kari' || c === 'erlend' || c === 'astrid';
+const isCore = (c: CaseId): c is CoreCaseId => c === 'kari' || c === 'erlend' || c === 'astrid' || c === 'torbjorn';
 
 const useStyles = makeStyles({
   h2: { ...typographyStyles.subtitle1, margin: 0 },
@@ -113,9 +113,10 @@ export function BriefingPage({ caseId }: { caseId: CaseId }) {
   const c = cases[caseId];
   const b = work.viewer === 'gp' ? c.gp.briefing : c.dps?.briefing;
   if (!b) return null;
-  const index = ({ kari: 1, erlend: 2, astrid: 3 } as Partial<Record<CaseId, number>>)[caseId];
+  const index = ({ kari: 1, erlend: 2, astrid: 3, torbjorn: 4 } as Partial<Record<CaseId, number>>)[caseId];
+  const total = work.viewer === 'gp' ? 4 : 3;
   const role = work.viewer === 'gp' ? s('roleGp') : s('roleDps');
-  const where = index ? `${s('caseOf', { n: index })} · ${role}` : `${s('extraCase')} · ${role}`;
+  const where = index ? `${s('caseOf', { n: index, total })} · ${role}` : `${s('extraCase')} · ${role}`;
   const startLabel = work.mode === 'study' && work.phase(caseId) !== 'briefing' ? s('continueCase') : s('startCase');
   return (
     <CaseFlow caseId={caseId} view={s('about')} sub={where}>
@@ -185,7 +186,7 @@ export function SentPage({ caseId }: { caseId: CaseId }) {
   const noReply =
     (work.viewer === 'dps' && (dps.outcome === 'rett' || caseId === 'astrid')) || (work.viewer === 'gp' && caseId === 'torbjorn');
   // The reply is named by who sends it (3.8, F112).
-  const heldLine = caseId === 'torbjorn' ? s('heldOnePage') : noReply ? s('heldNoReply') : work.viewer === 'dps' ? s('heldReplyDps') : s('heldReply');
+  const heldLine = noReply ? s('heldNoReply') : work.viewer === 'dps' ? s('heldReplyDps') : s('heldReply');
   const page2 = work.phase(caseId) === 'page2';
   return (
     <CaseFlow caseId={caseId} view={s('sentLabel')} heading={title}>
@@ -199,7 +200,7 @@ export function SentPage({ caseId }: { caseId: CaseId }) {
             <MessageBar intent="info" layout="multiline">
               <MessageBarBody>
                 {heldLine}
-                {page2 ? ` ${caseId === 'torbjorn' ? s('formAnswerNow') : s('formGoOn')}` : ''}
+                {page2 ? ` ${s('formGoOn')}` : ''}
               </MessageBarBody>
             </MessageBar>
           </Silent>

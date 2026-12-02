@@ -50,7 +50,13 @@ describe('Kari has one form per role (I-1)', () => {
     expect(strip(form('S3.dps'))).toEqual(strip(form('S3.fastlege')));
     // B1, the locked fields, the stop page, the check item and B2 are all still there.
     // 3.9: D-V1-04 is cut; what changed, «Hva?» and what is unclear are added (matrix section 10).
-    expect(form('S3.fastlege').pages.flatMap((p) => p.items).map((it) => it.id)).toEqual(expect.arrayContaining(['D-V1-B1', 'STOPP-V1', 'E11-V1', 'D-V1-B2', 'ENDRET-V1', 'HVA-V1', 'UKLART-V1', 'D-V1-DS', 'studienavn']));
+    expect(form('S3.fastlege').pages.flatMap((p) => p.items).map((it) => it.id)).toEqual(expect.arrayContaining(['D-V1-B1', 'STOPP-V1', 'E11-V1', 'D-V1-B2', 'ENDRET-V1', 'HVA-V1', 'UKLART-V1', 'studienavn']));
+    // 3.9 (B-7): D-V1-DS is cut in both roles, and D-V1-05 is asked of DPS only.
+    const ids = (k: string) => form(k).pages.flatMap((p) => p.items).map((it) => it.id);
+    expect(ids('S3.fastlege')).not.toContain('D-V1-DS');
+    expect(ids('S3.dps')).not.toContain('D-V1-DS');
+    expect(ids('S3.fastlege')).not.toContain('D-V1-05');
+    expect(item('S3.dps', 'D-V1-05').type).toBe('scale7');
   });
 });
 
@@ -173,15 +179,11 @@ describe('Avslutning (S2, with S6 merged into it in 3.8), both roles', () => {
 });
 
 describe('Astrid for DPS asks about answering the GP, not about a refusal they did not write (O-G3)', () => {
-  it('asks DPS whether they would have answered the GP differently, then how, only on «Ja» (3.9, check 06 item 11)', () => {
-    const d = item('S5.dps', 'D-V4-01');
-    expect(d.text.nb).toBe('Ville du ha svart fastlegen annerledes nå enn uten ATLAS?');
-    expect(d.type).toBe('choice');
-    expect(d.options?.map((o) => o.code)).toEqual(['nei', 'ja']);
-    expect(d.required).toBe(true);
-    const how = item('S5.dps', 'D-V4-01-HVORDAN');
-    expect(how.showIf).toEqual({ item: 'd_v4_01', option: 'ja' });
-    expect(how.required).toBe(true);
+  it('leaves the separate «answered differently» item out: the frame\'s «Endret du noe» asks it (3.9, B-7)', () => {
+    const ids = form('S5.dps').pages.flatMap((p) => p.items).map((it) => it.id);
+    expect(ids).not.toContain('D-V4-01');
+    expect(ids).not.toContain('D-V4-01-HVORDAN');
+    expect(ids).toEqual(expect.arrayContaining(['ENDRET-V4', 'HVA-V4']));
   });
 });
 

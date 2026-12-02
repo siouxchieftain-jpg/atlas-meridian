@@ -1112,8 +1112,8 @@
     "en": "Go to the next step"
   },
   "caseOf": {
-    "nb": "Sak {{n}} av 3",
-    "en": "Case {{n}} of 3"
+    "nb": "Sak {{n}} av {{total}}",
+    "en": "Case {{n}} of {{total}}"
   },
   "extraCase": {
     "nb": "Ekstra",
@@ -1344,12 +1344,12 @@
     "en": "No figures in the tour"
   },
   "heldFigures": {
-    "nb": "Tallene og returårsakene vises på oversikten når de tre sakene er ferdige.",
-    "en": "The figures and the return reasons appear on the overview once the three cases are done."
+    "nb": "Tallene og returårsakene vises på oversikten når sakene er ferdige.",
+    "en": "The figures and the return reasons appear on the overview once the cases are done."
   },
   "heldFiguresReview": {
-    "nb": "I studien vises tallene og returårsakene på oversikten når de tre sakene er ferdige.",
-    "en": "In the study, the figures and the return reasons appear on the overview once the three cases are done."
+    "nb": "I studien vises tallene og returårsakene på oversikten når sakene er ferdige.",
+    "en": "In the study, the figures and the return reasons appear on the overview once the cases are done."
   },
   "showNoData": {
     "nb": "Vis tilstanden uten data",
@@ -1996,8 +1996,8 @@
     "en": "Closing questions"
   },
   "helhetIntro": {
-    "nb": "Skjemaet «Avslutning» åpnes i panelet. Nå som du har arbeidet med de tre sakene, spør det om ATLAS som helhet, og har noen spørsmål til slutt. Med «Se igjen» kan du åpne et steg fra omvisningen på nytt.",
-    "en": "The form ‘Closing questions’ opens in the panel. Now that you have worked through the three cases, it asks about ATLAS as a whole, with a few questions at the end. With ‘See again’ you can open a step from the tour once more."
+    "nb": "Skjemaet «Avslutning» åpnes i panelet. Nå som du har arbeidet med sakene, spør det om ATLAS som helhet, og har noen spørsmål til slutt. Med «Se igjen» kan du åpne et steg fra omvisningen på nytt.",
+    "en": "The form ‘Closing questions’ opens in the panel. Now that you have worked through the cases, it asks about ATLAS as a whole, with a few questions at the end. With ‘See again’ you can open a step from the tour once more."
   },
   "helhetGoOn": {
     "nb": "Gå videre til avslutningen",
@@ -2024,16 +2024,12 @@
     "en": "Extra (optional)"
   },
   "ekstraIntroGp": {
-    "nb": "To korte ekstra saker, hver med ett lite skjema. Begge er frivillige.",
-    "en": "Two short extra cases, each with one small form. Both are optional."
+    "nb": "Én kort ekstrasak med ett lite skjema. Den er frivillig.",
+    "en": "One short extra case with one small form. It is optional."
   },
   "ekstraIntroDps": {
     "nb": "Én kort ekstra visning med ett lite skjema. Den er frivillig.",
     "en": "One short extra view with one small form. It is optional."
-  },
-  "extraTorbjornLine": {
-    "nb": "En klar henvisningssak, med ATLAS fra start.",
-    "en": "A clear-cut referral case, with ATLAS from the start."
   },
   "extraV5Line": {
     "nb": "Samme pasient sett av to fastleger, med hvert sitt henvisningsmønster.",
@@ -2592,8 +2588,8 @@
     "en": "You have the day’s appointment list and decide whether patients should be referred to DPS."
   },
   "velkommenRoleGpNote": {
-    "nb": "Tre saker, og to korte ekstrasaker hvis du vil.",
-    "en": "Three cases, and two short extra cases if you like."
+    "nb": "Fire saker, og én kort ekstrasak hvis du vil.",
+    "en": "Four cases, and one short extra case if you like."
   },
   "velkommenRoleGpStart": {
     "nb": "Start som fastlege",
@@ -2728,16 +2724,16 @@
     "en": "A reply is expected within 5 to 10 working days."
   },
   "guideCaseOf": {
-    "nb": "Sak {{n}} av 3: {{name}}",
-    "en": "Case {{n}} of 3: {{name}}"
+    "nb": "Sak {{n}} av {{total}}: {{name}}",
+    "en": "Case {{n}} of {{total}}: {{name}}"
   },
   "guideTwoViews": {
     "nb": "Du ser saken først uten ATLAS, deretter med ATLAS.",
     "en": "You see the case first without ATLAS, then with ATLAS."
   },
   "guideAllDoneTitle": {
-    "nb": "De tre sakene er ferdige",
-    "en": "The three cases are done"
+    "nb": "Sakene er ferdige",
+    "en": "The cases are done"
   },
   "guideTourAgain": {
     "nb": "Se omvisningen igjen",
@@ -2892,8 +2888,8 @@
     "en": "Getting started"
   },
   "partCasesGp": {
-    "nb": "Tre pasienter",
-    "en": "Three patients"
+    "nb": "Fire pasienter",
+    "en": "Four patients"
   },
   "partCasesDps": {
     "nb": "Tre henvisninger",
@@ -2904,8 +2900,8 @@
     "en": "Closing"
   },
   "partCasesDone": {
-    "nb": "{{n}} av 3 ferdig",
-    "en": "{{n}} of 3 done"
+    "nb": "{{n}} av {{total}} ferdig",
+    "en": "{{n}} of {{total}} done"
   },
   "partsLabel": {
     "nb": "Studiens tre deler",
@@ -3024,8 +3020,8 @@
     "en": "Sent {{date}}, awaiting a reply"
   },
   "lockedAfterCases": {
-    "nb": "Åpnes når de tre sakene er ferdige.",
-    "en": "Opens when the three cases are done."
+    "nb": "Åpnes når sakene er ferdige.",
+    "en": "Opens when the cases are done."
   },
   "sharedLatestChange": {
     "nb": "Siste endring i kriteriene, {{date}}",
@@ -3292,8 +3288,8 @@
     "en": "You go on where you left off."
   },
   "studyCardDoneText": {
-    "nb": "Til slutt kommer to skjemaer om ATLAS som helhet, og ekstrasakene hvis du vil.",
-    "en": "Finally there are two forms about ATLAS as a whole, and the extra cases if you like."
+    "nb": "Til slutt kommer ett skjema om ATLAS som helhet, og én kort ekstrasak hvis du vil.",
+    "en": "Finally there is one form about ATLAS as a whole, and one short extra case if you like."
   },
   "studyCardToEnd": {
     "nb": "Gå til avslutningen",
@@ -3516,8 +3512,8 @@
     "en": "Three cases. Each case has one form: first without ATLAS, then with it."
   },
   "helpPart3Text": {
-    "nb": "To skjemaer om ATLAS som helhet, og ekstrasakene hvis du vil.",
-    "en": "Two forms about ATLAS as a whole, and the extra cases if you like."
+    "nb": "Ett avsluttende skjema om ATLAS som helhet, og én kort ekstrasak hvis du vil.",
+    "en": "One closing form about ATLAS as a whole, and one short extra case if you like."
   },
   "helpPartsNote": {
     "nb": "Oversikten er utgangspunktet. Du kommer tilbake dit etter hver del.",
@@ -3640,8 +3636,8 @@
     "en": "How far you have got"
   },
   "velkommenCasesDetail": {
-    "nb": "{{n}} av 3 ferdig. Nå: sak {{m}}.",
-    "en": "{{n}} of 3 done. Now: case {{m}}."
+    "nb": "{{n}} av {{total}} ferdig. Nå: sak {{m}}.",
+    "en": "{{n}} of {{total}} done. Now: case {{m}}."
   },
   "velkommenClosedTitle": {
     "nb": "Studien er avsluttet",
@@ -4208,12 +4204,12 @@
     "en": "Case {{n}}: {{kind}}"
   },
   "caseDoneLine": {
-    "nb": "Sak {{n}} av 3 er ferdig. Trykk nå: «{{what}}».",
-    "en": "Case {{n}} of 3 is done. Press now: ‘{{what}}’."
+    "nb": "Sak {{n}} av {{total}} er ferdig. Trykk nå: «{{what}}».",
+    "en": "Case {{n}} of {{total}} is done. Press now: ‘{{what}}’."
   },
   "caseDoneLineLast": {
-    "nb": "Sak {{n}} av 3 er ferdig. Trykk nå: «{{what}}». Der starter avslutningen.",
-    "en": "Case {{n}} of 3 is done. Press now: ‘{{what}}’. The closing part starts there."
+    "nb": "Sak {{n}} av {{total}} er ferdig. Trykk nå: «{{what}}». Der starter avslutningen.",
+    "en": "Case {{n}} of {{total}} is done. Press now: ‘{{what}}’. The closing part starts there."
   },
   "remainLabel": {
     "nb": "Gjenstår",
@@ -4488,11 +4484,47 @@
     "en": "Read the whole guideline at the Norwegian Directorate of Health (in Norwegian, opens in a new tab)"
   },
   "unclearDpsHint": {
-    "nb": "Dette er din egen vurdering i ATLAS. Den sendes ikke til fastlegen.",
-    "en": "This is your own assessment in ATLAS. It is not sent to the GP."
+    "nb": "Det du skriver her, sendes ikke til fastlegen.",
+    "en": "What you write here is not sent to the GP."
   },
   "returnRightsLine": {
     "nb": "Pasienten er informert om retten til å klage og om retten til fornyet vurdering.",
     "en": "The patient has been informed of the right to complain and of the right to a renewed assessment."
+  },
+  "readingAfterForm": {
+    "nb": "«Systemets vurdering» vises når du har svart på to spørsmål i skjemaet (se boks 3).",
+    "en": "The system’s assessment is shown once you have answered two questions in the form (see box 3)."
+  },
+  "formPauseTitle": {
+    "nb": "Svar i skjemaet før du går videre",
+    "en": "Answer in the form before you go on"
+  },
+  "formPauseText": {
+    "nb": "Før du ser «Systemets vurdering»: åpne skjemaet for Erlend, trykk «Neste side» og svar på de to spørsmålene om hvor alvorlig situasjonen er. Kom så tilbake hit.",
+    "en": "Before you see ‘Systemets vurdering’: open Erlend’s form, press ‘Next page’ and answer the two questions on how severe the situation is. Then come back here."
+  },
+  "formPauseOpen": {
+    "nb": "Åpne skjemaet",
+    "en": "Open the form"
+  },
+  "formPauseDone": {
+    "nb": "Jeg har svart: vis «Systemets vurdering»",
+    "en": "I have answered: show ‘Systemets vurdering’"
+  },
+  "helpPart2TextGp": {
+    "nb": "Fire saker. Hver sak har ett skjema: først uten ATLAS, så med.",
+    "en": "Four cases. Each case has one form: first without ATLAS, then with it."
+  },
+  "vStep4TitleGp": {
+    "nb": "Fire saker",
+    "en": "Four cases"
+  },
+  "stepTorbjorn": {
+    "nb": "Sak 4: Torbjørn",
+    "en": "Case 4: Torbjørn"
+  },
+  "vStep4TitleAny": {
+    "nb": "Sakene",
+    "en": "The cases"
   }
 }

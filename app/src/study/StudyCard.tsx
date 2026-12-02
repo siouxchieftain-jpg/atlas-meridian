@@ -9,7 +9,7 @@ import { useStudy } from '../state/study';
 import { GuideImage, SheenButton, SrOnly, guideCardSurface } from '../patterns/basics';
 import { guide } from '../theme/constants';
 import { useStudyController } from './controller';
-import { CORE, caseInProgress, currentCase, partTwoLabel } from './parts';
+import { caseInProgress, coreOf, currentCase, partTwoLabel } from './parts';
 import { ScenarioLine } from '../case/Scenario';
 
 /**
@@ -42,7 +42,8 @@ export function useStudyStep(): StudyStep {
     };
   }
   if (current) {
-    const n = CORE.indexOf(current) + 1;
+    const n = coreOf(st).indexOf(current) + 1;
+    const total = coreOf(st).length;
     const c = cases[current];
     const name = c.patient.name;
     const briefing = role === 'gp' ? c.gp.briefing : c.dps!.briefing;
@@ -52,7 +53,7 @@ export function useStudyStep(): StudyStep {
     return {
       kind: 'case',
       eyebrow: s('studyCardEyebrow', { n: 2, title: s(partTwoLabel(role)) }),
-      title: caseInProgress(st, current) ? s('studyCardResumeTitle', { n, name }) : s('guideCaseOf', { n, name }),
+      title: caseInProgress(st, current) ? s('studyCardResumeTitle', { n, name }) : s('guideCaseOf', { n, total, name }),
       text: caseInProgress(st, current)
         ? s('studyCardResumeText')
         : s('studyCardCaseText', { duration: duration.charAt(0).toLocaleLowerCase(lang) + duration.slice(1) }),
@@ -245,7 +246,7 @@ export function StudyCases({ row, labelledBy }: { row?: boolean; labelledBy?: st
       aria-labelledby={labelledBy}
       data-study-cases=""
     >
-      {CORE.map((c, i) => {
+      {coreOf(st).map((c, i) => {
         const done = st.phase[c] === 'done';
         const now = c === current;
         return (

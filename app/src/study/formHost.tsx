@@ -14,7 +14,9 @@ import { PENDING_KEY } from '../state/study';
 export type FormRoute = 'panel' | 'tab' | 'preview' | 'notready';
 
 /** Case forms: page 1 (B1) → held (hidden during the ATLAS work) → rest (the last page). */
-export type CaseFormStage = 'page1' | 'held' | 'rest';
+// 3.9 (ruling B-3): 'mid' shows a case form in the middle of the case, for the questions asked before «Systemets
+// vurdering» (Erlend, GP); it has neither page 1's confirmation nor the rest's bar.
+export type CaseFormStage = 'page1' | 'held' | 'mid' | 'rest';
 
 export interface OpenForm {
   id: number;
