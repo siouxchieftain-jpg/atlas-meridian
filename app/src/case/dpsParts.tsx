@@ -11,7 +11,7 @@ import { useWork, type WorkApi } from '../state/work';
 import type { DpsWork } from '../state/types';
 import { ChoiceGroup } from '../patterns/ChoiceGroup';
 import { DesignNote, GrowingTextarea, ProvenanceChip, StatusChip } from '../patterns/basics';
-import { InfoGuide, TagList } from '../patterns/clinical';
+import { InfoGuide, TagList, UncertaintyTags } from '../patterns/clinical';
 import { AtlasPanelHead } from './CaseLayout';
 import { BandSection } from './BandSection';
 import { PreviousReferralCard } from './record';
@@ -505,6 +505,19 @@ export function AtlasPanelDps({
             notes={work.notes}
             inCard={!!only}
           />
+          {/* 3.9 (ruling B-2): under the scale, as on the GP side, ATLAS asks what is unclear (DP7). Kept here, never sent. */}
+          {d.asksUnclear && (
+            <div data-section="dps-tags" data-section-done={(dps.tags ?? []).length > 0 || !!dps.description?.trim() ? '' : undefined}>
+              <UncertaintyTags
+                tags={dps.tags ?? []}
+                description={dps.description ?? ''}
+                disabled={locked}
+                hint={s('unclearDpsHint')}
+                onTags={(tags) => work.updateDps(caseId, { tags })}
+                onDescription={(description) => work.updateDps(caseId, { description })}
+              />
+            </div>
+          )}
           {!only && <Divider />}
         </>
       )}

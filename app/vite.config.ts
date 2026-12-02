@@ -42,5 +42,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['tests/unit/**/*.test.ts', 'tests/unit/**/*.test.tsx'],
+    // Node 25 and later have their own localStorage, undefined without a file, which hides jsdom's (3.9: five v31 tests
+    // failed on Node 26 on origin/main too). Off here, so the tests run the same on the laptop and in CI (Node 22).
+    execArgv: ['--no-experimental-webstorage'],
   },
 });

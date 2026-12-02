@@ -39,6 +39,9 @@ export interface GpWork {
 
 /** The DPS clinician's own work on one case. Every judgement starts empty. */
 export interface DpsWork {
+  /** 3.9 (B-2): what the DPS clinician finds unclear (Kari), in the GP side's field; kept in ATLAS, never sent. */
+  tags?: TagId[];
+  description?: string;
   placement?: number;
   /** The first placement, before the GP's marker and the system's reading were shown. */
   placementFirst?: number;

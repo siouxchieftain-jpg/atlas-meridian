@@ -85,6 +85,7 @@ function scaleRange(item: InstrumentItem): number[] {
     case 'confidence7':
     case 'helpful7':
     case 'likely7':
+    case 'scale7':
       return [1, 2, 3, 4, 5, 6, 7];
     case 'nps11':
       return [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
@@ -135,7 +136,14 @@ function PreviewFormInner({
 
   if (!form) return <MessageBar intent="error"><MessageBarBody>{s('formNotReady')}</MessageBarBody></MessageBar>;
   const total = form.pages.length;
-  const items = form.pages[page]?.items ?? [];
+  // 3.9 (B-4): an item with showIf is on the page only once its choice has that answer, as Nettskjema's routing shows it.
+  const shown = (it: InstrumentItem) => {
+    if (!it.showIf) return true;
+    const src = form.pages.flatMap((p) => p.items).find((x) => x.codebook === it.showIf?.item);
+    const option = src?.options?.find((o) => o.code === it.showIf?.option);
+    return !!option && values[it.showIf.item] === option.nb;
+  };
+  const items = (form.pages[page]?.items ?? []).filter(shown);
   const idFor = (codebook: string) => `${uid}-${codebook}`;
 
   // The «Trykk her» mark comes only once the page's required questions are answered: the next step, not a shortcut
@@ -168,7 +176,10 @@ function PreviewFormInner({
   const send = () => {
     if (!validate()) return;
     const rows = readJSON<PreviewAnswerRow[]>(PREVIEW_ANSWERS_KEY) ?? [];
-    rows.push({ form: formKey, at: new Date().toISOString(), values: { ...locked, ...values } });
+    // An answer left in an item that was hidden again is not sent, as Nettskjema sends none for a hidden question.
+    const hidden = new Set(form.pages.flatMap((p) => p.items).filter((it) => !shown(it)).map((it) => it.codebook));
+    const sentValues = Object.fromEntries(Object.entries(values).filter(([k]) => !hidden.has(k)));
+    rows.push({ form: formKey, at: new Date().toISOString(), values: { ...locked, ...sentValues } });
     writeJSON(PREVIEW_ANSWERS_KEY, rows);
     setSent(true);
     onPageChange();

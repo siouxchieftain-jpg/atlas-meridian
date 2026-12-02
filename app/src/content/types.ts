@@ -198,6 +198,8 @@ export interface DpsCase {
   /** Erlend (ATLAS view): the previous outcome card. */
   previousReferral?: PreviousReferral;
   systemReading?: SystemReading;
+  /** 3.9 (ruling B-2): ATLAS asks the DPS clinician «Hva er uklart i saken?», in the same field as the GP side (Kari). */
+  asksUnclear?: boolean;
   /** The GP side, scripted for DPS participants. */
   gpScript: {
     /** Reply to «Be om mer informasjon», 2026-03-20. */
@@ -420,6 +422,7 @@ export type ItemType =
   | 'confidence7' // 1 Svært usikker to 7 Svært sikker
   | 'helpful7' // 1 Ikke nyttig to 7 Svært nyttig (Appendix E item 4)
   | 'likely7' // 1 Svært lite sannsynlig to 7 Svært sannsynlig (3.8: E-05, from 0 to 10, F92)
+  | 'scale7' // 1 to 7, the anchors set by the item (3.9: severity, trust, M-01)
   | 'nps11' // 0 Svært lite sannsynlig to 10 Svært sannsynlig
   | 'clarity5' // R1: 1 to 5
   | 'importance3' // R1: Lite, Middels, Svært viktig
@@ -446,6 +449,11 @@ export interface InstrumentItem {
    */
   dontKnow?: T;
   required: boolean;
+  /**
+   * 3.9 (ruling B-4): shown only when an earlier choice on the same page has this answer, for example «Hva?» only after
+   * «Ja». `item` is that choice's codebook name and `option` its answer code. A hidden item is never required.
+   */
+  showIf?: { item: string; option: string };
   /** Free text shows «Ikke skriv opplysninger om pasienter eller andre personer.» above it. */
   privacyLine?: boolean;
   /**

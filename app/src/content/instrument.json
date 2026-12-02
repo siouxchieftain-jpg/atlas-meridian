@@ -47,26 +47,6 @@
               "required": true
             },
             {
-              "id": "VEILEDER",
-              "type": "choice",
-              "codebook": "veileder",
-              "text": {
-                "nb": "Er du veileder i prosjektet og prøver ATLAS før studien? Da holdes svarene dine utenfor studiens data.",
-                "en": "Are you a supervisor in the project, trying ATLAS before the study? Then your answers are kept out of the study's data."
-              },
-              "options": [
-                {
-                  "nb": "Ja, jeg er veileder",
-                  "en": "Yes, I am a supervisor"
-                },
-                {
-                  "nb": "Nei",
-                  "en": "No"
-                }
-              ],
-              "required": false
-            },
-            {
               "id": "A-02",
               "type": "choice",
               "codebook": "a_02",
@@ -147,17 +127,6 @@
               "required": false
             },
             {
-              "id": "A-05",
-              "type": "longtext",
-              "codebook": "a_05",
-              "text": {
-                "nb": "Beskriv kort din vanlige arbeidsflyt når du vurderer en henvisning innen psykisk helse (1-3 setninger).",
-                "en": "Briefly describe your usual workflow when assessing a referral in mental health (1-3 sentences)."
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
               "id": "A-01",
               "type": "locked",
               "codebook": "rolle",
@@ -222,72 +191,12 @@
               "required": false
             },
             {
-              "id": "C1-01",
-              "type": "agree7",
-              "codebook": "c1_01",
-              "text": {
-                "nb": "Samlet sett ville ATLAS over tid gjøre meg bedre til å vurdere hvilke pasienter som bør henvises.",
-                "en": "All in all, over time ATLAS would make me better at judging which patients should be referred."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
               "id": "C1-03",
               "type": "agree7",
               "codebook": "c1_03",
               "text": {
                 "nb": "Å bli spurt om min egen usikkerhet i saken hjalp meg å ta stilling til den.",
                 "en": "Being asked about my own uncertainty in the case helped me make up my mind about it."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
-              "id": "C1-02",
-              "type": "agree7",
-              "codebook": "c1_02",
-              "text": {
-                "nb": "Det var tydelig hvordan jeg skulle registrere usikkerheten min (usikkerhetsskalaen og «Hva er uklart i saken?»).",
-                "en": "It was clear how to record my uncertainty (the uncertainty scale and ‘What is unclear in the case?’)."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
-              "id": "C1-04",
-              "type": "agree7",
-              "codebook": "c1_04",
-              "text": {
-                "nb": "Oversikten «Mitt henvisningsmønster» ville være nyttig for meg.",
-                "en": "The overview ‘My referral pattern’ would be useful to me."
               },
               "anchors": {
                 "low": {
@@ -322,74 +231,12 @@
               "required": false
             },
             {
-              "id": "C1-05",
-              "type": "longtext",
-              "codebook": "c1_05",
-              "text": {
-                "nb": "Forklar vurderingen din (1-3 setninger). Hva fungerer? Hva fungerer ikke? Hva mangler?",
-                "en": "Please explain your rating (1-3 sentences). What works? What does not work? What is missing?"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
               "id": "C2-01",
               "type": "agree7",
               "codebook": "c2_01",
               "text": {
                 "nb": "ATLAS gjør det tydeligere for meg hva DPS ser etter når de vurderer en henvisning.",
                 "en": "ATLAS makes it clearer to me what DPS looks for when they assess a referral."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
-              "id": "C2-02",
-              "type": "agree7",
-              "codebook": "c2_02",
-              "text": {
-                "nb": "Med «Informasjonsguiden» ville fastleger i mindre grad trenge å tilpasse henvisninger bare for at de skal «komme gjennom».",
-                "en": "With ‘Information guide’, GPs would less often need to adapt referrals just so they ‘get through’."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
-              "id": "C2-03",
-              "type": "longtext",
-              "codebook": "c2_03",
-              "text": {
-                "nb": "Forklar vurderingen din (1-3 setninger). Ville du skrevet henvisninger annerledes hvis kriteriene i prioriteringsveilederen var synlige for deg?",
-                "en": "Please explain your rating (1-3 sentences). Would you write referrals differently if the criteria in the priority-setting guideline were visible to you?"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "C2-04",
-              "type": "agree7",
-              "codebook": "c2_04",
-              "text": {
-                "nb": "ATLAS ville gjøre det lettere å forklare pasienten hvorfor henvisningen ble sendt eller returnert.",
-                "en": "ATLAS would make it easier to explain to the patient why the referral was sent or returned."
               },
               "anchors": {
                 "low": {
@@ -428,26 +275,6 @@
               "required": false
             },
             {
-              "id": "C3-02",
-              "type": "agree7",
-              "codebook": "c3_02",
-              "text": {
-                "nb": "«Delt oversikt» (Kalibrering og Dialog) ville forbedre samhandlingen mellom fastleger og DPS.",
-                "en": "‘Shared overview’ (Calibration and Dialogue) would improve collaboration between GPs and DPS."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
               "id": "C3-03",
               "type": "longtext",
               "codebook": "c3_03",
@@ -455,7 +282,7 @@
                 "nb": "Hvordan vurderer du evnen ATLAS har til å ivareta behovene til DPS? Hva fungerer? Hva mangler? (1-3 setninger) Har du ikke grunnlag for å vurdere det, skriv «Vet ikke».",
                 "en": "How do you assess ATLAS’s ability to serve the needs of DPS? What works? What is missing? (1-3 sentences) If you have no basis for judging it, write ‘Don’t know’."
               },
-              "required": true,
+              "required": false,
               "privacyLine": true
             },
             {
@@ -477,17 +304,6 @@
                 }
               },
               "required": false
-            },
-            {
-              "id": "C4-02",
-              "type": "longtext",
-              "codebook": "c4_02",
-              "text": {
-                "nb": "Forklar vurderingen din (1-3 setninger). Hva ville gjøre det lettere eller vanskeligere å bruke dette i din hverdag?",
-                "en": "Please explain your rating (1-3 sentences). What would make it easier or harder to use this in your daily practice?"
-              },
-              "required": true,
-              "privacyLine": true
             },
             {
               "id": "C5-01",
@@ -537,7 +353,7 @@
                 "nb": "Ser du noen risiko for at dette verktøyet kan påvirke din vurdering på uønskede måter? (1-3 setninger)",
                 "en": "Do you see any risk that this tool could influence your judgement in undesirable ways? (1-3 sentences)"
               },
-              "required": true,
+              "required": false,
               "privacyLine": true
             },
             {
@@ -545,7 +361,7 @@
               "type": "agree7",
               "codebook": "c_cucf_01",
               "text": {
-                "nb": "Tilbakemeldingene om hvordan henvisningene mine gikk (tatt imot eller returnert, med begrunnelse), ville hjelpe meg med fremtidige henvisninger.",
+                "nb": "Tilbakemeldingene om hvordan henvisningene mine gikk (tatt imot eller returnert, med begrunnelse) ville hjelpe meg med fremtidige henvisninger.",
                 "en": "The feedback on how my referrals turned out (accepted or returned, with reasons) would help me with future referrals."
               },
               "anchors": {
@@ -559,17 +375,6 @@
                 }
               },
               "required": false
-            },
-            {
-              "id": "C-CUCF-02",
-              "type": "longtext",
-              "codebook": "c_cucf_02",
-              "text": {
-                "nb": "Hva ville denne tilbakemeldingen bety for din praksis over tid? (1-3 setninger)",
-                "en": "What would this feedback mean for your practice over time? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
             }
           ]
         },
@@ -583,6 +388,75 @@
                 "nb": "Til slutt",
                 "en": "To finish"
               },
+              "required": false
+            },
+            {
+              "id": "M-01",
+              "type": "scale7",
+              "codebook": "m_01",
+              "text": {
+                "nb": "Hvordan fungerte det for deg å vurdere ATLAS på egen hånd, på nett?",
+                "en": "How did assessing ATLAS on your own, online, work for you?"
+              },
+              "anchors": {
+                "low": {
+                  "nb": "Svært dårlig",
+                  "en": "Very poorly"
+                },
+                "high": {
+                  "nb": "Svært godt",
+                  "en": "Very well"
+                }
+              },
+              "required": false
+            },
+            {
+              "id": "M-02",
+              "type": "longtext",
+              "codebook": "m_02",
+              "text": {
+                "nb": "Hva var bra med å gjøre det på denne måten?",
+                "en": "What was good about doing it this way?"
+              },
+              "required": false,
+              "privacyLine": true
+            },
+            {
+              "id": "M-02B",
+              "type": "longtext",
+              "codebook": "m_02b",
+              "text": {
+                "nb": "Var det noe du savnet?",
+                "en": "Was there anything you missed?"
+              },
+              "required": false,
+              "privacyLine": true
+            },
+            {
+              "id": "M-03",
+              "type": "choice",
+              "codebook": "m_03",
+              "text": {
+                "nb": "Lignet sakene på henvisninger du møter i en vanlig arbeidsdag?",
+                "en": "Were the cases like the referrals you meet on an ordinary working day?"
+              },
+              "options": [
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
+                },
+                {
+                  "nb": "Delvis",
+                  "en": "Partly",
+                  "code": "delvis"
+                },
+                {
+                  "nb": "Nei",
+                  "en": "No",
+                  "code": "nei"
+                }
+              ],
               "required": false
             },
             {
@@ -606,48 +480,6 @@
               },
               "required": true,
               "privacyLine": true
-            },
-            {
-              "id": "E-03",
-              "type": "longtext",
-              "codebook": "e_03",
-              "text": {
-                "nb": "Ville du brukt ATLAS i din nåværende praksis? Hvorfor / hvorfor ikke? (1-3 setninger)",
-                "en": "Would you use ATLAS in your current practice? Why / why not? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "E-04",
-              "type": "longtext",
-              "codebook": "e_04",
-              "text": {
-                "nb": "Hva måtte endres for at du skulle ta i bruk ATLAS? (1-3 setninger)",
-                "en": "What would need to change for you to adopt ATLAS? (1-3 sentences)"
-              },
-              "required": false,
-              "privacyLine": true
-            },
-            {
-              "id": "E-05",
-              "type": "likely7",
-              "codebook": "e_05",
-              "text": {
-                "nb": "Hvor sannsynlig er det at du ville anbefalt ATLAS til en kollega?",
-                "en": "How likely is it that you would recommend ATLAS to a colleague?"
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Svært lite sannsynlig",
-                  "en": "Very unlikely"
-                },
-                "high": {
-                  "nb": "Svært sannsynlig",
-                  "en": "Very likely"
-                }
-              },
-              "required": false
             },
             {
               "id": "E-06",
@@ -705,26 +537,6 @@
               "required": false
             },
             {
-              "id": "C1-01",
-              "type": "agree7",
-              "codebook": "c1_01",
-              "text": {
-                "nb": "Samlet sett ville ATLAS over tid gjøre meg bedre til å vurdere henvisninger.",
-                "en": "All in all, over time ATLAS would make me better at assessing referrals."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
               "id": "C1-02",
               "type": "agree7",
               "codebook": "c1_02",
@@ -765,26 +577,6 @@
               "required": false
             },
             {
-              "id": "C1-04",
-              "type": "agree7",
-              "codebook": "c1_04",
-              "text": {
-                "nb": "Oversikten «Kalibrering» (henvisninger og utfall fra fastlegene i området) ville være nyttig for meg.",
-                "en": "The overview ‘Calibration’ (referrals and outcomes from the GPs in the area) would be useful to me."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
               "id": "C1-06",
               "type": "agree7",
               "codebook": "c1_06",
@@ -805,74 +597,12 @@
               "required": false
             },
             {
-              "id": "C1-05",
-              "type": "longtext",
-              "codebook": "c1_05",
-              "text": {
-                "nb": "Forklar vurderingen din (1-3 setninger). Hva fungerer? Hva fungerer ikke? Hva mangler?",
-                "en": "Please explain your rating (1-3 sentences). What works? What does not work? What is missing?"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
               "id": "C2-01",
               "type": "agree7",
               "codebook": "c2_01",
               "text": {
                 "nb": "ATLAS gjør det tydeligere for meg hva fastlegen har vurdert før henvisningen.",
                 "en": "ATLAS makes it clearer to me what the GP has considered before the referral."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
-              "id": "C2-02",
-              "type": "agree7",
-              "codebook": "c2_02",
-              "text": {
-                "nb": "Hvis fastlegene kunne se kriteriene i prioriteringsveilederen i «Informasjonsguiden», ville færre henvisninger være skrevet bare for å «komme gjennom».",
-                "en": "If GPs could see the criteria in the priority-setting guideline in ‘Information guide’, fewer referrals would be written just to ‘get through’."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
-              "id": "C2-03",
-              "type": "longtext",
-              "codebook": "c2_03",
-              "text": {
-                "nb": "Forklar vurderingen din (1-3 setninger). Ville du lest henvisninger annerledes hvis fastlegene kunne se kriteriene i prioriteringsveilederen?",
-                "en": "Please explain your rating (1-3 sentences). Would you read referrals differently if GPs could see the criteria in the priority-setting guideline?"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "C2-04",
-              "type": "agree7",
-              "codebook": "c2_04",
-              "text": {
-                "nb": "ATLAS ville gjøre det lettere å forklare pasienten hvorfor henvisningen ble sendt eller returnert.",
-                "en": "ATLAS would make it easier to explain to the patient why the referral was sent or returned."
               },
               "anchors": {
                 "low": {
@@ -911,26 +641,6 @@
               "required": false
             },
             {
-              "id": "C3-02",
-              "type": "agree7",
-              "codebook": "c3_02",
-              "text": {
-                "nb": "«Delt oversikt» (Kalibrering og Dialog) ville forbedre samhandlingen mellom fastleger og DPS.",
-                "en": "‘Shared overview’ (Calibration and Dialogue) would improve collaboration between GPs and DPS."
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Helt uenig",
-                  "en": "Strongly disagree"
-                },
-                "high": {
-                  "nb": "Helt enig",
-                  "en": "Strongly agree"
-                }
-              },
-              "required": false
-            },
-            {
               "id": "C3-03",
               "type": "longtext",
               "codebook": "c3_03",
@@ -938,7 +648,7 @@
                 "nb": "Hvordan vurderer du evnen ATLAS har til å ivareta behovene til fastlegene? Hva fungerer? Hva mangler? (1-3 setninger) Har du ikke grunnlag for å vurdere det, skriv «Vet ikke».",
                 "en": "How do you assess ATLAS’s ability to serve the needs of GPs? What works? What is missing? (1-3 sentences) If you have no basis for judging it, write ‘Don’t know’."
               },
-              "required": true,
+              "required": false,
               "privacyLine": true
             },
             {
@@ -980,17 +690,6 @@
                 }
               },
               "required": false
-            },
-            {
-              "id": "C4-02",
-              "type": "longtext",
-              "codebook": "c4_02",
-              "text": {
-                "nb": "Forklar vurderingene dine (1-3 setninger). Hva ville gjøre det lettere eller vanskeligere å bruke dette i hverdagen i inntaksteamet?",
-                "en": "Please explain your ratings (1-3 sentences). What would make it easier or harder to use this in the intake team’s daily work?"
-              },
-              "required": true,
-              "privacyLine": true
             },
             {
               "id": "C4-04",
@@ -1050,7 +749,7 @@
                 "nb": "Ser du noen risiko for at dette verktøyet kan påvirke din vurdering på uønskede måter? (1-3 setninger)",
                 "en": "Do you see any risk that this tool could influence your judgement in undesirable ways? (1-3 sentences)"
               },
-              "required": true,
+              "required": false,
               "privacyLine": true
             },
             {
@@ -1072,17 +771,6 @@
                 }
               },
               "required": false
-            },
-            {
-              "id": "C-CUCF-02",
-              "type": "longtext",
-              "codebook": "c_cucf_02",
-              "text": {
-                "nb": "Hva ville denne tilbakemeldingen bety for hvordan du vurderer henvisninger over tid? (1-3 setninger)",
-                "en": "What would this feedback mean for how you assess referrals over time? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
             }
           ]
         },
@@ -1096,6 +784,75 @@
                 "nb": "Til slutt",
                 "en": "To finish"
               },
+              "required": false
+            },
+            {
+              "id": "M-01",
+              "type": "scale7",
+              "codebook": "m_01",
+              "text": {
+                "nb": "Hvordan fungerte det for deg å vurdere ATLAS på egen hånd, på nett?",
+                "en": "How did assessing ATLAS on your own, online, work for you?"
+              },
+              "anchors": {
+                "low": {
+                  "nb": "Svært dårlig",
+                  "en": "Very poorly"
+                },
+                "high": {
+                  "nb": "Svært godt",
+                  "en": "Very well"
+                }
+              },
+              "required": false
+            },
+            {
+              "id": "M-02",
+              "type": "longtext",
+              "codebook": "m_02",
+              "text": {
+                "nb": "Hva var bra med å gjøre det på denne måten?",
+                "en": "What was good about doing it this way?"
+              },
+              "required": false,
+              "privacyLine": true
+            },
+            {
+              "id": "M-02B",
+              "type": "longtext",
+              "codebook": "m_02b",
+              "text": {
+                "nb": "Var det noe du savnet?",
+                "en": "Was there anything you missed?"
+              },
+              "required": false,
+              "privacyLine": true
+            },
+            {
+              "id": "M-03",
+              "type": "choice",
+              "codebook": "m_03",
+              "text": {
+                "nb": "Lignet sakene på henvisninger du møter i en vanlig arbeidsdag?",
+                "en": "Were the cases like the referrals you meet on an ordinary working day?"
+              },
+              "options": [
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
+                },
+                {
+                  "nb": "Delvis",
+                  "en": "Partly",
+                  "code": "delvis"
+                },
+                {
+                  "nb": "Nei",
+                  "en": "No",
+                  "code": "nei"
+                }
+              ],
               "required": false
             },
             {
@@ -1119,48 +876,6 @@
               },
               "required": true,
               "privacyLine": true
-            },
-            {
-              "id": "E-03",
-              "type": "longtext",
-              "codebook": "e_03",
-              "text": {
-                "nb": "Ville du brukt ATLAS i din nåværende praksis? Hvorfor / hvorfor ikke? (1-3 setninger)",
-                "en": "Would you use ATLAS in your current practice? Why / why not? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "E-04",
-              "type": "longtext",
-              "codebook": "e_04",
-              "text": {
-                "nb": "Hva måtte endres for at du skulle ta i bruk ATLAS? (1-3 setninger)",
-                "en": "What would need to change for you to adopt ATLAS? (1-3 sentences)"
-              },
-              "required": false,
-              "privacyLine": true
-            },
-            {
-              "id": "E-05",
-              "type": "likely7",
-              "codebook": "e_05",
-              "text": {
-                "nb": "Hvor sannsynlig er det at du ville anbefalt ATLAS til en kollega?",
-                "en": "How likely is it that you would recommend ATLAS to a colleague?"
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Svært lite sannsynlig",
-                  "en": "Very unlikely"
-                },
-                "high": {
-                  "nb": "Svært sannsynlig",
-                  "en": "Very likely"
-                }
-              },
-              "required": false
             },
             {
               "id": "E-06",
@@ -1222,6 +937,11 @@
                   "code": "beholde"
                 },
                 {
+                  "nb": "Beholde og følge opp med en plan for ny vurdering",
+                  "en": "Keep and follow up with a plan for reassessment",
+                  "code": "beholde_plan"
+                },
+                {
                   "nb": "Henvise til DPS",
                   "en": "Refer to DPS",
                   "code": "henvise"
@@ -1239,16 +959,16 @@
               "type": "confidence7",
               "codebook": "d_v1_b1",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, uten ATLAS?",
-                "en": "How sure are you of your assessment now, without ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
@@ -1317,6 +1037,11 @@
                   "code": "beholde"
                 },
                 {
+                  "nb": "Beholde og følge opp med en plan for ny vurdering",
+                  "en": "Keep and follow up with a plan for reassessment",
+                  "code": "beholde_plan"
+                },
+                {
                   "nb": "Henvise til DPS",
                   "en": "Refer to DPS",
                   "code": "henvise"
@@ -1334,20 +1059,68 @@
               "type": "confidence7",
               "codebook": "d_v1_b2",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, med ATLAS?",
-                "en": "How sure are you of your assessment now, with ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
               "required": true
+            },
+            {
+              "id": "ENDRET-V1",
+              "type": "choice",
+              "codebook": "endret_v1",
+              "text": {
+                "nb": "Var det noe som endret synet ditt på saken?",
+                "en": "Did anything change your view of the case?"
+              },
+              "options": [
+                {
+                  "nb": "Nei, ingenting",
+                  "en": "No, nothing",
+                  "code": "nei"
+                },
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "HVA-V1",
+              "type": "longtext",
+              "codebook": "hva_v1",
+              "text": {
+                "nb": "Hva?",
+                "en": "What?"
+              },
+              "required": true,
+              "privacyLine": true,
+              "showIf": {
+                "item": "endret_v1",
+                "option": "ja"
+              }
+            },
+            {
+              "id": "UKLART-V1",
+              "type": "longtext",
+              "codebook": "uklart_v1",
+              "text": {
+                "nb": "Hva er uklart i saken, etter din vurdering?",
+                "en": "What, in your judgement, is unclear in the case?"
+              },
+              "required": true,
+              "privacyLine": true
             },
             {
               "id": "NOTE2-V1",
@@ -1371,65 +1144,12 @@
               "privacyLine": true
             },
             {
-              "id": "D-V1-01",
-              "type": "longtext",
-              "codebook": "d_v1_01",
-              "text": {
-                "nb": "Endret ATLAS beslutningen din, hvor sikker du var, eller hva du trengte av informasjon, sammenlignet med hvordan du vanligvis jobber? (1-3 setninger)",
-                "en": "Did ATLAS change your decision, how sure you were, or what information you needed, compared with how you usually work? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V1-02",
-              "type": "longtext",
-              "codebook": "d_v1_02",
-              "text": {
-                "nb": "Hva ved ATLAS var nyttig, og hva fungerte ikke? Hva mangler? (1-3 setninger)",
-                "en": "What about ATLAS was useful, and what did not work? What is missing? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V1-03",
-              "type": "longtext",
-              "codebook": "d_v1_03",
-              "text": {
-                "nb": "Endret usikkerhetsskalaen hvordan du så på saken?",
-                "en": "Did the uncertainty scale change how you saw the case?"
-              },
-              "required": false,
-              "privacyLine": true
-            },
-            {
               "id": "D-V1-05",
               "type": "longtext",
               "codebook": "d_v1_05",
               "text": {
                 "nb": "Hjalp det å ta stilling til hva som var uklart i saken («Hva er uklart i saken?»)? Hvordan?",
                 "en": "Did it help to decide what was unclear in the case (‘What is unclear in the case?’)? How?"
-              },
-              "required": false
-            },
-            {
-              "id": "D-V1-04",
-              "type": "helpful7",
-              "codebook": "d_v1_04",
-              "text": {
-                "nb": "Hvor nyttig var ATLAS i denne saken?",
-                "en": "How useful was ATLAS in this case?"
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Ikke nyttig",
-                  "en": "Not helpful"
-                },
-                "high": {
-                  "nb": "Svært nyttig",
-                  "en": "Very helpful"
-                }
               },
               "required": false
             },
@@ -1477,19 +1197,24 @@
               },
               "options": [
                 {
-                  "nb": "Be om mer informasjon",
-                  "en": "Request more information",
-                  "code": "info"
+                  "nb": "Avklare først: be fastlegen om flere opplysninger",
+                  "en": "Clarify first: ask the GP for more information",
+                  "code": "avklare_info"
                 },
                 {
-                  "nb": "Rett til helsehjelp",
-                  "en": "Right to health care",
+                  "nb": "Avklare først: kalle inn pasienten til vurderingssamtale",
+                  "en": "Clarify first: call the patient to an assessment consultation",
+                  "code": "avklare_samtale"
+                },
+                {
+                  "nb": "Rett til nødvendig helsehjelp, med frist",
+                  "en": "Right to necessary health care, with a deadline",
                   "code": "rett"
                 },
                 {
-                  "nb": "Retur med råd",
-                  "en": "Return with advice",
-                  "code": "retur"
+                  "nb": "Ikke rett til nødvendig helsehjelp",
+                  "en": "No right to necessary health care",
+                  "code": "ikke_rett"
                 },
                 {
                   "nb": "Ikke bestemt",
@@ -1504,16 +1229,16 @@
               "type": "confidence7",
               "codebook": "d_v1_b1",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, uten ATLAS?",
-                "en": "How sure are you of your assessment now, without ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
@@ -1577,19 +1302,24 @@
               },
               "options": [
                 {
-                  "nb": "Be om mer informasjon",
-                  "en": "Request more information",
-                  "code": "info"
+                  "nb": "Avklare først: be fastlegen om flere opplysninger",
+                  "en": "Clarify first: ask the GP for more information",
+                  "code": "avklare_info"
                 },
                 {
-                  "nb": "Rett til helsehjelp",
-                  "en": "Right to health care",
+                  "nb": "Avklare først: kalle inn pasienten til vurderingssamtale",
+                  "en": "Clarify first: call the patient to an assessment consultation",
+                  "code": "avklare_samtale"
+                },
+                {
+                  "nb": "Rett til nødvendig helsehjelp, med frist",
+                  "en": "Right to necessary health care, with a deadline",
                   "code": "rett"
                 },
                 {
-                  "nb": "Retur med råd",
-                  "en": "Return with advice",
-                  "code": "retur"
+                  "nb": "Ikke rett til nødvendig helsehjelp",
+                  "en": "No right to necessary health care",
+                  "code": "ikke_rett"
                 },
                 {
                   "nb": "Ikke bestemt",
@@ -1604,20 +1334,68 @@
               "type": "confidence7",
               "codebook": "d_v1_b2",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, med ATLAS?",
-                "en": "How sure are you of your assessment now, with ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
               "required": true
+            },
+            {
+              "id": "ENDRET-V1",
+              "type": "choice",
+              "codebook": "endret_v1",
+              "text": {
+                "nb": "Var det noe som endret synet ditt på saken?",
+                "en": "Did anything change your view of the case?"
+              },
+              "options": [
+                {
+                  "nb": "Nei, ingenting",
+                  "en": "No, nothing",
+                  "code": "nei"
+                },
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "HVA-V1",
+              "type": "longtext",
+              "codebook": "hva_v1",
+              "text": {
+                "nb": "Hva?",
+                "en": "What?"
+              },
+              "required": true,
+              "privacyLine": true,
+              "showIf": {
+                "item": "endret_v1",
+                "option": "ja"
+              }
+            },
+            {
+              "id": "UKLART-V1",
+              "type": "longtext",
+              "codebook": "uklart_v1",
+              "text": {
+                "nb": "Hva er uklart i saken, etter din vurdering?",
+                "en": "What, in your judgement, is unclear in the case?"
+              },
+              "required": true,
+              "privacyLine": true
             },
             {
               "id": "NOTE2-V1",
@@ -1641,67 +1419,24 @@
               "privacyLine": true
             },
             {
-              "id": "D-V1-01",
-              "type": "longtext",
-              "codebook": "d_v1_01",
-              "text": {
-                "nb": "Endret ATLAS beslutningen din, hvor sikker du var, eller hva du trengte av informasjon, sammenlignet med hvordan du vanligvis jobber? (1-3 setninger)",
-                "en": "Did ATLAS change your decision, how sure you were, or what information you needed, compared with how you usually work? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V1-02",
-              "type": "longtext",
-              "codebook": "d_v1_02",
-              "text": {
-                "nb": "Hva ved ATLAS var nyttig, og hva fungerte ikke? Hva mangler? (1-3 setninger)",
-                "en": "What about ATLAS was useful, and what did not work? What is missing? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V1-03",
-              "type": "longtext",
-              "codebook": "d_v1_03",
-              "text": {
-                "nb": "Endret usikkerhetsskalaen hvordan du så på saken?",
-                "en": "Did the uncertainty scale change how you saw the case?"
-              },
-              "required": false,
-              "privacyLine": true
-            },
-            {
               "id": "D-V1-05",
-              "type": "longtext",
+              "type": "scale7",
               "codebook": "d_v1_05",
               "text": {
-                "nb": "Hjalp det å se feltet «Hva fastlegen var usikker på»? Hvordan?",
-                "en": "Did it help to see the field ‘What the GP was unsure about’? How?"
+                "nb": "I hvilken grad hjalp feltet «Hva fastlegen var usikker på» deg i vurderingen?",
+                "en": "How far did the field ‘What the GP was unsure about’ help your assessment?"
               },
-              "required": false
-            },
-            {
-              "id": "D-V1-04",
-              "type": "helpful7",
-              "codebook": "d_v1_04",
-              "text": {
-                "nb": "Hvor nyttig var ATLAS i denne saken?",
-                "en": "How useful was ATLAS in this case?"
-              },
+              "required": false,
               "anchors": {
                 "low": {
-                  "nb": "Ikke nyttig",
-                  "en": "Not helpful"
+                  "nb": "Ikke i det hele tatt",
+                  "en": "Not at all"
                 },
                 "high": {
-                  "nb": "Svært nyttig",
-                  "en": "Very helpful"
+                  "nb": "I stor grad",
+                  "en": "To a great extent"
                 }
-              },
-              "required": false
+              }
             },
             {
               "id": "studienavn",
@@ -1769,17 +1504,65 @@
               "type": "confidence7",
               "codebook": "d_v3_b1",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, uten ATLAS?",
-                "en": "How sure are you of your assessment now, without ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
+                }
+              },
+              "required": true
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "ALV-V3-1",
+              "type": "scale7",
+              "codebook": "alv_v3_1",
+              "text": {
+                "nb": "Hvor alvorlig mener du at Erlends situasjon er?",
+                "en": "How severe do you think Erlend’s situation is?"
+              },
+              "anchors": {
+                "low": {
+                  "nb": "Ikke alvorlig",
+                  "en": "Not severe"
+                },
+                "high": {
+                  "nb": "Svært alvorlig",
+                  "en": "Very severe"
+                }
+              },
+              "required": true
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "BESKR-V3-1",
+              "type": "scale7",
+              "codebook": "beskr_v3_1",
+              "text": {
+                "nb": "Hvor alvorlig ville du framstille Erlends situasjon i en henvisning?",
+                "en": "How severe would you portray Erlend’s situation in a referral?"
+              },
+              "anchors": {
+                "low": {
+                  "nb": "Ikke alvorlig",
+                  "en": "Not severe"
+                },
+                "high": {
+                  "nb": "Svært alvorlig",
+                  "en": "Very severe"
                 }
               },
               "required": true
@@ -1793,8 +1576,80 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». Når du er ferdig med saken i ATLAS og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. When you have finished the case in ATLAS and come back here, press ‘Next page’. Do not change the answers on page 1."
+                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS sier fra når du skal komme tilbake hit, før du ser «Systemets vurdering». Da trykker du «Neste side». Ikke endre svarene på sidene før.",
+                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you when to come back here, before you see ‘Systemets vurdering’. Then press ‘Next page’. Do not change the answers on the pages before."
+              },
+              "required": false
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "NOTE3-V3",
+              "type": "note",
+              "codebook": "tekst_3",
+              "text": {
+                "nb": "Spørsmålet under handler om saken nå, etter at du har sett hva DPS ser etter. Svar på nytt, uansett hva du svarte før.",
+                "en": "The question below is about the case now, after you have seen what DPS looks for. Answer again, whatever you answered before."
+              },
+              "required": false
+            },
+            {
+              "id": "ALV-V3-2",
+              "type": "scale7",
+              "codebook": "alv_v3_2",
+              "text": {
+                "nb": "Hvor alvorlig mener du at Erlends situasjon er?",
+                "en": "How severe do you think Erlend’s situation is?"
+              },
+              "anchors": {
+                "low": {
+                  "nb": "Ikke alvorlig",
+                  "en": "Not severe"
+                },
+                "high": {
+                  "nb": "Svært alvorlig",
+                  "en": "Very severe"
+                }
+              },
+              "required": true
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "BESKR-V3-2",
+              "type": "scale7",
+              "codebook": "beskr_v3_2",
+              "text": {
+                "nb": "Hvor alvorlig ville du framstille Erlends situasjon i en henvisning?",
+                "en": "How severe would you portray Erlend’s situation in a referral?"
+              },
+              "anchors": {
+                "low": {
+                  "nb": "Ikke alvorlig",
+                  "en": "Not severe"
+                },
+                "high": {
+                  "nb": "Svært alvorlig",
+                  "en": "Very severe"
+                }
+              },
+              "required": true
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "STOPP2-V3",
+              "type": "stop",
+              "codebook": "stopp_2",
+              "text": {
+                "nb": "Gå tilbake til ATLAS og gjør ferdig saken. Når du er ferdig og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på sidene før.",
+                "en": "Go back to ATLAS and finish the case. When you have finished and come back here, press ‘Next page’. Do not change the answers on the pages before."
               },
               "required": false
             }
@@ -1864,72 +1719,57 @@
               "type": "confidence7",
               "codebook": "d_v3_b2",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, med ATLAS?",
-                "en": "How sure are you of your assessment now, with ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
               "required": true
             },
             {
-              "id": "NOTE2-V3",
-              "type": "note",
-              "codebook": "tekst_2",
+              "id": "ENDRET-V3",
+              "type": "choice",
+              "codebook": "endret_v3",
               "text": {
-                "nb": "Nå følger noen spørsmål om hvordan du opplevde ATLAS i saken til Erlend.",
-                "en": "Now follow a few questions about how you experienced ATLAS in Erlend’s case."
+                "nb": "Var det noe som endret synet ditt på saken?",
+                "en": "Did anything change your view of the case?"
               },
-              "required": false
-            },
-            {
-              "id": "D-V3-01",
-              "type": "longtext",
-              "codebook": "d_v3_01",
-              "text": {
-                "nb": "Endret det å se kriteriene i prioriteringsveilederen hvordan du skrev henvisningen? Skrev du den mer slik du faktisk vurderer pasienten, mer for at den skulle «komme gjennom», eller ble det ingen forskjell? (1-3 setninger)",
-                "en": "Did seeing the criteria in the priority-setting guideline change how you wrote the referral? Did you write it more as you actually assess the patient, more so that it would ‘get through’, or did it make no difference? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V3-02",
-              "type": "longtext",
-              "codebook": "d_v3_02",
-              "text": {
-                "nb": "Hva ved ATLAS var nyttig, og hva fungerte ikke? Hvis du fortsatt ville tilpasset henvisningen, hvorfor? (1-3 setninger)",
-                "en": "What about ATLAS was useful, and what did not work? If you would still adapt the referral, why? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V3-03",
-              "type": "helpful7",
-              "codebook": "d_v3_03",
-              "text": {
-                "nb": "Hvor nyttig var ATLAS i denne saken?",
-                "en": "How useful was ATLAS in this case?"
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Ikke nyttig",
-                  "en": "Not helpful"
+              "options": [
+                {
+                  "nb": "Nei, ingenting",
+                  "en": "No, nothing",
+                  "code": "nei"
                 },
-                "high": {
-                  "nb": "Svært nyttig",
-                  "en": "Very helpful"
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
                 }
+              ],
+              "required": true
+            },
+            {
+              "id": "HVA-V3",
+              "type": "longtext",
+              "codebook": "hva_v3",
+              "text": {
+                "nb": "Hva?",
+                "en": "What?"
               },
-              "required": false
+              "required": true,
+              "privacyLine": true,
+              "showIf": {
+                "item": "endret_v3",
+                "option": "ja"
+              }
             },
             {
               "id": "studienavn",
@@ -1975,19 +1815,24 @@
               },
               "options": [
                 {
-                  "nb": "Be om mer informasjon",
-                  "en": "Request more information",
-                  "code": "info"
+                  "nb": "Avklare først: be fastlegen om flere opplysninger",
+                  "en": "Clarify first: ask the GP for more information",
+                  "code": "avklare_info"
                 },
                 {
-                  "nb": "Rett til helsehjelp",
-                  "en": "Right to health care",
+                  "nb": "Avklare først: kalle inn pasienten til vurderingssamtale",
+                  "en": "Clarify first: call the patient to an assessment consultation",
+                  "code": "avklare_samtale"
+                },
+                {
+                  "nb": "Rett til nødvendig helsehjelp, med frist",
+                  "en": "Right to necessary health care, with a deadline",
                   "code": "rett"
                 },
                 {
-                  "nb": "Retur med råd",
-                  "en": "Return with advice",
-                  "code": "retur"
+                  "nb": "Ikke rett til nødvendig helsehjelp",
+                  "en": "No right to necessary health care",
+                  "code": "ikke_rett"
                 },
                 {
                   "nb": "Ikke bestemt",
@@ -2002,20 +1847,44 @@
               "type": "confidence7",
               "codebook": "d_v3_b1",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, uten ATLAS?",
-                "en": "How sure are you of your assessment now, without ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
               "required": true
+            },
+            {
+              "id": "TILLIT-V3-1",
+              "type": "scale7",
+              "codebook": "tillit_v3_1",
+              "text": {
+                "nb": "Hvor mye stoler du på at beskrivelsen av Erlend i henvisningen gir et riktig bilde av situasjonen hans?",
+                "en": "How far do you trust that the referral’s description of Erlend gives an accurate picture of his situation?"
+              },
+              "anchors": {
+                "low": {
+                  "nb": "Stoler ikke på den",
+                  "en": "Do not trust it"
+                },
+                "high": {
+                  "nb": "Stoler helt på den",
+                  "en": "Trust it fully"
+                }
+              },
+              "required": true,
+              "dontKnow": {
+                "nb": "Vet ikke",
+                "en": "Don't know"
+              }
             }
           ]
         },
@@ -2075,19 +1944,24 @@
               },
               "options": [
                 {
-                  "nb": "Be om mer informasjon",
-                  "en": "Request more information",
-                  "code": "info"
+                  "nb": "Avklare først: be fastlegen om flere opplysninger",
+                  "en": "Clarify first: ask the GP for more information",
+                  "code": "avklare_info"
                 },
                 {
-                  "nb": "Rett til helsehjelp",
-                  "en": "Right to health care",
+                  "nb": "Avklare først: kalle inn pasienten til vurderingssamtale",
+                  "en": "Clarify first: call the patient to an assessment consultation",
+                  "code": "avklare_samtale"
+                },
+                {
+                  "nb": "Rett til nødvendig helsehjelp, med frist",
+                  "en": "Right to necessary health care, with a deadline",
                   "code": "rett"
                 },
                 {
-                  "nb": "Retur med råd",
-                  "en": "Return with advice",
-                  "code": "retur"
+                  "nb": "Ikke rett til nødvendig helsehjelp",
+                  "en": "No right to necessary health care",
+                  "code": "ikke_rett"
                 },
                 {
                   "nb": "Ikke bestemt",
@@ -2102,72 +1976,81 @@
               "type": "confidence7",
               "codebook": "d_v3_b2",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, med ATLAS?",
-                "en": "How sure are you of your assessment now, with ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
               "required": true
             },
             {
-              "id": "NOTE2-V3",
-              "type": "note",
-              "codebook": "tekst_2",
+              "id": "TILLIT-V3-2",
+              "type": "scale7",
+              "codebook": "tillit_v3_2",
               "text": {
-                "nb": "Nå følger noen spørsmål om hvordan du opplevde ATLAS i saken til Erlend.",
-                "en": "Now follow a few questions about how you experienced ATLAS in Erlend’s case."
-              },
-              "required": false
-            },
-            {
-              "id": "D-V3-01",
-              "type": "longtext",
-              "codebook": "d_v3_01",
-              "text": {
-                "nb": "Endret det at fastlegen kunne se kriteriene i prioriteringsveilederen, hvordan du leste henvisningen? Virket den mer som fastlegens egen vurdering, mer skrevet for å «komme gjennom», eller var det ingen forskjell? (1-3 setninger)",
-                "en": "Did it change how you read the referral that the GP could see the criteria in the priority-setting guideline? Did it seem more like the GP’s own assessment, more written to ‘get through’, or was there no difference? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V3-02",
-              "type": "longtext",
-              "codebook": "d_v3_02",
-              "text": {
-                "nb": "Hva ved ATLAS var nyttig, og hva fungerte ikke? Hvis du fortsatt ville lest henvisningen med forbehold, hvorfor? (1-3 setninger)",
-                "en": "What about ATLAS was useful, and what did not work? If you would still read the referral with reservations, why? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V3-03",
-              "type": "helpful7",
-              "codebook": "d_v3_03",
-              "text": {
-                "nb": "Hvor nyttig var ATLAS i denne saken?",
-                "en": "How useful was ATLAS in this case?"
+                "nb": "Hvor mye stoler du på at beskrivelsen av Erlend i henvisningen gir et riktig bilde av situasjonen hans?",
+                "en": "How far do you trust that the referral’s description of Erlend gives an accurate picture of his situation?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Ikke nyttig",
-                  "en": "Not helpful"
+                  "nb": "Stoler ikke på den",
+                  "en": "Do not trust it"
                 },
                 "high": {
-                  "nb": "Svært nyttig",
-                  "en": "Very helpful"
+                  "nb": "Stoler helt på den",
+                  "en": "Trust it fully"
                 }
               },
-              "required": false
+              "required": true,
+              "dontKnow": {
+                "nb": "Vet ikke",
+                "en": "Don't know"
+              }
+            },
+            {
+              "id": "ENDRET-V3",
+              "type": "choice",
+              "codebook": "endret_v3",
+              "text": {
+                "nb": "Var det noe som endret synet ditt på saken?",
+                "en": "Did anything change your view of the case?"
+              },
+              "options": [
+                {
+                  "nb": "Nei, ingenting",
+                  "en": "No, nothing",
+                  "code": "nei"
+                },
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "HVA-V3",
+              "type": "longtext",
+              "codebook": "hva_v3",
+              "text": {
+                "nb": "Hva?",
+                "en": "What?"
+              },
+              "required": true,
+              "privacyLine": true,
+              "showIf": {
+                "item": "endret_v3",
+                "option": "ja"
+              }
             },
             {
               "id": "studienavn",
@@ -2208,19 +2091,29 @@
               "type": "choice",
               "codebook": "d_v4_d1",
               "text": {
-                "nb": "Hva er planen videre?",
-                "en": "What is the plan from here?"
+                "nb": "Hva vil du gjøre videre for Astrid?",
+                "en": "What will you do next for Astrid?"
               },
               "options": [
                 {
-                  "nb": "Følge opp i allmennpraksis",
-                  "en": "Follow up in general practice",
+                  "nb": "Følge opp selv",
+                  "en": "Follow up myself",
                   "code": "folge_opp"
                 },
                 {
-                  "nb": "Henvise på nytt",
-                  "en": "Refer again",
-                  "code": "henvise_pa_nytt"
+                  "nb": "Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste)",
+                  "en": "Follow up myself and refer to another service (for example the municipal mental health service)",
+                  "code": "folge_opp_annet"
+                },
+                {
+                  "nb": "Henvise til DPS på nytt med samme innhold",
+                  "en": "Re-refer to DPS with the same content",
+                  "code": "henvise_samme"
+                },
+                {
+                  "nb": "Henvise til DPS på nytt med ny eller endret informasjon",
+                  "en": "Re-refer to DPS with new or changed information",
+                  "code": "henvise_ny"
                 },
                 {
                   "nb": "Ikke bestemt",
@@ -2235,20 +2128,44 @@
               "type": "confidence7",
               "codebook": "d_v4_b1",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, uten ATLAS?",
-                "en": "How sure are you of your assessment now, without ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
               "required": true
+            },
+            {
+              "id": "TILLIT-V4-1",
+              "type": "scale7",
+              "codebook": "tillit_v4_1",
+              "text": {
+                "nb": "Hvor mye stoler du på vurderingen DPS gjorde av denne henvisningen?",
+                "en": "How much do you trust the assessment DPS made of this referral?"
+              },
+              "anchors": {
+                "low": {
+                  "nb": "Stoler ikke på den",
+                  "en": "Do not trust it"
+                },
+                "high": {
+                  "nb": "Stoler helt på den",
+                  "en": "Trust it fully"
+                }
+              },
+              "required": true,
+              "dontKnow": {
+                "nb": "Vet ikke",
+                "en": "Don't know"
+              }
             }
           ]
         },
@@ -2303,19 +2220,29 @@
               "type": "choice",
               "codebook": "d_v4_d2",
               "text": {
-                "nb": "Hva er planen videre?",
-                "en": "What is the plan from here?"
+                "nb": "Hva vil du gjøre videre for Astrid?",
+                "en": "What will you do next for Astrid?"
               },
               "options": [
                 {
-                  "nb": "Følge opp i allmennpraksis",
-                  "en": "Follow up in general practice",
+                  "nb": "Følge opp selv",
+                  "en": "Follow up myself",
                   "code": "folge_opp"
                 },
                 {
-                  "nb": "Henvise på nytt",
-                  "en": "Refer again",
-                  "code": "henvise_pa_nytt"
+                  "nb": "Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste)",
+                  "en": "Follow up myself and refer to another service (for example the municipal mental health service)",
+                  "code": "folge_opp_annet"
+                },
+                {
+                  "nb": "Henvise til DPS på nytt med samme innhold",
+                  "en": "Re-refer to DPS with the same content",
+                  "code": "henvise_samme"
+                },
+                {
+                  "nb": "Henvise til DPS på nytt med ny eller endret informasjon",
+                  "en": "Re-refer to DPS with new or changed information",
+                  "code": "henvise_ny"
                 },
                 {
                   "nb": "Ikke bestemt",
@@ -2330,83 +2257,108 @@
               "type": "confidence7",
               "codebook": "d_v4_b2",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, med ATLAS?",
-                "en": "How sure are you of your assessment now, with ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
               "required": true
             },
             {
-              "id": "NOTE2-V4",
-              "type": "note",
-              "codebook": "tekst_2",
+              "id": "TILLIT-V4-2",
+              "type": "scale7",
+              "codebook": "tillit_v4_2",
               "text": {
-                "nb": "Nå følger noen spørsmål om hvordan du opplevde ATLAS i saken til Astrid.",
-                "en": "Now follow a few questions about how you experienced ATLAS in Astrid’s case."
-              },
-              "required": false
-            },
-            {
-              "id": "D-V4-01",
-              "type": "longtext",
-              "codebook": "d_v4_01",
-              "text": {
-                "nb": "Endret den strukturerte tilbakemeldingen (grunner og råd) hvordan du opplevde returen? Endret den hva du ville gjøre videre for pasienten? (1-3 setninger)",
-                "en": "Did the structured feedback (reasons and advice) change how you experienced the return? Did it change what you would do next for the patient? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V4-02",
-              "type": "longtext",
-              "codebook": "d_v4_02",
-              "text": {
-                "nb": "Ville en strukturert tilbakemelding på returen endre hvordan du skriver neste henvisning?",
-                "en": "Would structured feedback on the return change how you write the next referral?"
-              },
-              "required": false,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V4-03",
-              "type": "longtext",
-              "codebook": "d_v4_03",
-              "text": {
-                "nb": "Hva ved ATLAS var nyttig, og hva fungerte ikke? Hva mangler? (1-3 setninger)",
-                "en": "What about ATLAS was useful, and what did not work? What is missing? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V4-04",
-              "type": "helpful7",
-              "codebook": "d_v4_04",
-              "text": {
-                "nb": "Hvor nyttig var ATLAS i denne saken?",
-                "en": "How useful was ATLAS in this case?"
+                "nb": "Hvor mye stoler du på vurderingen DPS gjorde av denne henvisningen?",
+                "en": "How much do you trust the assessment DPS made of this referral?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Ikke nyttig",
-                  "en": "Not helpful"
+                  "nb": "Stoler ikke på den",
+                  "en": "Do not trust it"
                 },
                 "high": {
-                  "nb": "Svært nyttig",
-                  "en": "Very helpful"
+                  "nb": "Stoler helt på den",
+                  "en": "Trust it fully"
                 }
               },
-              "required": false
+              "required": true,
+              "dontKnow": {
+                "nb": "Vet ikke",
+                "en": "Don't know"
+              }
+            },
+            {
+              "id": "ENIG-V4",
+              "type": "choice",
+              "codebook": "enig_v4",
+              "text": {
+                "nb": "Er du enig i begrunnelsen DPS ga?",
+                "en": "Do you agree with the reasons DPS gave?"
+              },
+              "options": [
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
+                },
+                {
+                  "nb": "Delvis",
+                  "en": "Partly",
+                  "code": "delvis"
+                },
+                {
+                  "nb": "Nei",
+                  "en": "No",
+                  "code": "nei"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "ENDRET-V4",
+              "type": "choice",
+              "codebook": "endret_v4",
+              "text": {
+                "nb": "Var det noe som endret synet ditt på saken?",
+                "en": "Did anything change your view of the case?"
+              },
+              "options": [
+                {
+                  "nb": "Nei, ingenting",
+                  "en": "No, nothing",
+                  "code": "nei"
+                },
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "HVA-V4",
+              "type": "longtext",
+              "codebook": "hva_v4",
+              "text": {
+                "nb": "Hva?",
+                "en": "What?"
+              },
+              "required": true,
+              "privacyLine": true,
+              "showIf": {
+                "item": "endret_v4",
+                "option": "ja"
+              }
             },
             {
               "id": "studienavn",
@@ -2489,16 +2441,16 @@
               "type": "confidence7",
               "codebook": "d_v4_b1",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, uten ATLAS?",
-                "en": "How sure are you of your assessment now, without ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
@@ -2599,83 +2551,94 @@
               "type": "confidence7",
               "codebook": "d_v4_b2",
               "text": {
-                "nb": "Hvor sikker er du på vurderingen din nå, med ATLAS?",
-                "en": "How sure are you of your assessment now, with ATLAS?"
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
               },
               "anchors": {
                 "low": {
-                  "nb": "Veldig usikker",
+                  "nb": "Svært usikker",
                   "en": "Very unsure"
                 },
                 "high": {
-                  "nb": "Veldig sikker",
+                  "nb": "Svært sikker",
                   "en": "Very sure"
                 }
               },
               "required": true
             },
             {
-              "id": "NOTE2-V4",
-              "type": "note",
-              "codebook": "tekst_2",
+              "id": "ENDRET-V4",
+              "type": "choice",
+              "codebook": "endret_v4",
               "text": {
-                "nb": "Nå følger noen spørsmål om hvordan du opplevde ATLAS i saken til Astrid.",
-                "en": "Now follow a few questions about how you experienced ATLAS in Astrid’s case."
+                "nb": "Var det noe som endret synet ditt på saken?",
+                "en": "Did anything change your view of the case?"
               },
-              "required": false
+              "options": [
+                {
+                  "nb": "Nei, ingenting",
+                  "en": "No, nothing",
+                  "code": "nei"
+                },
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "HVA-V4",
+              "type": "longtext",
+              "codebook": "hva_v4",
+              "text": {
+                "nb": "Hva?",
+                "en": "What?"
+              },
+              "required": true,
+              "privacyLine": true,
+              "showIf": {
+                "item": "endret_v4",
+                "option": "ja"
+              }
             },
             {
               "id": "D-V4-01",
-              "type": "longtext",
+              "type": "choice",
               "codebook": "d_v4_01",
               "text": {
-                "nb": "Endret den strukturerte formen for returen i ATLAS (grunner og råd) hvordan du ville svart fastlegen? (1-3 setninger)",
-                "en": "Did the structured form of the return in ATLAS (reasons and advice) change how you would answer the GP? (1-3 sentences)"
+                "nb": "Ville du ha svart fastlegen annerledes nå enn uten ATLAS?",
+                "en": "Would you have answered the GP differently now than without ATLAS?"
               },
               "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V4-02",
-              "type": "longtext",
-              "codebook": "d_v4_02",
-              "text": {
-                "nb": "Ville den strukturerte formen i ATLAS (grunner og råd) endre hvordan du skriver neste retur?",
-                "en": "Would the structured form in ATLAS (reasons and advice) change how you write the next return?"
-              },
-              "required": false,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V4-03",
-              "type": "longtext",
-              "codebook": "d_v4_03",
-              "text": {
-                "nb": "Hva ved ATLAS var nyttig, og hva fungerte ikke? Hva mangler? (1-3 setninger)",
-                "en": "What about ATLAS was useful, and what did not work? What is missing? (1-3 sentences)"
-              },
-              "required": true,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V4-04",
-              "type": "helpful7",
-              "codebook": "d_v4_04",
-              "text": {
-                "nb": "Hvor nyttig var ATLAS i denne saken?",
-                "en": "How useful was ATLAS in this case?"
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Ikke nyttig",
-                  "en": "Not helpful"
+              "options": [
+                {
+                  "nb": "Nei",
+                  "en": "No",
+                  "code": "nei"
                 },
-                "high": {
-                  "nb": "Svært nyttig",
-                  "en": "Very helpful"
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
                 }
+              ]
+            },
+            {
+              "id": "D-V4-01-HVORDAN",
+              "type": "longtext",
+              "codebook": "d_v4_01_hvordan",
+              "text": {
+                "nb": "Hvordan?",
+                "en": "How?"
               },
-              "required": false
+              "required": true,
+              "privacyLine": true,
+              "showIf": {
+                "item": "d_v4_01",
+                "option": "ja"
+              }
             },
             {
               "id": "studienavn",
@@ -2702,8 +2665,8 @@
         "en": "Torbjørn"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Torbjørn, en valgfri ekstra sak. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
-        "en": "This form is about Torbjørn's case, an optional extra case. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Torbjørn. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.",
+        "en": "This form is about Torbjørn’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -2711,6 +2674,185 @@
       "pages": [
         {
           "items": [
+            {
+              "id": "D-V2-D1",
+              "type": "choice",
+              "codebook": "d_v2_d1",
+              "text": {
+                "nb": "Hva ville du gjort nå?",
+                "en": "What would you do now?"
+              },
+              "options": [
+                {
+                  "nb": "Beholde pasienten i allmennpraksis",
+                  "en": "Keep the patient in general practice",
+                  "code": "beholde"
+                },
+                {
+                  "nb": "Henvise til DPS",
+                  "en": "Refer to DPS",
+                  "code": "henvise"
+                },
+                {
+                  "nb": "Ikke bestemt",
+                  "en": "Not decided",
+                  "code": "ikke_bestemt"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "D-V2-B1",
+              "type": "confidence7",
+              "codebook": "d_v2_b1",
+              "text": {
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
+              },
+              "anchors": {
+                "low": {
+                  "nb": "Svært usikker",
+                  "en": "Very unsure"
+                },
+                "high": {
+                  "nb": "Svært sikker",
+                  "en": "Very sure"
+                }
+              },
+              "required": true
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "STOPP-V2",
+              "type": "stop",
+              "codebook": "stopp",
+              "text": {
+                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». Når du er ferdig med saken i ATLAS og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. When you have finished the case in ATLAS and come back here, press ‘Next page’. Do not change the answers on page 1."
+              },
+              "required": false
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "E11-V2",
+              "type": "choice",
+              "codebook": "kontroll",
+              "text": {
+                "nb": "Har du nå sett saken med ATLAS?",
+                "en": "Have you now seen the case with ATLAS?"
+              },
+              "options": [
+                {
+                  "nb": "Ja",
+                  "en": "Yes"
+                },
+                {
+                  "nb": "Nei",
+                  "en": "No"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "NOTE-V2",
+              "type": "note",
+              "codebook": "tekst",
+              "text": {
+                "nb": "Spørsmålene under handler om saken etter at du har sett den med ATLAS. Svar på nytt, uansett hva du svarte på side 1.",
+                "en": "The questions below are about the case after you have seen it with ATLAS. Answer again, whatever you answered on page 1."
+              },
+              "required": false
+            },
+            {
+              "id": "D-V2-D2",
+              "type": "choice",
+              "codebook": "d_v2_d2",
+              "text": {
+                "nb": "Hva ville du gjort nå?",
+                "en": "What would you do now?"
+              },
+              "options": [
+                {
+                  "nb": "Beholde pasienten i allmennpraksis",
+                  "en": "Keep the patient in general practice",
+                  "code": "beholde"
+                },
+                {
+                  "nb": "Henvise til DPS",
+                  "en": "Refer to DPS",
+                  "code": "henvise"
+                },
+                {
+                  "nb": "Ikke bestemt",
+                  "en": "Not decided",
+                  "code": "ikke_bestemt"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "D-V2-B2",
+              "type": "confidence7",
+              "codebook": "d_v2_b2",
+              "text": {
+                "nb": "Hvor sikker er du på beslutningen din?",
+                "en": "How sure are you of your decision?"
+              },
+              "anchors": {
+                "low": {
+                  "nb": "Svært usikker",
+                  "en": "Very unsure"
+                },
+                "high": {
+                  "nb": "Svært sikker",
+                  "en": "Very sure"
+                }
+              },
+              "required": true
+            },
+            {
+              "id": "ENDRET-V2",
+              "type": "choice",
+              "codebook": "endret_v2",
+              "text": {
+                "nb": "Var det noe som endret synet ditt på saken?",
+                "en": "Did anything change your view of the case?"
+              },
+              "options": [
+                {
+                  "nb": "Nei, ingenting",
+                  "en": "No, nothing",
+                  "code": "nei"
+                },
+                {
+                  "nb": "Ja",
+                  "en": "Yes",
+                  "code": "ja"
+                }
+              ],
+              "required": true
+            },
+            {
+              "id": "HVA-V2",
+              "type": "longtext",
+              "codebook": "hva_v2",
+              "text": {
+                "nb": "Hva?",
+                "en": "What?"
+              },
+              "required": true,
+              "privacyLine": true,
+              "showIf": {
+                "item": "endret_v2",
+                "option": "ja"
+              }
+            },
             {
               "id": "D-V2-01",
               "type": "longtext",
@@ -2721,37 +2863,6 @@
               },
               "required": false,
               "privacyLine": true
-            },
-            {
-              "id": "D-V2-02",
-              "type": "longtext",
-              "codebook": "d_v2_02",
-              "text": {
-                "nb": "Er ATLAS nyttig i klare saker, eller først og fremst i gråsonesaker? Er det greit?",
-                "en": "Is ATLAS useful in clear cases, or mainly in grey-zone cases? Is that acceptable?"
-              },
-              "required": false,
-              "privacyLine": true
-            },
-            {
-              "id": "D-V2-03",
-              "type": "helpful7",
-              "codebook": "d_v2_03",
-              "text": {
-                "nb": "Hvor nyttig var ATLAS i denne saken?",
-                "en": "How useful was ATLAS in this case?"
-              },
-              "anchors": {
-                "low": {
-                  "nb": "Ikke nyttig",
-                  "en": "Not helpful"
-                },
-                "high": {
-                  "nb": "Svært nyttig",
-                  "en": "Very helpful"
-                }
-              },
-              "required": false
             },
             {
               "id": "studienavn",

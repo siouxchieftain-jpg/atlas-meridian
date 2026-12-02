@@ -246,8 +246,8 @@
         "en": "Reply to referral"
       },
       "body": {
-        "nb": "Henvisningen for Astrid Holm, mottatt 2. mars 2026, er vurdert.\n\nHenvisningen er avslått og returneres til henvisende fastlege.",
-        "en": "The referral for Astrid Holm, received 2 March 2026, has been assessed.\n\nThe referral is rejected and returned to the referring GP."
+        "nb": "Henvisningen for Astrid Holm, mottatt 2. mars 2026, er vurdert.\n\nHenvisningen er avslått og returneres til henvisende fastlege.\n\nPasienten er informert om retten til å klage og om retten til fornyet vurdering.",
+        "en": "The referral for Astrid Holm, received 2 March 2026, has been assessed.\n\nThe referral is rejected and returned to the referring GP.\n\nThe patient has been informed of the right to complain and of the right to a renewed assessment."
       }
     },
     "firstReferral": {

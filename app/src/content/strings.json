@@ -4486,5 +4486,13 @@
   "guideFullGuidelineLink": {
     "nb": "Les hele veilederen hos Helsedirektoratet (åpnes i ny fane)",
     "en": "Read the whole guideline at the Norwegian Directorate of Health (in Norwegian, opens in a new tab)"
+  },
+  "unclearDpsHint": {
+    "nb": "Dette er din egen vurdering i ATLAS. Den sendes ikke til fastlegen.",
+    "en": "This is your own assessment in ATLAS. It is not sent to the GP."
+  },
+  "returnRightsLine": {
+    "nb": "Pasienten er informert om retten til å klage og om retten til fornyet vurdering.",
+    "en": "The patient has been informed of the right to complain and of the right to a renewed assessment."
   }
 }
