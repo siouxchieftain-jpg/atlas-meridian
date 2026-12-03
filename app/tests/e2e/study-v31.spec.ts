@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { configWithoutForms, mockNettskjema, recordSubmissions, submissions } from './mock';
 import {
   HOME_HEADING,
+  answerOnSummary,
   caseOnlyThenAtlas,
   clickThroughTour,
   doTour,
@@ -45,11 +46,12 @@ async function gpKariToSummary(page: Page) {
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   await page.getByRole('button', { name: 'Skriv henvisningen' }).click();
   await page.getByRole('button', { name: 'Send henvisning' }).click();
-  await expect(panel(page)).toBeVisible();
-  await sendForm(page);
+  await expect(panel(page)).toBeHidden();
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await page.getByRole('button', { name: 'Ikke svar nå' }).click();
   await page.getByRole('button', { name: 'Gå til oppsummeringen' }).click();
+  // 3.9 (D-3): the rest of the form on the summary.
+  await answerOnSummary(page);
 }
 
 test('after Om deg: the start page, where the cases wait for the tour and the tour starts from its greeting', async ({ page }) => {
@@ -255,7 +257,7 @@ test('a pilot session asks first within the pilot, and is left behind once the s
   await expect(study).toHaveURL(/#\/studie\/velkommen$/);
 });
 
-test('a reload after the case form is sent keeps the case under way; the next case stays shut', async ({ page }) => {
+test('a reload after the own decision keeps the case under way; the next case stays shut', async ({ page }) => {
   await mockNettskjema(page);
   await toFirstCase(page);
   await caseOnlyThenAtlas(page);
@@ -264,8 +266,8 @@ test('a reload after the case form is sent keeps the case under way; the next ca
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   await page.getByRole('button', { name: 'Skriv henvisningen' }).click();
   await page.getByRole('button', { name: 'Send henvisning' }).click();
-  await expect(panel(page)).toBeVisible();
-  await sendForm(page);
+  // 3.9 (D-3): the rest of the form waits for the summary.
+  await expect(panel(page)).toBeHidden();
   await page.reload();
   await page.goto('/#/studie/sak/erlend');
   await expect(page).toHaveURL(/#\/studie\/sak\/kari\//);

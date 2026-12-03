@@ -74,7 +74,7 @@ test('on a laptop and a large monitor every page fills the window, with no empty
   await seeded.setViewportSize({ width: 2560, height: 1270 });
   await seed(seeded, 'fastlege');
   for (const [where, path, heading] of [
-    ['start page', '/#/studie/hjem', 'Sak 1 av 3: Kari Nordli'],
+    ['start page', '/#/studie/hjem', 'Sak 1 av 4: Kari Nordli'],
     ['list', '/#/studie/liste', 'Timeliste i dag'],
     ['briefing', '/#/studie/sak/kari', 'Kari Nordli'],
   ] as const) {
@@ -196,7 +196,7 @@ test('a big screen gives the pages more columns: the start page four, Delt overs
   await page.setViewportSize({ width: 2560, height: 1270 });
   await seed(page, 'fastlege');
   await page.goto('/#/studie/hjem');
-  await expect(page.locator('[data-start-hero]').getByRole('heading', { level: 1 })).toHaveText('Sak 1 av 3: Kari Nordli');
+  await expect(page.locator('[data-start-hero]').getByRole('heading', { level: 1 })).toHaveText('Sak 1 av 4: Kari Nordli');
   await expect(page.locator('[data-columns]')).toHaveAttribute('data-columns', '4');
   // Board 12a's parts in two rows (3.5): «Kommende» joins the first; the two locked parts share a column.
   expect(await page.locator('[data-home-part]').evaluateAll((els) => els.map((el) => el.getAttribute('data-home-part')))).toEqual([

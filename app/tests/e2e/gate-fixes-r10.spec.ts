@@ -35,7 +35,7 @@ test('r9F-01: after a return the DPS side played, «Skriv den nye henvisningen»
   await page.goto('/#/gjennomgang');
   await gpSendsKari(page);
   await go(page, '#/gjennomgang/dps/sak/kari/vurdering');
-  await page.getByLabel('Retur med råd').check({ force: true });
+  await page.getByLabel('Ikke rett til nødvendig helsehjelp: tilbake til fastlegen med begrunnelse og råd').check({ force: true });
   await page.getByLabel('Situasjonell krise').check({ force: true });
   await page.getByRole('textbox', { name: 'Råd til fastlegen' }).fill('Prøv kommunalt tilbud først.');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
@@ -53,7 +53,7 @@ test('r9F-01: after a return the DPS side played, «Skriv den nye henvisningen»
   await expect(page.getByText('Den nye henvisningen er sendt. Saken slutter her, uten svar fra DPS.')).toBeVisible();
   await go(page, '#/gjennomgang/fastlege/sak/kari/oppsummering');
   // DPS's assessment and the GP's plan, each in its own row (r10F-05).
-  await expect(page.locator('dt:has-text("DPS-vurdering") + dd')).toHaveText('Retur med råd');
+  await expect(page.locator('dt:has-text("DPS-vurdering") + dd')).toHaveText('Ikke rett til nødvendig helsehjelp');
   await expect(page.locator('dt:has-text("Fastlegens plan") + dd')).toHaveText('Henvis på nytt, og den nye henvisningen ble sendt');
 });
 
@@ -132,7 +132,7 @@ test('r9F-07: back from the other side returns to the view the reviewer came fro
 
 test('r9A-03: at 320 × 256 the heading that takes focus after «Fortsett» is wholly in view', async ({ page }) => {
   await page.goto('/#/gjennomgang/dps/sak/kari/vurdering');
-  await page.getByLabel('Be om mer informasjon').check({ force: true });
+  await page.getByLabel('Avklare først: be fastlegen om flere opplysninger').check({ force: true });
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   await page.setViewportSize({ width: 320, height: 256 });
@@ -152,7 +152,7 @@ test('r9A-04: a waiting text is the thread’s own note', async ({ page }) => {
   await page.goto('/#/gjennomgang');
   await gpSendsKari(page);
   await go(page, '#/gjennomgang/dps/sak/kari/vurdering');
-  await page.getByLabel('Be om mer informasjon').check({ force: true });
+  await page.getByLabel('Avklare først: be fastlegen om flere opplysninger').check({ force: true });
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   await go(page, '#/gjennomgang/dps/sak/kari/dialog');
@@ -173,7 +173,7 @@ test('r9A-05, r9A-06: the review popover never scrolls sideways, and the clearin
   await page.keyboard.press('Escape');
   await page.setViewportSize({ width: 1366, height: 900 });
   await go(page, '#/gjennomgang/dps/sak/kari/vurdering');
-  await page.getByLabel('Be om mer informasjon').check({ force: true });
+  await page.getByLabel('Avklare først: be fastlegen om flere opplysninger').check({ force: true });
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   await go(page, '#/gjennomgang/fastlege/sak/kari/konsultasjon');

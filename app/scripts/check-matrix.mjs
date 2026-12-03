@@ -29,6 +29,7 @@ const SKIP_OPTS = new Set(['', '(unchanged)', '(per case)']);
 
 const failures = [];
 const fail = (m) => failures.push(m);
+const held = [];
 const form = (key) => instrument.forms.find((f) => f.key === key);
 const itemIn = (key, id) => form(key)?.pages.flatMap((p) => p.items).find((it) => it.id === id);
 const cells = (line) => line.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
@@ -79,7 +80,10 @@ for (const r of rows) {
       if (extra === 'Vet ikke' && !it.dontKnow) fail(`${key} ${id}: the matrix gives «Vet ikke», the form has none`);
     }
     if (r.req === 'req' && (!it.required || it.showIf)) fail(`${key} ${id}: should be required${it.showIf ? ' always' : ''}`);
-    if (r.req === 'req if Ja' && !(it.required && it.showIf?.option === 'ja')) fail(`${key} ${id}: should be required and shown only on «Ja»`);
+    // 3.9 (check 14, C14-05): «Hva?» is built optional, shown only on «Ja», until a send with «Nei» has been tried in
+    // Nettskjema; whether it lets a form through with a hidden required question is untested. Said on every run.
+    if (r.req === 'req if Ja' && it.showIf?.option === 'ja' && !it.required) held.push(`${key} ${id}`);
+    else if (r.req === 'req if Ja' && !(it.required && it.showIf?.option === 'ja')) fail(`${key} ${id}: should be required and shown only on «Ja»`);
     if (r.req === '' && r.status !== 'KEEP' && it.required) fail(`${key} ${id}: should be optional`);
     if (r.status === 'REWORD' || r.status === 'ADD') {
       if (!SKIP_TEXT.has(r.nb) && it.text.nb !== r.nb) fail(`${key} ${id}: text «${it.text.nb}», the matrix says «${r.nb}»`);
@@ -106,6 +110,7 @@ for (const key of CORE) {
 }
 
 const counts = Object.fromEntries(['KEEP', 'REWORD', 'ADD', 'CUT'].map((s) => [s, rows.filter((r) => r.status === s).reduce((n, r) => n + r.pairs.length, 0)]));
+if (held.length) console.log(`check-matrix: HELD (${held.length}) «Hva?» optional until a «Nei» send is tried in Nettskjema (C14-05): ${held.join(', ')}`);
 if (failures.length) {
   console.error(failures.join('\n'));
   console.error(`check-matrix: FAIL (${failures.length})`);

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mockNettskjema, configWithoutForms } from './mock';
-import { caseOnlyThenAtlas, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toFirstCase, toStopPage, confirmPage1, showAllParts } from './helpers';
+import { answerOnSummary, caseOnlyThenAtlas, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toFirstCase, toStopPage, toSummaryForm, confirmPage1, showAllParts } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -24,7 +24,7 @@ async function go(page: Page, hash: string) {
   }, hash);
 }
 
-test('AX-01: at 1366 px the case form at the page-2 moment sits beside ATLAS, not over it', async ({ page }) => {
+test('AX-01: at 1366 px the rest of the case form, on the summary (3.9, D-3), sits beside the summary, not over it', async ({ page }) => {
   await page.setViewportSize({ width: 1366, height: 768 });
   await mockNettskjema(page);
   await toKari(page);
@@ -32,12 +32,13 @@ test('AX-01: at 1366 px the case form at the page-2 moment sits beside ATLAS, no
   await place(page, 3);
   await page.getByLabel('Behold', { exact: true }).check({ force: true });
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
-  await expect(panel(page)).toBeVisible();
+  await expect(panel(page)).toBeHidden();
+  await toSummaryForm(page);
   await expect(panel(page)).toHaveAttribute('data-inline', 'true');
   // Focus moved into the panel, to its heading.
   await expect(panel(page).getByRole('heading', { level: 2 })).toBeFocused();
-  // ATLAS is not covered: its decision block (3.8: in the boxes under «Oppgaven din») is fully in view beside the form.
-  const atlas = await page.locator('[data-section="decision"]').boundingBox();
+  // The summary is not covered: its form card is fully in view beside the form.
+  const atlas = await page.locator('[data-summary-form]').boundingBox();
   const form = await panel(page).boundingBox();
   expect(atlas && form && atlas.x + atlas.width <= form.x + 1).toBe(true);
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -184,7 +185,6 @@ test('R2GP-01: Astrid «Henvis på nytt» then «Send henvisning» leads on to t
   await showAllParts(page);
   await page.locator('[data-section="composer"] textarea').fill('Hva skal til for at DPS vurderer henne på nytt?');
   await page.getByRole('button', { name: 'Send', exact: true }).click();
-  await sendForm(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await page.getByLabel('Henvis på nytt').check({ force: true });
   await page.getByRole('button', { name: 'Lagre plan' }).click();
@@ -198,9 +198,10 @@ test('R2GP-01: Astrid «Henvis på nytt» then «Send henvisning» leads on to t
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await expect(page).toHaveURL(/#\/studie\/sak\/astrid\/oppsummering$/);
   await expect(page.getByText(/henvis på nytt/i).first()).toBeVisible();
-  // After case 3 the start page, where the closing part waits (3.4).
+  await answerOnSummary(page);
+  // After Astrid the GP's list, where Torbjørn waits (3.9, B-1).
   await finishCaseHome(page);
-  await expect(page.locator('[data-start-hero]').getByRole('button', { name: 'Gå til avslutningen' })).toBeVisible();
+  await expect(page.locator('[data-list-case="torbjorn"] [data-list-open]')).toBeVisible();
   // Back in the dialogue the plan stays as it was, with the way on to the summary.
   await page.goto('/#/studie/sak/astrid/dialog');
   await expect(page.getByText('Planen kan ikke endres etter at den nye henvisningen er skrevet.').or(page.getByText(/Planen er lagret og kan ikke endres/))).toBeVisible();
@@ -219,25 +220,25 @@ async function tourTo(page: Page, role: 'fastlege' | 'dps', title: string) {
 test('R2DPS-01: the structured return in the tour stays on screen after «Send vurderingen», with focus on it', async ({ page }) => {
   await tourTo(page, 'dps', 'Den strukturerte tilbakemeldingen');
   const frame = page.locator('[data-tour-frame]');
-  await frame.getByLabel('Retur med råd').check({ force: true });
+  await frame.getByLabel('Ikke rett til nødvendig helsehjelp: tilbake til fastlegen med begrunnelse og råd').check({ force: true });
   await frame.getByLabel('Kommunalt tilbud ikke utprøvd').check({ force: true });
   await frame.getByRole('textbox', { name: /Råd til fastlegen/ }).fill('Prøv Rask psykisk helsehjelp først.');
   await frame.getByRole('button', { name: 'Send vurderingen' }).click();
   const sent = frame.locator('[data-sent-assessment]');
   await expect(sent).toBeVisible();
   await expect(sent).toBeFocused();
-  await expect(sent).toContainText('Retur med råd');
+  await expect(sent).toContainText('Ikke rett til nødvendig helsehjelp');
 });
 
 test('R2A-02: after the final «Send vurderingen» in the dialogue, focus is on the message just sent', async ({ page }) => {
   // Review mode: DPS asks for more information, the GP side is the example reply, then the final choice.
   await page.goto('/#/gjennomgang/dps/sak/kari/vurdering');
   await place(page, 3);
-  await page.getByLabel('Be om mer informasjon').check({ force: true });
+  await page.getByLabel('Avklare først: be fastlegen om flere opplysninger').check({ force: true });
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   await page.goto('/#/gjennomgang/dps/sak/kari/dialog');
-  await page.getByLabel('Rett til helsehjelp').check({ force: true });
+  await page.getByLabel('Rett til nødvendig helsehjelp, med frist').check({ force: true });
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   const focused = page.locator('[data-message][data-own]').last();
   await expect(focused).toBeFocused();
@@ -387,10 +388,10 @@ async function seedGpAtTakk(page: Page) {
     intervju: 'Nei',
     furthest: 'takk',
     route: 'panel',
-    ledger: { S1: sent('S1'), S2: sent('S2'), S3: sent('S3-etter'), S4: sent('S4-etter'), S5: sent('S5-etter'), S6: sent('S6'), S8: sent('S8') },
-    visAtlas: { kari: true, erlend: true, astrid: true },
+    ledger: { S1: sent('S1'), S2: sent('S2'), S3: sent('S3-etter'), S4: sent('S4-etter'), S5: sent('S5-etter'), S7: sent('S7-etter'), S6: sent('S6'), S8: sent('S8') },
+    visAtlas: { kari: true, erlend: true, astrid: true, torbjorn: true },
     page1: {},
-    phase: { kari: 'done', erlend: 'done', astrid: 'done' },
+    phase: { kari: 'done', erlend: 'done', astrid: 'done', torbjorn: 'done' },
     gp: {},
     dps: {},
     tour: { part: 4, step: 0, done: true },
@@ -482,7 +483,7 @@ test('r4A-01: at 1366 × 500 an inline form panel leaves the header controls cle
   }
 });
 
-test('r4A-02: at 320 × 256 the page-2 moment opens the form at its top, with the heading in view', async ({ page }) => {
+test('r4A-02: at 320 × 256 the summary opens the rest of the form at its top, with the heading in view', async ({ page }) => {
   await mockNettskjema(page);
   await toKari(page);
   await page.setViewportSize({ width: 320, height: 256 });
@@ -496,6 +497,8 @@ test('r4A-02: at 320 × 256 the page-2 moment opens the form at its top, with th
   await place(page, 3);
   await page.getByLabel('Behold', { exact: true }).check({ force: true });
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
+  // 3.9 (D-3): the rest of the form opens on the summary.
+  await toSummaryForm(page);
   const heading = panel(page).getByRole('heading', { level: 2 });
   await expect(heading).toBeFocused();
   await expect(heading).toBeInViewport();
@@ -669,7 +672,6 @@ test('r5F-05: Astrid’s new referral is dated after the last message in the thr
   await showAllParts(page);
   await page.locator('[data-section="composer"] textarea').fill('Hva skal til for at DPS vurderer henne på nytt?');
   await page.getByRole('button', { name: 'Send', exact: true }).click();
-  await sendForm(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   // The thread renders after the route change; read it once it is there.
   await expect(page.locator('[data-message]').first()).toBeVisible();
@@ -761,7 +763,7 @@ test('r6F-04: in review, a skip given to the example request does not answer the
   await page.getByRole('button', { name: 'Ikke svar nå' }).click();
   // DPS plays its own request.
   await go(page, '#/gjennomgang/dps/sak/kari/vurdering');
-  await page.getByLabel('Be om mer informasjon').check({ force: true });
+  await page.getByLabel('Avklare først: be fastlegen om flere opplysninger').check({ force: true });
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   // The GP gets the played request to answer; the summary does not yet say the GP did not reply.

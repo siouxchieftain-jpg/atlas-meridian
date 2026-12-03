@@ -217,22 +217,34 @@
   "outcomes": {
     "info": {
       "label": {
-        "nb": "Be om mer informasjon",
-        "en": "Request more information"
+        "nb": "Avklare først",
+        "en": "Clarify first"
+      },
+      "choice": {
+        "nb": "Avklare først: be fastlegen om flere opplysninger",
+        "en": "Clarify first: ask the GP for more information"
       },
       "icon": "question"
     },
     "rett": {
       "label": {
-        "nb": "Rett til helsehjelp",
-        "en": "Right to health care"
+        "nb": "Rett til nødvendig helsehjelp",
+        "en": "Right to necessary health care"
+      },
+      "choice": {
+        "nb": "Rett til nødvendig helsehjelp, med frist",
+        "en": "Right to necessary health care, with a deadline"
       },
       "icon": "enter"
     },
     "retur": {
       "label": {
-        "nb": "Retur med råd",
-        "en": "Return with advice"
+        "nb": "Ikke rett til nødvendig helsehjelp",
+        "en": "No right to necessary health care"
+      },
+      "choice": {
+        "nb": "Ikke rett til nødvendig helsehjelp: tilbake til fastlegen med begrunnelse og råd",
+        "en": "No right to necessary health care: back to the GP with reasons and advice"
       },
       "icon": "reply"
     }

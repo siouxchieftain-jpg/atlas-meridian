@@ -126,6 +126,11 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
     if (caseId) {
       const phase = st.phase[caseId] ?? 'briefing';
       if (phase === 'page2') ref.current.setPhase(caseId, 'reply');
+      // 3.9 (D-3): the rest of the form is answered on the summary page; the case is done when it is sent or skipped.
+      if (phase === 'debrief') {
+        ref.current.setPhase(caseId, 'done');
+        ref.current.advanceTo(forRole(CASE_NEXT[caseId], st.roleChoice));
+      }
     }
     if (step === 'S8') ref.current.setExtra({ v5Seen: true });
   }, []);
@@ -246,21 +251,26 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
         if (phase !== 'atlas') return;
         const step: FormStep | undefined = isCore(caseId) ? CASE_FORM[caseId] : undefined;
         if (!step) return;
-        if (st.ledger[step]) {
-          study.setPhase(caseId, 'reply');
-          return;
-        }
-        study.setPhase(caseId, 'page2');
-        if (host.form?.step === step) {
-          if (isCore(caseId)) host.setStage('rest');
-          host.show();
-        } else {
-          openStepForm(step, { stage: 'rest', show: true });
+        // 3.9 (D-3): the case goes on to the reply and the summary; the rest of the form waits for the summary page,
+        // where the case is evaluated with what happened in front of the participant (F183, F200).
+        study.setPhase(caseId, 'reply');
+        if (!st.ledger[step] && host.form?.step === step) {
+          host.setStage('held');
+          host.hide();
         }
       },
       formSent: (caseId) => {
         const step: FormStep | undefined = isCore(caseId) ? CASE_FORM[caseId] : undefined;
         return !!step && st.ledger[step]?.status === 'sent';
+      },
+      openRest: (caseId) => {
+        if (!isCore(caseId)) return;
+        const step = CASE_FORM[caseId];
+        if (st.ledger[step]) return;
+        if (host.form?.step === step) {
+          host.setStage('rest');
+          host.show();
+        } else openStepForm(step, { stage: 'rest', show: true });
       },
       formPause: (caseId, open) => {
         // 3.9 (ruling B-3): the case form opens mid-case for the questions asked before «Systemets vurdering», then hides
@@ -288,8 +298,18 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
         // The summary is the case's end: nothing is left to do there but go on (3.8, F107). The case counts as done
         // when its summary opens, so the header says «3 av 3 ferdig» on case 3's summary, not «2 av 3».
         if (isCore(caseId)) {
-          study.setPhase(caseId, 'done');
-          study.advanceTo(forRole(CASE_NEXT[caseId], st.roleChoice));
+          const step = CASE_FORM[caseId];
+          if (st.ledger[step]) {
+            study.setPhase(caseId, 'done');
+            study.advanceTo(forRole(CASE_NEXT[caseId], st.roleChoice));
+          } else {
+            // 3.9 (D-3): the summary holds the rest of the form; the case is done once it is sent or skipped.
+            study.setPhase(caseId, 'debrief');
+            if (host.form?.step === step) {
+              host.setStage('rest');
+              host.show();
+            } else openStepForm(step, { stage: 'rest', show: true });
+          }
         } else study.setPhase(caseId, 'debrief');
         navigate(`/studie/sak/${caseId}/oppsummering`);
       },

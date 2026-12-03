@@ -83,19 +83,19 @@
       "en": "Right to necessary health care"
     },
     "text": {
-      "nb": "Utfallet når spesialisthelsetjenesten vurderer at pasienten har rett til nødvendig helsehjelp der. Pasienten får da en frist for når helsehjelpen senest skal starte. I ATLAS heter utfallet «Rett til helsehjelp».",
-      "en": "The outcome when specialist services assess that the patient has the right to necessary health care there. The patient then gets a deadline by which care is to start at the latest. In ATLAS the outcome is called ‘Right to health care’."
+      "nb": "Utfallet når spesialisthelsetjenesten vurderer at pasienten har rett til nødvendig helsehjelp der. Pasienten får da en frist for når helsehjelpen senest skal starte. I ATLAS heter utfallet «Rett til nødvendig helsehjelp».",
+      "en": "The outcome when specialist services assess that the patient has the right to necessary health care there. The patient then gets a deadline by which care is to start at the latest. In ATLAS the outcome is called ‘Right to necessary health care’."
     }
   },
   {
     "group": "henvisning",
     "term": {
-      "nb": "Retur med råd",
-      "en": "Return with advice (Retur med råd)"
+      "nb": "Ikke rett til nødvendig helsehjelp (retur med råd)",
+      "en": "No right to necessary health care (return with advice)"
     },
     "text": {
-      "nb": "Utfallet når DPS ikke gir rett til helsehjelp og sender henvisningen tilbake til fastlegen. En retur har minst én årsak, en forklaring og råd om videre oppfølging, og kan vise kriteriene DPS vurderte som ikke oppfylt.",
-      "en": "The outcome when DPS does not grant the right to health care and sends the referral back to the GP. A return has at least one reason, an explanation and advice on follow-up, and can show the criteria DPS assessed as not met."
+      "nb": "Utfallet når DPS vurderer at pasienten ikke har rett til nødvendig helsehjelp der, og pasienten er tilbake hos fastlegen. I praksis kalles det ofte en retur. Svaret har minst én årsak, en begrunnelse og råd om videre oppfølging, og kan vise kriteriene DPS vurderte som ikke oppfylt. Pasienten informeres om retten til å klage og om retten til fornyet vurdering.",
+      "en": "The outcome when DPS assesses that the patient does not have a right to necessary health care there, and the patient is back with the GP. In practice this is often called a return. The reply has at least one reason, an explanation and advice on follow-up, and can show the criteria DPS assessed as not met. The patient is informed of the right to complain and of the right to a renewed assessment."
     }
   },
   {

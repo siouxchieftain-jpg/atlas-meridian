@@ -188,6 +188,16 @@
             "nb": "Å slutte å havne i de samme krisene",
             "en": "To stop ending up in the same crises"
           }
+        },
+        {
+          "q": {
+            "nb": "Har du fått hjelp for dette tidligere?",
+            "en": "Have you had help for this before?"
+          },
+          "a": {
+            "nb": "Ja, samtaler hos fastlegen etter to tidligere kriser, sist for halvannet år siden.",
+            "en": "Yes, talks with my GP after two earlier crises, the last a year and a half ago."
+          }
         }
       ]
     },

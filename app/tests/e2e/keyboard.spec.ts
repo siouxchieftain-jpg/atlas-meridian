@@ -83,9 +83,9 @@ test('keyboard only, DPS: place, choose an outcome, write the question and send'
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await expect(page.getByText(/Henvisende fastlege plasserte saken/).filter({ visible: true }).first()).toBeVisible();
-  await tabTo(page, page.getByRole('radio', { name: 'Be om mer informasjon' }));
+  await tabTo(page, page.getByRole('radio', { name: 'Avklare først: be fastlegen om flere opplysninger' }));
   await page.keyboard.press('Space');
-  await expect(page.getByRole('radio', { name: 'Be om mer informasjon' })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'Avklare først: be fastlegen om flere opplysninger' })).toBeChecked();
   await tabTo(page, page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }));
   await page.keyboard.type('Hvordan er søvnen nå?');
   await tabTo(page, page.getByRole('button', { name: 'Send vurderingen' }));

@@ -16,7 +16,8 @@ type Phase = 'case1' | 'case2' | 'end';
 async function seed(page: Page, role: 'fastlege' | 'dps-kliniker', phase: Phase) {
   const at = '2026-10-19T00:00:00.000Z';
   const sent = (steg: string) => ({ status: 'sent', at, steg, via: 'panel' });
-  const done = phase === 'case1' ? [] : phase === 'case2' ? ['kari'] : ['kari', 'erlend', 'astrid'];
+  // 3.9 (B-1): the GP's cases end with Torbjørn; DPS has three.
+  const done = phase === 'case1' ? [] : phase === 'case2' ? ['kari'] : role === 'fastlege' ? ['kari', 'erlend', 'astrid', 'torbjorn'] : ['kari', 'erlend', 'astrid'];
   const state = {
     v: 2,
     roleChoice: role,
@@ -24,7 +25,7 @@ async function seed(page: Page, role: 'fastlege' | 'dps-kliniker', phase: Phase)
     studienavn: 'Ivrig ugle 42',
     furthest: phase === 'case1' ? 'kari' : phase === 'case2' ? 'erlend' : 'helhet',
     route: 'panel',
-    ledger: { S1: sent('S1'), ...(done.length ? { S3: sent('S3') } : {}), ...(done.length === 3 ? { S4: sent('S4'), S5: sent('S5') } : {}) },
+    ledger: { S1: sent('S1'), ...(done.length ? { S3: sent('S3') } : {}), ...(done.length >= 3 ? { S4: sent('S4'), S5: sent('S5') } : {}), ...(done.length === 4 ? { S7: sent('S7') } : {}) },
     visAtlas: Object.fromEntries(done.map((c) => [c, true])),
     page1: {},
     phase: Object.fromEntries(done.map((c) => [c, 'done'])),
@@ -94,7 +95,7 @@ test('the GP’s start page has 12a’s parts: plain figures, the whole day with
   await home(page, 'fastlege', 'case1');
   // The key figures: four counts as text, never a tile, a link or a button.
   const fig = await figures(page);
-  expect(fig.timer).toBe('Timer i dag 6 timer 3 med henvisningssak · første kl. 09:00');
+  expect(fig.timer).toBe('Timer i dag 7 timer 4 med henvisningssak · første kl. 09:00');
   expect(fig.innboks).toBe('Innboks 2 nye Svar fra DPS og en selvrapport');
   expect(fig.henvisninger).toBe('Henvisninger til DPS 3 venter på svar DPS ber om mer informasjon i én');
   expect(fig.frist).toBe('Neste vurderingsfrist 23. mars Per Haugen, mottatt av DPS 9. mars');
@@ -104,7 +105,8 @@ test('the GP’s start page has 12a’s parts: plain figures, the whole day with
   // The day from 08 to 16, «Nå» where the study's clock stands, and the day's tasks as examples.
   const day = page.locator('[data-home-part="dag"]');
   await expect(day.getByRole('list', { name: 'Dagen fra kl. 08 til 16' })).toBeVisible();
-  await expect(day.locator('[data-day-item]')).toHaveCount(11);
+  // Torbjørn is the GP's fourth case (3.9, B-1), so the day holds his slot too.
+  await expect(day.locator('[data-day-item]')).toHaveCount(12);
   await expect(day.locator('[data-day-now]')).toHaveText('Nå 08:52');
   const tasks = day.getByRole('group', { name: 'Gjøremål i dag: eksempler, kan ikke åpnes i prototypen' });
   await expect(tasks.getByRole('listitem')).toHaveCount(3);
@@ -153,7 +155,7 @@ test('the GP’s two locked parts share one column beside the referrals, and ope
   expect(Math.abs(shared.y + shared.height - (refs.y + refs.height))).toBeLessThanOrEqual(2);
   for (const part of ['monster', 'delt']) {
     await expect(page.locator(`[data-home-part="${part}"]`)).toHaveAttribute('data-locked', '');
-    await expect(page.locator(`[data-home-part="${part}"]`)).toContainText('Åpnes når de tre sakene er ferdige.');
+    await expect(page.locator(`[data-home-part="${part}"]`)).toContainText('Åpnes når sakene er ferdige.');
   }
   await expect(page.locator('[data-home-part="monster"]')).toContainText('Dine egne henvisninger til DPS og svarene på dem, kvartal for kvartal.');
 });
@@ -174,7 +176,7 @@ test('part 3 on a large monitor: four columns in two rows, the pattern per quart
   }
   expect(coming.x).toBeGreaterThan(inbox.x + inbox.width);
   // The whole day fits, with the times over the initials, and each case done shows its tick.
-  await expect(page.locator('[data-day-now]')).toHaveText('Nå 10:38');
+  await expect(page.locator('[data-day-now]')).toHaveText('Nå 11:41');
   await expect(page.locator('[data-home-part="dag"] [data-day-item="ingrid"]')).toContainText('10:45');
   const p = page.locator('[data-home-part="monster"]');
   await expect(p.getByRole('figure', { name: 'Henvisninger per kvartal' }).getByRole('listitem')).toHaveCount(4);

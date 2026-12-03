@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { mockNettskjema, configWithoutForms } from './mock';
-import { clickThroughTour, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toHome, toStopPage, confirmPage1, showAllParts } from './helpers';
+import { answerOnSummary, clickThroughTour, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toHome, toStopPage, confirmPage1, showAllParts } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -104,12 +104,15 @@ test('study screens have no serious or critical axe violations', async ({ page }
   await page.getByRole('button', { name: 'Skriv henvisningen' }).click();
   await scan(page, 'kari referral', found);
   await page.getByRole('button', { name: 'Send henvisning' }).click();
-  await scan(page, 'kari sent with form', found);
-  await sendForm(page);
+  await scan(page, 'kari sent', found);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await scan(page, 'kari dialog', found);
   await page.getByRole('button', { name: 'Ikke svar nå' }).click();
   await page.getByRole('button', { name: 'Gå til oppsummeringen' }).click();
+  // 3.9 (D-3): the rest of the form on the summary.
+  await expect(panel(page)).toBeVisible();
+  await scan(page, 'kari summary with the rest of the form', found);
+  await answerOnSummary(page);
   await scan(page, 'kari summary with its question', found);
   await page.locator('[data-prompt-feedback]').click();
   await scan(page, 'case parts', found);

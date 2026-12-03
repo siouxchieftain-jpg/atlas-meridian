@@ -17,25 +17,44 @@ const ORDER: Case[] = ['kari', 'erlend', 'astrid'];
 const STEP: Record<Case, string> = { kari: 'S3', erlend: 'S4', astrid: 'S5' };
 
 /** The decision item as each role meets it, by case: the question and its choices. */
+const GP_KEEP = ['Beholde pasienten i allmennpraksis', 'Henvise til DPS', 'Ikke bestemt'];
+const DPS_REF = [
+  'Avklare først: be fastlegen om flere opplysninger',
+  'Avklare først: kalle inn pasienten til vurderingssamtale',
+  'Rett til nødvendig helsehjelp, med frist',
+  'Ikke rett til nødvendig helsehjelp',
+  'Ikke bestemt',
+];
 const DECISION: Record<Role, Record<Case, { q: RegExp; options: string[] }>> = {
   fastlege: {
-    kari: { q: /^Hva ville du gjort nå\?/, options: ['Beholde pasienten i allmennpraksis', 'Henvise til DPS', 'Ikke bestemt'] },
-    erlend: { q: /^Hva ville du gjort nå\?/, options: ['Beholde pasienten i allmennpraksis', 'Henvise til DPS', 'Ikke bestemt'] },
-    astrid: { q: /^Hva er planen videre\?/, options: ['Følge opp i allmennpraksis', 'Henvise på nytt', 'Ikke bestemt'] },
+    kari: { q: /^Hva ville du gjort nå\?/, options: ['Beholde pasienten i allmennpraksis', 'Beholde og følge opp med en plan for ny vurdering', 'Henvise til DPS', 'Ikke bestemt'] },
+    erlend: { q: /^Hva ville du gjort nå\?/, options: GP_KEEP },
+    astrid: {
+      q: /^Hva vil du gjøre videre for Astrid\?/,
+      options: [
+        'Følge opp selv',
+        'Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste)',
+        'Henvise til DPS på nytt med samme innhold',
+        'Henvise til DPS på nytt med ny eller endret informasjon',
+        'Ikke bestemt',
+      ],
+    },
   },
   'dps-kliniker': {
-    kari: { q: /^Hvordan ville du vurdert henvisningen\?/, options: ['Be om mer informasjon', 'Rett til helsehjelp', 'Retur med råd', 'Ikke bestemt'] },
-    erlend: { q: /^Hvordan ville du vurdert henvisningen\?/, options: ['Be om mer informasjon', 'Rett til helsehjelp', 'Retur med råd', 'Ikke bestemt'] },
+    kari: { q: /^Hvordan ville du vurdert henvisningen\?/, options: DPS_REF },
+    erlend: { q: /^Hvordan ville du vurdert henvisningen\?/, options: DPS_REF },
     astrid: { q: /^Hva ville du svart fastlegen\?/, options: ['Stå ved returen slik den er', 'Stå ved returen og forklare mer', 'Be om en ny henvisning', 'Vurdere henvisningen på nytt', 'Ikke svare nå', 'Ikke bestemt'] },
   },
 };
 
 /** A participant's stored progress at a case (the tour done, the cases before it done), with the preview flag on. */
 async function seed(page: Page, role: Role, at: Case | 'end') {
-  const done = at === 'end' ? ORDER : ORDER.slice(0, ORDER.indexOf(at));
+  // 3.9 (B-1): the GP's fourth case, Torbjørn (S7), is done too at the end.
+  const done: string[] = at === 'end' ? (role === 'fastlege' ? [...ORDER, 'torbjorn'] : ORDER) : ORDER.slice(0, ORDER.indexOf(at));
+  const steps: Record<string, string> = { ...STEP, torbjorn: 'S7' };
   const sent = (steg: string) => ({ status: 'sent', at: '2026-10-20T00:00:00.000Z', steg, via: 'panel' });
   const ledger: Record<string, object> = { S1: sent('S1') };
-  for (const c of done) ledger[STEP[c]] = sent(`${STEP[c]}-etter`);
+  for (const c of done) ledger[steps[c]] = sent(`${steps[c]}-etter`);
   const state = {
     v: 2,
     roleChoice: role,
@@ -85,7 +104,43 @@ async function toCasePage1(page: Page, role: Role, c: Case) {
   await expect(page.getByRole('heading', { level: 1, name: HOME_HEADING })).toBeVisible();
   await openCurrentCase(page);
   await page.getByRole('button', { name: 'Start saken' }).click();
-  await expect(previewForm(page).getByRole('heading', { level: 2 })).toContainText('Side 1 av 3');
+  await expect(previewForm(page).getByRole('heading', { level: 2 })).toContainText(/Side 1 av \d/);
+}
+
+/** Answer every scale on the open page (the middle point), then «Neste»: until the stop card covers the form. */
+async function toStopCard(page: Page) {
+  const form = previewForm(page);
+  for (let i = 0; i < 4; i++) {
+    if (await panel(page).locator('[data-next-step="show-atlas"]').isVisible()) return;
+    for (const g of await form.getByRole('radiogroup').all()) {
+      const four = g.getByRole('radio', { name: '4', exact: true });
+      if (await four.count()) await four.check({ force: true });
+    }
+    await form.getByRole('button', { name: 'Neste', exact: true }).click();
+  }
+  await expect(panel(page).locator('[data-next-step="show-atlas"]')).toBeVisible();
+}
+
+/** From the case's last page of work to its summary, where the rest of the form is (3.9, D-3). */
+async function toSummaryForm(page: Page) {
+  for (let i = 0; i < 6; i++) {
+    if (await page.locator('[data-summary-form]').isVisible()) break;
+    const plan = page.getByLabel('Følg opp i allmennpraksis').first();
+    const save = page.getByRole('button', { name: 'Lagre plan' });
+    if ((await save.isVisible()) && (await plan.isEnabled()) && !(await plan.isChecked())) {
+      await plan.check({ force: true });
+      await save.click();
+    }
+    const toSummary = page.getByRole('button', { name: 'Gå til oppsummeringen' });
+    const next = page.getByRole('button', { name: /^(Ikke svar nå|Fortsett)$/ }).filter({ visible: true }).first();
+    await toSummary.or(next).first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => undefined);
+    if (await page.locator('[data-summary-form]').isVisible()) break;
+    if (await toSummary.isVisible()) await toSummary.click();
+    else if (await next.isVisible()) await next.click();
+  }
+  await expect(page.locator('[data-summary-form]')).toBeVisible();
+  if (!(await panel(page).isVisible())) await page.locator('[data-summary-open-form]').click();
+  await expect(panel(page)).toBeVisible();
 }
 
 async function answerDecision(form: Locator, role: Role, c: Case, choice: number) {
@@ -100,9 +155,8 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
       await toCasePage1(page, role, c);
       const form = previewForm(page);
       const names = await questionNames(form);
-      expect(names).toHaveLength(2);
       expect(names[0]).toMatch(DECISION[role][c].q);
-      expect(names[1]).toMatch(/^Hvor sikker er du på /);
+      expect(names[1]).toMatch(/^Hvor sikker er du på beslutningen din\?/);
       for (const n of names) expect(n).not.toContain('(valgfritt)');
       const group = form.getByRole('radiogroup').first();
       await expect(group.getByRole('radio')).toHaveCount(DECISION[role][c].options.length);
@@ -111,15 +165,13 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
       for (const r of await group.getByRole('radio').all()) await expect(r).not.toBeChecked();
       await form.getByRole('button', { name: 'Neste', exact: true }).click();
       await expect(form.getByText('Svar på spørsmålet før du går videre.')).toBeVisible();
-      await expect(form.getByRole('heading', { level: 2 })).toContainText('Side 1 av 3');
+      await expect(form.getByRole('heading', { level: 2 })).toContainText(/Side 1 av \d/);
       await answerDecision(form, role, c, DECISION[role][c].options.length - 1);
       await form.getByRole('button', { name: 'Neste', exact: true }).click();
       // B1 is still unanswered: the form stays on page 1.
-      await expect(form.getByRole('heading', { level: 2 })).toContainText('Side 1 av 3');
-      await form.getByRole('radiogroup').nth(1).getByRole('radio', { name: '4', exact: true }).check({ force: true });
-      await form.getByRole('button', { name: 'Neste', exact: true }).click();
-      // 3.8: the practice form is watched like Nettskjema: page 2 is the stop page, covered by the card with one action.
-      await expect(panel(page).locator('[data-next-step="show-atlas"]')).toBeVisible();
+      await expect(form.getByRole('heading', { level: 2 })).toContainText(/Side 1 av \d/);
+      // 3.8: the practice form is watched like Nettskjema: the stop page is covered by the card with one action.
+      await toStopCard(page);
       const axe = await new AxeBuilder({ page }).include('[data-form-panel]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
       expect(axe.violations.map((v) => `${v.id} ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     });
@@ -150,12 +202,12 @@ const WORK: Record<Role, Record<Case, (page: Page) => Promise<void>>> = {
     kari: async (page) => {
       await place(page, 2);
       // The form's choices carry the app's words, so the app's own control is the visible one.
-      await page.getByLabel('Rett til helsehjelp', { exact: true }).filter({ visible: true }).check({ force: true });
+      await page.getByLabel('Rett til nødvendig helsehjelp, med frist', { exact: true }).filter({ visible: true }).check({ force: true });
       await page.getByRole('button', { name: 'Send vurderingen' }).click();
     },
     erlend: async (page) => {
       await place(page, 5);
-      await page.getByLabel('Rett til helsehjelp', { exact: true }).filter({ visible: true }).check({ force: true });
+      await page.getByLabel('Rett til nødvendig helsehjelp, med frist', { exact: true }).filter({ visible: true }).check({ force: true });
       await page.getByRole('button', { name: 'Send vurderingen' }).click();
     },
     astrid: async (page) => {
@@ -171,19 +223,27 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
       await toCasePage1(page, role, c);
       const form = previewForm(page);
       await answerDecision(form, role, c, 0);
-      await form.getByRole('radiogroup').nth(1).getByRole('radio', { name: '3', exact: true }).check({ force: true });
-      await form.getByRole('button', { name: 'Neste', exact: true }).click();
+      await toStopCard(page);
       await confirmPage1(page);
       await panel(page).getByRole('button', { name: 'Vis ATLAS' }).click();
       await showAllParts(page);
       await WORK[role][c](page);
-      await expect(panel(page).getByText('Nå skal du svare på resten av skjemaet. Trykk nå: «Neste side» nederst i skjemaet. Teksten «Stopp her» gjelder ikke lenger.')).toBeVisible();
-      await form.getByRole('button', { name: 'Neste', exact: true }).click();
-      await expect(form.getByRole('heading', { level: 2 })).toContainText('Side 3 av 3');
+      // 3.9 (D-3): the rest of the form is on the case's summary.
+      await expect(panel(page)).toBeHidden();
+      await toSummaryForm(page);
+      for (let i = 0; i < 6; i++) {
+        if (await form.getByRole('radiogroup', { name: /^Har du nå sett saken med ATLAS\?/ }).isVisible()) break;
+        for (const g of await form.getByRole('radiogroup').all()) {
+          const four = g.getByRole('radio', { name: '4', exact: true });
+          if (await four.count()) await four.check({ force: true });
+        }
+        await form.getByRole('button', { name: 'Neste', exact: true }).click();
+      }
+      await expect(form.getByRole('heading', { level: 2 })).toContainText(/Side (\d) av \1/);
       const names = await questionNames(form);
       expect(names[0]).toMatch(/^Har du nå sett saken med ATLAS\?/);
       expect(names[1]).toMatch(DECISION[role][c].q);
-      expect(names[2]).toMatch(/^Hvor sikker er du på .+ med ATLAS\?/);
+      expect(names[2]).toMatch(/^Hvor sikker er du på beslutningen din\?/);
       const again = form.getByRole('radiogroup').nth(1);
       await expect(again.getByRole('radio')).toHaveCount(DECISION[role][c].options.length);
       // The decision with ATLAS starts empty: page 1's answer is not carried over.
@@ -193,7 +253,7 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
 }
 
 for (const role of ['fastlege', 'dps-kliniker'] as const) {
-  test(`${role}: Avslutning asks C1-06 before C1's reason, offers «Vet ikke» on C3-01 and requires C4-02 and C-CUCF-02`, async ({ page }) => {
+  test(`${role}: Avslutning (3.9) asks C1-06, offers «Vet ikke» on C3-01, keeps the reasons out and ends with the method items`, async ({ page }) => {
     await page.setViewportSize({ width: 1366, height: 768 });
     await seed(page, role, 'end');
     await page.goto('/#/studie/hjem');
@@ -202,33 +262,36 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
     const form = page.locator('[data-form-panel] form');
     const names = await questionNames(form);
     const at = (re: RegExp) => names.findIndex((n) => re.test(n));
+    // C1-06 is asked, and optional.
     const c106 = at(/^Det var tydelig for meg når jeg kunne støtte meg på det ATLAS viste/);
-    expect(c106).toBeGreaterThan(0);
-    expect(names[c106 - 1]).toMatch(role === 'fastlege' ? /^Oversikten «Mitt henvisningsmønster»/ : /^Oversikten «Kalibrering»/);
-    expect(names[c106 + 1]).toMatch(/^Forklar vurderingen din \(1-3 setninger\)\. Hva fungerer\?/);
+    expect(c106).toBeGreaterThanOrEqual(0);
     expect(names[c106]).toContain('(valgfritt)');
-    // Every written reason is required now.
-    const reasons = names.filter((n) => /^(Forklar vurdering(en din|ene dine)|Hvordan vurderer du evnen|Ser du noen risiko|Hva ville denne)/.test(n));
-    expect(reasons).toHaveLength(6);
-    for (const r of reasons) expect(r).not.toContain('(valgfritt)');
-    expect(names[at(/^Hvordan vurderer du evnen ATLAS/)]).toContain('skriv «Vet ikke».');
+    // 3.9 (matrix section 10): the written reasons after each statement are cut.
+    expect(names.filter((n) => /^Forklar vurdering/.test(n))).toHaveLength(0);
+    expect(names[at(/^Hvordan vurderer du evnen ATLAS/)]).toContain('(valgfritt)');
     // C3-01: the seven points, then «Vet ikke».
     const c301 = form.getByRole('radiogroup', { name: /^ATLAS ivaretar behovene både på fastlegesiden og på DPS-siden/ });
     await expect(c301.getByRole('radio')).toHaveCount(8);
     await expect(c301.getByRole('radio').last()).toHaveAccessibleName('Vet ikke');
     await c301.getByRole('radio', { name: 'Vet ikke' }).check({ force: true });
     await expect(c301.getByRole('radio', { name: 'Vet ikke' })).toBeChecked();
-    if (role === 'dps-kliniker') {
-      expect(names[at(/^Samlet sett ville ATLAS over tid/)]).toMatch(/bedre til å vurdere henvisninger/);
-      expect(names[at(/^Svarene og spørsmålene fra fastlegene/)]).toContain('etter mine vurderinger');
-      expect(names[at(/^Hva ville denne/)]).toMatch(/^Hva ville denne tilbakemeldingen bety for hvordan du vurderer henvisninger over tid\?/);
-    }
+    if (role === 'dps-kliniker') expect(names[at(/^Svarene og spørsmålene fra fastlegene/)]).toContain('etter mine vurderinger');
     const axe = await new AxeBuilder({ page }).include('[data-form-panel]').withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
     expect(axe.violations.map((v) => `${v.id} ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([]);
     // The forms are in Norwegian only (3.8, F17): in English the form stays Norwegian, and a line says so.
     await page.getByRole('button', { name: 'English' }).click();
     await expect(page.locator('[data-forms-norwegian]').first()).toHaveText('The forms are in Norwegian, as in Nettskjema.');
     await expect(form.getByRole('radiogroup', { name: /^ATLAS ivaretar behovene både på fastlegesiden og på DPS-siden/ }).getByRole('radio').last()).toHaveAccessibleName('Vet ikke');
+    // Page 2: the method items M-01 to M-03 (B-7), then the two required questions.
+    for (const g of await form.getByRole('radiogroup').all()) {
+      const four = g.getByRole('radio', { name: '4', exact: true });
+      if (await four.count()) await four.check({ force: true });
+    }
+    await form.getByRole('button', { name: 'Neste', exact: true }).click();
+    const last = await questionNames(form);
+    expect(last[0]).toMatch(/^Hvordan fungerte det for deg å gjøre denne studien alene på nett\?/);
+    expect(last.some((n) => /^Lignet sakene på saker du møter i arbeidet ditt\?/.test(n))).toBe(true);
+    for (const r of [/^Hva er den mest verdifulle egenskapen ved ATLAS\?/, /^Hva er din største bekymring med ATLAS\?/]) expect(last.find((n) => r.test(n))).not.toContain('(valgfritt)');
   });
 }
 

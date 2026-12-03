@@ -397,7 +397,11 @@ export interface Vocab {
   sectionOrder: SectionId[];
   reasons: Record<ReasonId, T>;
   reasonOrder: ReasonId[];
-  outcomes: Record<Outcome, { label: T; icon: 'question' | 'enter' | 'reply' }>;
+  /**
+   * 3.9 (Must 3, matrix section 8): `label` is the outcome in legal wording, short, for status lines, chips and titles;
+   * `choice` is the full wording on the choice itself, the same words as the forms' options.
+   */
+  outcomes: Record<Outcome, { label: T; choice: T; icon: 'question' | 'enter' | 'reply' }>;
   outcomeOrder: Outcome[];
   sources: Record<Source, T>;
   roles: { gp: T; dps: T; gpTeam: T; dpsTeam: T };

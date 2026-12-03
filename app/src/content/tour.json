@@ -287,8 +287,8 @@
               "en": "Feedback on referral outcome"
             },
             "body": {
-              "nb": "Svaret fra DPS kommer i tråden for henvisningen. Eksempelet er en strukturert retur for øvingspasienten: utfallet «Retur med råd», årsakene som merkelapper, en forklaring, råd om videre oppfølging og kriteriene DPS vurderte som ikke oppfylt. Utfallene skilles med ord og ikon, ikke med farge.",
-              "en": "The reply from DPS arrives in the thread for the referral. The example is a structured return for the practice patient: the outcome ‘Return with advice’, the reasons as tags, an explanation, advice on follow-up and the criteria DPS assessed as not met. Outcomes differ by word and icon, not by colour."
+              "nb": "Svaret fra DPS kommer i tråden for henvisningen. Eksempelet er en strukturert retur for øvingspasienten: utfallet «Ikke rett til nødvendig helsehjelp», årsakene som merkelapper, en forklaring, råd om videre oppfølging og kriteriene DPS vurderte som ikke oppfylt. Utfallene skilles med ord og ikon, ikke med farge.",
+              "en": "The reply from DPS arrives in the thread for the referral. The example is a structured return for the practice patient: the outcome ‘No right to necessary health care’, the reasons as tags, an explanation, advice on follow-up and the criteria DPS assessed as not met. Outcomes differ by word and icon, not by colour."
             },
             "tryIt": {
               "nb": "Prøv: åpne kriteriene som ikke er oppfylt.",
@@ -552,16 +552,16 @@
               "en": "Assessment"
             },
             "body": {
-              "nb": "Vurderingen har tre utfall i fast rekkefølge og samme farge: «Be om mer informasjon», «Rett til helsehjelp» og «Retur med råd». Ingen er forhåndsvalgt. Ved vurderingen står «Du har det endelige kliniske ansvaret».",
-              "en": "The assessment has three outcomes in a fixed order and the same colour: ‘Request more information’, ‘Right to health care’ and ‘Return with advice’. None is pre-selected. Beside the assessment is the line ‘You have the final clinical responsibility’."
+              "nb": "Vurderingen har tre utfall i fast rekkefølge og samme farge: «Avklare først», «Rett til nødvendig helsehjelp» og «Ikke rett til nødvendig helsehjelp». Ingen er forhåndsvalgt. Ved vurderingen står «Du har det endelige kliniske ansvaret».",
+              "en": "The assessment has three outcomes in a fixed order and the same colour: ‘Clarify first’, ‘Right to necessary health care’ and ‘No right to necessary health care’. None is pre-selected. Beside the assessment is the line ‘You have the final clinical responsibility’."
             },
             "tryIt": {
               "nb": "Prøv: velg et utfall.",
               "en": "Try: choose an outcome."
             },
             "reason": {
-              "nb": "Utfall som skiller seg i ord og ikon, ikke i farge, legger ikke mer vekt på ett av dem. «Rett til helsehjelp» krever ikke flere felt.",
-              "en": "Outcomes that differ in word and icon, not colour, put no extra weight on any one of them. ‘Right to health care’ needs no extra fields."
+              "nb": "Utfall som skiller seg i ord og ikon, ikke i farge, legger ikke mer vekt på ett av dem. «Rett til nødvendig helsehjelp» krever ikke flere felt.",
+              "en": "Outcomes that differ in word and icon, not colour, put no extra weight on any one of them. ‘Right to necessary health care’ needs no extra fields."
             },
             "frame": "outcome"
           },
@@ -576,8 +576,8 @@
               "en": "A return consists of at least one reason from a fixed list and advice for the GP. The reasons are Situational crisis, Functional decline of short duration, Municipal services not tried, Insufficient information and Other reason. The GP sees the outcome, the reasons and the advice in the thread for the referral."
             },
             "tryIt": {
-              "nb": "Prøv: velg Retur med råd og én årsak.",
-              "en": "Try: choose Return with advice and one reason."
+              "nb": "Prøv: velg «Ikke rett til nødvendig helsehjelp» og én årsak.",
+              "en": "Try: choose ‘No right to necessary health care’ and one reason."
             },
             "reason": {
               "nb": "Et avslag uten begrunnelse gir fastlegen ingenting å bygge på neste gang. En fast liste med årsaker gjør en begrunnelse rask å gi.",

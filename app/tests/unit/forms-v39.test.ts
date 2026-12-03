@@ -34,9 +34,10 @@ describe('every core case asks the same frame (matrix section 10)', () => {
           ['Ja', 'ja'],
         ]);
         expect(changed.required).toBe(true);
-        // Ruling B-4: «Hva?» is required, but shown only after «Ja», on the same page.
+        // Ruling B-4: «Hva?» is shown only after «Ja», on the same page. It is not marked required: whether Nettskjema
+        // lets a form through with a hidden required question is untested, and a «Nei» must never block (check 14, C14-05).
         const what = item(key, `HVA-${v}`);
-        expect(what.required).toBe(true);
+        expect(what.required).toBe(false);
         expect(what.showIf).toEqual({ item: changed.codebook, option: 'ja' });
         const last = form(key).pages.at(-1)!.items.map((it) => it.id);
         expect(last.indexOf(`HVA-${v}`)).toBe(last.indexOf(`ENDRET-${v}`) + 1);

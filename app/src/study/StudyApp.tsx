@@ -25,6 +25,7 @@ import { getConfig, previewFlag, setPreviewFlag, studyClosed } from '../engine/f
 import { Redirect, navigate, useRoute } from '../router/router';
 import { browseFlag, removeKey } from '../state/persist';
 import { BrowseBanner, BrowseInvite } from './browse';
+import { invitedRole } from './invite';
 import { KEEP_KEY, PENDING_KEY, SENDT_KEY, STUDY_KEY, StudyProvider, stepIndex, useStudy } from '../state/study';
 import { CASE_FORM, STEP_ORDER } from '../state/types';
 import { StudyWorkProvider } from '../state/work';
@@ -139,6 +140,10 @@ function StudyShell() {
   const host = useFormHost();
   const { notice, show: showNotice, clear: clearNotice, bind: bindNotice } = useNotice();
   const route = useRoute();
+  // D-10 (3.9): remember the role the invitation link sets, whatever page the link opens.
+  useEffect(() => {
+    invitedRole(route.query);
+  }, [route.query]);
   const [confirmReset, setConfirmReset] = useState(false);
   const preview = previewFlag();
   const browse = browseFlag();
@@ -329,7 +334,8 @@ function CaseFormKeeper({ caseId }: { caseId: CoreCaseId }) {
       // A fresh frame starts on page 1 again, so its confirmation starts over too.
       if (ctl.routeFor(step) === 'panel') study.setPage1(caseId, false);
       ctl.openStepForm(step, { stage: 'page1', show: true });
-    } else if (phase === 'page2') {
+    } else if (phase === 'page2' || phase === 'debrief') {
+      // 'page2' is kept for a session saved before 3.9; from 3.9 the rest of the form is on the summary (D-3).
       ctl.openStepForm(step, { stage: 'rest', show: true });
     }
   }, [inLedger, openStep, step, phase, caseId, ctl, study]);

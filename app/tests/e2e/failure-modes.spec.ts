@@ -13,6 +13,14 @@ async function toKari(page: Page, role: 'Fastlege' | 'DPS-kliniker' = 'Fastlege'
   await toFirstCase(page, role);
 }
 
+/** Kari's reply and on to the summary, where the rest of the form is (3.9, D-3). */
+async function kariToSummary(page: Page) {
+  await page.getByRole('button', { name: 'Fortsett' }).click();
+  await page.getByRole('button', { name: 'Ikke svar nå' }).click();
+  await page.getByRole('button', { name: 'Gå til oppsummeringen' }).click();
+  await expect(page.locator('[data-summary-form]')).toBeVisible();
+}
+
 async function kariDecision(page: Page) {
   await place(page, 3);
   await page.getByLabel('Henvis', { exact: true }).check({ force: true });
@@ -21,7 +29,7 @@ async function kariDecision(page: Page) {
   await page.getByRole('button', { name: 'Send henvisning' }).click();
 }
 
-test('a reload during the ATLAS work reopens the form as S3-etter at the page-2 moment', async ({ page }) => {
+test('a reload during the ATLAS work reopens the form as S3-etter on the summary (3.9, D-3)', async ({ page }) => {
   await mockNettskjema(page);
   await toKari(page);
   await caseOnlyThenAtlas(page);
@@ -29,6 +37,8 @@ test('a reload during the ATLAS work reopens the form as S3-etter at the page-2 
   await expect(page.getByRole('combobox', { name: 'Plasser saken' })).toBeVisible();
   await expect(page.locator('iframe[data-form-frame]')).toHaveCount(0);
   await kariDecision(page);
+  await expect(page.locator('iframe[data-form-frame]')).toHaveCount(0);
+  await kariToSummary(page);
   await expect(panel(page)).toBeVisible();
   expect(await frameSteg(page)).toBe('S3-etter');
   await expect(panel(page).getByText('Skjemaet er åpnet på nytt. Svar på alle sidene nå.')).toBeVisible();
@@ -70,7 +80,7 @@ test('a skipped vignette form lets the case go on, and «Svar likevel» opens it
   await kariDecision(page);
   // No page-2 moment for a skipped form: the reply is not held.
   await page.getByRole('button', { name: 'Fortsett' }).click();
-  await expect(page.getByText('Be om mer informasjon').first()).toBeVisible();
+  await expect(page.getByText('Avklare først', { exact: true }).first()).toBeVisible();
   await page.goto('/#/studie/steg');
   await page.getByRole('button', { name: 'Svar likevel' }).first().click();
   await expect(page.locator('iframe[data-form-frame]')).toBeVisible();
@@ -92,7 +102,7 @@ test('a vignette form sent whole before «Vis ATLAS» counts as sent, and is not
   await kariDecision(page);
   await expect(page.locator('iframe[data-form-frame]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Fortsett' }).click();
-  await expect(page.getByText('Be om mer informasjon').first()).toBeVisible();
+  await expect(page.getByText('Avklare først', { exact: true }).first()).toBeVisible();
   const s3 = (await submissions(page)).filter((s) => s.key === 'S3.fastlege');
   expect(s3).toHaveLength(1);
   expect(s3[0].fields.steg).toBeUndefined();
@@ -133,7 +143,7 @@ test('at 1448 px the form panel sits inline beside the ATLAS panel', async ({ pa
   await toKari(page);
   await caseOnlyThenAtlas(page);
   await kariDecision(page);
-  await page.goto('/#/studie/sak/kari/konsultasjon');
+  await kariToSummary(page);
   await expect(panel(page)).toBeVisible();
   await expect(panel(page)).toHaveAttribute('data-inline', 'true');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

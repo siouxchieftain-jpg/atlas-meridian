@@ -61,11 +61,13 @@ export interface WorkApi {
    * (`open`), or close it again and let the reading show.
    */
   formPause?: (caseId: CaseId, open: boolean) => void;
+  /** Study only (3.9, D-3): open the rest of the case's form on its summary page. */
+  openRest?: (caseId: CaseId) => void;
 }
 
 /** 3.9 (B-3): «Systemets vurdering» is held while the GP has the case's mid-case form questions still to answer. */
 export function readingHeld(work: WorkApi, caseId: CaseId, pauses: boolean | undefined): boolean {
-  return work.mode === 'study' && !!pauses && !!work.formPause && work.phase(caseId) === 'atlas' && !work.gp(caseId).severityPairDone && !work.formSent(caseId);
+  return work.mode === 'study' && !!pauses && !!work.formPause && work.phase(caseId) !== 'done' && work.phase(caseId) !== 'debrief' && !work.gp(caseId).severityPairDone && !work.formSent(caseId);
 }
 
 const WorkContext = createContext<WorkApi | null>(null);
@@ -81,6 +83,7 @@ export interface StudyWorkActions {
   toSummary: (caseId: CaseId) => void;
   finishCase: (caseId: CaseId) => void;
   formPause: (caseId: CaseId, open: boolean) => void;
+  openRest: (caseId: CaseId) => void;
 }
 
 export function StudyWorkProvider({ actions, children }: { actions: StudyWorkActions; children: ReactNode }) {

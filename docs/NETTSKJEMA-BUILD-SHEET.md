@@ -9,7 +9,7 @@ Generated from `app/src/content/instrument.json` by `app/scripts/build-sheet.mjs
 - The codebook is on, and every question gets the codebook name listed below.
 - The forms are in Norwegian only (3.8, part C). The English below is for reading this sheet and never goes into a form.
 - Every scale is one row of single choices, its points coded by their values (1 to 7); the anchors stand in the description («1 = Helt uenig, 7 = Helt enig»). The progress line is hidden («shouldHideProgressBar»).
-- At the top of every form: «Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "By sending the form, you consent to the anonymous answers being used in the research project.", and «Ikke skriv opplysninger om pasienter eller andre personer.» / "Do not write any information about patients or other people.".
+- At the top of every form: «Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "By sending the form, you consent to your answers, which are not linked to your name, being used in the research project.", and «Ikke skriv opplysninger om pasienter eller andre personer.» / "Do not write any information about patients or other people.".
 - Above every long text question: «Ikke skriv opplysninger om pasienter eller andre personer.» / "Do not write any information about patients or other people.".
 - Long text answers take at most 3,800 characters.
 - The options of a single choice («Flervalg») are coded 1, 2, 3 and on, in the order listed, unless the sheet gives a code in brackets: the decision items name every choice (so «Ikke bestemt» is `ikke_bestemt` in every form), and «Vet ikke» after a scale is coded `vet_ikke`.
@@ -33,7 +33,7 @@ The values are Norwegian whatever language the app shows.
 | `intervju` | `Ja`, `Nei`, `Vil ikke svare` |
 | `steg` | `S1` to `S8`; `S3-etter`, `S4-etter` or `S5-etter` when a case form is opened again after «Vis ATLAS» |
 | `vignett` | `V1` (S3), `V3` (S4), `V4` (S5), `V2` (S7), `V5` (S8) |
-| `versjon` | The build: the package version and the commit (for example `3.8.0-66ca8de`); in the pilot round it ends in `-pilot` |
+| `versjon` | The build: the package version and the commit (for example `3.9.0-66ca8de`); in the pilot round it ends in `-pilot` |
 | `side`, `seksjon` | R1 and S9: the screen (for example `fastlege/kari/konsultasjon`, or `fastlege/kari/saken` for a case as a whole) and the part of it |
 
 ## The case forms (S3, S4, S5)
@@ -47,7 +47,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S1, both roles.
 - **Address goes in:** `forms["S1"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `rolle`, `intervju`, `studienavn`.
-- **Intro:** «Dette skjemaet spør om rollen din og arbeidet ditt før du ser ATLAS. Det finnes ingen riktige svar. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form asks about your role and your work before you see ATLAS. There are no right answers. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet spør om rollen din og arbeidet ditt før du ser ATLAS. Det finnes ingen riktige svar. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form asks about your role and your work before you see ATLAS. There are no right answers. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page**
 
@@ -68,7 +68,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S2, «Avslutning» (after the three cases; S6 merged into it in 3.8), GPs.
 - **Address goes in:** `forms["S2.fastlege"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`.
-- **Intro:** «Dette skjemaet spør om hva du synes om ATLAS etter de tre sakene, og har noen spørsmål til slutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form asks what you think of ATLAS after the three cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet spør om hva du synes om ATLAS etter sakene, og har noen spørsmål til slutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form asks what you think of ATLAS after the cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page 1**
 
@@ -91,10 +91,11 @@ Each case form has three pages, and each case has one form per role, so each rol
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | H-fastlege-2 | `overskrift_2` | Overskrift (no question) | No | Til slutt / To finish |  |
-| M-01 | `m_01` | Flervalg (én), in one row: 1 to 7 | No | Hvordan fungerte det for deg å vurdere ATLAS på egen hånd, på nett? / How did assessing ATLAS on your own, online, work for you? | 1 to 7: Svært dårlig / Very poorly … Svært godt / Very well |
-| M-02 | `m_02` | Tekstsvar (langt), at most 3,800 characters | No | Hva var bra med å gjøre det på denne måten? / What was good about doing it this way? |  |
-| M-02B | `m_02b` | Tekstsvar (langt), at most 3,800 characters | No | Var det noe du savnet? / Was there anything you missed? |  |
-| M-03 | `m_03` | Flervalg (én) | No | Lignet sakene på henvisninger du møter i en vanlig arbeidsdag? / Were the cases like the referrals you meet on an ordinary working day? | Ja / Yes (`ja`); Delvis / Partly (`delvis`); Nei / No (`nei`) |
+| M-01 | `m_01` | Flervalg (én), in one row: 1 to 7 | No | Hvordan fungerte det for deg å gjøre denne studien alene på nett? / How did it work for you to do this study alone online? | 1 to 7: Svært dårlig / Very poorly … Svært godt / Very well |
+| M-02 | `m_02` | Tekstsvar (langt), at most 3,800 characters | No | Var det noe som fungerte godt med å gjøre studien alene på nett? / Was there anything that worked well with doing the study alone online? |  |
+| M-02B | `m_02b` | Tekstsvar (langt), at most 3,800 characters | No | Var det noe som fungerte dårlig? / Was there anything that worked badly? |  |
+| M-02C | `m_02c` | Tekstsvar (langt), at most 3,800 characters | No | Var det noe du savnet i studien? / Was there anything you missed in the study? |  |
+| M-03 | `m_03` | Flervalg (én) | No | Lignet sakene på saker du møter i arbeidet ditt? / Did the cases resemble cases you meet in your work? | Ja / Yes (`ja`); Delvis / Partly (`delvis`); Nei / No (`nei`) |
 | E-01 | `e_01` | Tekstsvar (langt), at most 3,800 characters | Obligatorisk | Hva er den mest verdifulle egenskapen ved ATLAS? (1-3 setninger) / What is the single most valuable feature of ATLAS? (1-3 sentences) |  |
 | E-02 | `e_02` | Tekstsvar (langt), at most 3,800 characters | Obligatorisk | Hva er din største bekymring med ATLAS? (1-3 setninger) / What is your single biggest concern about ATLAS? (1-3 sentences) |  |
 | E-06 | `e_06` | Tekstsvar (langt), at most 3,800 characters | No | Er det noe annet du ønsker å legge til? / Is there anything else you would like to add? |  |
@@ -107,7 +108,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S2, «Avslutning» (after the three cases; S6 merged into it in 3.8), DPS participants.
 - **Address goes in:** `forms["S2.dps"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`.
-- **Intro:** «Dette skjemaet spør om hva du synes om ATLAS etter de tre sakene, og har noen spørsmål til slutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form asks what you think of ATLAS after the three cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet spør om hva du synes om ATLAS etter sakene, og har noen spørsmål til slutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form asks what you think of ATLAS after the cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page 1**
 
@@ -133,10 +134,11 @@ Each case form has three pages, and each case has one form per role, so each rol
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | H-dps-2 | `overskrift_2` | Overskrift (no question) | No | Til slutt / To finish |  |
-| M-01 | `m_01` | Flervalg (én), in one row: 1 to 7 | No | Hvordan fungerte det for deg å vurdere ATLAS på egen hånd, på nett? / How did assessing ATLAS on your own, online, work for you? | 1 to 7: Svært dårlig / Very poorly … Svært godt / Very well |
-| M-02 | `m_02` | Tekstsvar (langt), at most 3,800 characters | No | Hva var bra med å gjøre det på denne måten? / What was good about doing it this way? |  |
-| M-02B | `m_02b` | Tekstsvar (langt), at most 3,800 characters | No | Var det noe du savnet? / Was there anything you missed? |  |
-| M-03 | `m_03` | Flervalg (én) | No | Lignet sakene på henvisninger du møter i en vanlig arbeidsdag? / Were the cases like the referrals you meet on an ordinary working day? | Ja / Yes (`ja`); Delvis / Partly (`delvis`); Nei / No (`nei`) |
+| M-01 | `m_01` | Flervalg (én), in one row: 1 to 7 | No | Hvordan fungerte det for deg å gjøre denne studien alene på nett? / How did it work for you to do this study alone online? | 1 to 7: Svært dårlig / Very poorly … Svært godt / Very well |
+| M-02 | `m_02` | Tekstsvar (langt), at most 3,800 characters | No | Var det noe som fungerte godt med å gjøre studien alene på nett? / Was there anything that worked well with doing the study alone online? |  |
+| M-02B | `m_02b` | Tekstsvar (langt), at most 3,800 characters | No | Var det noe som fungerte dårlig? / Was there anything that worked badly? |  |
+| M-02C | `m_02c` | Tekstsvar (langt), at most 3,800 characters | No | Var det noe du savnet i studien? / Was there anything you missed in the study? |  |
+| M-03 | `m_03` | Flervalg (én) | No | Lignet sakene på saker du møter i arbeidet ditt? / Did the cases resemble cases you meet in your work? | Ja / Yes (`ja`); Delvis / Partly (`delvis`); Nei / No (`nei`) |
 | E-01 | `e_01` | Tekstsvar (langt), at most 3,800 characters | Obligatorisk | Hva er den mest verdifulle egenskapen ved ATLAS? (1-3 setninger) / What is the single most valuable feature of ATLAS? (1-3 sentences) |  |
 | E-02 | `e_02` | Tekstsvar (langt), at most 3,800 characters | Obligatorisk | Hva er din største bekymring med ATLAS? (1-3 setninger) / What is your single biggest concern about ATLAS? (1-3 sentences) |  |
 | E-06 | `e_06` | Tekstsvar (langt), at most 3,800 characters | No | Er det noe annet du ønsker å legge til? / Is there anything else you would like to add? |  |
@@ -149,7 +151,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S3 (V1 Kari), GPs.
 - **Address goes in:** `forms["S3.fastlege"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`.
-- **Intro:** «Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page 1**
 
@@ -173,11 +175,8 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V1-D2 | `d_v1_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Beholde og følge opp med en plan for ny vurdering / Keep and follow up with a plan for reassessment (`beholde_plan`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V1-B2 | `d_v1_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 | ENDRET-V1 | `endret_v1` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
-| HVA-V1 | `hva_v1` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v1` = `ja` | Obligatorisk | Hva? / What? |  |
+| HVA-V1 | `hva_v1` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v1` = `ja` | No | Hva? / What? |  |
 | UKLART-V1 | `uklart_v1` | Tekstsvar (langt), at most 3,800 characters | Obligatorisk | Hva er uklart i saken, etter din vurdering? / What, in your judgement, is unclear in the case? |  |
-| NOTE2-V1 | `tekst_2` | Tekst (no question) | No | Nå følger noen spørsmål om hvordan du opplevde ATLAS i saken til Kari. / Now follow a few questions about how you experienced ATLAS in Kari’s case. |  |
-| D-V1-DS | `d_v1_ds` | Tekstsvar (langt), at most 3,800 characters | No | Var det tydelig hva som var dine egne vurderinger, og hva systemet viste? / Was it clear what were your own assessments, and what the system showed? |  |
-| D-V1-05 | `d_v1_05` | Tekstsvar (langt), at most 3,800 characters | No | Hjalp det å ta stilling til hva som var uklart i saken («Hva er uklart i saken?»)? Hvordan? / Did it help to decide what was unclear in the case (‘What is unclear in the case?’)? How? |  |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
 - **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."
@@ -187,7 +186,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S3 (V1 Kari), DPS participants.
 - **Address goes in:** `forms["S3.dps"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`.
-- **Intro:** «Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page 1**
 
@@ -211,11 +210,9 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V1-D2 | `d_v1_d2` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V1-B2 | `d_v1_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 | ENDRET-V1 | `endret_v1` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
-| HVA-V1 | `hva_v1` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v1` = `ja` | Obligatorisk | Hva? / What? |  |
+| HVA-V1 | `hva_v1` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v1` = `ja` | No | Hva? / What? |  |
 | UKLART-V1 | `uklart_v1` | Tekstsvar (langt), at most 3,800 characters | Obligatorisk | Hva er uklart i saken, etter din vurdering? / What, in your judgement, is unclear in the case? |  |
-| NOTE2-V1 | `tekst_2` | Tekst (no question) | No | Nå følger noen spørsmål om hvordan du opplevde ATLAS i saken til Kari. / Now follow a few questions about how you experienced ATLAS in Kari’s case. |  |
-| D-V1-DS | `d_v1_ds` | Tekstsvar (langt), at most 3,800 characters | No | Var det tydelig hva som var dine egne vurderinger, og hva systemet viste? / Was it clear what were your own assessments, and what the system showed? |  |
-| D-V1-05 | `d_v1_05` | Flervalg (én), in one row: 1 to 7 | No | I hvilken grad hjalp feltet «Hva fastlegen var usikker på» deg i vurderingen? / How far did the field ‘What the GP was unsure about’ help your assessment? | 1 to 7: Ikke i det hele tatt / Not at all … I stor grad / To a great extent |
+| D-V1-05 | `d_v1_05` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | No | Hvor nyttig var feltet «Hva fastlegen var usikker på» for vurderingen din? / How useful was the field ‘What the GP was unsure about’ for your assessment? | 1 to 7: Ikke nyttig i det hele tatt / Not useful at all … Svært nyttig / Very useful; then Jeg la ikke merke til feltet / I did not notice the field, coded `vet_ikke` |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
 - **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."
@@ -225,7 +222,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S4 (V3 Erlend), GPs.
 - **Address goes in:** `forms["S4.fastlege"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`.
-- **Intro:** «Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page 1**
 
@@ -244,32 +241,32 @@ Each case form has three pages, and each case has one form per role, so each rol
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| BESKR-V3-1 | `beskr_v3_1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor alvorlig ville du framstille Erlends situasjon i en henvisning? / How severe would you portray Erlend’s situation in a referral? | 1 to 7: Ikke alvorlig / Not severe … Svært alvorlig / Very severe |
+| BESKR-V3-1 | `beskr_v3_1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvis du skulle henvise Erlend til DPS, hvor alvorlig ville du beskrive situasjonen hans i henvisningen? / If you were to refer Erlend to DPS, how severe would you describe his situation in the referral? | 1 to 7: Ikke alvorlig / Not severe … Svært alvorlig / Very severe |
 
 **Page 4: the last page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP-V3 | `stopp` | Tekst (no question) |  | Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS sier fra når du skal komme tilbake hit, før du ser «Systemets vurdering». Da trykker du «Neste side». Ikke endre svarene på sidene før. / The first time you get here: go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you when to come back here, before you see ‘Systemets vurdering’. Then press ‘Next page’. Do not change the answers on the pages before. |  |
+| STOPP-V3 | `stopp` | Tekst (no question) |  | Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Det skjer før du ser «Systemets vurdering». Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt. / The first time you get here: go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you when to come back to this form, before you see ‘Systemets vurdering’. When you are back here, press ‘Next page’. Do not change the answers you have already given. |  |
 
 **Page 5: the last page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| NOTE3-V3 | `tekst_3` | Tekst (no question) | No | Spørsmålet under handler om saken nå, etter at du har sett hva DPS ser etter. Svar på nytt, uansett hva du svarte før. / The question below is about the case now, after you have seen what DPS looks for. Answer again, whatever you answered before. |  |
+| NOTE3-V3 | `tekst_3` | Tekst (no question) | No | Spørsmålet stilles en gang til. Svar ut fra hvordan du vurderer saken nå. Det er like nyttig om svaret er det samme som sist eller et annet. / The question is asked once more. Answer from how you judge the case now. It is just as useful whether the answer is the same as last time or different. |  |
 | ALV-V3-2 | `alv_v3_2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor alvorlig mener du at Erlends situasjon er? / How severe do you think Erlend’s situation is? | 1 to 7: Ikke alvorlig / Not severe … Svært alvorlig / Very severe |
 
 **Page 6: the last page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| BESKR-V3-2 | `beskr_v3_2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor alvorlig ville du framstille Erlends situasjon i en henvisning? / How severe would you portray Erlend’s situation in a referral? | 1 to 7: Ikke alvorlig / Not severe … Svært alvorlig / Very severe |
+| BESKR-V3-2 | `beskr_v3_2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvis du skulle henvise Erlend til DPS, hvor alvorlig ville du beskrive situasjonen hans i henvisningen? / If you were to refer Erlend to DPS, how severe would you describe his situation in the referral? | 1 to 7: Ikke alvorlig / Not severe … Svært alvorlig / Very severe |
 
 **Page 7: the last page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP2-V3 | `stopp_2` | Tekst (no question) |  | Gå tilbake til ATLAS og gjør ferdig saken. Når du er ferdig og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på sidene før. / Go back to ATLAS and finish the case. When you have finished and come back here, press ‘Next page’. Do not change the answers on the pages before. |  |
+| STOPP2-V3 | `stopp_2` | Tekst (no question) |  | Gå tilbake til ATLAS og gjør ferdig saken. Når du er ferdig og er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt. / Go back to ATLAS and finish the case. When you are done and back here, press ‘Next page’. Do not change the answers you have already given. |  |
 
 **Page 8: the last page**
 
@@ -280,7 +277,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V3-D2 | `d_v3_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V3-B2 | `d_v3_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 | ENDRET-V3 | `endret_v3` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
-| HVA-V3 | `hva_v3` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v3` = `ja` | Obligatorisk | Hva? / What? |  |
+| HVA-V3 | `hva_v3` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v3` = `ja` | No | Hva? / What? |  |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
 - **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."
@@ -290,7 +287,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S4 (V3 Erlend), DPS participants.
 - **Address goes in:** `forms["S4.dps"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`.
-- **Intro:** «Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page 1**
 
@@ -316,7 +313,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V3-B2 | `d_v3_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 | TILLIT-V3-2 | `tillit_v3_2` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | Obligatorisk | Hvor mye stoler du på at beskrivelsen av Erlend i henvisningen gir et riktig bilde av situasjonen hans? / How far do you trust that the referral’s description of Erlend gives an accurate picture of his situation? | 1 to 7: Stoler ikke på den / Do not trust it … Stoler helt på den / Trust it fully; then Vet ikke / Don't know, coded `vet_ikke` |
 | ENDRET-V3 | `endret_v3` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
-| HVA-V3 | `hva_v3` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v3` = `ja` | Obligatorisk | Hva? / What? |  |
+| HVA-V3 | `hva_v3` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v3` = `ja` | No | Hva? / What? |  |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
 - **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."
@@ -326,7 +323,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S5 (V4 Astrid), GPs.
 - **Address goes in:** `forms["S5.fastlege"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`.
-- **Intro:** «Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page 1**
 
@@ -353,7 +350,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 | TILLIT-V4-2 | `tillit_v4_2` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | Obligatorisk | Hvor mye stoler du på vurderingen DPS gjorde av denne henvisningen? / How much do you trust the assessment DPS made of this referral? | 1 to 7: Stoler ikke på den / Do not trust it … Stoler helt på den / Trust it fully; then Vet ikke / Don't know, coded `vet_ikke` |
 | ENIG-V4 | `enig_v4` | Flervalg (én) | Obligatorisk | Er du enig i begrunnelsen DPS ga? / Do you agree with the reasons DPS gave? | Ja / Yes (`ja`); Delvis / Partly (`delvis`); Nei / No (`nei`) |
 | ENDRET-V4 | `endret_v4` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
-| HVA-V4 | `hva_v4` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v4` = `ja` | Obligatorisk | Hva? / What? |  |
+| HVA-V4 | `hva_v4` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v4` = `ja` | No | Hva? / What? |  |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
 - **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."
@@ -363,7 +360,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S5 (V4 Astrid), DPS participants.
 - **Address goes in:** `forms["S5.dps"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`.
-- **Intro:** «Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page 1**
 
@@ -387,9 +384,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V4-D2 | `d_v4_d2` | Flervalg (én) | Obligatorisk | Hva ville du svart fastlegen? / What would you answer the GP? | Stå ved returen slik den er / Stand by the return as it is (`sta_ved_returen`); Stå ved returen og forklare mer / Stand by the return and explain more (`sta_ved_forklare`); Be om en ny henvisning / Ask for a new referral (`ny_henvisning`); Vurdere henvisningen på nytt / Reassess the referral (`vurdere_pa_nytt`); Ikke svare nå / Not reply for now (`ikke_svare`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V4-B2 | `d_v4_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 | ENDRET-V4 | `endret_v4` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
-| HVA-V4 | `hva_v4` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v4` = `ja` | Obligatorisk | Hva? / What? |  |
-| D-V4-01 | `d_v4_01` | Flervalg (én) | Obligatorisk | Ville du ha svart fastlegen annerledes nå enn uten ATLAS? / Would you have answered the GP differently now than without ATLAS? | Nei / No (`nei`); Ja / Yes (`ja`) |
-| D-V4-01-HVORDAN | `d_v4_01_hvordan` | Tekstsvar (langt), at most 3,800 characters; shown only when `d_v4_01` = `ja` | Obligatorisk | Hvordan? / How? |  |
+| HVA-V4 | `hva_v4` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v4` = `ja` | No | Hva? / What? |  |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
 - **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."
@@ -399,7 +394,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S7 (V2 Torbjørn, a core case since 3.9), GPs.
 - **Address goes in:** `forms["S7.fastlege"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`.
-- **Intro:** «Dette skjemaet handler om saken til Torbjørn. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form is about Torbjørn’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet handler om saken til Torbjørn. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form is about Torbjørn’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page 1**
 
@@ -423,7 +418,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V2-D2 | `d_v2_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V2-B2 | `d_v2_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 | ENDRET-V2 | `endret_v2` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
-| HVA-V2 | `hva_v2` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v2` = `ja` | Obligatorisk | Hva? / What? |  |
+| HVA-V2 | `hva_v2` | Tekstsvar (langt), at most 3,800 characters; shown only when `endret_v2` = `ja` | No | Hva? / What? |  |
 | D-V2-01 | `d_v2_01` | Tekstsvar (langt), at most 3,800 characters | No | Er ATLAS raskere, tregere eller like raskt som slik du jobber i dag med denne typen henvisning? / Is ATLAS faster, slower or as fast as the way you work today with this kind of referral? |  |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
@@ -434,7 +429,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Step S8 (V5 two GPs, optional), both roles.
 - **Address goes in:** `forms["S8"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`.
-- **Intro:** «Dette skjemaet handler om visningen av to fastleger og én pasient, en valgfri ekstra sak. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form is about the view of two GPs and one patient, an optional extra case. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet handler om visningen av to fastleger og én pasient, en valgfri ekstra sak. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form is about the view of two GPs and one patient, an optional extra case. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page**
 
@@ -451,7 +446,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 - **Used by:** Any study page after S1, per part of a screen (optional feedback along the way), both roles; no step.
 - **Address goes in:** `forms["S9"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`, `side`, `seksjon`.
-- **Intro:** «Dette skjemaet gjelder delen av ATLAS du nettopp har sett. Det er frivillig og tar under ett minutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at de anonyme svarene brukes i forskningsprosjektet.» / "This form is about the part of ATLAS you have just seen. It is voluntary and takes less than a minute. Criticism is as useful as praise. By sending the form, you consent to the anonymous answers being used in the research project."
+- **Intro:** «Dette skjemaet gjelder delen av ATLAS du nettopp har sett. Det er frivillig og tar under ett minutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form is about the part of ATLAS you have just seen. It is voluntary and takes less than a minute. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
 
 **Page**
 

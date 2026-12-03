@@ -187,6 +187,16 @@
             "nb": "Få tilbake energien",
             "en": "Getting my energy back"
           }
+        },
+        {
+          "q": {
+            "nb": "Har du fått hjelp for dette tidligere?",
+            "en": "Have you had help for this before?"
+          },
+          "a": {
+            "nb": "Ja. Rask psykisk helsehjelp i seks uker i vinter, uten bedring. Medisin for noen år siden, som hjalp.",
+            "en": "Yes. Rask psykisk helsehjelp for six weeks this winter, without improvement. Medication a few years ago, which helped."
+          }
         }
       ]
     },

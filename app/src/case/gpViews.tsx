@@ -23,7 +23,7 @@ import { Composer, StructuredReturnView, ThreadView } from './Thread';
 import { useCaseStatus } from './useCaseStatus';
 
 const useStyles = makeStyles({
-  // A line that takes focus after Â«Ikke spÃ¸r nÃ¥Â» or Â«Ikke svar nÃ¥Â», where the composer was (r5F-04).
+  // A line that takes focus after «Ikke spør nå» or «Ikke svar nå», where the composer was (r5F-04).
   afterSkip: {
     ':focus': { outline: 'none' },
     ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '2px', borderRadius: tokens.borderRadiusSmall },
@@ -49,7 +49,7 @@ const useStyles = makeStyles({
 
 function visitLine(caseId: CaseId, t: (x: { nb: string; en: string }) => string): string {
   const c = cases[caseId].gp;
-  return `${t(c.timeliste.visit)} Â· ${c.timeliste.time}`;
+  return `${t(c.timeliste.visit)} · ${c.timeliste.time}`;
 }
 
 /** Profile rail and the centre tabs (Notat with the self-report, Legemidler, Historikk). */
@@ -139,7 +139,7 @@ function AstridSide() {
       <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }} aria-label={s('guideTitle')} data-section="guide">
         <h3 style={{ ...typographyStyles.subtitle2, margin: 0 }}>{s('guideTitle')}</h3>
         <p className={cls.caption}>{s('firstReferralGuide', { date: formatDate(first.sent, lang) })}</p>
-        {/* The GP's own first referral: read as it was when Â«duÂ» sent it, not as DPS received it (r6F-06). */}
+        {/* The GP's own first referral: read as it was when «du» sent it, not as DPS received it (r6F-06). */}
         <InfoGuide mentioned={referralCriteria(sections)} mode="sent" />
       </section>
       <Responsibility />
@@ -163,7 +163,7 @@ function SecondDraftSide({ caseId }: { caseId: CaseId }) {
   );
 }
 
-/** 3.8: the GP's ATLAS parts for the boxes under Â«Oppgaven dinÂ», and what each says once done. */
+/** 3.8: the GP's ATLAS parts for the boxes under «Oppgaven din», and what each says once done. */
 function useGpTaskParts(caseId: CaseId, variant: 'consult' | 'referral', on: boolean) {
   const { s, t } = useLang();
   const work = useWork();
@@ -198,7 +198,7 @@ export function GpConsultation({ caseId }: { caseId: CaseId }) {
   const gp = work.gp(caseId);
   const without = work.withoutAtlas(caseId);
   // Study: the case-only bar carries the placeholder, so the form panel can sit inline beside the case.
-  // 3.8: in the study, the ATLAS parts sit in the boxes under Â«Oppgaven dinÂ»; no side panel (Jishnu, 24 November).
+  // 3.8: in the study, the ATLAS parts sit in the boxes under «Oppgaven din»; no side panel (Jishnu, 24 November).
   const inTask = work.mode === 'study' && !without && caseId !== 'astrid';
   const side = without
     ? work.mode === 'review'
@@ -256,7 +256,7 @@ export function GpReferral({ caseId }: { caseId: CaseId }) {
   const c = cases[caseId];
   const gp = work.gp(caseId);
   const [tab, setTab] = useState<'draft' | 'record'>('draft');
-  // The new referral after Â«Henvis pÃ¥ nyttÂ»: Astrid's, or Kari's and Erlend's after a return the DPS side played (r9F-01).
+  // The new referral after «Henvis på nytt»: Astrid's, or Kari's and Erlend's after a return the DPS side played (r9F-01).
   const second = caseId === 'astrid' || (gp.referral === 'sent' && gp.planSaved === true && gp.plan === 'henvisPaNytt');
   const inTask = work.mode === 'study' && !second;
   const { modules, summaries } = useGpTaskParts(caseId, 'referral', inTask);
@@ -277,7 +277,7 @@ export function GpReferral({ caseId }: { caseId: CaseId }) {
           { label: s('consultation'), to: work.casePath(caseId, 'konsultasjon') },
           { label: s('newReferral') },
         ]}
-        sub={`${s('referralTo')} Â· ${s('patientAge', { name: c.patient.name, age: c.patient.age })}`}
+        sub={`${s('referralTo')} · ${s('patientAge', { name: c.patient.name, age: c.patient.age })}`}
       />
       {/* Notices sit under the title (G-16). */}
       <CaseModeBar caseId={caseId} />

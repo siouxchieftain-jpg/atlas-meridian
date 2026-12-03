@@ -145,8 +145,8 @@
   "retur": {
     "id": "retur",
     "title": {
-      "nb": "Retur med råd",
-      "en": "Return with advice"
+      "nb": "Ikke rett til nødvendig helsehjelp (retur med råd)",
+      "en": "No right to necessary health care (return with advice)"
     },
     "text": {
       "nb": "En retur har alltid minst én årsak og et råd, og skilles fra andre utfall med ord og ikon, aldri med farge. Kriteriene som ikke er oppfylt, står i klart språk, så returen gir noe å bygge på og ikke bare et stempel.",

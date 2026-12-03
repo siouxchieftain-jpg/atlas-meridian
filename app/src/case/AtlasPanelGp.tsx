@@ -1,6 +1,6 @@
 import { Button, Divider, Field, makeStyles, tokens, typographyStyles } from '@fluentui/react-components';
 import { ArrowForward20Regular, ArrowRight16Regular, PauseCircle20Regular } from '@fluentui/react-icons';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { CaseId } from '../content/types';
 import { cases } from '../content';
 import { useLang } from '../i18n/i18n';
@@ -133,16 +133,18 @@ function FormPauseCard({ caseId }: { caseId: CaseId }) {
   const cls = useStyles();
   const { s } = useLang();
   const work = useWork();
+  // 3.9 (check 14, C14-09): «Jeg har svart» only after the form has been opened from here.
+  const [opened, setOpened] = useState(false);
   return (
     <div className={cls.section} data-form-pause="" role="group" aria-label={s('formPauseTitle')}>
       <h4 className={cls.h3}>{s('formPauseTitle')}</h4>
       <p className={cls.status}>{s('formPauseText')}</p>
       <div className={cls.row}>
-        <Button appearance="secondary" onClick={() => work.formPause?.(caseId, true)}>
+        <Button appearance="secondary" onClick={() => { setOpened(true); work.formPause?.(caseId, true); }}>
           {s('formPauseOpen')}
         </Button>
         <NextMark on>
-          <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.formPause?.(caseId, false)}>
+          <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" disabledFocusable={!opened && !work.formSent(caseId)} onClick={() => (opened || work.formSent(caseId)) && work.formPause?.(caseId, false)}>
             {s('formPauseDone')}
           </Button>
         </NextMark>

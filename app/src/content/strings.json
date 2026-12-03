@@ -1712,8 +1712,8 @@
     "en": "Contact: {{contact}}"
   },
   "formRestLater": {
-    "nb": "Resten av skjemaet åpnes når du har gjort saken ferdig",
-    "en": "The rest of the form opens when you have finished the case"
+    "nb": "Resten av skjemaet åpnes på oppsummeringen, til slutt i saken",
+    "en": "The rest of the form opens on the summary, at the end of the case"
   },
   "formGoOn": {
     "nb": "Gå videre i skjemaet og svar på resten nå.",
@@ -3288,8 +3288,8 @@
     "en": "You go on where you left off."
   },
   "studyCardDoneText": {
-    "nb": "Til slutt kommer ett skjema om ATLAS som helhet, og én kort ekstrasak hvis du vil.",
-    "en": "Finally there is one form about ATLAS as a whole, and one short extra case if you like."
+    "nb": "Til slutt kommer ett skjema om ATLAS som helhet, og én kort, frivillig ekstradel.",
+    "en": "Finally there is one form about ATLAS as a whole, and one short optional extra."
   },
   "studyCardToEnd": {
     "nb": "Gå til avslutningen",
@@ -3512,8 +3512,8 @@
     "en": "Three cases. Each case has one form: first without ATLAS, then with it."
   },
   "helpPart3Text": {
-    "nb": "Ett avsluttende skjema om ATLAS som helhet, og én kort ekstrasak hvis du vil.",
-    "en": "One closing form about ATLAS as a whole, and one short extra case if you like."
+    "nb": "Ett avsluttende skjema om ATLAS som helhet, og én kort, frivillig ekstradel.",
+    "en": "One closing form about ATLAS as a whole, and one short optional extra."
   },
   "helpPartsNote": {
     "nb": "Oversikten er utgangspunktet. Du kommer tilbake dit etter hver del.",
@@ -4164,8 +4164,8 @@
     "en": "Next step"
   },
   "stopPage1Done": {
-    "nb": "Side 1 er besvart. Nå skal du se saken med ATLAS.",
-    "en": "Page 1 is answered. Now you will see the case with ATLAS."
+    "nb": "Spørsmålene før ATLAS er besvart. Nå skal du se saken med ATLAS.",
+    "en": "The questions before ATLAS are answered. Now you will see the case with ATLAS."
   },
   "pressNow": {
     "nb": "Trykk nå: {{what}}",
@@ -4526,5 +4526,33 @@
   "vStep4TitleAny": {
     "nb": "Sakene",
     "en": "The cases"
+  },
+  "velkommenRoleInvitedTitle": {
+    "nb": "Din rolle i studien",
+    "en": "Your role in the study"
+  },
+  "velkommenRoleInvitedCaption": {
+    "nb": "Rollen er satt av invitasjonen du fikk, og følger med skjemaene du sender. Den andre siden kan du se etter at du er ferdig.",
+    "en": "The role is set by the invitation you received, and goes with the forms you send. You can see the other side once you are done."
+  },
+  "summaryFormTitle": {
+    "nb": "Spørsmål om saken",
+    "en": "Questions about the case"
+  },
+  "summaryFormLead": {
+    "nb": "Svar på resten av skjemaet nå, med oppsummeringen foran deg. Saken er ferdig når skjemaet er sendt.",
+    "en": "Answer the rest of the form now, with the summary in front of you. The case is done once the form is sent."
+  },
+  "summaryFormOpen": {
+    "nb": "Svar på skjemaet",
+    "en": "Answer the form"
+  },
+  "remainSummaryForm": {
+    "nb": "svar på resten av skjemaet på oppsummeringen, og send det",
+    "en": "answer the rest of the form on the summary, and send it"
+  },
+  "caseStartNote": {
+    "nb": "Noen av spørsmålene om saken kommer på oppsummeringen, til slutt i saken.",
+    "en": "Some of the questions about the case come on the summary, at the end of the case."
   }
 }

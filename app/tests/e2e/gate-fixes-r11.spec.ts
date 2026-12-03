@@ -33,7 +33,7 @@ async function toNewReferral(page: Page, fresh = true) {
   await gpOpensKari(page);
   await page.getByRole('button', { name: 'Send henvisning' }).click();
   await go(page, '#/gjennomgang/dps/sak/kari/vurdering');
-  await page.getByLabel('Retur med råd').check({ force: true });
+  await page.getByLabel('Ikke rett til nødvendig helsehjelp: tilbake til fastlegen med begrunnelse og råd').check({ force: true });
   await page.getByLabel('Situasjonell krise').check({ force: true });
   await page.getByRole('textbox', { name: 'Råd til fastlegen' }).fill('Prøv kommunalt tilbud først.');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
@@ -102,7 +102,7 @@ test('r10F-05, r10A-04: the GP summary gives the plan its own row and names whic
   await toNewReferral(page);
   await page.getByRole('button', { name: 'Send henvisning' }).click();
   await go(page, '#/gjennomgang/fastlege/sak/kari/oppsummering');
-  await expect(page.locator('dt:has-text("DPS-vurdering") + dd')).toHaveText('Retur med råd');
+  await expect(page.locator('dt:has-text("DPS-vurdering") + dd')).toHaveText('Ikke rett til nødvendig helsehjelp');
   await expect(page.locator('dt:has-text("Fastlegens plan") + dd')).toHaveText('Henvis på nytt, og den nye henvisningen ble sendt');
   await expect(page.locator('dt:has-text("Omtalt i den første henvisningen") + dd')).toHaveText(/^\d av 5 kriterier omtalt$/);
   await expect(page.locator('dt:has-text("Omtalt i den nye henvisningen") + dd')).toHaveText(/^\d av 5 kriterier omtalt$/);
@@ -119,11 +119,11 @@ test('r10F-06: the DPS thread says that the GP sent a new referral, which the pr
 test('r10F-07: on the DPS summary, what rests on the example referral or the GP’s example reply says so', async ({ page }) => {
   await page.goto('/#/gjennomgang/dps/sak/kari/vurdering');
   await expect(page.getByRole('article', { name: 'Henvisning, slik fastlegen sendte den' }).getByText('Eksempel', { exact: true })).toBeVisible();
-  await page.getByLabel('Be om mer informasjon').check({ force: true });
+  await page.getByLabel('Avklare først: be fastlegen om flere opplysninger').check({ force: true });
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   await go(page, '#/gjennomgang/dps/sak/kari/dialog');
-  await page.getByLabel('Rett til helsehjelp').check({ force: true });
+  await page.getByLabel('Rett til nødvendig helsehjelp, med frist').check({ force: true });
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   await go(page, '#/gjennomgang/dps/sak/kari/oppsummering');
   await expect(page.locator('dt:has-text("Hvor sikker fastlegen er") + dd')).toHaveText(/\(eksempel\)$/);

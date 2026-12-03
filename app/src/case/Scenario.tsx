@@ -49,7 +49,8 @@ type RemainKey =
   | 'remainReplyGpKariReferral'
   | 'remainReplyGpPlan'
   | 'remainReplyDpsKari'
-  | 'remainSummary';
+  | 'remainSummary'
+  | 'remainSummaryForm';
 
 /**
  * What is left of a case, in one plain line (3.8, F107): «Gjenstår: svar på resten av skjemaet og send det». Null when
@@ -84,6 +85,9 @@ export function remainingKey(
         return caseId === 'kari' ? 'remainReplyGpKariReferral' : 'remainReplyGpKari';
       }
       return caseId === 'kari' ? 'remainReplyDpsKari' : 'remainSummary';
+    case 'debrief':
+      // 3.9 (D-3): the summary holds the rest of the form.
+      return 'remainSummaryForm';
     default:
       return null;
   }

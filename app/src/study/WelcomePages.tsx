@@ -22,6 +22,7 @@ import { Redirect, navigate, useRoute } from '../router/router';
 import { browseFlag, clearBrowseKeys, readSession, writeSession } from '../state/persist';
 import { useStudy } from '../state/study';
 import type { Intervju, RoleChoice } from '../state/types';
+import { invitedRole } from './invite';
 import { ChoiceGroup } from '../patterns/ChoiceGroup';
 import { GuideImage, NextMark, SheenButton, StudyNameMark } from '../patterns/basics';
 import { focusAfterOverlay } from '../patterns/announce';
@@ -368,13 +369,16 @@ function RoleCards() {
   const { s } = useLang();
   const study = useStudy();
   const ctl = useStudyController();
-  const roleCards: { choice: RoleChoice; role: 'gp' | 'dps'; title: string; text: string; note: string; start: string }[] = [
+  // D-10 (3.9): the invitation link sets the role; only that card shows.
+  const invite = invitedRole(useRoute().query);
+  const allCards: { choice: RoleChoice; role: 'gp' | 'dps'; title: string; text: string; note: string; start: string }[] = [
     { choice: 'fastlege', role: 'gp', title: s('velkommenRoleGpTitle'), text: s('velkommenRoleGpText'), note: s('velkommenRoleGpNote'), start: s('velkommenRoleGpStart') },
     { choice: 'dps-kliniker', role: 'dps', title: s('velkommenRoleDpsTitle'), text: s('velkommenRoleDpsText'), note: s('velkommenRoleDpsNote'), start: s('velkommenRoleDpsStart') },
   ];
+  const roleCards = invite ? allCards.filter((c) => c.choice === invite) : allCards;
   return (
     <>
-      <h2 className={v.h2}>{s('velkommenRolesTitle')}</h2>
+      <h2 className={v.h2}>{s(invite ? 'velkommenRoleInvitedTitle' : 'velkommenRolesTitle')}</h2>
       <div className={v.cards}>
         {roleCards.map((c) => (
           <article key={c.choice} className={mergeClasses(v.card, study.role === c.role && v.cardChosen)} aria-labelledby={`rolle-${c.role}`} data-role-card={c.role}>
@@ -403,7 +407,7 @@ function RoleCards() {
           </article>
         ))}
       </div>
-      <p className={v.caption}>{s('velkommenRoleCaption')}</p>
+      <p className={v.caption}>{s(invite ? 'velkommenRoleInvitedCaption' : 'velkommenRoleCaption')}</p>
     </>
   );
 }
@@ -838,7 +842,7 @@ export function OmDegPage() {
                     {gp ? <Stethoscope20Regular aria-hidden="true" /> : <People20Regular aria-hidden="true" />}
                     {s(gp ? 'omDegAsGp' : 'omDegAsDps').replace(/\.$/, '')}
                   </span>
-                  {!locked && (
+                  {!locked && !invitedRole(new URLSearchParams()) && (
                     <Button appearance="secondary" icon={<ArrowSwap20Regular />} onClick={() => navigate('/studie/velkommen')}>
                       {s('omDegRoleChange')}
                     </Button>

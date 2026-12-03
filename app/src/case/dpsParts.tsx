@@ -313,7 +313,7 @@ export function SentAssessment({ outcome, date, w, final }: { outcome: Outcome; 
   );
 }
 
-/** Vurdering: Be om mer informasjon, Rett til helsehjelp, Retur med råd. Only what the reply consists of is required (B2). */
+/** Vurdering: Avklare først, Rett til nødvendig helsehjelp, Ikke rett til nødvendig helsehjelp (3.9, Must 3). Only what the reply consists of is required (B2). */
 export function DpsOutcomeSection({ caseId, onSent }: { caseId: CaseId; onSent: () => void }) {
   const cls = useStyles();
   const { s, t } = useLang();
@@ -341,7 +341,7 @@ export function DpsOutcomeSection({ caseId, onSent }: { caseId: CaseId; onSent: 
             layout="column"
             value={dps.outcome}
             onChange={(v) => upd({ outcome: v })}
-            choices={vocab.outcomeOrder.map((o) => ({ value: o, label: t(vocab.outcomes[o].label), icon: outcomeIcon[o] }))}
+            choices={vocab.outcomeOrder.map((o) => ({ value: o, label: t(vocab.outcomes[o].choice), icon: outcomeIcon[o] }))}
           />
           {dps.outcome === 'info' && (
             <Field label={s('questionToGp')} required>
@@ -417,7 +417,7 @@ export function FinalChoiceSection({ caseId, thread }: { caseId: CaseId; thread:
         layout="column"
         value={dps.finalOutcome}
         onChange={(v) => upd({ finalOutcome: v })}
-        choices={(['rett', 'retur'] as const).map((o) => ({ value: o, label: t(vocab.outcomes[o].label), icon: outcomeIcon[o] }))}
+        choices={(['rett', 'retur'] as const).map((o) => ({ value: o, label: t(vocab.outcomes[o].choice), icon: outcomeIcon[o] }))}
       />
       {dps.finalOutcome === 'retur' && (
         <ReturnFields

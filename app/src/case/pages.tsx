@@ -126,6 +126,8 @@ export function BriefingPage({ caseId }: { caseId: CaseId }) {
         <div className={cls.briefText}>
           <ScenarioLine caseId={caseId} role={work.viewer} />
           <Lead>{t(b.task)}</Lead>
+          {/* 3.9 (D-3, F185): said once at the start, so the participant knows the questions come at the end. */}
+          {work.mode === 'study' && isCore(caseId) && <Muted>{s('caseStartNote')}</Muted>}
           <MetaChips time={t(b.time)} fictional={s('fictionalPatient')} />
         </div>
         <Actions>
@@ -580,7 +582,20 @@ export function DebriefPage({ caseId }: { caseId: CaseId }) {
           )}
           <DesignNote id="oppsummering" show={work.notes} />
           {/* Study: the one optional question at the end of a case (decision 4), then back to the overview (v3.1). */}
-          {work.mode === 'study' && isCore(caseId) ? (
+          {work.mode === 'study' && isCore(caseId) && work.phase(caseId) === 'debrief' ? (
+            // 3.9 (D-3): the case is evaluated here, with the summary in front of the participant; the way on follows the send.
+            <section className={cls.bandBox} data-summary-form={caseId}>
+              <p className={cls.h2} style={{ margin: 0 }}>{s('summaryFormTitle')}</p>
+              <Body>{s('summaryFormLead')}</Body>
+              <Actions>
+                <NextMark on>
+                  <SheenButton icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => work.openRest?.(caseId)} data-summary-open-form="">
+                    {s('summaryFormOpen')}
+                  </SheenButton>
+                </NextMark>
+              </Actions>
+            </section>
+          ) : work.mode === 'study' && isCore(caseId) ? (
             <CaseEndPrompt caseId={caseId} onContinue={() => work.finishCase(caseId)} />
           ) : (
             <Actions>
