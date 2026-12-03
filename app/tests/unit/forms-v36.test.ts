@@ -71,7 +71,9 @@ describe('the decision without and with ATLAS (I-1)', () => {
         // severity pair on pages of its own before the first stop (ruling B-3).
         expect(questions(p1.items).slice(0, 2).map((it) => it.id)).toEqual([`D-${v}-D1`, `D-${v}-B1`]);
         if (key !== 'S4.fastlege') expect(questions(p2.items).map((it) => it.type)).toEqual(['stop']);
-        expect(questions(pages.at(-1)!.items).slice(0, 3).map((it) => it.id)).toEqual([`E11-${v}`, `D-${v}-D2`, `D-${v}-B2`]);
+        // 3.9.1 (ruling B-11): the decision and B2 after ATLAS have a page of their own, then a stop page, then the rest.
+        expect(questions(pages.at(-3)!.items).slice(0, 3).map((it) => it.id)).toEqual([`E11-${v}`, `D-${v}-D2`, `D-${v}-B2`]);
+        expect(questions(pages.at(-2)!.items).map((it) => it.type)).toEqual(['stop']);
         const d1 = item(key, `D-${v}-D1`);
         const d2 = item(key, `D-${v}-D2`);
         for (const d of [d1, d2]) {
@@ -125,9 +127,11 @@ describe('the decision without and with ATLAS (I-1)', () => {
   it('asks DPS in Astrid\'s case what they would answer the GP; 3.8 adds standing by the return and explaining more (F83)', () => {
     const d = item('S5.dps', 'D-V4-D1');
     expect(d.text.nb).toBe('Hva ville du svart fastlegen?');
-    expect(nb(d)).toEqual(['Stå ved returen slik den er', 'Stå ved returen og forklare mer', 'Be om en ny henvisning', 'Vurdere henvisningen på nytt', 'Ikke svare nå', 'Ikke bestemt']);
-    expect(d.options?.map((o) => o.en)).toEqual(['Stand by the return as it is', 'Stand by the return and explain more', 'Ask for a new referral', 'Reassess the referral', 'Not reply for now', 'Not decided']);
-    expect(d.options?.map((o) => o.code)).toEqual(['sta_ved_returen', 'sta_ved_forklare', 'ny_henvisning', 'vurdere_pa_nytt', 'ikke_svare', 'ikke_bestemt']);
+    // 3.9.1 (ruling B-12, F201): a rejection, and no «Ikke svare nå».
+    expect(nb(d)).toEqual(['Stå ved avslaget slik det er', 'Stå ved avslaget og forklare mer', 'Be om en ny henvisning', 'Vurdere henvisningen på nytt', 'Ikke bestemt']);
+    expect(d.options?.map((o) => o.en)).toEqual(['Stand by the rejection as it is', 'Stand by the rejection and explain more', 'Ask for a new referral', 'Reassess the referral', 'Not decided']);
+    // The codes stay as they were, so the answers read the same in the analysis.
+    expect(d.options?.map((o) => o.code)).toEqual(['sta_ved_returen', 'sta_ved_forklare', 'ny_henvisning', 'vurdere_pa_nytt', 'ikke_bestemt']);
     expect(d.draft).toBeUndefined();
   });
 
@@ -224,7 +228,9 @@ describe('the Nettskjema elements (nettskjema.mjs)', () => {
         expect(page1.filter((x) => /^d_v/.test(x)), `${step}.${variant}`).toEqual([`d_${lv}_d1`, `d_${lv}_b1`]);
         // The last page opens with the check item, then one plain line (3.8, F37; after the check, so it does not
         // answer it), the decision and B2.
-        const last = ids.slice(ids.lastIndexOf('|') + 1);
+        // 3.9.1 (B-11): that page is the third from the end, before the stop page and the rest.
+        const pageIds = ids.join(',').split('|').map((p) => p.split(',').filter(Boolean));
+        const last = pageIds.at(-3)!;
         expect(last.slice(0, 4), `${step}.${variant}`).toEqual(['kontroll', 'TEXT', `d_${lv}_d2`, `d_${lv}_b2`]);
         // Page 1 holds the decision and B1 first, and nothing to fill in by ATLAS (F19); 3.9 adds the trust item after
         // them in Astrid (GP) and Erlend (DPS).

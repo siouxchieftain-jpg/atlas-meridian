@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { mockNettskjema, recordSubmissions, submissions, configWithoutForms } from './mock';
-import { answerOnSummary, caseOnlyThenAtlas, doTour, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toHome, toStopPage, confirmPage1, showAllParts } from './helpers';
+import { answerOnSummary, caseOnlyThenAtlas, doTour, finishCaseHome, openCurrentCase, panel, pastDecisionPause, place, sendForm, startStudy, toHome, toStopPage, confirmPage1, showAllParts } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -35,7 +35,9 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
   await expect(page.getByRole('button', { name: 'Send vurderingen' })).toHaveAttribute('aria-disabled', 'true');
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
-  // 3.9 (D-3): no form here; the rest of it is on the summary.
+  // 3.9.1 (B-11): the two questions on the decision first; the rest of the form is on the summary (D-3).
+  await expect(panel(page)).toBeVisible();
+  await pastDecisionPause(page);
   await expect(panel(page)).toBeHidden();
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await page.getByLabel('Ikke rett til nødvendig helsehjelp: tilbake til fastlegen med begrunnelse og råd').check({ force: true });
@@ -59,6 +61,7 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
   await place(page, 5);
   await page.getByLabel('Rett til nødvendig helsehjelp, med frist').check({ force: true });
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
+  await pastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await answerOnSummary(page);
   await finishCaseHome(page);
@@ -68,6 +71,7 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
   await caseOnlyThenAtlas(page);
   await page.locator('[data-section="composer"] textarea').fill('Beskriv mønsteret over tid.');
   await page.getByRole('button', { name: 'Send svaret' }).click();
+  await pastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await answerOnSummary(page);
   await finishCaseHome(page);

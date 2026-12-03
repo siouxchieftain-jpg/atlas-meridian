@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mockNettskjema, configWithoutForms } from './mock';
-import { answerOnSummary, caseOnlyThenAtlas, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toFirstCase, toStopPage, toSummaryForm, confirmPage1, showAllParts } from './helpers';
+import { answerOnSummary, caseOnlyThenAtlas, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toFirstCase, toStopPage, toSummaryForm, confirmPage1, showAllParts, maybePastDecisionPause } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -32,6 +32,7 @@ test('AX-01: at 1366 px the rest of the case form, on the summary (3.9, D-3), si
   await place(page, 3);
   await page.getByLabel('Behold', { exact: true }).check({ force: true });
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
+  await maybePastDecisionPause(page);
   await expect(panel(page)).toBeHidden();
   await toSummaryForm(page);
   await expect(panel(page)).toHaveAttribute('data-inline', 'true');
@@ -185,6 +186,7 @@ test('R2GP-01: Astrid «Henvis på nytt» then «Send henvisning» leads on to t
   await showAllParts(page);
   await page.locator('[data-section="composer"] textarea').fill('Hva skal til for at DPS vurderer henne på nytt?');
   await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await maybePastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await page.getByLabel('Henvis på nytt').check({ force: true });
   await page.getByRole('button', { name: 'Lagre plan' }).click();
@@ -195,6 +197,7 @@ test('R2GP-01: Astrid «Henvis på nytt» then «Send henvisning» leads on to t
   await expect(page).toHaveURL(/#\/studie\/sak\/astrid\/sendt$/);
   // The sent page names only what went with the new referral (R2GP-04).
   await expect(page.getByText('Den nye henvisningen er sendt. Saken slutter her i studien, uten svar fra DPS.')).toBeVisible();
+  await maybePastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await expect(page).toHaveURL(/#\/studie\/sak\/astrid\/oppsummering$/);
   await expect(page.getByText(/henvis på nytt/i).first()).toBeVisible();
@@ -672,6 +675,7 @@ test('r5F-05: Astrid’s new referral is dated after the last message in the thr
   await showAllParts(page);
   await page.locator('[data-section="composer"] textarea').fill('Hva skal til for at DPS vurderer henne på nytt?');
   await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await maybePastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   // The thread renders after the route change; read it once it is there.
   await expect(page.locator('[data-message]').first()).toBeVisible();
