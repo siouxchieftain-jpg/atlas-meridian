@@ -11,7 +11,9 @@ import type { BrowserContext, Page } from '@playwright/test';
  */
 export const STUDY_KEYS = ['S1', 'S2.fastlege', 'S2.dps', 'S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps', 'S7.fastlege', 'S8', 'S9'];
 export const FORM_KEYS = [...STUDY_KEYS, 'R1', 'R2'];
-const THREE_PAGES = new Set(['S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps']);
+/** 3.9 (B-3, check 14): Erlend's GP form asks the first severity pair on pages 2 and 3, so its stop page is page 4. */
+const STOP_PAGE: Record<string, number> = { 'S4.fastlege': 4 };
+const THREE_PAGES = new Set(['S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps', 'S7.fastlege']);
 
 export interface MockOptions {
   /** Form keys whose first send fails with "submitFailed". */
@@ -28,21 +30,23 @@ export interface MockOptions {
 }
 
 function mockHtml(key: string, failOnce: boolean, tall = false): string {
-  const pages = THREE_PAGES.has(key.replace(/^pilot-/, '')) ? 3 : 1;
+  const base = key.replace(/^pilot-/, '');
+  const stop = STOP_PAGE[base] ?? 2;
+  const pages = THREE_PAGES.has(base) ? stop + 1 : 1;
   return `<!doctype html><html lang="nb"><head><meta charset="utf-8"><title>Mock ${key}</title>
 <style>body{font:14px/20px sans-serif;margin:16px}button{margin:8px 8px 0 0;padding:6px 12px}</style></head>
 <body><h1>Mock Nettskjema ${key}</h1><p id="page"></p><p id="fields"></p><div id="body"></div>${tall ? '<div id="tall" style="height:10400px"></div>' : ''}
 <button id="back" type="button">Tilbake</button><button id="next" type="button">Neste</button><button id="send" type="button">Send</button>
 <p id="receipt" hidden>Takk for svaret. <a id="receipt-link" href="http://localhost:4173/sendt.html?skjema=${key.replace(/^pilot-/, '').split('.')[0]}">Tilbake til ATLAS</a></p>
 <script>
-  var pages=${pages}, page=1, sent=false, failOnce=${failOnce ? 'true' : 'false'};
+  var pages=${pages}, stop=${stop}, page=1, sent=false, failOnce=${failOnce ? 'true' : 'false'};
   var params=new URLSearchParams(location.search);
   var fields={}; params.forEach(function(v,k){ if(k.indexOf('CB')===0) fields[k.slice(2)]=v; });
   document.getElementById('fields').textContent=JSON.stringify(fields);
   function post(m){ if(window.parent!==window) window.parent.postMessage(m,'*'); }
   function render(){
     document.getElementById('page').textContent='Side '+page+' av '+pages;
-    document.getElementById('body').textContent = pages===3 && page===2 ? 'Stopp her. Gå tilbake til ATLAS og trykk på Vis ATLAS.' : 'Spørsmål på side '+page;
+    document.getElementById('body').textContent = pages>1 && page===stop ? 'Stopp her. Gå tilbake til ATLAS og trykk på Vis ATLAS.' : 'Spørsmål på side '+page;
     document.getElementById('next').hidden = page>=pages || sent;
     document.getElementById('send').hidden = page<pages || sent;
     document.getElementById('back').hidden = page===1 || sent;

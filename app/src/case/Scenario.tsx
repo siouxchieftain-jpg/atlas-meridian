@@ -4,7 +4,7 @@ import type { CaseId, Role } from '../content/types';
 import { useLang } from '../i18n/i18n';
 import { useCaseStatus } from './useCaseStatus';
 
-const ORDER: Partial<Record<CaseId, number>> = { kari: 1, erlend: 2, astrid: 3 };
+const ORDER: Partial<Record<CaseId, number>> = { kari: 1, erlend: 2, astrid: 3, torbjorn: 4 };
 
 const useStyles = makeStyles({
   line: { ...typographyStyles.body1Strong, margin: 0, color: tokens.colorNeutralForeground1 },
@@ -49,7 +49,8 @@ type RemainKey =
   | 'remainReplyGpKariReferral'
   | 'remainReplyGpPlan'
   | 'remainReplyDpsKari'
-  | 'remainSummary';
+  | 'remainSummary'
+  | 'remainSummaryForm';
 
 /**
  * What is left of a case, in one plain line (3.8, F107): «Gjenstår: svar på resten av skjemaet og send det». Null when
@@ -68,7 +69,8 @@ export function remainingKey(
     case 'uten':
       return 'remainPage1';
     case 'atlas':
-      if (role === 'gp') return caseId === 'kari' ? 'remainAtlasGpKari' : caseId === 'erlend' ? 'remainAtlasGpErlend' : 'remainAtlasGpAstrid';
+      // Torbjørn's GP work is Kari's: «Din beslutning», then a referral if the GP refers.
+      if (role === 'gp') return caseId === 'kari' || caseId === 'torbjorn' ? 'remainAtlasGpKari' : caseId === 'erlend' ? 'remainAtlasGpErlend' : 'remainAtlasGpAstrid';
       return caseId === 'astrid' ? 'remainAtlasDpsAstrid' : 'remainAtlasDps';
     case 'page2':
       return 'remainRest';
@@ -77,11 +79,15 @@ export function remainingKey(
       // only that; after a referral the GP has DPS's reply, after Behold or a kept draft the GP's plan.
       if (status?.complete) return 'remainSummary';
       if (role === 'gp') {
+        if (caseId === 'torbjorn') return 'remainSummary';
         if (caseId === 'astrid') return 'remainReplyGpPlan';
         if (status && !status.referralSent) return 'remainReplyGpPlan';
         return caseId === 'kari' ? 'remainReplyGpKariReferral' : 'remainReplyGpKari';
       }
       return caseId === 'kari' ? 'remainReplyDpsKari' : 'remainSummary';
+    case 'debrief':
+      // 3.9 (D-3): the summary holds the rest of the form.
+      return 'remainSummaryForm';
     default:
       return null;
   }

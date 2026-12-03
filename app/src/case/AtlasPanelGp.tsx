@@ -1,12 +1,12 @@
 import { Button, Divider, Field, makeStyles, tokens, typographyStyles } from '@fluentui/react-components';
 import { ArrowForward20Regular, ArrowRight16Regular, PauseCircle20Regular } from '@fluentui/react-icons';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import type { CaseId } from '../content/types';
 import { cases } from '../content';
 import { useLang } from '../i18n/i18n';
 import { mentionedCriteria, referralCriteria } from '../engine/criteria';
 import { gpLocked } from '../engine/flow';
-import { useWork } from '../state/work';
+import { readingHeld, useWork } from '../state/work';
 import { ChoiceGroup } from '../patterns/ChoiceGroup';
 import { DesignNote, GrowingTextarea, NextMark, ProvenanceChip } from '../patterns/basics';
 import { useAtlasAnnounce } from '../patterns/announce';
@@ -126,6 +126,34 @@ export function DecisionSection({ caseId }: { caseId: CaseId }) {
 }
 
 /**
+ * 3.9 (ruling B-3): after the information guide, the GP answers the form's second severity pair before «Systemets
+ * vurdering» shows. ATLAS cannot see Nettskjema's pages, so the GP says when they have answered.
+ */
+function FormPauseCard({ caseId }: { caseId: CaseId }) {
+  const cls = useStyles();
+  const { s } = useLang();
+  const work = useWork();
+  // 3.9 (check 14, C14-09): «Jeg har svart» only after the form has been opened from here.
+  const [opened, setOpened] = useState(false);
+  return (
+    <div className={cls.section} data-form-pause="" role="group" aria-label={s('formPauseTitle')}>
+      <h4 className={cls.h3}>{s('formPauseTitle')}</h4>
+      <p className={cls.status}>{s('formPauseText')}</p>
+      <div className={cls.row}>
+        <Button appearance="secondary" onClick={() => { setOpened(true); work.formPause?.(caseId, true); }}>
+          {s('formPauseOpen')}
+        </Button>
+        <NextMark on>
+          <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" disabledFocusable={!opened && !work.formSent(caseId)} onClick={() => (opened || work.formSent(caseId)) && work.formPause?.(caseId, false)}>
+            {s('formPauseDone')}
+          </Button>
+        </NextMark>
+      </div>
+    </div>
+  );
+}
+
+/**
  * The GP's ATLAS panel. Order: Tidligere henvisning (Erlend), Usikkerhetsvisning
  * (place first), Hva er uklart, Informasjonsguiden, Din trygghet nå, Din
  * beslutning (not for Erlend, whose decision is the referral itself).
@@ -149,6 +177,8 @@ export function AtlasPanelGp({ caseId, variant, only }: { caseId: CaseId; varian
   const mentioned = readsDraft ? referralCriteria(draftSections(caseId, gp, (x) => t(x))) : mentionedCriteria(t(content.gp.note.text));
   const withDecision = variant === 'consult' && caseId !== 'erlend';
   const show = (p: GpPart) => !only || only === p;
+  // 3.9 (ruling B-3): «Systemets vurdering» waits for the severity questions in the form (Erlend, study).
+  const held = readingHeld(work, caseId, content.gp.formPauseBeforeReading);
   const div = only ? null : <Divider />;
   return (
     <>
@@ -166,11 +196,12 @@ export function AtlasPanelGp({ caseId, variant, only }: { caseId: CaseId; varian
         viewer="gp"
         own={gp.placement}
         onPlace={(v) => work.updateGp(caseId, (w) => ({ placement: v, placementFirst: w.placementFirst ?? v }))}
-        reading={content.gp.systemReading}
+        reading={held ? undefined : content.gp.systemReading}
         readOnly={locked}
         notes={work.notes}
         inCard={!!only}
       />}
+      {show('band') && held && <p className={cls.status} data-reading-held="">{s('readingAfterForm')}</p>}
       {div}
       {show('tags') && <div data-section="tags" data-section-done={gp.tags.length > 0 || !!gp.description?.trim() ? '' : undefined}>
         <UncertaintyTags
@@ -188,6 +219,7 @@ export function AtlasPanelGp({ caseId, variant, only }: { caseId: CaseId; varian
         <h3 className={cls.h3}>{s('guideTitle')}</h3>
         <InfoGuide mentioned={mentioned} mode={readsDraft ? (gp.referral === 'sent' || locked ? 'sent' : 'draft') : 'note'} />
         <DesignNote id="informasjonsguiden" show={work.notes} />
+        {held && <FormPauseCard caseId={caseId} />}
       </section>}
       {div}
       {show('confidence') && <section className={cls.section} aria-label={s('confidenceTitle')} data-section="confidence" data-section-done={gp.confidence ? '' : undefined}>

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { mockNettskjema, recordSubmissions, submissions, configWithoutForms } from './mock';
-import { caseOnlyThenAtlas, doTour, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toHome, toStopPage, confirmPage1, showAllParts } from './helpers';
+import { answerOnSummary, caseOnlyThenAtlas, doTour, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toHome, toStopPage, confirmPage1, showAllParts } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -31,18 +31,20 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
   await expect(page.getByText(/Henvisende fastlege plasserte saken/)).toHaveCount(0);
   await place(page, 2);
   await expect(page.getByText(/Henvisende fastlege plasserte saken/).filter({ visible: true }).first()).toBeVisible();
-  await page.getByLabel('Be om mer informasjon').check({ force: true });
+  await page.getByLabel('Avklare først: be fastlegen om flere opplysninger').check({ force: true });
   await expect(page.getByRole('button', { name: 'Send vurderingen' })).toHaveAttribute('aria-disabled', 'true');
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
-  await sendForm(page);
+  // 3.9 (D-3): no form here; the rest of it is on the summary.
+  await expect(panel(page)).toBeHidden();
   await page.getByRole('button', { name: 'Fortsett' }).click();
-  await page.getByLabel('Retur med råd').check({ force: true });
+  await page.getByLabel('Ikke rett til nødvendig helsehjelp: tilbake til fastlegen med begrunnelse og råd').check({ force: true });
   await page.getByLabel('Utilstrekkelig informasjon').check({ force: true });
   await page.getByRole('textbox', { name: /Råd til fastlegen/ }).fill('Beskriv tidligere episoder.');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   await expect(page.getByText('Kvittering').first()).toBeVisible();
   await page.getByRole('button', { name: 'Gå til oppsummeringen' }).click();
+  await answerOnSummary(page);
   await expect(page.locator('[data-case-prompt="kari"]')).toBeVisible();
   await finishCaseHome(page);
 
@@ -55,10 +57,10 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
   await panel(page).getByRole('button', { name: 'Vis ATLAS' }).click();
   await showAllParts(page);
   await place(page, 5);
-  await page.getByLabel('Rett til helsehjelp').check({ force: true });
+  await page.getByLabel('Rett til nødvendig helsehjelp, med frist').check({ force: true });
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
-  await sendForm(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
+  await answerOnSummary(page);
   await finishCaseHome(page);
 
   // Astrid: the answer to the GP's question.
@@ -66,8 +68,8 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
   await caseOnlyThenAtlas(page);
   await page.locator('[data-section="composer"] textarea').fill('Beskriv mønsteret over tid.');
   await page.getByRole('button', { name: 'Send svaret' }).click();
-  await sendForm(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
+  await answerOnSummary(page);
   await finishCaseHome(page);
   // After the three referrals: S2, the one closing form (S6 merged into it in 3.8, F92).
   await page.locator('[data-start-hero]').getByRole('button', { name: 'Gå til avslutningen' }).click();

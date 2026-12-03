@@ -19,9 +19,9 @@ const vocab = read('vocab.json') as { reasons: Record<string, Nb> };
 const REASONS = Object.values(vocab.reasons).map((r) => r.nb);
 const QUARTERS = (read('pattern.json') as { quarters: { label: Nb }[] }).quarters.map((q) => q.label.nb);
 const AREA = (read('shared.json') as { kalibrering: { catchment: { label: Nb }[] } }).kalibrering.catchment.map((c) => c.label.nb);
-const HELD = 'Ingen tall i omvisningen. Tallene og returårsakene vises på oversikten når de tre sakene er ferdige.';
-const HELD_REVIEW = 'Ingen tall i omvisningen. I studien vises tallene og returårsakene på oversikten når de tre sakene er ferdige.';
-const HELD_EN = 'No figures in the tour. The figures and the return reasons appear on the overview once the three cases are done.';
+const HELD = 'Ingen tall i omvisningen. Tallene og returårsakene vises på oversikten når sakene er ferdige.';
+const HELD_REVIEW = 'Ingen tall i omvisningen. I studien vises tallene og returårsakene på oversikten når sakene er ferdige.';
+const HELD_EN = 'No figures in the tour. The figures and the return reasons appear on the overview once the cases are done.';
 const NEXT = /^(Neste|Neste del)$/;
 
 /** S1 sent, then the card before the tour and into its first step. */
@@ -57,10 +57,10 @@ async function seed(page: Page, role: 'fastlege' | 'dps-kliniker', done: 1 | 3) 
     studienavn: 'Ivrig ugle 42',
     furthest: three ? 'helhet' : 'erlend',
     route: 'panel',
-    ledger: three ? { S1: sent('S1'), S3: sent('S3'), S4: sent('S4'), S5: sent('S5') } : { S1: sent('S1'), S3: sent('S3') },
+    ledger: three ? { S1: sent('S1'), S3: sent('S3'), S4: sent('S4'), S5: sent('S5'), ...(role === 'fastlege' ? { S7: sent('S7') } : {}) } : { S1: sent('S1'), S3: sent('S3') },
     visAtlas: three ? { kari: true, erlend: true, astrid: true } : { kari: true },
     page1: {},
-    phase: three ? { kari: 'done', erlend: 'done', astrid: 'done' } : { kari: 'done' },
+    phase: three ? { kari: 'done', erlend: 'done', astrid: 'done', ...(role === 'fastlege' ? { torbjorn: 'done' } : {}) } : { kari: 'done' },
     gp: {},
     dps: {},
     tour: { part: 0, step: 0, done: true, started: true },
@@ -83,6 +83,7 @@ async function expectPatternHeld(win: Locator, line = HELD) {
   await expect(win.getByRole('heading', { name: 'Årsaker til retur' })).toBeVisible();
   await expect(win.getByRole('heading', { name: 'Henvisninger per kvartal' })).toBeVisible();
   await expect(win).toContainText('Rett til helsehjelp');
+  // The GP's pattern keeps its own source labels (pattern.json, reused text; 3.9 build record, Must 3).
   await expect(win).toContainText('Retur med råd');
   // «Ingen» would say there were none; the figures are held back, not zero.
   await expect(win.getByText('Ingen', { exact: true })).toHaveCount(0);
@@ -244,7 +245,7 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
     await mockNettskjema(page);
     await seed(page, role, 3);
     await page.goto('/#/studie/hjem');
-    await expect(page.locator('[data-start-hero]').getByRole('heading', { level: 1 })).toHaveText('De tre sakene er ferdige');
+    await expect(page.locator('[data-start-hero]').getByRole('heading', { level: 1 })).toHaveText('Sakene er ferdige');
     // The hero no longer says «igjen»: before part 3 the participant saw only the layout.
     await expect(page.locator('[data-start-hero]')).toContainText(gp ? 'hvis du vil se dem før skjemaene' : 'hvis du vil se den før skjemaene');
 

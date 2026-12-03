@@ -32,7 +32,7 @@ async function gpSendsKari(page: Page) {
 /** Review mode: the DPS side asks the GP a question about Kari. */
 async function dpsAsksKari(page: Page) {
   await go(page, '#/gjennomgang/dps/sak/kari/vurdering');
-  await page.getByLabel('Be om mer informasjon').check({ force: true });
+  await page.getByLabel('Avklare først: be fastlegen om flere opplysninger').check({ force: true });
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
 }
@@ -100,11 +100,11 @@ test('r7F-03, r7A-08: «Ikke svar nå» is a divider under the request it answer
   await expect(page.getByRole('listitem').filter({ hasText: 'Du svarte ikke på forespørselen.' })).toBeVisible();
   await go(page, '#/gjennomgang/dps/sak/kari/dialog');
   await expect(page.getByRole('listitem').filter({ hasText: 'Fastlegen svarte ikke på forespørselen.' })).toBeVisible();
-  await page.getByLabel('Rett til helsehjelp').check({ force: true });
+  await page.getByLabel('Rett til nødvendig helsehjelp, med frist').check({ force: true });
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   const items = await page.locator('ol > li').allTextContents();
   const skip = items.findIndex((x) => x.includes('Fastlegen svarte ikke på forespørselen.'));
-  const final = items.findIndex((x) => x.includes('Rett til helsehjelp'));
+  const final = items.findIndex((x) => x.includes('Rett til nødvendig helsehjelp'));
   expect(skip).toBeGreaterThan(-1);
   expect(final).toBeGreaterThan(skip);
 });
@@ -112,7 +112,7 @@ test('r7F-03, r7A-08: «Ikke svar nå» is a divider under the request it answer
 test('r7F-03: once the GP side is played, DPS sees no example receipt of its return', async ({ page }) => {
   await gpSendsKari(page);
   await go(page, '#/gjennomgang/dps/sak/kari/vurdering');
-  await page.getByLabel('Retur med råd').check({ force: true });
+  await page.getByLabel('Ikke rett til nødvendig helsehjelp: tilbake til fastlegen med begrunnelse og råd').check({ force: true });
   await page.getByLabel('Situasjonell krise').check({ force: true });
   await page.getByRole('textbox', { name: 'Råd til fastlegen' }).fill('Prøv kommunalt tilbud først.');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
@@ -126,12 +126,12 @@ test('r7F-03: once the GP side is played, DPS sees no example receipt of its ret
 
 test('r7F-03, r8F-01: a final choice DPS made after the example reply goes once the GP side plays, and DPS decides again after the played reply', async ({ page }) => {
   await page.goto('/#/gjennomgang/dps/sak/kari/vurdering');
-  await page.getByLabel('Be om mer informasjon').check({ force: true });
+  await page.getByLabel('Avklare først: be fastlegen om flere opplysninger').check({ force: true });
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   // The GP side is not played: the example reply stands in, and DPS decides after it.
   await go(page, '#/gjennomgang/dps/sak/kari/dialog');
-  await page.getByLabel('Rett til helsehjelp').check({ force: true });
+  await page.getByLabel('Rett til nødvendig helsehjelp, med frist').check({ force: true });
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   await expect(page.locator('[data-section="endelig-vurdering"]')).toHaveCount(0);
   // The GP side sends its own referral: DPS's assessment of the example one goes, after a confirmation (r8F-01).

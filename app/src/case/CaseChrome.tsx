@@ -109,7 +109,7 @@ export function CaseModeBar({ caseId }: { caseId: CaseId }) {
   const host = useFormHostOptional();
   const sel = useSelectedToggle();
   const reasonId = useId();
-  const core = caseId === 'kari' || caseId === 'erlend' || caseId === 'astrid';
+  const core = caseId === 'kari' || caseId === 'erlend' || caseId === 'astrid' || caseId === 'torbjorn';
   if (work.mode === 'study') {
     if (!work.withoutAtlas(caseId) || !core) return null;
     const can = work.canShowAtlas(caseId as CoreCaseId);

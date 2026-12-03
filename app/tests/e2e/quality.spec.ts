@@ -131,8 +131,8 @@ test('English coverage: no Norwegian left in English mode, review and study', as
     const sent = (steg: string) => ({ status: 'sent', at: '2026-10-12T10:00:00Z', steg, via: 'panel' });
     const st = JSON.parse(localStorage.getItem('atlas.study.v2') ?? '{}');
     st.furthest = 'helhet';
-    st.ledger = { ...st.ledger, S3: sent('S3'), S4: sent('S4'), S5: sent('S5') };
-    st.phase = { ...st.phase, kari: 'done', erlend: 'done', astrid: 'done' };
+    st.ledger = { ...st.ledger, S3: sent('S3'), S4: sent('S4'), S5: sent('S5'), ...(st.roleChoice === 'fastlege' ? { S7: sent('S7') } : {}) };
+    st.phase = { ...st.phase, kari: 'done', erlend: 'done', astrid: 'done', ...(st.roleChoice === 'fastlege' ? { torbjorn: 'done' } : {}) };
     localStorage.setItem('atlas.study.v2', JSON.stringify(st));
   });
   await page.reload();

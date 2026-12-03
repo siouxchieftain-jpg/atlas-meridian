@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mockNettskjema, recordSubmissions, submissions, configWithoutForms } from './mock';
-import { HOME_HEADING, frame, frameSteg, openCurrentCase, panel, place, sendForm, toStopPage, confirmPage1, showAllParts } from './helpers';
+import { HOME_HEADING, frame, frameSteg, openCurrentCase, panel, place, sendForm, toStopPage, toSummaryForm, confirmPage1, showAllParts } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -92,7 +92,7 @@ async function ownDecision(page: Page, role: Role, v: Vignette) {
     return;
   }
   await place(page, 3);
-  await page.getByLabel('Rett til helsehjelp').filter({ visible: true }).first().check({ force: true });
+  await page.getByLabel('Rett til nødvendig helsehjelp, med frist').filter({ visible: true }).first().check({ force: true });
   await visible(page.getByRole('button', { name: 'Send vurderingen' })).click();
 }
 
@@ -134,14 +134,15 @@ for (const [role, v] of CASES) {
       await toStopPage(page);
       await page.reload();
       // Case-only state again: page 1, the same steg, the confirmation asked again.
-      await expect(frame(page).locator('#page')).toHaveText('Side 1 av 3');
+      await expect(frame(page).locator('#page')).toHaveText(/^Side 1 av \d$/);
       expect(await frameSteg(page)).toBe(steg);
       await toStopPage(page);
       await confirmAndShow(page);
       await page.reload();
       await expect(page.locator('iframe[data-form-frame]')).toHaveCount(0);
       await ownDecision(page, role, v);
-      await expect(panel(page)).toBeVisible();
+      // 3.9 (D-3): the rest of the form opens on the summary.
+      await toSummaryForm(page);
       expect(await frameSteg(page)).toBe(`${steg}-etter`);
       await expect(panel(page).getByText('Skjemaet er åpnet på nytt. Svar på alle sidene nå.')).toBeVisible();
     });
@@ -156,13 +157,15 @@ for (const [role, v] of CASES) {
       await panel(page).getByRole('button', { name: 'Skjul skjemaet' }).click();
       await expect(panel(page)).toBeHidden();
       await page.getByRole('button', { name: 'Vis skjemaet' }).click();
-      await expect(frame(page).locator('#page')).toHaveText('Side 2 av 3');
+      // The stop page: page 2 in most forms, page 4 in Erlend's GP form (3.9, B-3).
+      await expect(frame(page).locator('#body')).toHaveText(/^Stopp her/);
       await confirmAndShow(page);
       // Held between «Vis ATLAS» and the page-2 moment: no way to open it early.
       await expect(page.getByRole('button', { name: 'Vis skjemaet' })).toHaveCount(0);
       await ownDecision(page, role, v);
+      await toSummaryForm(page);
       await expect(panel(page).getByText('Nå skal du svare på resten av skjemaet. Trykk nå: «Neste side» nederst i skjemaet. Teksten «Stopp her» gjelder ikke lenger.')).toBeVisible();
-      await expect(frame(page).locator('#page')).toHaveText('Side 2 av 3');
+      await expect(frame(page).locator('#body')).toHaveText(/^Stopp her/);
       await sendForm(page);
       await expect(panel(page)).toBeHidden();
       const sent = await submissions(page);
@@ -193,10 +196,11 @@ for (const [role, v] of CASES) {
       await toStopPage(page);
       await confirmAndShow(page);
       await ownDecision(page, role, v);
-      await expect(panel(page)).toBeVisible();
+      await toSummaryForm(page);
       await panel(page).getByText('Hopp over skjemaet').click();
       await expect(panel(page)).toBeHidden();
-      await expect(page.getByRole('button', { name: 'Fortsett' }).first()).toBeVisible();
+      // A skipped form ends the case on its summary too: the way on shows.
+      await expect(page.locator('[data-case-go-on]')).toBeVisible();
       await page.goto('/#/studie/steg');
       await page.getByRole('button', { name: 'Svar likevel' }).first().click();
       await expect(panel(page)).toBeVisible();
@@ -211,6 +215,7 @@ for (const [role, v] of CASES) {
       await toStopPage(page);
       await confirmAndShow(page);
       await ownDecision(page, role, v);
+      await toSummaryForm(page);
       await sendForm(page);
       await expect(panel(page).getByText('Sendingen feilet. Prøv igjen i skjemaet, eller åpne det i en ny fane.')).toBeVisible();
       await frame(page).locator('#send').click();

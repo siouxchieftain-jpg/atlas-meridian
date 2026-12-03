@@ -21,9 +21,13 @@ export async function sendForm(page: Page) {
 
 /** Page 1 of a vignette form, then on to the stop page. */
 export async function toStopPage(page: Page) {
-  await expect(frame(page).locator('#page')).toHaveText('Side 1 av 3');
-  await frame(page).locator('#next').click();
-  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 3');
+  // Most case forms stop on page 2; Erlend's GP form stops on page 4, after the first severity pair (3.9, B-3).
+  await expect(frame(page).locator('#page')).toHaveText(/^Side 1 av \d$/);
+  for (let i = 0; i < 6; i++) {
+    if ((await frame(page).locator('#body').textContent())?.startsWith('Stopp her')) break;
+    await frame(page).locator('#next').click();
+  }
+  await expect(frame(page).locator('#body')).toHaveText(/^Stopp her/);
 }
 
 export async function startStudy(page: Page, role: 'Fastlege' | 'DPS-kliniker', intervju: 'Ja' | 'Nei' | 'Vil ikke svare' = 'Nei') {
@@ -38,9 +42,9 @@ export async function startStudy(page: Page, role: 'Fastlege' | 'DPS-kliniker', 
 
 /**
  * The start page's heading (3.4): the study's next step, for either role («Start med omvisningen», «Sak 1 av 3: Kari
- * Nordli», «De tre sakene er ferdige»). The document title stays «Oversikten · ATLAS».
+ * Nordli», «Sakene er ferdige»). The document title stays «Oversikten · ATLAS».
  */
-export const HOME_HEADING = /^(Start med omvisningen|Du er midt i omvisningen|Sak \d av 3: .+|Fortsett sak \d: .+|De tre sakene er ferdige)$/;
+export const HOME_HEADING = /^(Start med omvisningen|Du er midt i omvisningen|Sak \d av [34]: .+|Fortsett sak \d: .+|Sakene er ferdige)$/;
 
 /** The list where every case starts (3.4): «Timeliste i dag» or «Mottatte henvisninger». */
 export const LIST_HEADING = /^(Timeliste i dag|Mottatte henvisninger)$/;
@@ -156,6 +160,40 @@ export async function showAllParts(page: Page) {
       () => false,
     );
   if (there && (await btn.isVisible())) await btn.click();
+}
+
+/**
+ * 3.9 (D-3): the rest of a case form is answered on the case's summary page. From the last case page: «Gå til
+ * oppsummeringen», then the form (opened by the page, or by «Svar på skjemaet»), sent to the end.
+ */
+/** From the case's last page of work to its summary, where the rest of the form is (3.9, D-3); the form shown. */
+export async function toSummaryForm(page: Page) {
+  for (let i = 0; i < 8; i++) {
+    if (await page.locator('[data-summary-form]').isVisible()) break;
+    const plan = page.getByLabel('Følg opp i allmennpraksis').first();
+    const save = page.getByRole('button', { name: 'Lagre plan' });
+    if ((await save.isVisible()) && (await plan.isEnabled()) && !(await plan.isChecked())) {
+      await plan.check({ force: true });
+      await save.click();
+    }
+    const toSummary = page.getByRole('button', { name: 'Gå til oppsummeringen' });
+    const next = page.getByRole('button', { name: /^(Ikke svar nå|Fortsett)$/ }).filter({ visible: true }).first();
+    await toSummary.or(next).first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => undefined);
+    if (await page.locator('[data-summary-form]').isVisible()) break;
+    if (await toSummary.isVisible()) await toSummary.click();
+    else if (await next.isVisible()) await next.click();
+  }
+  await expect(page.locator('[data-summary-form]')).toBeVisible();
+  if (!(await panel(page).isVisible())) await page.locator('[data-summary-open-form]').click();
+  await expect(panel(page)).toBeVisible();
+}
+
+export async function answerOnSummary(page: Page) {
+  await expect(page.locator('[data-summary-form]')).toBeVisible();
+  if (!(await panel(page).isVisible())) await page.locator('[data-summary-open-form]').click();
+  await expect(panel(page)).toBeVisible();
+  await sendForm(page);
+  await expect(page.locator('[data-case-prompt]')).toBeVisible();
 }
 
 export async function noHorizontalScroll(page: Page) {

@@ -20,6 +20,7 @@ const TYPE = {
   confidence7: 'Flervalg (én), in one row: 1 to 7',
   helpful7: 'Flervalg (én), in one row: 1 to 7',
   likely7: 'Flervalg (én), in one row: 1 to 7',
+  scale7: 'Flervalg (én), in one row: 1 to 7',
   nps11: 'Flervalg (én), in one row: 0 to 10',
   clarity5: 'Flervalg (én), in one row: 1 to 5',
   importance3: 'Flervalg (én)',
@@ -43,7 +44,7 @@ const USE = {
   'S4.dps': 'Step S4 (V3 Erlend), DPS participants',
   'S5.fastlege': 'Step S5 (V4 Astrid), GPs',
   'S5.dps': 'Step S5 (V4 Astrid), DPS participants',
-  'S7.fastlege': 'Step S7 (V2 Torbjørn, optional), GPs',
+  'S7.fastlege': 'Step S7 (V2 Torbjørn, a core case since 3.9), GPs',
   S8: 'Step S8 (V5 two GPs, optional), both roles',
   S9: 'Any study page after S1, per part of a screen (optional feedback along the way), both roles; no step',
   R1: 'Review mode, per part of a screen',
@@ -54,11 +55,13 @@ const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\n+/g, ' ');
 const both = (t) => (t ? `${t.nb} / ${t.en}` : '');
 
 /** The Nettskjema element for an item: a scale with «Vet ikke» is a row of single choices (I-18, 3.6). */
-const typeOf = (item) => (item.dontKnow ? 'Flervalg (én), in one row: 1 to 7, then «Vet ikke»' : TYPE[item.type] ?? item.type);
+// 3.9 (B-4): an item shown only on an answer says so, as Nettskjema's «vis bare hvis» (routing).
+const typeOf = (item) =>
+  `${item.dontKnow ? 'Flervalg (én), in one row: 1 to 7, then «Vet ikke»' : TYPE[item.type] ?? item.type}${item.showIf ? `; shown only when \`${item.showIf.item}\` = \`${item.showIf.option}\`` : ''}`;
 
 function scale(item) {
   if (item.dontKnow) return `1 to 7: ${both(item.anchors.low)} … ${both(item.anchors.high)}; then ${both(item.dontKnow)}, coded \`vet_ikke\``;
-  const range = { agree7: '1 to 7', confidence7: '1 to 7', helpful7: '1 to 7', likely7: '1 to 7', nps11: '0 to 10', clarity5: '1 to 5' }[item.type];
+  const range = { agree7: '1 to 7', confidence7: '1 to 7', helpful7: '1 to 7', likely7: '1 to 7', scale7: '1 to 7', nps11: '0 to 10', clarity5: '1 to 5' }[item.type];
   if (range && item.anchors) return `${range}: ${both(item.anchors.low)} … ${both(item.anchors.high)}`;
   if (range) return range;
   if (item.options) return item.options.map((o) => `${both(o)}${o.code ? ` (\`${o.code}\`)` : ''}`).join('; ');

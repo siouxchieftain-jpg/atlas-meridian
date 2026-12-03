@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { instrument, vocab } from '../../src/content';
+import { instrument } from '../../src/content';
 import { STUDY_FORM_KEYS, formKeyFor } from '../../src/engine/forms';
 import type { InstrumentForm, InstrumentItem } from '../../src/content/types';
 
@@ -49,7 +49,14 @@ describe('Kari has one form per role (I-1)', () => {
     });
     expect(strip(form('S3.dps'))).toEqual(strip(form('S3.fastlege')));
     // B1, the locked fields, the stop page, the check item and B2 are all still there.
-    expect(form('S3.fastlege').pages.flatMap((p) => p.items).map((it) => it.id)).toEqual(expect.arrayContaining(['D-V1-B1', 'STOPP-V1', 'E11-V1', 'D-V1-B2', 'D-V1-DS', 'D-V1-04', 'studienavn']));
+    // 3.9: D-V1-04 is cut; what changed, «Hva?» and what is unclear are added (matrix section 10).
+    expect(form('S3.fastlege').pages.flatMap((p) => p.items).map((it) => it.id)).toEqual(expect.arrayContaining(['D-V1-B1', 'STOPP-V1', 'E11-V1', 'D-V1-B2', 'ENDRET-V1', 'HVA-V1', 'UKLART-V1', 'studienavn']));
+    // 3.9 (B-7): D-V1-DS is cut in both roles, and D-V1-05 is asked of DPS only.
+    const ids = (k: string) => form(k).pages.flatMap((p) => p.items).map((it) => it.id);
+    expect(ids('S3.fastlege')).not.toContain('D-V1-DS');
+    expect(ids('S3.dps')).not.toContain('D-V1-DS');
+    expect(ids('S3.fastlege')).not.toContain('D-V1-05');
+    expect(item('S3.dps', 'D-V1-05').type).toBe('scale7');
   });
 });
 
@@ -58,10 +65,13 @@ describe('the decision without and with ATLAS (I-1)', () => {
     for (const { variant } of ROLES) {
       const key = `${step}.${variant}`;
       it(`${key}: page 1 asks the decision, then B1; the last page asks it again after the check item, then B2`, () => {
-        const [p1, p2, p3] = form(key).pages;
-        expect(questions(p1.items).map((it) => it.id)).toEqual([`D-${v}-D1`, `D-${v}-B1`]);
-        expect(questions(p2.items).map((it) => it.type)).toEqual(['stop']);
-        expect(questions(p3.items).slice(0, 3).map((it) => it.id)).toEqual([`E11-${v}`, `D-${v}-D2`, `D-${v}-B2`]);
+        const pages = form(key).pages;
+        const [p1, p2] = pages;
+        // 3.9: page 1 may go on with the before-ATLAS trust item (Astrid GP, Erlend DPS); Erlend's GP form puts the
+        // severity pair on pages of its own before the first stop (ruling B-3).
+        expect(questions(p1.items).slice(0, 2).map((it) => it.id)).toEqual([`D-${v}-D1`, `D-${v}-B1`]);
+        if (key !== 'S4.fastlege') expect(questions(p2.items).map((it) => it.type)).toEqual(['stop']);
+        expect(questions(pages.at(-1)!.items).slice(0, 3).map((it) => it.id)).toEqual([`E11-${v}`, `D-${v}-D2`, `D-${v}-B2`]);
         const d1 = item(key, `D-${v}-D1`);
         const d2 = item(key, `D-${v}-D2`);
         for (const d of [d1, d2]) {
@@ -78,26 +88,36 @@ describe('the decision without and with ATLAS (I-1)', () => {
     }
   }
 
-  it('offers the GP keeping or referring in Kari\'s and Erlend\'s cases, and the plan in Astrid\'s', () => {
-    for (const key of ['S3.fastlege', 'S4.fastlege']) {
-      const d = item(key, key.startsWith('S3') ? 'D-V1-D1' : 'D-V3-D1');
+  it('offers the GP keeping or referring, with a plan for reassessment in Kari\'s case (3.9, DP7), and the next step in Astrid\'s', () => {
+    const kari = item('S3.fastlege', 'D-V1-D1');
+    expect(kari.text.nb).toBe('Hva ville du gjort nå?');
+    expect(nb(kari)).toEqual(['Beholde pasienten i allmennpraksis', 'Beholde og følge opp med en plan for ny vurdering', 'Henvise til DPS', 'Ikke bestemt']);
+    expect(kari.options?.map((o) => o.code)).toEqual(['beholde', 'beholde_plan', 'henvise', 'ikke_bestemt']);
+    for (const [key, id] of [['S4.fastlege', 'D-V3-D1'], ['S7.fastlege', 'D-V2-D1']] as const) {
+      const d = item(key, id);
       expect(d.text.nb).toBe('Hva ville du gjort nå?');
       expect(nb(d)).toEqual(['Beholde pasienten i allmennpraksis', 'Henvise til DPS', 'Ikke bestemt']);
       expect(d.options?.map((o) => o.code)).toEqual(['beholde', 'henvise', 'ikke_bestemt']);
     }
+    // 3.9 (DP5; wording check 06; check 09): re-referring unchanged is its own choice, apart from new information.
     const plan = item('S5.fastlege', 'D-V4-D1');
-    expect(plan.text.nb).toBe('Hva er planen videre?');
-    expect(nb(plan)).toEqual(['Følge opp i allmennpraksis', 'Henvise på nytt', 'Ikke bestemt']);
-    expect(plan.options?.map((o) => o.code)).toEqual(['folge_opp', 'henvise_pa_nytt', 'ikke_bestemt']);
+    expect(plan.text.nb).toBe('Hva vil du gjøre videre for Astrid?');
+    expect(plan.options?.map((o) => o.code)).toEqual(['folge_opp', 'folge_opp_annet', 'henvise_samme', 'henvise_ny', 'ikke_bestemt']);
+    expect(nb(plan)[1]).toBe('Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste)');
   });
 
-  it('offers DPS the three outcomes the app offers, in its order and words, in Kari\'s and Erlend\'s cases', () => {
-    const outcomes = (['info', 'rett', 'retur'] as const).map((o) => vocab.outcomes[o].label);
+  it('offers DPS the outcomes in the words of the law, with clarifying first as two choices (3.9, matrix section 8, check 06)', () => {
     for (const [key, id] of [['S3.dps', 'D-V1-D1'], ['S4.dps', 'D-V3-D1']] as const) {
       const d = item(key, id);
       expect(d.text.nb).toBe('Hvordan ville du vurdert henvisningen?');
-      expect(d.options?.slice(0, 3).map(({ nb: n, en }) => ({ nb: n, en }))).toEqual(outcomes);
-      expect(d.options?.map((o) => o.code)).toEqual(['info', 'rett', 'retur', 'ikke_bestemt']);
+      expect(nb(d)).toEqual([
+        'Avklare først: be fastlegen om flere opplysninger',
+        'Avklare først: kalle inn pasienten til vurderingssamtale',
+        'Rett til nødvendig helsehjelp, med frist',
+        'Ikke rett til nødvendig helsehjelp',
+        'Ikke bestemt',
+      ]);
+      expect(d.options?.map((o) => o.code)).toEqual(['avklare_info', 'avklare_samtale', 'rett', 'ikke_rett', 'ikke_bestemt']);
       expect(d.draft).toBeUndefined();
     }
   });
@@ -125,66 +145,45 @@ describe('the decision without and with ATLAS (I-1)', () => {
 
 describe('Avslutning (S2, with S6 merged into it in 3.8), both roles', () => {
   for (const key of ['S2.fastlege', 'S2.dps']) {
-    it(`${key}: the calibration item sits in C1's block, before C1's written reason (I-14)`, () => {
-      const ids = questions(form(key).pages[0].items).map((it) => it.id);
-      expect(ids.indexOf('C1-06')).toBe(ids.indexOf('C1-04') + 1);
-      expect(ids.indexOf('C1-05')).toBe(ids.indexOf('C1-06') + 1);
+    it(`${key}: keeps the calibration item, a 1 to 7 agreement scale, optional (I-14)`, () => {
       const c = item(key, 'C1-06');
       expect(c.type).toBe('agree7');
       expect(c.required).toBe(false);
-      expect(c.anchors).toEqual(item(key, 'C1-01').anchors);
+      expect(c.anchors).toEqual({ low: { nb: 'Helt uenig', en: 'Strongly disagree' }, high: { nb: 'Helt enig', en: 'Strongly agree' } });
       expect(c.text.nb).toBe('Det var tydelig for meg når jeg kunne støtte meg på det ATLAS viste, og når jeg burde holde meg til min egen vurdering.');
     });
 
-    it(`${key}: every 3.6 change is ruled (3.7)`, () => {
-      for (const id of ['C1-06', 'C3-01', 'C3-03', 'C4-02', 'C-CUCF-02']) expect(item(key, id).draft, id).toBeUndefined();
+    it(`${key}: every 3.6 change still in the form is ruled (3.7)`, () => {
+      for (const id of ['C1-06', 'C3-01', 'C3-03']) expect(item(key, id).draft, id).toBeUndefined();
     });
 
-    it(`${key}: every block of ratings has a required written reason (I-12)`, () => {
-      expect(item(key, 'C4-02').required).toBe(true);
-      expect(item(key, 'C-CUCF-02').required).toBe(true);
-      const reasons = questions(form(key).pages[0].items).filter((it) => it.type === 'longtext');
-      // DPS adds who would follow the dialogue (3.8, F85, F88), optional, after the block's required reason.
-      expect(reasons.map((it) => [it.id, it.required])).toEqual([
-        ['C1-05', true],
-        ['C2-03', true],
-        ['C3-03', true],
-        ['C4-02', true],
-        ...(key === 'S2.dps' ? [['C4-04', false]] : []),
-        ['C5-03', true],
-        ['C-CUCF-02', true],
-      ]);
+    // 3.9 replaces I-12 (a required written reason under every block): the explain fields serve no principle and are cut;
+    // only the two closing questions are required free text (matrix sections 7 and 10).
+    it(`${key}: requires only the two closing questions as free text (3.9)`, () => {
+      const required = form(key).pages.flatMap((p) => p.items).filter((it) => it.type === 'longtext' && it.required).map((it) => it.id);
+      expect(required).toEqual(['E-01', 'E-02']);
     });
 
-    it(`${key}: the other side's needs can be answered «Vet ikke» (I-18)`, () => {
+    it(`${key}: the other side's needs can be answered «Vet ikke» (I-18); the written answer is optional in 3.9`, () => {
       expect(item(key, 'C3-01').dontKnow).toEqual({ nb: 'Vet ikke', en: "Don't know" });
-      expect(item(key, 'C3-03').text.nb).toMatch(/skriv «Vet ikke»\.$/);
-      expect(item(key, 'C3-03').required).toBe(true);
+      expect(item(key, 'C3-03').required).toBe(false);
     });
   }
 
-  it('words C1-01 and the CUCF pair for DPS assessments, ruled as built (O-G4, 3.7)', () => {
-    for (const id of ['C1-01', 'C-CUCF-01', 'C-CUCF-02']) {
-      expect(item('S2.dps', id).text).not.toEqual(item('S2.fastlege', id).text);
-      expect(item('S2.dps', id).draft).toBeUndefined();
-    }
-    expect(item('S2.fastlege', 'C1-01').draft).toBeUndefined();
-    expect(item('S2.fastlege', 'C-CUCF-01').draft).toBeUndefined();
-    expect(item('S2.dps', 'C1-01').text.nb).toMatch(/bedre til å vurdere henvisninger/);
-    // DPS's feedback on its own assessments is the GPs' replies and questions; Kalibrering is C1-04's (review N4).
+  it('words the CUCF item for DPS assessments, ruled as built (O-G4, 3.7)', () => {
+    expect(item('S2.dps', 'C-CUCF-01').text).not.toEqual(item('S2.fastlege', 'C-CUCF-01').text);
     expect(item('S2.dps', 'C-CUCF-01').text.nb).toMatch(/^Svarene og spørsmålene fra fastlegene etter mine vurderinger/);
-    expect(item('S2.dps', 'C-CUCF-01').text.nb).not.toMatch(/opptaksområdet/);
-    expect(item('S2.dps', 'C-CUCF-02').text.nb).toBe('Hva ville denne tilbakemeldingen bety for hvordan du vurderer henvisninger over tid? (1-3 setninger)');
+    // 3.9: one comma removed from the GP's wording (supervisors' doc).
+    expect(item('S2.fastlege', 'C-CUCF-01').text.nb).toBe('Tilbakemeldingene om hvordan henvisningene mine gikk (tatt imot eller returnert, med begrunnelse) ville hjelpe meg med fremtidige henvisninger.');
   });
 });
 
 describe('Astrid for DPS asks about answering the GP, not about a refusal they did not write (O-G3)', () => {
-  it('rewords D-V4-01 for DPS, in the past tense since 3.8 (F35)', () => {
-    const d = item('S5.dps', 'D-V4-01');
-    expect(d.text.nb).toBe('Endret den strukturerte formen for returen i ATLAS (grunner og råd) hvordan du ville svart fastlegen? (1-3 setninger)');
-    expect(d.text.nb).not.toMatch(/følelsesmessige/);
-    expect(d.required).toBe(true);
-    expect(d.draft).toBeUndefined();
+  it('leaves the separate «answered differently» item out: the frame\'s «Endret du noe» asks it (3.9, B-7)', () => {
+    const ids = form('S5.dps').pages.flatMap((p) => p.items).map((it) => it.id);
+    expect(ids).not.toContain('D-V4-01');
+    expect(ids).not.toContain('D-V4-01-HVORDAN');
+    expect(ids).toEqual(expect.arrayContaining(['ENDRET-V4', 'HVA-V4']));
   });
 });
 
@@ -224,11 +223,13 @@ describe('the Nettskjema elements (nettskjema.mjs)', () => {
         const page1 = ids.slice(0, ids.indexOf('|'));
         expect(page1.filter((x) => /^d_v/.test(x)), `${step}.${variant}`).toEqual([`d_${lv}_d1`, `d_${lv}_b1`]);
         // The last page opens with the check item, then one plain line (3.8, F37; after the check, so it does not
-        // answer it), the decision and B2, then a line where the questions turn to ATLAS.
+        // answer it), the decision and B2.
         const last = ids.slice(ids.lastIndexOf('|') + 1);
-        expect(last.slice(0, 5), `${step}.${variant}`).toEqual(['kontroll', 'TEXT', `d_${lv}_d2`, `d_${lv}_b2`, 'TEXT']);
-        // Page 1 holds the two questions and nothing to fill in by ATLAS (F19).
-        expect(page1.filter((x) => !['TEXT', 'HEADING'].includes(x))).toEqual([`d_${lv}_d1`, `d_${lv}_b1`]);
+        expect(last.slice(0, 4), `${step}.${variant}`).toEqual(['kontroll', 'TEXT', `d_${lv}_d2`, `d_${lv}_b2`]);
+        // Page 1 holds the decision and B1 first, and nothing to fill in by ATLAS (F19); 3.9 adds the trust item after
+        // them in Astrid (GP) and Erlend (DPS).
+        expect(page1.filter((x) => !['TEXT', 'HEADING'].includes(x)).slice(0, 2)).toEqual([`d_${lv}_d1`, `d_${lv}_b1`]);
+        expect(page1.filter((x) => !['TEXT', 'HEADING'].includes(x)).every((x) => /^(d_v|tillit_)/.test(x))).toBe(true);
         const d1 = els.find((e) => e.externalElementId === `d_${lv}_d1`)!;
         expect(d1.elementType).toBe('RADIO');
         expect(d1.isMandatory).toBe(true);
@@ -265,7 +266,7 @@ describe('the form script holds a form back until its items are ruled, and repai
     const script = join(process.cwd(), 'scripts', 'nettskjema.mjs');
     const copy = JSON.parse(JSON.stringify(instrument)) as typeof instrument;
     const s7 = copy.forms.find((f) => f.key === 'S7.fastlege')!;
-    s7.pages[0].items.find((it) => it.id === 'D-V2-01')!.draft = true;
+    s7.pages.flatMap((p) => p.items).find((it) => it.id === 'D-V2-01')!.draft = true;
     for (const f of copy.forms) for (const p of f.pages) for (const it of p.items) if (f.key !== 'S7.fastlege') delete it.draft;
     const file = join(mkdtempSync(join(tmpdir(), 'atlas-hold-')), 'instrument.json');
     writeFileSync(file, JSON.stringify(copy));

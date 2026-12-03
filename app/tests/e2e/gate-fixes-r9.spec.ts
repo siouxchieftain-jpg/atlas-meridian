@@ -33,7 +33,7 @@ async function gpWritesKari(page: Page) {
 /** Review mode: the DPS side asks the GP a question about Kari. */
 async function dpsAsksKari(page: Page) {
   await go(page, '#/gjennomgang/dps/sak/kari/vurdering');
-  await page.getByLabel('Be om mer informasjon').check({ force: true });
+  await page.getByLabel('Avklare først: be fastlegen om flere opplysninger').check({ force: true });
   await page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }).fill('Hvordan er søvnen nå?');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
 }
@@ -83,7 +83,7 @@ test('r8F-01: a referral sent after DPS assessed the example one asks first, and
   await expect(row.getByText('Ny henvisning')).toBeVisible();
   await expect(row.getByText(/^Vurdert/)).toHaveCount(0);
   await go(page, '#/gjennomgang/dps/sak/kari/vurdering');
-  await expect(page.getByLabel('Be om mer informasjon')).not.toBeChecked();
+  await expect(page.getByLabel('Avklare først: be fastlegen om flere opplysninger')).not.toBeChecked();
   // The GP side, in turn, sees DPS as not played.
   await go(page, '#/gjennomgang/fastlege/sak/kari/oppsummering');
   await expect(page.getByText('DPS-siden er ikke spilt ennå, så det som står om DPS her, er eksempelsvar.')).toBeVisible();
@@ -220,10 +220,10 @@ test('r8A-06: at 320 px with text spacing, a long queue chip wraps and the previ
   await go(page, '#/gjennomgang/dps/mottatte');
   await page.getByRole('button', { name: 'English' }).click();
   await page.addStyleTag({ content: SPACING });
-  await expect(page.getByText('Assessed: request more information')).toBeVisible();
+  await expect(page.getByText('Assessed: clarify first')).toBeVisible();
   const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(over).toBeLessThanOrEqual(0);
-  const chip = await page.getByText('Assessed: request more information').boundingBox();
+  const chip = await page.getByText('Assessed: clarify first').boundingBox();
   expect(chip!.x + chip!.width).toBeLessThanOrEqual(320);
   // The study preview's banner.
   await page.setViewportSize({ width: 320, height: 256 });

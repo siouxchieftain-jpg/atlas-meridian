@@ -25,6 +25,7 @@ import { getConfig, previewFlag, setPreviewFlag, studyClosed } from '../engine/f
 import { Redirect, navigate, useRoute } from '../router/router';
 import { browseFlag, removeKey } from '../state/persist';
 import { BrowseBanner, BrowseInvite } from './browse';
+import { invitedRole } from './invite';
 import { KEEP_KEY, PENDING_KEY, SENDT_KEY, STUDY_KEY, StudyProvider, stepIndex, useStudy } from '../state/study';
 import { CASE_FORM, STEP_ORDER } from '../state/types';
 import { StudyWorkProvider } from '../state/work';
@@ -47,7 +48,7 @@ import { HomePage } from './HomePage';
 import { RoleLabel, StudyAccount, StudyProgress } from './StudyHeader';
 import { StudyFeedbackTab, feedbackOpened, useStudyFeedback } from './StudyFeedback';
 import { StudyNoticeProvider, useStudyNotice } from './notice';
-import { CORE, casesDone, partOf, roleSeg } from './parts';
+import { allCasesDone, partOf, roleSeg } from './parts';
 import { SheenButton } from '../patterns/basics';
 import { Actions, Body, Muted } from '../patterns/layout';
 import { guide } from '../theme/constants';
@@ -139,6 +140,10 @@ function StudyShell() {
   const host = useFormHost();
   const { notice, show: showNotice, clear: clearNotice, bind: bindNotice } = useNotice();
   const route = useRoute();
+  // D-10 (3.9): remember the role the invitation link sets, whatever page the link opens.
+  useEffect(() => {
+    invitedRole(route.query);
+  }, [route.query]);
   const [confirmReset, setConfirmReset] = useState(false);
   const preview = previewFlag();
   const browse = browseFlag();
@@ -329,7 +334,8 @@ function CaseFormKeeper({ caseId }: { caseId: CoreCaseId }) {
       // A fresh frame starts on page 1 again, so its confirmation starts over too.
       if (ctl.routeFor(step) === 'panel') study.setPage1(caseId, false);
       ctl.openStepForm(step, { stage: 'page1', show: true });
-    } else if (phase === 'page2') {
+    } else if (phase === 'page2' || phase === 'debrief') {
+      // 'page2' is kept for a session saved before 3.9; from 3.9 the rest of the form is on the summary (D-3).
       ctl.openStepForm(step, { stage: 'rest', show: true });
     }
   }, [inLedger, openStep, step, phase, caseId, ctl, study]);
@@ -417,7 +423,7 @@ function StudyTourPage({ igjen }: { igjen: boolean }) {
       </div>
     );
   // The pattern and the area's figures stay held until the three cases are done, seen again or not (G-38, 3.5.1 B1).
-  const hold = casesDone(st) < CORE.length ? 'study' : undefined;
+  const hold = !allCasesDone(st) ? 'study' : undefined;
   return (
     <>
       {replay && !justDone && <Muted>{s('tourReplayNote')}</Muted>}
@@ -462,10 +468,8 @@ function StudyRoutes({ path, igjen }: { path: string[]; igjen: boolean }) {
       return guard('omvisning') ? <ListPage /> : <Redirect to={current} />;
     case 'sak': {
       if (!isCaseId(a) || a === 'sofie') return <Redirect to={current} />;
-      if (a === 'torbjorn') {
-        if (furthest !== 'ekstra' || study.role !== 'gp') return <Redirect to={current} />;
-        return <CaseRoute caseId={a} view={b} />;
-      }
+      // Torbjørn is the GP's fourth case (3.9, B-1); DPS has none.
+      if (a === 'torbjorn' && study.role !== 'gp') return <Redirect to={current} />;
       // A case opens once the tour is done, and only in its turn.
       if (!guard(a as 'kari') || !st.tour.done) return <Redirect to={current} />;
       return (

@@ -5,7 +5,7 @@ import { useLang } from '../i18n/i18n';
 import { STEP_CASE, buildFormUrl, feedbackLocked, formKeyFor, getConfig, prefersNewTab, previewFlag, stegValue, studyLocked } from '../engine/forms';
 import { navigate } from '../router/router';
 import { readJSON, writeJSON } from '../state/persist';
-import { PENDING_KEY, SENDT_KEY, stepIndex, useStudy } from '../state/study';
+import { PENDING_KEY, SENDT_KEY, forRole, stepIndex, useStudy } from '../state/study';
 import { CASE_FORM, type FormStep, type StepId } from '../state/types';
 import type { StudyWorkActions } from '../state/work';
 import { useAtlasAnnounce } from '../patterns/announce';
@@ -26,6 +26,7 @@ export const STEP_PATH: Record<StepId, string> = {
   kari: '/studie/sak/kari',
   erlend: '/studie/sak/erlend',
   astrid: '/studie/sak/astrid',
+  torbjorn: '/studie/sak/torbjorn',
   ekstra: '/studie/ekstra',
   takk: '/studie/takk',
 };
@@ -36,9 +37,11 @@ export const STEP_FORM: Partial<Record<StepId, FormStep>> = {
   kari: 'S3',
   erlend: 'S4',
   astrid: 'S5',
+  torbjorn: 'S7',
 };
 
-const CASE_NEXT: Record<CoreCaseId, StepId> = { kari: 'erlend', erlend: 'astrid', astrid: 'helhet' };
+/** The step after a case. DPS goes from Astrid to «helhet» (forRole); the GP goes on to Torbjørn (3.9, B-1). */
+const CASE_NEXT: Record<CoreCaseId, StepId> = { kari: 'erlend', erlend: 'astrid', astrid: 'torbjorn', torbjorn: 'helhet' };
 
 export type FormStatus = 'sent' | 'skipped' | 'open' | 'notready' | 'closed';
 
@@ -65,7 +68,7 @@ export interface StudyController {
 const Ctx = createContext<StudyController | null>(null);
 
 function isCore(caseId: CaseId): caseId is CoreCaseId {
-  return caseId === 'kari' || caseId === 'erlend' || caseId === 'astrid';
+  return caseId === 'kari' || caseId === 'erlend' || caseId === 'astrid' || caseId === 'torbjorn';
 }
 
 export function StudyControllerProvider({ children }: { children: ReactNode }) {
@@ -123,8 +126,12 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
     if (caseId) {
       const phase = st.phase[caseId] ?? 'briefing';
       if (phase === 'page2') ref.current.setPhase(caseId, 'reply');
+      // 3.9 (D-3): the rest of the form is answered on the summary page; the case is done when it is sent or skipped.
+      if (phase === 'debrief') {
+        ref.current.setPhase(caseId, 'done');
+        ref.current.advanceTo(forRole(CASE_NEXT[caseId], st.roleChoice));
+      }
     }
-    if (step === 'S7' && (st.phase.torbjorn ?? 'briefing') === 'page2') ref.current.setPhase('torbjorn', 'reply');
     if (step === 'S8') ref.current.setExtra({ v5Seen: true });
   }, []);
 
@@ -136,7 +143,7 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
       if (step === 'S1') ref.current.setRoute(via === 'panel' || via === 'preview' ? 'panel' : 'tab');
       // Said once, here, at the send itself (no toast, G-15, G-32). The page's «Dette steget er sendt.»
       // bar is silent, so it is not said again on every later visit (R3A-04).
-      announce(STEP_CASE[step] || step === 'S7' ? s('formSentToast') : s('formStepDone'));
+      announce(STEP_CASE[step] ? s('formSentToast') : s('formStepDone'));
       afterFormDone(step);
     },
     [afterFormDone, announce, s],
@@ -188,7 +195,7 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
     const currentPath = () => {
       const f = st.furthest;
       if (f === 'omvisning') return st.tour.started && !st.tour.done ? STEP_PATH.omvisning : HOME_PATH;
-      if (f === 'kari' || f === 'erlend' || f === 'astrid') {
+      if (f === 'kari' || f === 'erlend' || f === 'astrid' || f === 'torbjorn') {
         const phase = st.phase[f] ?? 'briefing';
         return phase === 'briefing' || phase === 'done' ? HOME_PATH : STEP_PATH[f];
       }
@@ -242,30 +249,67 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
       ownDecision: (caseId) => {
         const phase = st.phase[caseId] ?? 'briefing';
         if (phase !== 'atlas') return;
-        const step: FormStep | undefined = isCore(caseId) ? CASE_FORM[caseId] : caseId === 'torbjorn' ? 'S7' : undefined;
+        const step: FormStep | undefined = isCore(caseId) ? CASE_FORM[caseId] : undefined;
         if (!step) return;
-        if (st.ledger[step]) {
-          study.setPhase(caseId, 'reply');
-          return;
-        }
-        study.setPhase(caseId, 'page2');
-        if (host.form?.step === step) {
-          if (isCore(caseId)) host.setStage('rest');
-          host.show();
-        } else {
-          openStepForm(step, { stage: 'rest', show: true });
+        // 3.9 (D-3): the case goes on to the reply and the summary; the rest of the form waits for the summary page,
+        // where the case is evaluated with what happened in front of the participant (F183, F200).
+        study.setPhase(caseId, 'reply');
+        if (!st.ledger[step] && host.form?.step === step) {
+          host.setStage('held');
+          host.hide();
         }
       },
       formSent: (caseId) => {
-        const step: FormStep | undefined = isCore(caseId) ? CASE_FORM[caseId] : caseId === 'torbjorn' ? 'S7' : undefined;
+        const step: FormStep | undefined = isCore(caseId) ? CASE_FORM[caseId] : undefined;
         return !!step && st.ledger[step]?.status === 'sent';
+      },
+      openRest: (caseId) => {
+        if (!isCore(caseId)) return;
+        const step = CASE_FORM[caseId];
+        if (st.ledger[step]) return;
+        if (host.form?.step === step) {
+          host.setStage('rest');
+          host.show();
+        } else openStepForm(step, { stage: 'rest', show: true });
+      },
+      formPause: (caseId, open) => {
+        // 3.9 (ruling B-3): the case form opens mid-case for the questions asked before «Systemets vurdering», then hides
+        // again; the reading shows once the GP says they have answered.
+        if (!isCore(caseId)) return;
+        const step = CASE_FORM[caseId];
+        if (st.ledger[step]) {
+          study.updateGp(caseId, { severityPairDone: true });
+          return;
+        }
+        if (open) {
+          if (host.form?.step === step) {
+            host.setStage('mid');
+            host.show();
+          } else openStepForm(step, { stage: 'mid', show: true });
+          return;
+        }
+        study.updateGp(caseId, { severityPairDone: true });
+        if (host.form?.step === step) {
+          host.setStage('held');
+          host.hide();
+        }
       },
       toSummary: (caseId) => {
         // The summary is the case's end: nothing is left to do there but go on (3.8, F107). The case counts as done
         // when its summary opens, so the header says «3 av 3 ferdig» on case 3's summary, not «2 av 3».
         if (isCore(caseId)) {
-          study.setPhase(caseId, 'done');
-          study.advanceTo(CASE_NEXT[caseId]);
+          const step = CASE_FORM[caseId];
+          if (st.ledger[step]) {
+            study.setPhase(caseId, 'done');
+            study.advanceTo(forRole(CASE_NEXT[caseId], st.roleChoice));
+          } else {
+            // 3.9 (D-3): the summary holds the rest of the form; the case is done once it is sent or skipped.
+            study.setPhase(caseId, 'debrief');
+            if (host.form?.step === step) {
+              host.setStage('rest');
+              host.show();
+            } else openStepForm(step, { stage: 'rest', show: true });
+          }
         } else study.setPhase(caseId, 'debrief');
         navigate(`/studie/sak/${caseId}/oppsummering`);
       },
@@ -274,7 +318,7 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
         // After cases 1 and 2 the day goes on from the list, where the next case is marked «Nå»; after case 3 the
         // participant lands on the start page, where the last part starts (3.4: one page less before every case).
         if (isCore(caseId)) {
-          const next = CASE_NEXT[caseId];
+          const next = forRole(CASE_NEXT[caseId], st.roleChoice);
           study.advanceTo(next);
           navigate(next === 'helhet' ? HOME_PATH : LIST_PATH);
         } else navigate('/studie/ekstra');

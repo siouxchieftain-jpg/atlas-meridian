@@ -95,7 +95,7 @@ const item = {
   type: 'object',
   required: ['id', 'type', 'codebook', 'text', 'required'],
   properties: {
-    type: { enum: ['locked', 'agree7', 'confidence7', 'helpful7', 'likely7', 'nps11', 'clarity5', 'importance3', 'choice', 'text', 'longtext', 'stop', 'note', 'heading', 'consent'] },
+    type: { enum: ['locked', 'agree7', 'confidence7', 'helpful7', 'likely7', 'scale7', 'nps11', 'clarity5', 'importance3', 'choice', 'text', 'longtext', 'stop', 'note', 'heading', 'consent'] },
     codebook: { type: 'string', pattern: '^[a-z0-9_]+$' },
     text: T,
   },
@@ -201,10 +201,18 @@ if (instrument) {
       if (seen.has(it.codebook)) fail(`instrument.json ${f.key}: codebook «${it.codebook}» is used twice`);
       seen.add(it.codebook);
       if (/[æøå]/i.test(it.codebook)) fail(`instrument.json ${f.key}: codebook «${it.codebook}» has æ, ø or å`);
-      if ((it.type === 'agree7' || it.type === 'confidence7' || it.type === 'helpful7' || it.type === 'likely7' || it.type === 'nps11') && !it.anchors) fail(`instrument.json ${f.key} ${it.id}: scale without anchors`);
+      if (['agree7', 'confidence7', 'helpful7', 'likely7', 'scale7', 'nps11'].includes(it.type) && !it.anchors) fail(`instrument.json ${f.key} ${it.id}: scale without anchors`);
+      // 3.9 (B-4): shown only on an answer of an earlier choice on the same page (Nettskjema routing works within the form;
+      // the preview hides it on the page).
+      if (it.showIf) {
+        const page = f.pages.find((p) => p.items.includes(it));
+        const before = page.items.slice(0, page.items.indexOf(it));
+        const src = before.find((x) => x.codebook === it.showIf.item);
+        if (!src || src.type !== 'choice' || !(src.options ?? []).some((o) => o.code === it.showIf.option)) fail(`instrument.json ${f.key} ${it.id}: showIf must name an earlier choice on the same page and one of its answer codes`);
+      }
       if ((it.type === 'choice' || it.type === 'importance3') && !(it.options && it.options.length)) fail(`instrument.json ${f.key} ${it.id}: choice without options`);
       if (it.type === 'consent' && !(it.required && it.options && it.options.length === 1)) fail(`instrument.json ${f.key} ${it.id}: the consent tick box must be required and have exactly one option`);
-      if (it.dontKnow && !(it.type === 'agree7' && it.anchors && it.dontKnow.nb && it.dontKnow.en)) fail(`instrument.json ${f.key} ${it.id}: «Vet ikke» is built only on an agreement scale with anchors, in both languages`);
+      if (it.dontKnow && !((it.type === 'agree7' || it.type === 'scale7') && it.anchors && it.dontKnow.nb && it.dontKnow.en)) fail(`instrument.json ${f.key} ${it.id}: «Vet ikke» is built only on a 1 to 7 scale with anchors, in both languages`);
       // A choice's own code (3.6) becomes Nettskjema's answer code: lowercase letters, digits and _, unique in the item, given
       // to every choice of the item or to none, and never a bare number, which would read as a place in the list.
       const codes = (it.options ?? []).map((o) => o.code).filter((c) => c !== undefined);
@@ -215,19 +223,35 @@ if (instrument) {
     const lockedItems = f.pages.flatMap((p) => p.items).filter((it) => it.type === 'locked').map((it) => it.codebook);
     for (const l of f.locked) if (!lockedItems.includes(l)) fail(`instrument.json ${f.key}: locked field «${l}» has no item`);
     for (const l of lockedItems) if (!f.locked.includes(l)) fail(`instrument.json ${f.key}: locked item «${l}» is not in the form's locked list`);
-    if (/^S[345]/.test(f.key)) {
-      if (f.pages.length !== 3) fail(`instrument.json ${f.key}: a vignette form has ${f.pages.length} pages, not 3`);
-      else if (!(f.pages[1].items.length === 1 && f.pages[1].items[0].type === 'stop')) fail(`instrument.json ${f.key}: page 2 is not the stop page`);
+    // A case form (3.9: Torbjørn is a core case for GPs, ruling B-1): the decision and B1 first, a stop page, the check, the
+    // decision and B2 last. Erlend's GP form (ruling B-3) has two stop pages with the second severity pair between them;
+    // every other case form has three pages.
+    if (/^S[3457]/.test(f.key)) {
+      const stops = f.pages.map((p, i) => (p.items.some((it) => it.type === 'stop') ? i : -1)).filter((i) => i >= 0);
+      const stopPagesClean = stops.every((i) => f.pages[i].items.length === 1);
+      const shapeOk = f.key === 'S4.fastlege' ? f.pages.length === 8 && JSON.stringify(stops) === '[3,6]' : f.pages.length === 3 && JSON.stringify(stops) === '[1]';
+      if (!shapeOk) fail(`instrument.json ${f.key}: a case form has ${f.pages.length} pages with stop pages at ${stops.map((i) => i + 1).join(', ')}`);
+      else if (!stopPagesClean) fail(`instrument.json ${f.key}: a stop page holds more than the stop text`);
       else {
         // 3.6 (I-1): the decision comes first on page 1, before B1, and again on the last page after the check item and
         // before B2, in the same words, with «Ikke bestemt» as its last choice.
         const [d1, b1] = f.pages[0].items;
         // A plain line may open the last page (3.8, F37); the questions start after it.
-        const [check, d2, b2] = f.pages[2].items.filter((it) => it.type !== 'note');
+        const [check, d2, b2] = f.pages.at(-1).items.filter((it) => it.type !== 'note');
         const decision = (it) => it?.type === 'choice' && it.required === true && it.options?.at(-1)?.nb === 'Ikke bestemt';
         if (!decision(d1) || b1?.type !== 'confidence7' || !b1.required) fail(`instrument.json ${f.key}: page 1 must open with the decision item, then B1`);
         if (check?.codebook !== 'kontroll' || !decision(d2) || b2?.type !== 'confidence7' || !b2.required) fail(`instrument.json ${f.key}: the last page must open with the check item, the decision item, then B2`);
         if (decision(d1) && decision(d2) && JSON.stringify([d1.text, d1.options]) !== JSON.stringify([d2.text, d2.options])) fail(`instrument.json ${f.key}: the decision item differs between page 1 and the last page`);
+        // 3.9 (check 06): every item asked before and after ATLAS keeps its wording, anchors and choices (IDs ending -1 and -2,
+        // or B1 and B2).
+        const items = f.pages.flatMap((p) => p.items);
+        const pairs = [[b1, b2], ...items.filter((it) => /-1$/.test(it.id)).map((it) => [it, items.find((x) => x.id === it.id.replace(/-1$/, '-2'))])];
+        for (const [a, b] of pairs) {
+          if (!a || !b) continue;
+          const shape = (x) => JSON.stringify([x.type, x.text, x.anchors, x.options, x.dontKnow, x.required]);
+          if (shape(a) !== shape(b)) fail(`instrument.json ${f.key}: ${a.id} and ${b.id} are not asked the same way before and after`);
+        }
+        for (const it of items.filter((x) => /-1$/.test(x.id))) if (!items.some((x) => x.id === it.id.replace(/-1$/, '-2'))) fail(`instrument.json ${f.key}: ${it.id} has no after-ATLAS pair`);
       }
     }
   }

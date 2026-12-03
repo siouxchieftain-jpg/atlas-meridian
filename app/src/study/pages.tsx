@@ -20,7 +20,7 @@ import { V5View } from '../overview/V5View';
 import { STEP_FORM, STEP_PATH, stepReachable, useStudyController } from './controller';
 import { FormStepCard, FormWaiting } from './FormStepCard';
 import { TourStepDialog } from '../tour/Tour';
-import { CORE, casesDone, partOf, partTwoLabel } from './parts';
+import { allCasesDone, coreOf, partOf, partTwoLabel } from './parts';
 
 const useStyles = makeStyles({
   h2: { ...typographyStyles.subtitle1, margin: 0 },
@@ -100,7 +100,7 @@ export function HelhetPage() {
         role={role}
         stepId={open}
         // Helhetsinntrykk comes after the three cases, so the figures show; held only if the page were reached before (G-38).
-        hold={casesDone(study.state) < CORE.length ? 'study' : undefined}
+        hold={!allCasesDone(study.state) ? 'study' : undefined}
         onClose={() => {
           const id = open;
           setOpen(null);
@@ -153,20 +153,6 @@ export function EkstraPage() {
       <PageHeading title={s('ekstraTitle')}>{s('ekstraTitle')}</PageHeading>
       <Body>{gp ? s('ekstraIntroGp') : s('ekstraIntroDps')}</Body>
       <div className={cls.extraGrid}>
-        {gp && (
-          <Panel flat aria-label={cases.torbjorn.patient.name}>
-            <div className={cls.extraCard}>
-              <h2 className={cls.h2}>{s('patientAge', { name: cases.torbjorn.patient.name, age: cases.torbjorn.patient.age })}</h2>
-              <Body>{s('extraTorbjornLine')}</Body>
-              <ExtraStatus step="S7" />
-              <Actions>
-                <Button icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate('/studie/sak/torbjorn')}>
-                  {s('extraOpen')}
-                </Button>
-              </Actions>
-            </div>
-          </Panel>
-        )}
         <Panel flat aria-label={t(v5.title)}>
           <div className={cls.extraCard}>
             <h2 className={cls.h2}>{t(v5.title)}</h2>
@@ -221,8 +207,7 @@ export function TakkPage() {
   const study = useStudy();
   const role = study.role ?? 'gp';
   const steps = tourParts(role).flatMap((p) => p.steps);
-  const caseIds: CaseId[] = ['kari', 'erlend', 'astrid'];
-  if (role === 'gp' && study.state.ledger.S7) caseIds.push('torbjorn');
+  const caseIds: CaseId[] = [...coreOf(study.state)];
   const browse = browseFlag();
   return (
     <IntroPage
@@ -394,6 +379,7 @@ const STEP_LABEL: Record<StepId, Parameters<ReturnType<typeof useLang>['s']>[0]>
   kari: 'stepKari',
   erlend: 'stepErlend',
   astrid: 'stepAstrid',
+  torbjorn: 'stepTorbjorn',
   ekstra: 'stepEkstra',
   takk: 'stepTakk',
 };
@@ -428,7 +414,7 @@ export function StudyMap({ inPanel, here, onGo }: { inPanel?: boolean; here?: st
     const reachable = stepReachable(furthest, step);
     const form = STEP_FORM[step];
     const fstatus = form ? ctl.formStatus(form) : null;
-    const caseDone = (step === 'kari' || step === 'erlend' || step === 'astrid') && study.state.phase[step as CoreCaseId] === 'done';
+    const caseDone = (step === 'kari' || step === 'erlend' || step === 'astrid' || step === 'torbjorn') && study.state.phase[step as CoreCaseId] === 'done';
     const label = now ? s('stepStatusNow') : done || caseDone ? s('stepStatusDone') : s('stepStatusLater');
     const meta = [label, fstatus === 'sent' ? s('stepFormSent') : fstatus === 'skipped' ? s('stepFormSkipped') : null].filter(Boolean).join(' · ');
     return (
@@ -476,7 +462,8 @@ export function StudyMap({ inPanel, here, onGo }: { inPanel?: boolean; here?: st
   const role = study.role ?? 'gp';
   const parts: { n: 1 | 2 | 3; title: string; steps: StepId[] }[] = [
     { n: 1, title: s('partIntro'), steps: STEP_ORDER.filter((x) => partOf(x) === 1) },
-    { n: 2, title: s(partTwoLabel(role)), steps: STEP_ORDER.filter((x) => partOf(x) === 2) },
+    // DPS has no Torbjørn case (3.9, B-1).
+    { n: 2, title: s(partTwoLabel(role)), steps: STEP_ORDER.filter((x) => partOf(x) === 2 && !(x === 'torbjorn' && role === 'dps')) },
     { n: 3, title: s('partEnd'), steps: STEP_ORDER.filter((x) => partOf(x) === 3) },
   ];
   const H = inPanel ? 'h3' : 'h2';

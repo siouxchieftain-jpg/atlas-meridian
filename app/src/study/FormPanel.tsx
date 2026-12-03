@@ -302,8 +302,11 @@ export function FormPanel({ actions }: { actions: FormPanelActions | null }) {
   // The stop page (3.8, F20, F45, F74, F103): when page 1 has moved on in a form ATLAS can watch, ATLAS takes it as
   // answered and covers the form's stop page with one action, named: «Trykk nå: Vis ATLAS».
   // The practice form (preview) is watched the same way, so it too has one action at each moment.
+  // 3.9 (check 14, C14-09): the stop page is not always page 2. In Erlend's GP form (B-3) the first severity pair comes
+  // before it, on pages 2 and 3, so ATLAS waits for as many moves as there are pages before the stop page.
+  const stopAt = Math.max(1, (form && findForm(form.formKey)?.pages.findIndex((p) => p.items.some((it) => it.type === 'stop'))) || 1);
   const atStop =
-    !!form && !!form.caseId && form.stage === 'page1' && (form.route === 'panel' || form.route === 'preview') && form.pageChanges > 0 && !browseFlag();
+    !!form && !!form.caseId && form.stage === 'page1' && (form.route === 'panel' || form.route === 'preview') && form.pageChanges >= stopAt && !browseFlag();
   // Where the form stood when the rest of it was asked for: until it moves on from there, ATLAS names the next press.
   const restAt = useRef<{ id: number; at: number } | null>(null);
   if (form && form.stage === 'rest' && restAt.current?.id !== form.id) restAt.current = { id: form.id, at: form.pageChanges };

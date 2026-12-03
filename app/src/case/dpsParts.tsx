@@ -11,7 +11,7 @@ import { useWork, type WorkApi } from '../state/work';
 import type { DpsWork } from '../state/types';
 import { ChoiceGroup } from '../patterns/ChoiceGroup';
 import { DesignNote, GrowingTextarea, ProvenanceChip, StatusChip } from '../patterns/basics';
-import { InfoGuide, TagList } from '../patterns/clinical';
+import { InfoGuide, TagList, UncertaintyTags } from '../patterns/clinical';
 import { AtlasPanelHead } from './CaseLayout';
 import { BandSection } from './BandSection';
 import { PreviousReferralCard } from './record';
@@ -313,7 +313,7 @@ export function SentAssessment({ outcome, date, w, final }: { outcome: Outcome; 
   );
 }
 
-/** Vurdering: Be om mer informasjon, Rett til helsehjelp, Retur med råd. Only what the reply consists of is required (B2). */
+/** Vurdering: Avklare først, Rett til nødvendig helsehjelp, Ikke rett til nødvendig helsehjelp (3.9, Must 3). Only what the reply consists of is required (B2). */
 export function DpsOutcomeSection({ caseId, onSent }: { caseId: CaseId; onSent: () => void }) {
   const cls = useStyles();
   const { s, t } = useLang();
@@ -341,7 +341,7 @@ export function DpsOutcomeSection({ caseId, onSent }: { caseId: CaseId; onSent: 
             layout="column"
             value={dps.outcome}
             onChange={(v) => upd({ outcome: v })}
-            choices={vocab.outcomeOrder.map((o) => ({ value: o, label: t(vocab.outcomes[o].label), icon: outcomeIcon[o] }))}
+            choices={vocab.outcomeOrder.map((o) => ({ value: o, label: t(vocab.outcomes[o].choice), icon: outcomeIcon[o] }))}
           />
           {dps.outcome === 'info' && (
             <Field label={s('questionToGp')} required>
@@ -417,7 +417,7 @@ export function FinalChoiceSection({ caseId, thread }: { caseId: CaseId; thread:
         layout="column"
         value={dps.finalOutcome}
         onChange={(v) => upd({ finalOutcome: v })}
-        choices={(['rett', 'retur'] as const).map((o) => ({ value: o, label: t(vocab.outcomes[o].label), icon: outcomeIcon[o] }))}
+        choices={(['rett', 'retur'] as const).map((o) => ({ value: o, label: t(vocab.outcomes[o].choice), icon: outcomeIcon[o] }))}
       />
       {dps.finalOutcome === 'retur' && (
         <ReturnFields
@@ -505,6 +505,19 @@ export function AtlasPanelDps({
             notes={work.notes}
             inCard={!!only}
           />
+          {/* 3.9 (ruling B-2): under the scale, as on the GP side, ATLAS asks what is unclear (DP7). Kept here, never sent. */}
+          {d.asksUnclear && (
+            <div data-section="dps-tags" data-section-done={(dps.tags ?? []).length > 0 || !!dps.description?.trim() ? '' : undefined}>
+              <UncertaintyTags
+                tags={dps.tags ?? []}
+                description={dps.description ?? ''}
+                disabled={locked}
+                hint={s('unclearDpsHint')}
+                onTags={(tags) => work.updateDps(caseId, { tags })}
+                onDescription={(description) => work.updateDps(caseId, { description })}
+              />
+            </div>
+          )}
           {!only && <Divider />}
         </>
       )}

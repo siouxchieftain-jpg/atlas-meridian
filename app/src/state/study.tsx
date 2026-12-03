@@ -57,7 +57,7 @@ export function initialStudy(): StudyState {
 
 /** The tour comes before every case, so a case form or S2 in the ledger means the tour was done. */
 function tourDoneByLedger(ledger: StudyState['ledger']): boolean {
-  return !!(ledger.S3 || ledger.S4 || ledger.S5 || ledger.S2);
+  return !!(ledger.S3 || ledger.S4 || ledger.S5 || ledger.S7 || ledger.S2);
 }
 
 const STEP_FORM: Partial<Record<StepId, FormStep>> = {
@@ -66,6 +66,7 @@ const STEP_FORM: Partial<Record<StepId, FormStep>> = {
   kari: 'S3',
   erlend: 'S4',
   astrid: 'S5',
+  torbjorn: 'S7',
 };
 
 /**
@@ -103,14 +104,14 @@ export function loadStudy(round: NonNullable<StudyState['round']> = getConfig().
   STEP_ORDER.forEach((step, i) => {
     const f = STEP_FORM[step];
     if (!f || !s.ledger[f]) return;
-    if (step === 'kari' || step === 'erlend' || step === 'astrid') {
+    if (step === 'kari' || step === 'erlend' || step === 'astrid' || step === 'torbjorn') {
       const phase = s.phase[step];
       if (phase === undefined) s = { ...s, phase: { ...s.phase, [step]: 'done' } };
       else if (phase !== 'done') return;
     }
     if (i + 1 > minIndex) minIndex = i + 1;
   });
-  const furthest = STEP_ORDER[Math.min(minIndex, STEP_ORDER.length - 1)];
+  const furthest = forRole(STEP_ORDER[Math.min(minIndex, STEP_ORDER.length - 1)], s.roleChoice);
   if (furthest !== s.furthest) s = { ...s, furthest };
   if (tourDoneByLedger(s.ledger) && !s.tour.done) s = { ...s, tour: { ...s.tour, started: true, done: true } };
   return { ...s, round };
@@ -139,6 +140,11 @@ export function roleOf(choice: RoleChoice | undefined): Role | undefined {
 export function rolleValue(choice: RoleChoice | undefined): string {
   if (!choice) return '';
   return choice === 'fastlege' ? 'Fastlege' : 'DPS-inntak';
+}
+
+/** DPS has no Torbjørn case (3.9, B-1): a DPS participant past Astrid is at «helhet», never at «torbjorn». */
+export function forRole(step: StepId, choice: RoleChoice | undefined): StepId {
+  return step === 'torbjorn' && roleOf(choice) === 'dps' ? 'helhet' : step;
 }
 
 export function stepIndex(step: StepId): number {
@@ -209,7 +215,10 @@ export function StudyProvider({ children }: { children: ReactNode }) {
           s.ledger.S1 ? s : { ...s, roleChoice: choice, intervju, studienavn: isStudienavn(s.studienavn) ? s.studienavn : makeStudienavn() },
         ),
       advanceTo: (step) =>
-        update((s) => (stepIndex(step) > stepIndex(s.furthest) ? { ...s, furthest: step } : s)),
+        update((s) => {
+          const to = forRole(step, s.roleChoice);
+          return stepIndex(to) > stepIndex(s.furthest) ? { ...s, furthest: to } : s;
+        }),
       isReached: (step) => stepIndex(step) <= stepIndex(state.furthest),
       markForm: (form, entry) =>
         update((s) => {
@@ -275,8 +284,8 @@ export function StudyProvider({ children }: { children: ReactNode }) {
             feedbackSent: s.feedbackSent,
           };
           // Cases whose form is in the ledger keep their work and stay done.
-          (['kari', 'erlend', 'astrid'] as CoreCaseId[]).forEach((c) => {
-            const f = ({ kari: 'S3', erlend: 'S4', astrid: 'S5' } as const)[c];
+          (['kari', 'erlend', 'astrid', 'torbjorn'] as CoreCaseId[]).forEach((c) => {
+            const f = ({ kari: 'S3', erlend: 'S4', astrid: 'S5', torbjorn: 'S7' } as const)[c];
             if (s.ledger[f]) {
               kept.phase[c] = 'done';
               if (s.gp[c]) kept.gp[c] = s.gp[c];
@@ -293,7 +302,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
           });
           if (s.ledger.S1 && idx < stepIndex('omvisning')) idx = stepIndex('omvisning');
           if (kept.tour.done && idx < stepIndex('kari')) idx = stepIndex('kari');
-          kept.furthest = STEP_ORDER[Math.min(idx, STEP_ORDER.length - 1)];
+          kept.furthest = forRole(STEP_ORDER[Math.min(idx, STEP_ORDER.length - 1)], kept.roleChoice);
           return kept;
         }),
     };

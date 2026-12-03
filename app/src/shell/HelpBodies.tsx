@@ -138,7 +138,7 @@ export function HowItWorksBody({ current, role }: { current?: 1 | 2 | 3; role: '
   const { s } = useLang();
   const parts: { n: 1 | 2 | 3; title: string; text: string }[] = [
     { n: 1, title: s('partIntro'), text: s('helpPart1Text') },
-    { n: 2, title: s(role === 'gp' ? 'partCasesGp' : 'partCasesDps'), text: s('helpPart2Text') },
+    { n: 2, title: s(role === 'gp' ? 'partCasesGp' : 'partCasesDps'), text: s(role === 'gp' ? 'helpPart2TextGp' : 'helpPart2Text') },
     { n: 3, title: s('partEnd'), text: s('helpPart3Text') },
   ];
   const stages = [

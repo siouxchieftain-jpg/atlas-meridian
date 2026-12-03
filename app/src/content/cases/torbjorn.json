@@ -21,6 +21,16 @@
         "nb": "Du er Torbjørns fastlege. Han kommer til en time som øyeblikkelig hjelp kl. 11:45. Les notatet og bestem om du vil henvise til DPS.",
         "en": "You are Torbjørn’s GP. He comes for an urgent same-day appointment at 11:45. Read the note and decide whether to refer to DPS."
       },
+      "scenario": {
+        "kind": {
+          "nb": "øyeblikkelig hjelp",
+          "en": "urgent same-day appointment"
+        },
+        "task": {
+          "nb": "Du avgjør om du vil henvise Torbjørn til DPS.",
+          "en": "You decide whether to refer Torbjørn to DPS."
+        }
+      },
       "rows": [
         {
           "label": {
@@ -64,8 +74,8 @@
         }
       ],
       "time": {
-        "nb": "Omtrent 5 minutter",
-        "en": "About 5 minutes"
+        "nb": "Omtrent 8 minutter",
+        "en": "About 8 minutes"
       }
     },
     "atlasTask": {

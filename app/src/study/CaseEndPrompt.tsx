@@ -6,7 +6,7 @@ import { useLang } from '../i18n/i18n';
 import { useStudy } from '../state/study';
 import { NextMark, SheenButton } from '../patterns/basics';
 import { guide } from '../theme/constants';
-import { CORE, roleSeg } from './parts';
+import { coreCases, roleSeg } from './parts';
 import { FeedbackPartsPopover, feedbackOpened, type FeedbackResult } from './StudyFeedback';
 import { useStudyNotice } from './notice';
 
@@ -47,7 +47,8 @@ export function CaseEndPrompt({ caseId, onContinue }: { caseId: CoreCaseId; onCo
   const notice = useStudyNotice();
   const role = study.role ?? 'gp';
   const asked = study.state.prompts[caseId];
-  const next = CORE[CORE.indexOf(caseId) + 1];
+  const list = coreCases(role);
+  const next = list[list.indexOf(caseId) + 1];
   // Cases 1 and 2 go on from the list (3.4); after case 3 the start page holds the last part.
   const onLabel = next ? s(role === 'gp' ? 'toListGp' : 'toListDps') : s('toHome');
   const side = `${roleSeg(role)}/${caseId}/saken`;
@@ -56,11 +57,12 @@ export function CaseEndPrompt({ caseId, onContinue }: { caseId: CoreCaseId; onCo
     if (feedbackOpened(r)) study.setPrompt(caseId, 'sent');
     notice(r);
   };
-  const n = CORE.indexOf(caseId) + 1;
+  const n = list.indexOf(caseId) + 1;
+  const total = list.length;
   // Where the participant is and the next press, in one line (3.8, F107, F114).
   const doneLine = next
-    ? s('caseDoneLine', { n, what: onLabel })
-    : s('caseDoneLineLast', { n, what: onLabel });
+    ? s('caseDoneLine', { n, total, what: onLabel })
+    : s('caseDoneLineLast', { n, total, what: onLabel });
   const goOn = () => {
     if (!asked) study.setPrompt(caseId, 'later');
     onContinue();

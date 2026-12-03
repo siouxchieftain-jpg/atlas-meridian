@@ -188,6 +188,16 @@
             "nb": "Å slutte å havne i de samme krisene",
             "en": "To stop ending up in the same crises"
           }
+        },
+        {
+          "q": {
+            "nb": "Har du fått hjelp for dette tidligere?",
+            "en": "Have you had help for this before?"
+          },
+          "a": {
+            "nb": "Ja, samtaler hos fastlegen etter to tidligere kriser, sist for halvannet år siden.",
+            "en": "Yes, talks with my GP after two earlier crises, the last a year and a half ago."
+          }
         }
       ]
     },
@@ -246,8 +256,8 @@
         "en": "Reply to referral"
       },
       "body": {
-        "nb": "Henvisningen for Astrid Holm, mottatt 2. mars 2026, er vurdert.\n\nHenvisningen er avslått og returneres til henvisende fastlege.",
-        "en": "The referral for Astrid Holm, received 2 March 2026, has been assessed.\n\nThe referral is rejected and returned to the referring GP."
+        "nb": "Henvisningen for Astrid Holm, mottatt 2. mars 2026, er vurdert.\n\nHenvisningen er avslått og returneres til henvisende fastlege.\n\nPasienten er informert om retten til å klage og om retten til fornyet vurdering.",
+        "en": "The referral for Astrid Holm, received 2 March 2026, has been assessed.\n\nThe referral is rejected and returned to the referring GP.\n\nThe patient has been informed of the right to complain and of the right to a renewed assessment."
       }
     },
     "firstReferral": {

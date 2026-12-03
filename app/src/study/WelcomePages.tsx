@@ -22,6 +22,7 @@ import { Redirect, navigate, useRoute } from '../router/router';
 import { browseFlag, clearBrowseKeys, readSession, writeSession } from '../state/persist';
 import { useStudy } from '../state/study';
 import type { Intervju, RoleChoice } from '../state/types';
+import { invitedRole } from './invite';
 import { ChoiceGroup } from '../patterns/ChoiceGroup';
 import { GuideImage, NextMark, SheenButton, StudyNameMark } from '../patterns/basics';
 import { focusAfterOverlay } from '../patterns/announce';
@@ -32,7 +33,7 @@ import { ConfirmDialog } from '../shell/HeaderParts';
 import { HOME_PATH, useStudyController } from './controller';
 import { FormStepCard, FormWaiting } from './FormStepCard';
 import { PREVIEW_ANSWERS_KEY } from './PreviewForm';
-import { CORE, caseInProgress, casesDone, currentCase, partOf, partTwoLabel } from './parts';
+import { caseInProgress, casesDone, coreOf, currentCase, partOf, partTwoLabel } from './parts';
 
 /* ---------- 1 Velkommen ---------- */
 
@@ -368,13 +369,16 @@ function RoleCards() {
   const { s } = useLang();
   const study = useStudy();
   const ctl = useStudyController();
-  const roleCards: { choice: RoleChoice; role: 'gp' | 'dps'; title: string; text: string; note: string; start: string }[] = [
+  // D-10 (3.9): the invitation link sets the role; only that card shows.
+  const invite = invitedRole(useRoute().query);
+  const allCards: { choice: RoleChoice; role: 'gp' | 'dps'; title: string; text: string; note: string; start: string }[] = [
     { choice: 'fastlege', role: 'gp', title: s('velkommenRoleGpTitle'), text: s('velkommenRoleGpText'), note: s('velkommenRoleGpNote'), start: s('velkommenRoleGpStart') },
     { choice: 'dps-kliniker', role: 'dps', title: s('velkommenRoleDpsTitle'), text: s('velkommenRoleDpsText'), note: s('velkommenRoleDpsNote'), start: s('velkommenRoleDpsStart') },
   ];
+  const roleCards = invite ? allCards.filter((c) => c.choice === invite) : allCards;
   return (
     <>
-      <h2 className={v.h2}>{s('velkommenRolesTitle')}</h2>
+      <h2 className={v.h2}>{s(invite ? 'velkommenRoleInvitedTitle' : 'velkommenRolesTitle')}</h2>
       <div className={v.cards}>
         {roleCards.map((c) => (
           <article key={c.choice} className={mergeClasses(v.card, study.role === c.role && v.cardChosen)} aria-labelledby={`rolle-${c.role}`} data-role-card={c.role}>
@@ -403,7 +407,7 @@ function RoleCards() {
           </article>
         ))}
       </div>
-      <p className={v.caption}>{s('velkommenRoleCaption')}</p>
+      <p className={v.caption}>{s(invite ? 'velkommenRoleInvitedCaption' : 'velkommenRoleCaption')}</p>
     </>
   );
 }
@@ -412,11 +416,14 @@ function FiveSteps() {
   const v = useVelkommen();
   const { s } = useLang();
   const titleId = useId();
+  const role = useStudy().role;
+  // Four cases for the GP, three for DPS (3.9, B-1); before a role is chosen, «Sakene».
+  const casesTitle = role === 'gp' ? s('vStep4TitleGp') : role === 'dps' ? s('vStep4Title') : s('vStep4TitleAny');
   const steps: [string, string][] = [
     [s('vStep1Title'), s('vStep1Text')],
     [s('vStep2Title'), s('vStep2Text')],
     [s('vStep3Title'), s('vStep3Text')],
-    [s('vStep4Title'), s('vStep4Text')],
+    [casesTitle, s('vStep4Text')],
     [s('vStep5Title'), s('vStep5Text')],
   ];
   return (
@@ -454,7 +461,7 @@ function whereLine(study: ReturnType<typeof useStudy>, s: ReturnType<typeof useL
   if (part === 3) return s('velkommenWhereEnd');
   const c = currentCase(st);
   if (!c) return s('velkommenWhereEnd');
-  const n = CORE.indexOf(c) + 1;
+  const n = coreOf(st).indexOf(c) + 1;
   return caseInProgress(st, c) ? s('velkommenWhereCase', { n, name: cases[c].patient.name }) : s('velkommenWhereNextCase', { n, name: cases[c].patient.name });
 }
 
@@ -537,7 +544,7 @@ function ProgressCard() {
     {
       n: 2,
       title: s(partTwoLabel(role)),
-      text: now > 2 ? s('stepStatusDone') : now < 2 ? s('stepStatusLater') : c ? s('velkommenCasesDetail', { n: done, m: CORE.indexOf(c) + 1 }) : s('stepStatusDone'),
+      text: now > 2 ? s('stepStatusDone') : now < 2 ? s('stepStatusLater') : c ? s('velkommenCasesDetail', { n: done, total: coreOf(st).length, m: coreOf(st).indexOf(c) + 1 }) : s('stepStatusDone'),
     },
     { n: 3, title: s('partEnd'), text: st.furthest === 'takk' ? s('stepStatusDone') : now === 3 ? s('stepStatusNow') : s('stepStatusLater') },
   ];
@@ -835,7 +842,7 @@ export function OmDegPage() {
                     {gp ? <Stethoscope20Regular aria-hidden="true" /> : <People20Regular aria-hidden="true" />}
                     {s(gp ? 'omDegAsGp' : 'omDegAsDps').replace(/\.$/, '')}
                   </span>
-                  {!locked && (
+                  {!locked && !invitedRole(new URLSearchParams()) && (
                     <Button appearance="secondary" icon={<ArrowSwap20Regular />} onClick={() => navigate('/studie/velkommen')}>
                       {s('omDegRoleChange')}
                     </Button>

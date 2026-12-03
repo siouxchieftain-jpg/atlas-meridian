@@ -5,7 +5,7 @@ import { cases } from '../content';
 import { formatDayMonth, useLang } from '../i18n/i18n';
 import { FADE_OPACITY } from '../patterns/Faded';
 import { DPS_TODAY, isWeekday } from '../engine/clock';
-import { CORE } from './parts';
+import { CORE_DPS } from './parts';
 import { useStudy } from '../state/study';
 
 /**
@@ -267,7 +267,7 @@ export function Deadlines({ framed }: { framed?: boolean }) {
   const study = useStudy();
   const titleId = useId();
   // Only what is still open: not answered before the study's day, and not done by the participant.
-  const open = CORE.filter((c) => !cases[c].dps!.returnSent && study.state.phase[c] !== 'done');
+  const open = CORE_DPS.filter((c) => !cases[c].dps!.returnSent && study.state.phase[c] !== 'done');
   const byDate = new Map<string, string[]>();
   for (const c of open) {
     const d = cases[c].dps!.queue.deadline;

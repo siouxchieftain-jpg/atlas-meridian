@@ -56,10 +56,10 @@ async function seedPartThree(page: Page, role: 'fastlege' | 'dps-kliniker') {
     studienavn: 'Ivrig ugle 42',
     furthest: 'helhet',
     route: 'panel',
-    ledger: { S1: sent('S1'), S3: sent('S3'), S4: sent('S4'), S5: sent('S5') },
+    ledger: { S1: sent('S1'), S3: sent('S3'), S4: sent('S4'), S5: sent('S5'), ...(role === 'fastlege' ? { S7: sent('S7') } : {}) },
     visAtlas: { kari: true, erlend: true, astrid: true },
     page1: {},
-    phase: { kari: 'done', erlend: 'done', astrid: 'done' },
+    phase: { kari: 'done', erlend: 'done', astrid: 'done', ...(role === 'fastlege' ? { torbjorn: 'done' } : {}) },
     gp: {},
     dps: {},
     tour: { part: 0, step: 0, done: true, started: true },
@@ -92,9 +92,9 @@ test('the start page before the tour: the next step and its one sheen, the day a
   // One sheen: the tour. The lock is said once, in the step's own line.
   expect(await hasSheen(page, '[data-start-hero] [data-start-tour]')).toBe(true);
   await expect(hero).toContainText('Sakene åpner seg etter omvisningen.');
-  // The three cases along its foot, named by a visible label; none is current before the tour.
+  // The GP's four cases along its foot (3.9, B-1), named by a visible label; none is current before the tour.
   const cases = page.getByRole('list', { name: 'Sakene i studien' });
-  await expect(cases.getByRole('listitem')).toHaveCount(3);
+  await expect(cases.getByRole('listitem')).toHaveCount(4);
   await expect(cases.getByRole('listitem').first()).toContainText('Sak 1: Kari Nordli');
   await expect(cases.locator('[aria-current="step"]')).toHaveCount(0);
   // The GP's wave in a cell of its own beside the text (wide), never under it.
@@ -106,7 +106,7 @@ test('the start page before the tour: the next step and its one sheen, the day a
   expect(await parts.evaluateAll((els) => els.map((el) => el.getAttribute('data-home-part')))).toEqual(['tall', 'dag', 'innboks', 'henvisninger', 'monster', 'delt', 'kommende']);
   for (const part of ['monster', 'delt']) {
     await expect(page.locator(`[data-home-part="${part}"]`)).toHaveAttribute('data-locked', '');
-    await expect(page.locator(`[data-home-part="${part}"]`)).toContainText('Åpnes når de tre sakene er ferdige.');
+    await expect(page.locator(`[data-home-part="${part}"]`)).toContainText('Åpnes når sakene er ferdige.');
   }
   // One door per destination: no part opens anything by its frame, and no row opens a case.
   await expect(page.locator('[data-home-part] button, [data-home-part] a')).toHaveCount(0);
@@ -136,7 +136,7 @@ test('after the tour: the sheen leads to the list, whose study card holds the sa
   await toHome(page);
   await doTour(page);
   const hero = page.locator('[data-start-hero]');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Sak 1 av 3: Kari Nordli');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Sak 1 av 4: Kari Nordli');
   await expect(hero).toContainText('Kl. 09:00 · Kontroll');
   await expect(hero).toContainText('Saken tar omtrent 10 minutter. Du ser den først uten ATLAS, så med.');
   await expect(page.getByRole('list', { name: 'Sakene i studien' }).locator('[aria-current="step"]')).toContainText('Kari Nordli');
@@ -151,7 +151,7 @@ test('after the tour: the sheen leads to the list, whose study card holds the sa
   await expect(page).toHaveTitle('Timeliste i dag · ATLAS');
   // The study card holds the same step, as one object moving on.
   const card = page.locator('[data-study-card]');
-  await expect(card.getByRole('heading', { level: 2 })).toHaveText('Sak 1 av 3: Kari Nordli');
+  await expect(card.getByRole('heading', { level: 2 })).toHaveText('Sak 1 av 4: Kari Nordli');
   expect(await hasSheen(page, '[data-study-card] [data-open-case]')).toBe(true);
   await expect(page.locator('[data-list-case="kari"] [data-list-open]')).toBeVisible();
   await expect(page.locator('[data-list-case="erlend"]')).toContainText('Åpnes når du er ferdig med Kari');
@@ -161,7 +161,8 @@ test('after the tour: the sheen leads to the list, whose study card holds the sa
   // The search filters the list by name, or by the start of the national identity number.
   const search = page.getByRole('searchbox', { name: 'Søk etter pasient eller fødselsnummer' });
   const cards = page.locator('[data-list-case], [data-list-routine]');
-  await expect(cards).toHaveCount(6);
+  // Seven: the four cases (Torbjørn too, 3.9) and the routine appointments.
+  await expect(cards).toHaveCount(7);
   await search.fill('erlend');
   await expect(cards).toHaveCount(1);
   await expect(cards.first()).toContainText('Erlend Bakken');
@@ -169,7 +170,7 @@ test('after the tour: the sheen leads to the list, whose study card holds the sa
   await expect(cards).toHaveCount(0);
   await expect(page.getByText('Ingen pasienter passer søket.')).toBeVisible();
   await search.fill('');
-  await expect(cards).toHaveCount(6);
+  await expect(cards).toHaveCount(7);
 
   await card.locator('[data-open-case]').click();
   await expect(page.getByRole('button', { name: 'Start saken' })).toBeVisible();
@@ -183,7 +184,7 @@ test('part 3: the start page opens the GP’s pattern and Delt oversikt, without
   await seedPartThree(page, 'fastlege');
   await page.goto('/#/studie/hjem');
   const hero = page.locator('[data-start-hero]');
-  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('De tre sakene er ferdige');
+  await expect(hero.getByRole('heading', { level: 1 })).toHaveText('Sakene er ferdige');
   await expect(hero.getByRole('button', { name: 'Gå til avslutningen' })).toBeVisible();
   await expect(hero).toContainText('Mitt henvisningsmønster og Delt oversikt er åpne under');
   const pattern = page.locator('[data-home-part="monster"]');
@@ -205,8 +206,8 @@ test('part 3: the start page opens the GP’s pattern and Delt oversikt, without
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(pattern.getByRole('button', { name: 'Se mønsteret' })).toBeFocused();
-  // The day's clock has moved on past the three cases, and each case shows done.
-  await expect(page.locator('[data-day-now]')).toHaveText('Nå 10:38');
+  // The day's clock has moved on past the GP's four cases, and each case shows done.
+  await expect(page.locator('[data-day-now]')).toHaveText('Nå 11:41');
   await expect(page.getByRole('list', { name: 'Sakene i studien' })).toContainText('Ferdig');
 });
 
@@ -259,7 +260,7 @@ test('narrow windows: the greeting’s art moves to a band above the text, and t
   const day = page.getByRole('list', { name: 'Dagen fra kl. 08 til 16' });
   await expect(day).toBeVisible();
   // Every appointment and every block of the day, in time order.
-  await expect(day.getByRole('listitem')).toHaveCount(11);
+  await expect(day.getByRole('listitem')).toHaveCount(12);
   await expect(day.getByRole('listitem').first()).toContainText('08:00–08:45');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);

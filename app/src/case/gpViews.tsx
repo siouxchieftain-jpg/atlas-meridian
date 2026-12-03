@@ -7,7 +7,7 @@ import { formatDate, useLang } from '../i18n/i18n';
 import { mentionedCriteria, referralCriteria } from '../engine/criteria';
 import { positionKey } from '../engine/placement';
 import { navigate } from '../router/router';
-import { useWork } from '../state/work';
+import { readingHeld, useWork } from '../state/work';
 import { DesignNote, Panel, ProvenanceChip } from '../patterns/basics';
 import { InfoGuide, PlainLetter } from '../patterns/clinical';
 import { Actions, Body } from '../patterns/layout';
@@ -210,7 +210,7 @@ export function GpConsultation({ caseId }: { caseId: CaseId }) {
         ? undefined
         : <AtlasPanelGp caseId={caseId} variant="consult" />;
   const { modules, summaries } = useGpTaskParts(caseId, 'consult', inTask);
-  const compact = !without && c.gp.systemReading ? <CompactBand own={gp.placement} reading={c.gp.systemReading} /> : undefined;
+  const compact = !without && c.gp.systemReading ? <CompactBand own={gp.placement} reading={readingHeld(work, caseId, c.gp.formPauseBeforeReading) ? undefined : c.gp.systemReading} /> : undefined;
   return (
     <CaseLayout side={side} compactSummary={compact}>
       <CaseTitle
@@ -262,7 +262,7 @@ export function GpReferral({ caseId }: { caseId: CaseId }) {
   const { modules, summaries } = useGpTaskParts(caseId, 'referral', inTask);
   if (work.withoutAtlas(caseId)) return <GpConsultation caseId={caseId} />;
   const side = second ? <SecondDraftSide caseId={caseId} /> : inTask ? undefined : <AtlasPanelGp caseId={caseId} variant="referral" />;
-  const compact = !second && c.gp.systemReading ? <CompactBand own={gp.placement} reading={c.gp.systemReading} /> : undefined;
+  const compact = !second && c.gp.systemReading ? <CompactBand own={gp.placement} reading={readingHeld(work, caseId, c.gp.formPauseBeforeReading) ? undefined : c.gp.systemReading} /> : undefined;
   const ret = c.gp.dpsScript.return;
   const dps = work.dps(caseId);
   const advice = caseId === 'astrid' ? (ret ? t(ret.advice) : '') : dps.finalSent && dps.finalOutcome === 'retur' ? dps.finalAdvice : dps.sent && dps.outcome === 'retur' ? dps.advice : '';

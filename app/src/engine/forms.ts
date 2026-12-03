@@ -129,7 +129,7 @@ export function formKeyFor(step: FormStep, role: Role): FormKey {
   }
 }
 
-export const STEP_CASE: Partial<Record<FormStep, CoreCaseId>> = { S3: 'kari', S4: 'erlend', S5: 'astrid' };
+export const STEP_CASE: Partial<Record<FormStep, CoreCaseId>> = { S3: 'kari', S4: 'erlend', S5: 'astrid', S7: 'torbjorn' };
 export const STEP_VIGNETT: Partial<Record<FormStep, string>> = { S3: 'V1', S4: 'V3', S5: 'V4', S7: 'V2', S8: 'V5' };
 
 /** `steg` value: S1 … S8, with `-etter` for a case form opened after «Vis ATLAS». */

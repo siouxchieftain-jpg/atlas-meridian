@@ -207,6 +207,16 @@
             "nb": "Klare å handle og kjøre bil igjen",
             "en": "Being able to go shopping and drive again"
           }
+        },
+        {
+          "q": {
+            "nb": "Har du fått hjelp for dette tidligere?",
+            "en": "Have you had help for this before?"
+          },
+          "a": {
+            "nb": "Ja. Ti timer hos Rask psykisk helsehjelp, som hjalp litt. Medisin siden desember.",
+            "en": "Yes. Ten sessions with Rask psykisk helsehjelp, which helped a little. Medication since December."
+          }
         }
       ]
     },
@@ -363,7 +373,8 @@
           }
         ]
       }
-    }
+    },
+    "formPauseBeforeReading": true
   },
   "dps": {
     "queue": {

@@ -40,7 +40,7 @@ const TOKEN_URL = 'https://authorization.nettskjema.no/oauth2/token';
 const ANSWER_URL = (id) => `https://nettskjema.no/a/${id}`;
 const LONG_TEXT_MAX = 3800;
 
-const SCALES = { agree7: [1, 7], confidence7: [1, 7], helpful7: [1, 7], likely7: [1, 7], nps11: [0, 10], clarity5: [1, 5] };
+const SCALES = { agree7: [1, 7], confidence7: [1, 7], helpful7: [1, 7], likely7: [1, 7], scale7: [1, 7], nps11: [0, 10], clarity5: [1, 5] };
 const ROLE_LABEL = { fastlege: { nb: 'fastlege', en: 'GP' }, dps: { nb: 'DPS', en: 'DPS' } };
 
 const [, , mode = 'plan', ...rest] = process.argv;
@@ -307,6 +307,7 @@ async function verifyForm(c, form, formId) {
       if (go !== wo) problems.push(`${where}: options «${go}», expected «${wo}»`);
     }
   });
+  problems.push(...routingProblems(got, form));
   const s = await api(c, 'GET', `/form/${formId}/settings`);
   const ws = formSettings(form, []);
   for (const k of ['title', 'respondentGroup', 'collectsPersonalData', 'sensitivePersonalDataCollected', 'codebookActivated', 'shouldHideProgressBar']) {
@@ -385,6 +386,12 @@ async function plan() {
   console.log('');
   console.log(`${pad('Form', 12)} ${pad('Title in Nettskjema', 62)} ${pad('Pages', 5)} ${pad('Questions', 9)} ${pad('Required', 8)} Locked fields`);
   for (const f of roundForms()) console.log(summaryRow(f));
+  const routed = roundForms().filter((f) => routingWanted(f).length);
+  if (routed.length) {
+    console.log('');
+    console.log('Shown only on an answer (set after create or update, then checked by verify; 3.9, ruling B-4):');
+    for (const f of routed) console.log(`  ${pad(f.key, 12)} ${routingWanted(f).map((r) => `${r.codebook} when ${r.item} = ${r.option}`).join('; ')}`);
+  }
   const waiting = roundForms().filter((f) => draftItems(f).length);
   if (waiting.length) {
     console.log('');
@@ -428,6 +435,7 @@ async function create() {
     const { formId } = await api(c, 'POST', '/form', payload(form, editors));
     saveAddress(form.key, formId);
     await fixCodebook(c, form, formId);
+    await fixRouting(c, form, formId);
     const problems = await verifyForm(c, form, formId);
     console.log(`${pad(form.key, 12)} created: ${ANSWER_URL(formId)}${problems.length ? `\n  check: ${problems.join('\n  check: ')}` : ', checked: matches the instrument'}`);
   }
@@ -457,6 +465,41 @@ export async function fixCodebook(c, form, formId) {
   }
 }
 
+/**
+ * 3.9 (ruling B-4): an item with `showIf` is shown only when an earlier choice in the form has the named answer (for
+ * example «Hva?» only after «Ja»). Nettskjema keeps this as the element's `routingReferenceIds`: the ids of the answer
+ * options that show it. Those ids exist only once the form does, so they are set after `create` or `update`, by sending
+ * the form's elements back with the ids filled in. Hidden elements are not required by Nettskjema, so «required» holds
+ * only when shown.
+ */
+export function routingWanted(form) {
+  return form.pages.flatMap((p) => p.items).filter((it) => it.showIf).map((it) => ({ codebook: it.codebook, ...it.showIf }));
+}
+function routingIds(got, want) {
+  const byCode = new Map(got.filter((g) => g.externalElementId).map((g) => [g.externalElementId, g]));
+  return want.map((w) => {
+    const target = byCode.get(w.codebook);
+    const source = byCode.get(w.item);
+    const option = (source?.answerOptions ?? []).find((o) => o.externalAnswerOptionId === w.option);
+    return { ...w, target, optionId: option?.answerOptionId };
+  });
+}
+export async function fixRouting(c, form, formId) {
+  const want = routingWanted(form);
+  if (!want.length) return;
+  const got = await api(c, 'GET', `/form/${formId}/elements`);
+  const found = routingIds(got, want);
+  const missing = found.filter((f) => !f.target || f.optionId == null);
+  if (missing.length) throw new Error(`${form.key}: cannot set routing for ${missing.map((m) => m.codebook).join(', ')} (element or option not found)`);
+  for (const f of found) f.target.routingReferenceIds = [f.optionId];
+  await api(c, 'PUT', `/form/${formId}/elements`, got);
+}
+function routingProblems(got, form) {
+  return routingIds(got, routingWanted(form))
+    .filter((f) => !f.target || f.optionId == null || JSON.stringify(f.target.routingReferenceIds ?? []) !== JSON.stringify([f.optionId]))
+    .map((f) => `routing: «${f.codebook}» is not shown only on «${f.item}» = «${f.option}»`);
+}
+
 /** Brings forms that already exist in line with the instrument. Refuses a form that has answers. */
 async function update() {
   const forms = formsToWorkOn();
@@ -480,6 +523,7 @@ async function update() {
     await api(c, 'PATCH', `/form/${id}/settings`, formSettings(form, editors));
     await api(c, 'PUT', `/form/${id}/elements`, formElements(form));
     await fixCodebook(c, form, id);
+    await fixRouting(c, form, id);
     const problems = await verifyForm(c, form, id);
     console.log(`${pad(form.key, 12)} updated${problems.length ? `\n  check: ${problems.join('\n  check: ')}` : ', checked: matches the instrument'}`);
   }

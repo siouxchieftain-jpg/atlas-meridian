@@ -117,6 +117,8 @@ export function StructuredReturnView({
         <p className={cls.retTitle}>{s('advice')}</p>
         <p className={cls.text}>{t(ret.advice)}</p>
       </div>
+      {/* 3.9 (matrix section 8): the answer letter says the patient is told of the right to complain and to a renewed assessment. */}
+      <p className={cls.text} data-rights-line="">{s('returnRightsLine')}</p>
       {showUnmet && ret.unmet.length > 0 && (
         <div>
           <Button
@@ -213,6 +215,11 @@ function MessageItem({ m, viewer }: { m: ThreadMessage; viewer: Role }) {
               {m.advice && (
                 <p className={cls.text}>
                   <strong>{s('advice')}:</strong> {m.advice}
+                </p>
+              )}
+              {m.outcome === 'retur' && m.from === 'dps' && (
+                <p className={cls.text} data-rights-line="">
+                  {s('returnRightsLine')}
                 </p>
               )}
               {m.reasonLines && m.reasonLines.length > 0 && (

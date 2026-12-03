@@ -28,7 +28,7 @@ import { ScenarioLine } from './Scenario';
 import { useCaseStatus } from './useCaseStatus';
 import { CaseEndPrompt } from '../study/CaseEndPrompt';
 
-const isCore = (c: CaseId): c is CoreCaseId => c === 'kari' || c === 'erlend' || c === 'astrid';
+const isCore = (c: CaseId): c is CoreCaseId => c === 'kari' || c === 'erlend' || c === 'astrid' || c === 'torbjorn';
 
 const useStyles = makeStyles({
   h2: { ...typographyStyles.subtitle1, margin: 0 },
@@ -113,9 +113,10 @@ export function BriefingPage({ caseId }: { caseId: CaseId }) {
   const c = cases[caseId];
   const b = work.viewer === 'gp' ? c.gp.briefing : c.dps?.briefing;
   if (!b) return null;
-  const index = ({ kari: 1, erlend: 2, astrid: 3 } as Partial<Record<CaseId, number>>)[caseId];
+  const index = ({ kari: 1, erlend: 2, astrid: 3, torbjorn: 4 } as Partial<Record<CaseId, number>>)[caseId];
+  const total = work.viewer === 'gp' ? 4 : 3;
   const role = work.viewer === 'gp' ? s('roleGp') : s('roleDps');
-  const where = index ? `${s('caseOf', { n: index })} · ${role}` : `${s('extraCase')} · ${role}`;
+  const where = index ? `${s('caseOf', { n: index, total })} · ${role}` : `${s('extraCase')} · ${role}`;
   const startLabel = work.mode === 'study' && work.phase(caseId) !== 'briefing' ? s('continueCase') : s('startCase');
   return (
     <CaseFlow caseId={caseId} view={s('about')} sub={where}>
@@ -125,6 +126,8 @@ export function BriefingPage({ caseId }: { caseId: CaseId }) {
         <div className={cls.briefText}>
           <ScenarioLine caseId={caseId} role={work.viewer} />
           <Lead>{t(b.task)}</Lead>
+          {/* 3.9 (D-3, F185): said once at the start, so the participant knows the questions come at the end. */}
+          {work.mode === 'study' && isCore(caseId) && <Muted>{s('caseStartNote')}</Muted>}
           <MetaChips time={t(b.time)} fictional={s('fictionalPatient')} />
         </div>
         <Actions>
@@ -185,7 +188,7 @@ export function SentPage({ caseId }: { caseId: CaseId }) {
   const noReply =
     (work.viewer === 'dps' && (dps.outcome === 'rett' || caseId === 'astrid')) || (work.viewer === 'gp' && caseId === 'torbjorn');
   // The reply is named by who sends it (3.8, F112).
-  const heldLine = caseId === 'torbjorn' ? s('heldOnePage') : noReply ? s('heldNoReply') : work.viewer === 'dps' ? s('heldReplyDps') : s('heldReply');
+  const heldLine = noReply ? s('heldNoReply') : work.viewer === 'dps' ? s('heldReplyDps') : s('heldReply');
   const page2 = work.phase(caseId) === 'page2';
   return (
     <CaseFlow caseId={caseId} view={s('sentLabel')} heading={title}>
@@ -199,7 +202,7 @@ export function SentPage({ caseId }: { caseId: CaseId }) {
             <MessageBar intent="info" layout="multiline">
               <MessageBarBody>
                 {heldLine}
-                {page2 ? ` ${caseId === 'torbjorn' ? s('formAnswerNow') : s('formGoOn')}` : ''}
+                {page2 ? ` ${s('formGoOn')}` : ''}
               </MessageBarBody>
             </MessageBar>
           </Silent>
@@ -579,7 +582,20 @@ export function DebriefPage({ caseId }: { caseId: CaseId }) {
           )}
           <DesignNote id="oppsummering" show={work.notes} />
           {/* Study: the one optional question at the end of a case (decision 4), then back to the overview (v3.1). */}
-          {work.mode === 'study' && isCore(caseId) ? (
+          {work.mode === 'study' && isCore(caseId) && work.phase(caseId) === 'debrief' ? (
+            // 3.9 (D-3): the case is evaluated here, with the summary in front of the participant; the way on follows the send.
+            <section className={cls.bandBox} data-summary-form={caseId}>
+              <p className={cls.h2} style={{ margin: 0 }}>{s('summaryFormTitle')}</p>
+              <Body>{s('summaryFormLead')}</Body>
+              <Actions>
+                <NextMark on>
+                  <SheenButton icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => work.openRest?.(caseId)} data-summary-open-form="">
+                    {s('summaryFormOpen')}
+                  </SheenButton>
+                </NextMark>
+              </Actions>
+            </section>
+          ) : work.mode === 'study' && isCore(caseId) ? (
             <CaseEndPrompt caseId={caseId} onContinue={() => work.finishCase(caseId)} />
           ) : (
             <Actions>
