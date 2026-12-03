@@ -130,7 +130,7 @@ test('keyboard only, study: the overview, the tour card, the form panel and «Vi
   await tabTo(page, panel(page).getByRole('button', { name: 'Vis ATLAS' }));
   await page.keyboard.press('Enter');
   await expect(panel(page)).toBeHidden();
-  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 3');
+  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 5');
   await expect(page.getByRole('combobox', { name: 'Plasser saken' }).first()).toBeVisible();
 });
 

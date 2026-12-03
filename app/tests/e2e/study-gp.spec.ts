@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { mockNettskjema, recordSubmissions, submissions, configWithoutForms } from './mock';
-import { answerOnSummary, caseOnlyThenAtlas, doTour, finishCaseHome, frameSteg, openCurrentCase, panel, place, sendForm, startStudy, toHome } from './helpers';
+import { answerOnSummary, caseOnlyThenAtlas, doTour, finishCaseHome, frame, frameSteg, openCurrentCase, panel, pastDecisionPause, place, sendForm, startStudy, toHome } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -24,7 +24,7 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await openCurrentCase(page);
   await caseOnlyThenAtlas(page);
   await expect(panel(page)).toBeHidden();
-  await expect(page.getByText('Resten av skjemaet åpnes på oppsummeringen', { exact: false })).toBeVisible();
+  await expect(page.getByText('Skjemaet åpnes igjen etter beslutningen din', { exact: false })).toBeVisible();
   await expect(page.getByText('Systemets vurdering', { exact: true })).toHaveCount(0);
   await place(page, 3);
   await expect(page.locator('[data-reading]')).toBeVisible();
@@ -32,7 +32,16 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   await page.getByRole('button', { name: 'Skriv henvisningen' }).click();
   await page.getByRole('button', { name: 'Send henvisning' }).click();
-  // 3.9 (D-3): the form stays out of the way; the reply comes at once.
+  // 3.9.1 (B-11): the form opens at the questions on the decision; the reply waits for «Jeg har svart».
+  await expect(panel(page)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Fortsett' })).toHaveCount(0);
+  await expect(page.getByText('Svaret fra DPS vises når du har svart på spørsmålene om beslutningen din', { exact: false }).first()).toBeVisible();
+  // Through the decision page to the stop page: one press goes on, with no second question (check 16).
+  await frame(page).locator('#next').click();
+  await frame(page).locator('#next').click();
+  await expect(frame(page).locator('#body')).toHaveText(/^Stopp her/);
+  await page.locator('[data-decision-pause]').getByRole('button', { name: 'Jeg har svart' }).click();
+  await expect(page.locator('[data-decision-pause]')).toHaveCount(0);
   await expect(panel(page)).toBeHidden();
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await expect(page.getByText('Avklare først', { exact: true }).first()).toBeVisible();
@@ -63,6 +72,7 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await expect(pause).toHaveCount(0);
   await expect(panel(page)).toBeHidden();
   await page.getByRole('button', { name: 'Lagre utkast' }).click();
+  await pastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await expect(page.getByRole('heading', { name: 'Din plan', level: 1 })).toBeVisible();
   await page.getByLabel('Følg opp i allmennpraksis').check({ force: true });
@@ -78,6 +88,7 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await expect(page.getByRole('heading', { name: 'Retur med råd fra DPS' })).toBeVisible();
   await page.locator('[data-section="composer"] textarea').fill('Hva manglet i henvisningen?');
   await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await pastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await page.getByLabel('Følg opp i allmennpraksis').check({ force: true });
   await page.getByRole('button', { name: 'Lagre plan' }).click();
@@ -96,6 +107,7 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   await page.getByRole('button', { name: 'Skriv henvisningen' }).click();
   await page.getByRole('button', { name: 'Send henvisning' }).click();
+  await pastDecisionPause(page);
   await page.getByRole('button', { name: /^(Fortsett|Gå til oppsummeringen)$/ }).first().click();
   if (await page.getByRole('button', { name: 'Gå til oppsummeringen' }).isVisible()) await page.getByRole('button', { name: 'Gå til oppsummeringen' }).click();
   await answerOnSummary(page);

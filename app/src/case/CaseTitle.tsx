@@ -1,5 +1,6 @@
-import { makeStyles, tokens, typographyStyles } from '@fluentui/react-components';
-import type { ReactNode } from 'react';
+import { Button, makeStyles, tokens, typographyStyles } from '@fluentui/react-components';
+import { ArrowRight16Regular } from '@fluentui/react-icons';
+import { useRef, useState, type ReactNode } from 'react';
 import type { CaseId } from '../content/types';
 import { cases } from '../content';
 import { CaseRemaining } from './Scenario';
@@ -7,6 +8,9 @@ import { useLang } from '../i18n/i18n';
 import { Breadcrumbs, type Crumb } from '../patterns/layout';
 import { PageHeading } from '../shell/PageHeading';
 import { useWork } from '../state/work';
+import { browseFlag } from '../state/persist';
+import { NextMark } from '../patterns/basics';
+import { useFormHostOptional } from '../study/formHost';
 
 const useStyles = makeStyles({
   card: {
@@ -91,6 +95,7 @@ export function CaseTitle({
       </div>
       {/* Where the case stands, while it is not done (3.8, F107): the study only, never on the briefing (its button says it). */}
       {work.mode === 'study' && work.phase(caseId) !== 'briefing' && <CaseRemaining caseId={caseId} role={work.viewer} phase={work.phase(caseId)} />}
+      {work.mode === 'study' && work.phase(caseId) === 'page2' && !browseFlag() && !work.formSent(caseId) && <DecisionPauseCard caseId={caseId} />}
       {/* A note for reviewers that a case's clinical details still await a clinician's check; never in the study. */}
       {c.draftFlag && work.mode === 'review' && (
         <p className={cls.flag}>
@@ -98,5 +103,48 @@ export function CaseTitle({
         </p>
       )}
     </section>
+  );
+}
+
+/**
+ * 3.9.1 (ruling B-11): after the participant's own decision, the form opens at the two questions on the decision with
+ * ATLAS (D2, B2), before the other side's reply. ATLAS cannot see Nettskjema's pages, so the participant says when they
+ * have answered; the case then goes on to the reply, and the rest of the form waits for the summary (D-3).
+ */
+function DecisionPauseCard({ caseId }: { caseId: CaseId }) {
+  const { s } = useLang();
+  const work = useWork();
+  const host = useFormHostOptional();
+  // Check 16: «Jeg har svart» counts the form's page changes since the card came. From the stop page before the decision,
+  // two moves reach the stop page after it; fewer, and ATLAS asks once more before it goes on (as on page 1).
+  const moves = host?.form?.caseId === caseId ? host.form.pageChanges : 0;
+  const start = useRef<number | null>(null);
+  if (start.current === null && host?.form?.caseId === caseId) start.current = moves;
+  const moved = start.current !== null && moves - start.current >= 2;
+  const [asked, setAsked] = useState(false);
+  const done = () => {
+    if (moved || asked || work.formSent(caseId)) work.decisionPause?.(caseId, false);
+    else setAsked(true);
+  };
+  return (
+    <div data-decision-pause="" role="group" aria-label={s('decisionPauseTitle')} style={{ display: 'grid', gap: 8 }}>
+      <strong>{s('decisionPauseTitle')}</strong>
+      <p style={{ margin: 0 }}>{s('decisionPauseText')}</p>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        <Button appearance="secondary" onClick={() => work.decisionPause?.(caseId, true)}>
+          {s('decisionPauseOpen')}
+        </Button>
+        <NextMark on>
+          <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={done}>
+            {asked && !moved ? s('decisionPauseDoneAgain') : s('decisionPauseDone')}
+          </Button>
+        </NextMark>
+      </div>
+      {asked && !moved && (
+        <p style={{ margin: 0 }} role="status" data-decision-not-moved="">
+          {s('decisionPauseNotMoved')}
+        </p>
+      )}
+    </div>
   );
 }

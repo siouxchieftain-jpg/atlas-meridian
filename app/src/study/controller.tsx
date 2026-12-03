@@ -251,9 +251,31 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
         if (phase !== 'atlas') return;
         const step: FormStep | undefined = isCore(caseId) ? CASE_FORM[caseId] : undefined;
         if (!step) return;
-        // 3.9 (D-3): the case goes on to the reply and the summary; the rest of the form waits for the summary page,
-        // where the case is evaluated with what happened in front of the participant (F183, F200).
-        study.setPhase(caseId, 'reply');
+        // 3.9.1 (ruling B-11): the two questions on the decision with ATLAS (D2, B2) come now, before the other side's
+        // reply; the participant says when they have answered. The rest of the form waits for the summary (D-3, F183).
+        if (st.ledger[step]) {
+          study.setPhase(caseId, 'reply');
+          return;
+        }
+        study.setPhase(caseId, 'page2');
+        if (host.form?.step === step) {
+          host.setStage('mid');
+          host.show();
+        } else openStepForm(step, { stage: 'mid', show: true });
+        announce(s('decisionPauseText'));
+      },
+      decisionPause: (caseId, open) => {
+        if (!isCore(caseId)) return;
+        const step = CASE_FORM[caseId];
+        if (open) {
+          if (st.ledger[step]) return;
+          if (host.form?.step === step) {
+            host.setStage('mid');
+            host.show();
+          } else openStepForm(step, { stage: 'mid', show: true });
+          return;
+        }
+        if ((st.phase[caseId] ?? 'briefing') === 'page2') study.setPhase(caseId, 'reply');
         if (!st.ledger[step] && host.form?.step === step) {
           host.setStage('held');
           host.hide();

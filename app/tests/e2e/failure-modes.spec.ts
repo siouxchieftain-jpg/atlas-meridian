@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mockNettskjema, recordSubmissions, submissions, configWithoutForms } from './mock';
-import { caseOnlyThenAtlas, frame, frameSteg, openCurrentCase, panel, place, sendForm, startStudy, toFirstCase, toStopPage, confirmPage1, showAllParts } from './helpers';
+import { caseOnlyThenAtlas, frame, frameSteg, openCurrentCase, panel, pastDecisionPause, place, sendForm, startStudy, toFirstCase, toStopPage, confirmPage1, showAllParts, maybePastDecisionPause } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -15,6 +15,7 @@ async function toKari(page: Page, role: 'Fastlege' | 'DPS-kliniker' = 'Fastlege'
 
 /** Kari's reply and on to the summary, where the rest of the form is (3.9, D-3). */
 async function kariToSummary(page: Page) {
+  await maybePastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await page.getByRole('button', { name: 'Ikke svar nå' }).click();
   await page.getByRole('button', { name: 'Gå til oppsummeringen' }).click();
@@ -37,7 +38,14 @@ test('a reload during the ATLAS work reopens the form as S3-etter on the summary
   await expect(page.getByRole('combobox', { name: 'Plasser saken' })).toBeVisible();
   await expect(page.locator('iframe[data-form-frame]')).toHaveCount(0);
   await kariDecision(page);
-  await expect(page.locator('iframe[data-form-frame]')).toHaveCount(0);
+  // 3.9.1 (B-11): the form opens at the decision with ATLAS; a reload there opens it again, then the reply.
+  await expect(page.locator('[data-decision-pause]')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Fortsett' })).toHaveCount(0);
+  await page.reload();
+  await expect(page.locator('iframe[data-form-frame]')).toBeVisible();
+  await expect(page.locator('[data-decision-pause]')).toBeVisible();
+  await pastDecisionPause(page);
+  await expect(panel(page)).toBeHidden();
   await kariToSummary(page);
   await expect(panel(page)).toBeVisible();
   expect(await frameSteg(page)).toBe('S3-etter');
@@ -79,6 +87,7 @@ test('a skipped vignette form lets the case go on, and «Svar likevel» opens it
   await showAllParts(page);
   await kariDecision(page);
   // No page-2 moment for a skipped form: the reply is not held.
+  await maybePastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await expect(page.getByText('Avklare først', { exact: true }).first()).toBeVisible();
   await page.goto('/#/studie/steg');
@@ -95,12 +104,20 @@ test('a vignette form sent whole before «Vis ATLAS» counts as sent, and is not
   // 3.8: past page 1 the stop card covers the form; sending it whole means showing it again on purpose.
   await toStopPage(page);
   await panel(page).getByRole('button', { name: 'Endre svarene på side 1' }).click();
-  await sendForm(page);
+  // 3.9.1: the form has a second stop page; on it the stop card comes back, and showing the form again goes on.
+  for (let i = 0; i < 10; i++) {
+    if (await frame(page).locator('#send').isVisible()) break;
+    const peek = panel(page).getByRole('button', { name: 'Endre svarene på side 1' });
+    if (await peek.isVisible()) await peek.click();
+    else await frame(page).locator('#next').click();
+  }
+  await frame(page).locator('#send').click();
   await expect(page.locator('iframe[data-form-frame]')).toHaveCount(0);
   await page.getByRole('button', { name: 'Vis ATLAS' }).first().click();
   await showAllParts(page);
   await kariDecision(page);
   await expect(page.locator('iframe[data-form-frame]')).toHaveCount(0);
+  await maybePastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await expect(page.getByText('Avklare først', { exact: true }).first()).toBeVisible();
   const s3 = (await submissions(page)).filter((s) => s.key === 'S3.fastlege');
@@ -118,7 +135,7 @@ test('the stop card covers the form until «Vis ATLAS», and the form can still 
   await expect(page.locator('iframe[data-form-frame]')).not.toBeInViewport();
   // Going back to page 1 on purpose shows the form again, at the stop page.
   await panel(page).getByRole('button', { name: 'Endre svarene på side 1' }).click();
-  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 3');
+  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 5');
 });
 
 test('resizing across the inline threshold keeps the open form where it was', async ({ page }) => {
@@ -129,12 +146,12 @@ test('resizing across the inline threshold keeps the open form where it was', as
   await expect(panel(page)).toHaveAttribute('data-inline', 'true');
   await page.setViewportSize({ width: 1000, height: 800 });
   await expect(panel(page)).toHaveAttribute('data-inline', 'false');
-  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 3');
+  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 5');
   await page.setViewportSize({ width: 683, height: 450 });
-  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 3');
+  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 5');
   await page.setViewportSize({ width: 1600, height: 900 });
   await expect(panel(page)).toHaveAttribute('data-inline', 'true');
-  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 3');
+  await expect(frame(page).locator('#page')).toHaveText('Side 2 av 5');
 });
 
 test('at 1448 px the form panel sits inline beside the ATLAS panel', async ({ page }) => {

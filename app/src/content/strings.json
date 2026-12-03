@@ -780,8 +780,8 @@
     "en": "The GP sees the outcome in the dialogue for the referral."
   },
   "heldNoReply": {
-    "nb": "Oppsummeringen vises når du har sendt resten av skjemaet.",
-    "en": "The summary is shown once you have sent the rest of the form."
+    "nb": "Oppsummeringen kommer når du har svart på spørsmålene om beslutningen din og trykket «Jeg har svart».",
+    "en": "The summary comes once you have answered the questions on your decision and pressed ‘I have answered’."
   },
   "heldOnePage": {
     "nb": "Saken går videre når du har sendt skjemaet.",
@@ -808,8 +808,8 @@
     "en": "The GP sees the reply in the referral thread."
   },
   "heldReply": {
-    "nb": "Svaret fra DPS vises når du har sendt resten av skjemaet.",
-    "en": "The reply from DPS is shown once you have sent the rest of the form."
+    "nb": "Svaret fra DPS vises når du har svart på spørsmålene om beslutningen din og trykket «Jeg har svart».",
+    "en": "The reply from DPS is shown once you have answered the questions on your decision and pressed ‘I have answered’."
   },
   "newMessageFrom": {
     "nb": "Ny melding i tråden fra {{who}}.",
@@ -1712,8 +1712,8 @@
     "en": "Contact: {{contact}}"
   },
   "formRestLater": {
-    "nb": "Resten av skjemaet åpnes på oppsummeringen, til slutt i saken",
-    "en": "The rest of the form opens on the summary, at the end of the case"
+    "nb": "Skjemaet åpnes igjen etter beslutningen din, og resten på oppsummeringen",
+    "en": "The form opens again after your decision, and the rest on the summary"
   },
   "formGoOn": {
     "nb": "Gå videre i skjemaet og svar på resten nå.",
@@ -4156,8 +4156,8 @@
     "en": "Now answer the rest of the form. Press now: ‘Next page’ at the bottom of the form. The text ‘Stop here’ no longer applies."
   },
   "formTurnToAtlas": {
-    "nb": "Nå følger noen spørsmål om hvordan ATLAS hjalp deg med {{name}}. Send skjemaet på siste side.",
-    "en": "Next come a few questions about how ATLAS helped you with {{name}}. Send the form on its last page."
+    "nb": "Nå følger resten av spørsmålene om {{name}}. Send skjemaet på siste side.",
+    "en": "Now come the rest of the questions about {{name}}. Send the form on the last page."
   },
   "nextStepEyebrow": {
     "nb": "Neste steg",
@@ -4224,8 +4224,8 @@
     "en": "answer page 1 of the form, and press ‘Show ATLAS’"
   },
   "remainRest": {
-    "nb": "svar på resten av skjemaet, og send det",
-    "en": "answer the rest of the form, and send it"
+    "nb": "svar på spørsmålene om beslutningen din i skjemaet, og trykk «Jeg har svart»",
+    "en": "answer the questions on your decision in the form, and press ‘I have answered’"
   },
   "remainAtlasGpKari": {
     "nb": "velg «Behold» eller «Henvis» under «Din beslutning» og lagre. Henviser du, skriver og sender du henvisningen",
@@ -4316,8 +4316,8 @@
     "en": "Copied from what you chose in ATLAS. To change anything, change it in ATLAS."
   },
   "heldReplyDps": {
-    "nb": "Svaret fra fastlegen vises når du har sendt resten av skjemaet.",
-    "en": "The reply from the GP is shown once you have sent the rest of the form."
+    "nb": "Svaret fra fastlegen vises når du har svart på spørsmålene om beslutningen din og trykket «Jeg har svart».",
+    "en": "The reply from the GP is shown once you have answered the questions on your decision and pressed ‘I have answered’."
   },
   "bandWhoGp": {
     "nb": "Du plasserer saken selv. Systemets vurdering vises etterpå.",
@@ -4554,5 +4554,29 @@
   "caseStartNote": {
     "nb": "Noen av spørsmålene om saken kommer på oppsummeringen, til slutt i saken.",
     "en": "Some of the questions about the case come on the summary, at the end of the case."
+  },
+  "decisionPauseTitle": {
+    "nb": "Spørsmålene om beslutningen din",
+    "en": "The questions on your decision"
+  },
+  "decisionPauseText": {
+    "nb": "Svar nå i skjemaet på spørsmålene om beslutningen din, før saken går videre. Trykk «Neste side» i skjemaet om du ikke ser dem. Kom så tilbake hit og trykk «Jeg har svart».",
+    "en": "Answer the questions on your decision in the form now, before the case goes on. Press ‘Next page’ in the form if you do not see them. Then come back here and press ‘I have answered’."
+  },
+  "decisionPauseOpen": {
+    "nb": "Åpne skjemaet",
+    "en": "Open the form"
+  },
+  "decisionPauseDone": {
+    "nb": "Jeg har svart",
+    "en": "I have answered"
+  },
+  "decisionPauseNotMoved": {
+    "nb": "ATLAS ser ikke at skjemaet har gått videre til siden med «Stopp her». Har du svart på spørsmålene om beslutningen din, trykker du på knappen igjen.",
+    "en": "ATLAS cannot see that the form has moved on to the page with ‘Stopp her’. If you have answered the questions on your decision, press the button again."
+  },
+  "decisionPauseDoneAgain": {
+    "nb": "Ja, jeg har svart",
+    "en": "Yes, I have answered"
   }
 }

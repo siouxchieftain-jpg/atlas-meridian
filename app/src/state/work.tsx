@@ -61,6 +61,11 @@ export interface WorkApi {
    * (`open`), or close it again and let the reading show.
    */
   formPause?: (caseId: CaseId, open: boolean) => void;
+  /**
+   * Study only (3.9.1, ruling B-11): after the participant's own decision, the form's two questions on the decision with
+   * ATLAS (D2, B2) are answered before the other side's reply; `open` shows the form, else the case goes on to the reply.
+   */
+  decisionPause?: (caseId: CaseId, open: boolean) => void;
   /** Study only (3.9, D-3): open the rest of the case's form on its summary page. */
   openRest?: (caseId: CaseId) => void;
 }
@@ -83,6 +88,7 @@ export interface StudyWorkActions {
   toSummary: (caseId: CaseId) => void;
   finishCase: (caseId: CaseId) => void;
   formPause: (caseId: CaseId, open: boolean) => void;
+  decisionPause: (caseId: CaseId, open: boolean) => void;
   openRest: (caseId: CaseId) => void;
 }
 

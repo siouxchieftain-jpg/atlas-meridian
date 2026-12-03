@@ -21,7 +21,7 @@ const CASE_FORMS = { V1: ['S3.fastlege', 'S3.dps'], V3: ['S4.fastlege', 'S4.dps'
 describe('every core case asks the same frame (matrix section 10)', () => {
   for (const [v, keys] of Object.entries(CASE_FORMS)) {
     for (const key of keys) {
-      it(`${key}: confidence in the decision, before and after, worded alike; what changed, and «Hva?» only on «Ja»`, () => {
+      it(`${key}: confidence in the decision, before and after, worded alike; what changed, and «Hvis ja: hva?»`, () => {
         for (const n of [1, 2]) {
           const b = item(key, `D-${v}-B${n}`);
           expect(b.text.nb).toBe('Hvor sikker er du på beslutningen din?');
@@ -34,14 +34,15 @@ describe('every core case asks the same frame (matrix section 10)', () => {
           ['Ja', 'ja'],
         ]);
         expect(changed.required).toBe(true);
-        // Ruling B-4: «Hva?» is shown only after «Ja», on the same page. It is not marked required: whether Nettskjema
-        // lets a form through with a hidden required question is untested, and a «Nei» must never block (check 14, C14-05).
+        // Ruling B-9 (3.9.1): «Hvis ja: hva?», always shown and optional; Nettskjema's API does not store routing.
         const what = item(key, `HVA-${v}`);
+        expect(what.text).toEqual({ nb: 'Hvis ja: hva?', en: 'If yes: what?' });
         expect(what.required).toBe(false);
-        expect(what.showIf).toEqual({ item: changed.codebook, option: 'ja' });
+        expect(what.showIf).toBeUndefined();
         const last = form(key).pages.at(-1)!.items.map((it) => it.id);
         expect(last.indexOf(`HVA-${v}`)).toBe(last.indexOf(`ENDRET-${v}`) + 1);
-        expect(last.indexOf(`ENDRET-${v}`)).toBeGreaterThan(last.indexOf(`D-${v}-B2`));
+        // Ruling B-11: B2 comes before the reply, on the page before the last stop page; what changed comes on the summary.
+        expect(form(key).pages.at(-3)!.items.map((it) => it.id)).toContain(`D-${v}-B2`);
       });
     }
   }
@@ -53,7 +54,9 @@ describe('Torbjørn is a core case for GPs (ruling B-1)', () => {
     expect(f.pages.map((p) => p.items.map((it) => it.id))).toEqual([
       ['D-V2-D1', 'D-V2-B1'],
       ['STOPP-V2'],
-      ['E11-V2', 'NOTE-V2', 'D-V2-D2', 'D-V2-B2', 'ENDRET-V2', 'HVA-V2', 'D-V2-01', 'studienavn'],
+      ['E11-V2', 'NOTE-V2', 'D-V2-D2', 'D-V2-B2'],
+      ['STOPP3-V2'],
+      ['ENDRET-V2', 'HVA-V2', 'D-V2-01', 'studienavn'],
     ]);
     expect(f.intro.nb).not.toMatch(/valgfri/);
     expect(items('S7.fastlege').map((it) => it.id)).not.toEqual(expect.arrayContaining(['D-V2-02']));
@@ -72,7 +75,9 @@ describe('Erlend: the second severity pair is asked before the system\'s reading
       ['ALV-V3-2'],
       ['BESKR-V3-2'],
       ['STOPP2-V3'],
-      ['E11-V3', 'D-V3-D2', 'D-V3-B2', 'ENDRET-V3', 'HVA-V3', 'studienavn'],
+      ['E11-V3', 'D-V3-D2', 'D-V3-B2'],
+      ['STOPP3-V3'],
+      ['ENDRET-V3', 'HVA-V3', 'studienavn'],
     ]);
     // The first stop tells the GP that ATLAS sends them back before «Systemets vurdering».
     expect(item('S4.fastlege', 'STOPP-V3').text.nb).toMatch(/før du ser «Systemets vurdering»/);
@@ -110,7 +115,15 @@ describe('the new items of DP5 and DP7', () => {
   });
 });
 
-describe('the Nettskjema routing for «Hva?» (nettskjema.mjs, ruling B-4)', () => {
+// 3.9.1 (ruling B-9): no form uses routing now; the script keeps the machinery, tested on a copy with «Hva?» routed.
+describe('the Nettskjema routing (nettskjema.mjs; unused since B-9)', () => {
+  const routed = (key: string): InstrumentForm => {
+    const f = JSON.parse(JSON.stringify(form(key))) as InstrumentForm;
+    const v = f.pages.flatMap((p) => p.items).find((it) => /^HVA-/.test(it.id))!;
+    const e = f.pages.flatMap((p) => p.items).find((it) => /^ENDRET-/.test(it.id))!;
+    (v as { showIf?: { item: string; option: string } }).showIf = { item: e.codebook, option: 'ja' };
+    return f;
+  };
   type Fetch = (url: string, init?: { method?: string; body?: string }) => Promise<Response>;
   const load = async () => {
     const path = '../../scripts/nettskjema.mjs';
@@ -123,8 +136,9 @@ describe('the Nettskjema routing for «Hva?» (nettskjema.mjs, ruling B-4)', () 
 
   it('lists what each case form shows only on an answer', async () => {
     const m = await load();
-    expect(m.routingWanted(form('S3.fastlege'))).toEqual([{ codebook: 'hva_v1', item: 'endret_v1', option: 'ja' }]);
-    expect(m.routingWanted(form('S5.dps'))).toEqual([
+    expect(m.routingWanted(form('S3.fastlege'))).toEqual([]);
+    expect(m.routingWanted(routed('S3.fastlege'))).toEqual([{ codebook: 'hva_v1', item: 'endret_v1', option: 'ja' }]);
+    expect(m.routingWanted(routed('S5.dps'))).toEqual([
       { codebook: 'hva_v4', item: 'endret_v4', option: 'ja' },
     ]);
     expect(m.routingWanted(form('S2.fastlege'))).toEqual([]);
@@ -132,7 +146,7 @@ describe('the Nettskjema routing for «Hva?» (nettskjema.mjs, ruling B-4)', () 
 
   it('sets «Hva?» to show only on the «Ja» answer\'s id, and sends the elements back with nothing else changed', async () => {
     const m = await load();
-    const f = form('S3.dps');
+    const f = routed('S3.dps');
     const stored = m.formElements(f).map((w, i) => ({
       elementId: w.elementType === 'PAGE_BREAK' ? null : 1000 + i,
       elementType: w.elementType,

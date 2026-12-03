@@ -43,7 +43,7 @@ const DECISION: Record<Role, Record<Case, { q: RegExp; options: string[] }>> = {
   'dps-kliniker': {
     kari: { q: /^Hvordan ville du vurdert henvisningen\?/, options: DPS_REF },
     erlend: { q: /^Hvordan ville du vurdert henvisningen\?/, options: DPS_REF },
-    astrid: { q: /^Hva ville du svart fastlegen\?/, options: ['Stå ved returen slik den er', 'Stå ved returen og forklare mer', 'Be om en ny henvisning', 'Vurdere henvisningen på nytt', 'Ikke svare nå', 'Ikke bestemt'] },
+    astrid: { q: /^Hva ville du svart fastlegen\?/, options: ['Stå ved avslaget slik det er', 'Stå ved avslaget og forklare mer', 'Be om en ny henvisning', 'Vurdere henvisningen på nytt', 'Ikke bestemt'] },
   },
 };
 
@@ -228,9 +228,9 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
       await panel(page).getByRole('button', { name: 'Vis ATLAS' }).click();
       await showAllParts(page);
       await WORK[role][c](page);
-      // 3.9 (D-3): the rest of the form is on the case's summary.
-      await expect(panel(page)).toBeHidden();
-      await toSummaryForm(page);
+      // 3.9.1 (B-11): right after the own decision the form opens at the decision with ATLAS, before the reply.
+      await expect(panel(page)).toBeVisible();
+      await expect(page.locator('[data-decision-pause]')).toBeVisible();
       for (let i = 0; i < 6; i++) {
         if (await form.getByRole('radiogroup', { name: /^Har du nå sett saken med ATLAS\?/ }).isVisible()) break;
         for (const g of await form.getByRole('radiogroup').all()) {
@@ -239,7 +239,10 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
         }
         await form.getByRole('button', { name: 'Neste', exact: true }).click();
       }
-      await expect(form.getByRole('heading', { level: 2 })).toContainText(/Side (\d) av \1/);
+      // The decision page is two before the last: a stop page and the rest follow.
+      const heading = (await form.getByRole('heading', { level: 2 }).textContent()) ?? '';
+      const [, at, of] = /Side (\d+) av (\d+)/.exec(heading) ?? [];
+      expect(Number(at)).toBe(Number(of) - 2);
       const names = await questionNames(form);
       expect(names[0]).toMatch(/^Har du nå sett saken med ATLAS\?/);
       expect(names[1]).toMatch(DECISION[role][c].q);

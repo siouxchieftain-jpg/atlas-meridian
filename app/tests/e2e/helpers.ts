@@ -12,7 +12,7 @@ export async function frameSteg(page: Page): Promise<string | null> {
 export async function sendForm(page: Page) {
   const f = frame(page);
   await expect(f.locator('#page')).toHaveText(/^Side \d av \d$/);
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 10; i++) {
     if (await f.locator('#send').isVisible()) break;
     await f.locator('#next').click();
   }
@@ -167,9 +167,30 @@ export async function showAllParts(page: Page) {
  * oppsummeringen», then the form (opened by the page, or by «Svar på skjemaet»), sent to the end.
  */
 /** From the case's last page of work to its summary, where the rest of the form is (3.9, D-3); the form shown. */
+/** 3.9.1 (B-11): after the own decision, the two questions in the form, then «Jeg har svart». */
+export async function pastDecisionPause(page: Page) {
+  const card = page.locator('[data-decision-pause]');
+  await expect(card).toBeVisible();
+  // In a narrow window the form lies over the page; the participant closes it to reach the card.
+  if ((await panel(page).isVisible()) && (await panel(page).getAttribute('data-inline')) === 'false') await panel(page).getByRole('button', { name: 'Skjul skjemaet' }).click();
+  await card.getByRole('button', { name: 'Jeg har svart' }).click();
+  // Unless the form has moved to its stop page, ATLAS asks once more (check 16).
+  const again = card.getByRole('button', { name: 'Ja, jeg har svart' });
+  if (await again.isVisible().catch(() => false)) await again.click();
+  await expect(card).toHaveCount(0);
+}
+
+/** 3.9.1 (B-11): past the decision pause if the case shows one (a form held or skipped shows none). */
+export async function maybePastDecisionPause(page: Page) {
+  const card = page.locator('[data-decision-pause]');
+  const there = await card.waitFor({ state: 'visible', timeout: 1500 }).then(() => true, () => false);
+  if (there) await pastDecisionPause(page);
+}
+
 export async function toSummaryForm(page: Page) {
   for (let i = 0; i < 8; i++) {
     if (await page.locator('[data-summary-form]').isVisible()) break;
+    if (await page.locator('[data-decision-pause]').isVisible()) await pastDecisionPause(page);
     const plan = page.getByLabel('Følg opp i allmennpraksis').first();
     const save = page.getByRole('button', { name: 'Lagre plan' });
     if ((await save.isVisible()) && (await plan.isEnabled()) && !(await plan.isChecked())) {

@@ -334,8 +334,11 @@ function CaseFormKeeper({ caseId }: { caseId: CoreCaseId }) {
       // A fresh frame starts on page 1 again, so its confirmation starts over too.
       if (ctl.routeFor(step) === 'panel') study.setPage1(caseId, false);
       ctl.openStepForm(step, { stage: 'page1', show: true });
-    } else if (phase === 'page2' || phase === 'debrief') {
-      // 'page2' is kept for a session saved before 3.9; from 3.9 the rest of the form is on the summary (D-3).
+    } else if (phase === 'page2') {
+      // 3.9.1 (B-11): the two questions on the decision with ATLAS, before the reply.
+      ctl.openStepForm(step, { stage: 'mid', show: true });
+    } else if (phase === 'debrief') {
+      // 3.9 (D-3): the rest of the form is on the summary.
       ctl.openStepForm(step, { stage: 'rest', show: true });
     }
   }, [inLedger, openStep, step, phase, caseId, ctl, study]);

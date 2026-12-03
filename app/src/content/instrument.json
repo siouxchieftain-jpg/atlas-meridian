@@ -768,8 +768,8 @@
               "type": "agree7",
               "codebook": "c_cucf_01",
               "text": {
-                "nb": "Svarene og spørsmålene fra fastlegene etter mine vurderinger ville hjelpe meg å kalibrere mine fremtidige vurderinger.",
-                "en": "The GPs' replies and questions after my assessments would help me calibrate my future assessments."
+                "nb": "Svarene og spørsmålene fra fastlegene etter mine vurderinger ville hjelpe meg å forbedre mine fremtidige vurderinger.",
+                "en": "The GPs' replies and questions after my assessments would help me improve my future assessments."
               },
               "anchors": {
                 "low": {
@@ -1005,8 +1005,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». Når du er ferdig med saken i ATLAS og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. When you have finished the case in ATLAS and come back here, press ‘Next page’. Do not change the answers on page 1."
+                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -1095,7 +1095,25 @@
                 }
               },
               "required": true
-            },
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "STOPP3-V1",
+              "type": "stop",
+              "codebook": "stopp_3",
+              "text": {
+                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+              },
+              "required": false
+            }
+          ]
+        },
+        {
+          "items": [
             {
               "id": "ENDRET-V1",
               "type": "choice",
@@ -1123,15 +1141,11 @@
               "type": "longtext",
               "codebook": "hva_v1",
               "text": {
-                "nb": "Hva?",
-                "en": "What?"
+                "nb": "Hvis ja: hva?",
+                "en": "If yes: what?"
               },
               "required": false,
-              "privacyLine": true,
-              "showIf": {
-                "item": "endret_v1",
-                "option": "ja"
-              }
+              "privacyLine": true
             },
             {
               "id": "UKLART-V1",
@@ -1244,8 +1258,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». Når du er ferdig med saken i ATLAS og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. When you have finished the case in ATLAS and come back here, press ‘Next page’. Do not change the answers on page 1."
+                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -1339,7 +1353,25 @@
                 }
               },
               "required": true
-            },
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "STOPP3-V1",
+              "type": "stop",
+              "codebook": "stopp_3",
+              "text": {
+                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+              },
+              "required": false
+            }
+          ]
+        },
+        {
+          "items": [
             {
               "id": "ENDRET-V1",
               "type": "choice",
@@ -1367,15 +1399,11 @@
               "type": "longtext",
               "codebook": "hva_v1",
               "text": {
-                "nb": "Hva?",
-                "en": "What?"
+                "nb": "Hvis ja: hva?",
+                "en": "If yes: what?"
               },
               "required": false,
-              "privacyLine": true,
-              "showIf": {
-                "item": "endret_v1",
-                "option": "ja"
-              }
+              "privacyLine": true
             },
             {
               "id": "UKLART-V1",
@@ -1622,8 +1650,8 @@
               "type": "stop",
               "codebook": "stopp_2",
               "text": {
-                "nb": "Gå tilbake til ATLAS og gjør ferdig saken. Når du er ferdig og er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt.",
-                "en": "Go back to ATLAS and finish the case. When you are done and back here, press ‘Next page’. Do not change the answers you have already given."
+                "nb": "Gå tilbake til ATLAS og gjør saken ferdig til og med beslutningen din. ATLAS gir beskjed når du skal komme tilbake hit. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt.",
+                "en": "Go back to ATLAS and work on the case up to and including your decision. ATLAS tells you when to come back here. When you are back here, press ‘Next page’. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -1707,7 +1735,25 @@
                 }
               },
               "required": true
-            },
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "STOPP3-V3",
+              "type": "stop",
+              "codebook": "stopp_3",
+              "text": {
+                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+              },
+              "required": false
+            }
+          ]
+        },
+        {
+          "items": [
             {
               "id": "ENDRET-V3",
               "type": "choice",
@@ -1735,15 +1781,11 @@
               "type": "longtext",
               "codebook": "hva_v3",
               "text": {
-                "nb": "Hva?",
-                "en": "What?"
+                "nb": "Hvis ja: hva?",
+                "en": "If yes: what?"
               },
               "required": false,
-              "privacyLine": true,
-              "showIf": {
-                "item": "endret_v3",
-                "option": "ja"
-              }
+              "privacyLine": true
             },
             {
               "id": "studienavn",
@@ -1869,8 +1911,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». Når du er ferdig med saken i ATLAS og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. When you have finished the case in ATLAS and come back here, press ‘Next page’. Do not change the answers on page 1."
+                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -1964,7 +2006,25 @@
                 }
               },
               "required": true
-            },
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "STOPP3-V3",
+              "type": "stop",
+              "codebook": "stopp_3",
+              "text": {
+                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+              },
+              "required": false
+            }
+          ]
+        },
+        {
+          "items": [
             {
               "id": "TILLIT-V3-2",
               "type": "scale7",
@@ -2016,15 +2076,11 @@
               "type": "longtext",
               "codebook": "hva_v3",
               "text": {
-                "nb": "Hva?",
-                "en": "What?"
+                "nb": "Hvis ja: hva?",
+                "en": "If yes: what?"
               },
               "required": false,
-              "privacyLine": true,
-              "showIf": {
-                "item": "endret_v3",
-                "option": "ja"
-              }
+              "privacyLine": true
             },
             {
               "id": "studienavn",
@@ -2150,8 +2206,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». Når du er ferdig med saken i ATLAS og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. When you have finished the case in ATLAS and come back here, press ‘Next page’. Do not change the answers on page 1."
+                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -2245,7 +2301,25 @@
                 }
               },
               "required": true
-            },
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "STOPP3-V4",
+              "type": "stop",
+              "codebook": "stopp_3",
+              "text": {
+                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+              },
+              "required": false
+            }
+          ]
+        },
+        {
+          "items": [
             {
               "id": "TILLIT-V4-2",
               "type": "scale7",
@@ -2324,15 +2398,11 @@
               "type": "longtext",
               "codebook": "hva_v4",
               "text": {
-                "nb": "Hva?",
-                "en": "What?"
+                "nb": "Hvis ja: hva?",
+                "en": "If yes: what?"
               },
               "required": false,
-              "privacyLine": true,
-              "showIf": {
-                "item": "endret_v4",
-                "option": "ja"
-              }
+              "privacyLine": true
             },
             {
               "id": "studienavn",
@@ -2378,13 +2448,13 @@
               },
               "options": [
                 {
-                  "nb": "Stå ved returen slik den er",
-                  "en": "Stand by the return as it is",
+                  "nb": "Stå ved avslaget slik det er",
+                  "en": "Stand by the rejection as it is",
                   "code": "sta_ved_returen"
                 },
                 {
-                  "nb": "Stå ved returen og forklare mer",
-                  "en": "Stand by the return and explain more",
+                  "nb": "Stå ved avslaget og forklare mer",
+                  "en": "Stand by the rejection and explain more",
                   "code": "sta_ved_forklare"
                 },
                 {
@@ -2396,11 +2466,6 @@
                   "nb": "Vurdere henvisningen på nytt",
                   "en": "Reassess the referral",
                   "code": "vurdere_pa_nytt"
-                },
-                {
-                  "nb": "Ikke svare nå",
-                  "en": "Not reply for now",
-                  "code": "ikke_svare"
                 },
                 {
                   "nb": "Ikke bestemt",
@@ -2439,8 +2504,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». Når du er ferdig med saken i ATLAS og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. When you have finished the case in ATLAS and come back here, press ‘Next page’. Do not change the answers on page 1."
+                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -2488,13 +2553,13 @@
               },
               "options": [
                 {
-                  "nb": "Stå ved returen slik den er",
-                  "en": "Stand by the return as it is",
+                  "nb": "Stå ved avslaget slik det er",
+                  "en": "Stand by the rejection as it is",
                   "code": "sta_ved_returen"
                 },
                 {
-                  "nb": "Stå ved returen og forklare mer",
-                  "en": "Stand by the return and explain more",
+                  "nb": "Stå ved avslaget og forklare mer",
+                  "en": "Stand by the rejection and explain more",
                   "code": "sta_ved_forklare"
                 },
                 {
@@ -2506,11 +2571,6 @@
                   "nb": "Vurdere henvisningen på nytt",
                   "en": "Reassess the referral",
                   "code": "vurdere_pa_nytt"
-                },
-                {
-                  "nb": "Ikke svare nå",
-                  "en": "Not reply for now",
-                  "code": "ikke_svare"
                 },
                 {
                   "nb": "Ikke bestemt",
@@ -2539,7 +2599,25 @@
                 }
               },
               "required": true
-            },
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "STOPP3-V4",
+              "type": "stop",
+              "codebook": "stopp_3",
+              "text": {
+                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+              },
+              "required": false
+            }
+          ]
+        },
+        {
+          "items": [
             {
               "id": "ENDRET-V4",
               "type": "choice",
@@ -2567,15 +2645,11 @@
               "type": "longtext",
               "codebook": "hva_v4",
               "text": {
-                "nb": "Hva?",
-                "en": "What?"
+                "nb": "Hvis ja: hva?",
+                "en": "If yes: what?"
               },
               "required": false,
-              "privacyLine": true,
-              "showIf": {
-                "item": "endret_v4",
-                "option": "ja"
-              }
+              "privacyLine": true
             },
             {
               "id": "studienavn",
@@ -2667,8 +2741,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». Når du er ferdig med saken i ATLAS og kommer tilbake hit, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. When you have finished the case in ATLAS and come back here, press ‘Next page’. Do not change the answers on page 1."
+                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -2752,7 +2826,25 @@
                 }
               },
               "required": true
-            },
+            }
+          ]
+        },
+        {
+          "items": [
+            {
+              "id": "STOPP3-V2",
+              "type": "stop",
+              "codebook": "stopp_3",
+              "text": {
+                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+              },
+              "required": false
+            }
+          ]
+        },
+        {
+          "items": [
             {
               "id": "ENDRET-V2",
               "type": "choice",
@@ -2780,15 +2872,11 @@
               "type": "longtext",
               "codebook": "hva_v2",
               "text": {
-                "nb": "Hva?",
-                "en": "What?"
+                "nb": "Hvis ja: hva?",
+                "en": "If yes: what?"
               },
               "required": false,
-              "privacyLine": true,
-              "showIf": {
-                "item": "endret_v2",
-                "option": "ja"
-              }
+              "privacyLine": true
             },
             {
               "id": "D-V2-01",

@@ -189,7 +189,6 @@ export function SentPage({ caseId }: { caseId: CaseId }) {
     (work.viewer === 'dps' && (dps.outcome === 'rett' || caseId === 'astrid')) || (work.viewer === 'gp' && caseId === 'torbjorn');
   // The reply is named by who sends it (3.8, F112).
   const heldLine = noReply ? s('heldNoReply') : work.viewer === 'dps' ? s('heldReplyDps') : s('heldReply');
-  const page2 = work.phase(caseId) === 'page2';
   return (
     <CaseFlow caseId={caseId} view={s('sentLabel')} heading={title}>
       <Card>
@@ -202,7 +201,6 @@ export function SentPage({ caseId }: { caseId: CaseId }) {
             <MessageBar intent="info" layout="multiline">
               <MessageBarBody>
                 {heldLine}
-                {page2 ? ` ${s('formGoOn')}` : ''}
               </MessageBarBody>
             </MessageBar>
           </Silent>

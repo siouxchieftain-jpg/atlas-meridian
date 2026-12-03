@@ -32,7 +32,8 @@ export interface MockOptions {
 function mockHtml(key: string, failOnce: boolean, tall = false): string {
   const base = key.replace(/^pilot-/, '');
   const stop = STOP_PAGE[base] ?? 2;
-  const pages = THREE_PAGES.has(base) ? stop + 1 : 1;
+  // 3.9.1 (B-11): after the stop page, the decision with ATLAS, a second stop page, then the rest.
+  const pages = THREE_PAGES.has(base) ? stop + 3 : 1;
   return `<!doctype html><html lang="nb"><head><meta charset="utf-8"><title>Mock ${key}</title>
 <style>body{font:14px/20px sans-serif;margin:16px}button{margin:8px 8px 0 0;padding:6px 12px}</style></head>
 <body><h1>Mock Nettskjema ${key}</h1><p id="page"></p><p id="fields"></p><div id="body"></div>${tall ? '<div id="tall" style="height:10400px"></div>' : ''}
@@ -46,7 +47,7 @@ function mockHtml(key: string, failOnce: boolean, tall = false): string {
   function post(m){ if(window.parent!==window) window.parent.postMessage(m,'*'); }
   function render(){
     document.getElementById('page').textContent='Side '+page+' av '+pages;
-    document.getElementById('body').textContent = pages>1 && page===stop ? 'Stopp her. Gå tilbake til ATLAS og trykk på Vis ATLAS.' : 'Spørsmål på side '+page;
+    document.getElementById('body').textContent = pages>1 && (page===stop || page===stop+2) ? 'Stopp her. Gå tilbake til ATLAS og trykk på Vis ATLAS.' : 'Spørsmål på side '+page;
     document.getElementById('next').hidden = page>=pages || sent;
     document.getElementById('send').hidden = page<pages || sent;
     document.getElementById('back').hidden = page===1 || sent;

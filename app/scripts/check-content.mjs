@@ -229,7 +229,8 @@ if (instrument) {
     if (/^S[3457]/.test(f.key)) {
       const stops = f.pages.map((p, i) => (p.items.some((it) => it.type === 'stop') ? i : -1)).filter((i) => i >= 0);
       const stopPagesClean = stops.every((i) => f.pages[i].items.length === 1);
-      const shapeOk = f.key === 'S4.fastlege' ? f.pages.length === 8 && JSON.stringify(stops) === '[3,6]' : f.pages.length === 3 && JSON.stringify(stops) === '[1]';
+      // 3.9.1 (ruling B-11): the decision and B2 after ATLAS have a page of their own, then a stop page, then the rest.
+      const shapeOk = f.key === 'S4.fastlege' ? f.pages.length === 10 && JSON.stringify(stops) === '[3,6,8]' : f.pages.length === 5 && JSON.stringify(stops) === '[1,3]';
       if (!shapeOk) fail(`instrument.json ${f.key}: a case form has ${f.pages.length} pages with stop pages at ${stops.map((i) => i + 1).join(', ')}`);
       else if (!stopPagesClean) fail(`instrument.json ${f.key}: a stop page holds more than the stop text`);
       else {
@@ -237,10 +238,12 @@ if (instrument) {
         // before B2, in the same words, with «Ikke bestemt» as its last choice.
         const [d1, b1] = f.pages[0].items;
         // A plain line may open the last page (3.8, F37); the questions start after it.
-        const [check, d2, b2] = f.pages.at(-1).items.filter((it) => it.type !== 'note');
+        const decisionPage = f.pages[stops.at(-1) - 1].items.filter((it) => it.type !== 'note');
+        if (decisionPage.length !== 3) fail(`instrument.json ${f.key}: the page before the last stop page holds more than the check item, the decision and B2`);
+        const [check, d2, b2] = decisionPage;
         const decision = (it) => it?.type === 'choice' && it.required === true && it.options?.at(-1)?.nb === 'Ikke bestemt';
         if (!decision(d1) || b1?.type !== 'confidence7' || !b1.required) fail(`instrument.json ${f.key}: page 1 must open with the decision item, then B1`);
-        if (check?.codebook !== 'kontroll' || !decision(d2) || b2?.type !== 'confidence7' || !b2.required) fail(`instrument.json ${f.key}: the last page must open with the check item, the decision item, then B2`);
+        if (check?.codebook !== 'kontroll' || !decision(d2) || b2?.type !== 'confidence7' || !b2.required) fail(`instrument.json ${f.key}: the page before the last stop page must hold the check item, the decision item, then B2`);
         if (decision(d1) && decision(d2) && JSON.stringify([d1.text, d1.options]) !== JSON.stringify([d2.text, d2.options])) fail(`instrument.json ${f.key}: the decision item differs between page 1 and the last page`);
         // 3.9 (check 06): every item asked before and after ATLAS keeps its wording, anchors and choices (IDs ending -1 and -2,
         // or B1 and B2).

@@ -199,7 +199,7 @@ export function AtlasTaskBar({
   const status = useCaseStatus(caseId);
   // With the ATLAS parts in the boxes (3.8), the task card stays after the decision: ATLAS lives there now.
   const phase = work.mode === 'study' ? work.phase(caseId) : undefined;
-  const shown = work.mode === 'study' && (modules ? phase !== 'briefing' && phase !== 'uten' : phase === 'atlas');
+  const shown = work.mode === 'study' && (modules ? phase !== 'briefing' && phase !== 'uten' : phase === 'atlas' || phase === 'page2');
   // ATLAS arrives once: the first time it opens on a case whose locked card was on screen.
   const arrive = useRef<boolean | null>(null);
   if (shown && arrive.current === null) arrive.current = hasArrival(caseId);

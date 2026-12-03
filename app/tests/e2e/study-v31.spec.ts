@@ -15,6 +15,7 @@ import {
   startStudy,
   toFirstCase,
   toHome,
+  maybePastDecisionPause,
 } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
@@ -46,7 +47,9 @@ async function gpKariToSummary(page: Page) {
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   await page.getByRole('button', { name: 'Skriv henvisningen' }).click();
   await page.getByRole('button', { name: 'Send henvisning' }).click();
+  await maybePastDecisionPause(page);
   await expect(panel(page)).toBeHidden();
+  await maybePastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await page.getByRole('button', { name: 'Ikke svar nå' }).click();
   await page.getByRole('button', { name: 'Gå til oppsummeringen' }).click();
@@ -136,7 +139,7 @@ test('S9 never replaces an open step form: during a case it opens in a new tab, 
   await mockNettskjema(context);
   await toFirstCase(page);
   await page.getByRole('button', { name: 'Start saken' }).click();
-  await expect(frame(page).locator('#page')).toHaveText('Side 1 av 3');
+  await expect(frame(page).locator('#page')).toHaveText('Side 1 av 5');
   expect(await frameSteg(page)).toBe('S3');
 
   await page.locator('[data-feedback-tab]').click();
@@ -149,7 +152,7 @@ test('S9 never replaces an open step form: during a case it opens in a new tab, 
   expect(url.searchParams.get('CBsteg')).toBeNull();
   await expect(page.getByText('Tilbakemeldingen åpnet seg i en ny fane, så skjemaet du er i, står urørt.')).toBeVisible();
   // The case form is where it was: page 1 of S3, in the panel.
-  await expect(frame(page).locator('#page')).toHaveText('Side 1 av 3');
+  await expect(frame(page).locator('#page')).toHaveText('Side 1 av 5');
   expect(await frameSteg(page)).toBe('S3');
 
   // The feedback form's receipt names S9 (?skjema=S9): S3 is pending, and stays pending.
@@ -163,7 +166,7 @@ test('S9 never replaces an open step form: during a case it opens in a new tab, 
   expect(await tab.evaluate(() => localStorage.getItem('atlas.study.sendt'))).toBeNull();
   const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('atlas.study.v2') ?? '{}'));
   expect(stored.ledger.S3).toBeUndefined();
-  await expect(frame(page).locator('#page')).toHaveText('Side 1 av 3');
+  await expect(frame(page).locator('#page')).toHaveText('Side 1 av 5');
 });
 
 test('the end of a case asks once about its screens; from then on the tab is the way', async ({ page }) => {
@@ -199,7 +202,7 @@ test('the study link opened again asks first; «Fortsett der du slapp» goes bac
   await mockNettskjema(context);
   await toFirstCase(page);
   await page.getByRole('button', { name: 'Start saken' }).click();
-  await expect(frame(page).locator('#page')).toHaveText('Side 1 av 3');
+  await expect(frame(page).locator('#page')).toHaveText('Side 1 av 5');
   // The same link in a new tab, as a participant (or the next one on a shared computer) would open it.
   const again = await context.newPage();
   await again.goto('/');
@@ -209,7 +212,7 @@ test('the study link opened again asks first; «Fortsett der du slapp» goes bac
   await expect(again.locator('iframe[data-form-frame]')).toHaveCount(0);
   await again.getByRole('button', { name: 'Fortsett der du slapp' }).click();
   await expect(again).toHaveURL(/#\/studie\/sak\/kari\//);
-  await expect(frame(again).locator('#page')).toHaveText('Side 1 av 3');
+  await expect(frame(again).locator('#page')).toHaveText('Side 1 av 5');
   expect(await frameSteg(again)).toBe('S3');
 });
 
@@ -267,6 +270,7 @@ test('a reload after the own decision keeps the case under way; the next case st
   await page.getByRole('button', { name: 'Skriv henvisningen' }).click();
   await page.getByRole('button', { name: 'Send henvisning' }).click();
   // 3.9 (D-3): the rest of the form waits for the summary.
+  await maybePastDecisionPause(page);
   await expect(panel(page)).toBeHidden();
   await page.reload();
   await page.goto('/#/studie/sak/erlend');

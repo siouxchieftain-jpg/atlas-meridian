@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { configWithoutForms, mockNettskjema } from './mock';
-import { answerOnSummary, caseOnlyThenAtlas, doTour, openCurrentCase, place, sendForm, startStudy, toHome } from './helpers';
+import { answerOnSummary, caseOnlyThenAtlas, doTour, openCurrentCase, place, sendForm, startStudy, toHome, maybePastDecisionPause } from './helpers';
 
 // ATLAS 3.3: the guide layer back where the approved boards had it, pages that reach the footer, the study card's three
 // cases, the patient search, the glossary in groups and the study name's mark.
@@ -207,6 +207,7 @@ test('the end of a case: both ways on sit in the warm bar, the way on first with
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   await page.getByRole('button', { name: 'Skriv henvisningen' }).click();
   await page.getByRole('button', { name: 'Send henvisning' }).click();
+  await maybePastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await page.getByRole('button', { name: 'Ikke svar nå' }).click();
   await page.getByRole('button', { name: 'Gå til oppsummeringen' }).click();
