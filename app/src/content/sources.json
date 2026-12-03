@@ -63,14 +63,14 @@
     "substitutions": []
   },
   {
-    "path": "cases/kari.json#gp.selfReport.rows.4.q.nb",
+    "path": "cases/kari.json#gp.selfReport.rows.7.q.nb",
     "source": "prototype",
     "where": "app-data.md line 349, CASES.kari.self.4.0",
     "original": "Hva ønsker du hjelp til?",
     "substitutions": []
   },
   {
-    "path": "cases/kari.json#gp.selfReport.rows.4.a.nb",
+    "path": "cases/kari.json#gp.selfReport.rows.7.a.nb",
     "source": "prototype",
     "where": "app-data.md line 349, CASES.kari.self.4.1",
     "original": "Få tilbake energien",
@@ -729,14 +729,14 @@
     "substitutions": []
   },
   {
-    "path": "cases/erlend.json#gp.selfReport.rows.4.q.nb",
+    "path": "cases/erlend.json#gp.selfReport.rows.7.q.nb",
     "source": "prototype",
     "where": "app-data.md line 362, CASES.erlend.self.4.0",
     "original": "Hva ønsker du hjelp til?",
     "substitutions": []
   },
   {
-    "path": "cases/erlend.json#gp.selfReport.rows.4.a.nb",
+    "path": "cases/erlend.json#gp.selfReport.rows.7.a.nb",
     "source": "prototype",
     "where": "app-data.md line 362, CASES.erlend.self.4.1",
     "original": "Klare å handle og kjøre bil igjen",
@@ -1539,7 +1539,7 @@
     "substitutions": []
   },
   {
-    "path": "cases/astrid.json#gp.selfReport.rows.4.q.nb",
+    "path": "cases/astrid.json#gp.selfReport.rows.7.q.nb",
     "source": "prototype",
     "where": "app-data.md line 349, CASES.kari.self.4.0",
     "original": "Hva ønsker du hjelp til?",

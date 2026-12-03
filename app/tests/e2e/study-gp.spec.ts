@@ -24,7 +24,7 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await openCurrentCase(page);
   await caseOnlyThenAtlas(page);
   await expect(panel(page)).toBeHidden();
-  await expect(page.getByText('Skjemaet åpnes igjen etter beslutningen din', { exact: false })).toBeVisible();
+  await expect(page.getByText('Skjemaet åpnes igjen når ATLAS ber om det', { exact: false })).toBeVisible();
   await expect(page.getByText('Systemets vurdering', { exact: true })).toHaveCount(0);
   await place(page, 3);
   await expect(page.locator('[data-reading]')).toBeVisible();
@@ -132,5 +132,9 @@ test('a GP completes the whole study on the panel route, with the right locked v
   const name = sent[0].fields.studienavn;
   expect(name).toBeTruthy();
   expect(sent[0].fields).toEqual({ rolle: 'Fastlege', intervju: 'Nei', studienavn: name });
-  for (const s of sent.slice(1)) expect(s.fields, s.key).toEqual({ studienavn: name });
+  for (const s of sent.slice(1, -1)) expect(s.fields, s.key).toEqual({ studienavn: name });
+  // 3.9.2 (B-16): the closing form also carries the minutes per case, all four GP cases and the sum.
+  const closing = sent[sent.length - 1];
+  expect(closing.fields.studienavn).toBe(name);
+  expect(closing.fields.minutter).toMatch(/^Kari \d+, Erlend \d+, Astrid \d+, Torbjørn \d+, i alt \d+$/);
 });

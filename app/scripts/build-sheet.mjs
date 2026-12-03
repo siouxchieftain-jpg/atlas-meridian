@@ -132,7 +132,7 @@ for (const form of instrument.forms) {
     for (const it of page.items) {
       const req = it.type === 'locked' || it.type === 'stop' ? '' : it.required ? 'Obligatorisk' : 'No';
       const note = it.draft ? ' (waiting for the owner\'s ruling: `create` and `update` leave the form alone until it is ruled)' : '';
-      const text = `${both(it.text)}${note}`;
+      const text = `${both(it.text)}${it.hint ? ` (${both(it.hint)})` : ''}${note}`;
       push(`| ${cell(it.id)} | \`${it.codebook}\` | ${typeOf(it)} | ${req} | ${cell(text)} | ${cell(scale(it))} |`);
     }
   });

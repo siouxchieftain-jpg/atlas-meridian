@@ -125,7 +125,7 @@ export async function place(page: Page, index: number) {
  */
 export async function confirmPage1(page: Page) {
   const card = panel(page).locator('[data-next-step="show-atlas"]');
-  const btn = panel(page).getByRole('button', { name: /^(Ja, )?[Jj]eg har svart på side 1$/ });
+  const btn = panel(page).getByRole('button', { name: /^(Ja, )?[Jj]eg har svart på første del$/ });
   // The quiet fallback shows for a moment before the form's page change reaches ATLAS: wait for the card first.
   const carded = await card.waitFor({ state: 'visible', timeout: 3000 }).then(
     () => true,

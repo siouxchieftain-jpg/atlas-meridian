@@ -216,8 +216,8 @@
         "en": "{{plassering}} The system’s assessment was clearly within the criteria. The GP’s decision: {{beslutning}}. How sure the GP was: {{trygghet}}."
       },
       "purpose": {
-        "nb": "Saken er laget for å prøve om ATLAS blir en ekstra byrde i en klar sak der fastlegen ikke er i tvil, og om løsningen passer for klare saker eller først og fremst for gråsonesaker.",
-        "en": "The case was built to test whether ATLAS becomes an extra burden in a clear-cut case where the GP has no doubt, and whether it suits clear-cut cases or mainly grey-zone cases."
+        "nb": "Saken er laget som en klar sak å sammenlikne med gråsonesaken til Kari, og for å prøve om ATLAS blir en ekstra byrde der fastlegen ikke er i tvil.",
+        "en": "The case was built as a clear-cut case to compare with Kari’s grey-zone case, and to test whether ATLAS becomes an extra burden where the GP has no doubt."
       }
     }
   }

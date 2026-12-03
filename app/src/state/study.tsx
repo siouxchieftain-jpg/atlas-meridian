@@ -235,7 +235,14 @@ export function StudyProvider({ children }: { children: ReactNode }) {
           return { ...s, ledger };
         }),
       setRoute: (route) => update((s) => ({ ...s, route })),
-      setPhase: (caseId, phase) => update((s) => ({ ...s, phase: { ...s.phase, [caseId]: phase } })),
+      setPhase: (caseId, phase) =>
+        update((s) => {
+          // 3.9.2 (B-16): the first phase set marks the start, the first «done» the end; pauses are counted in.
+          const now = Date.now();
+          const prev = s.caseTime?.[caseId] ?? {};
+          const time = { start: prev.start ?? now, end: prev.end ?? (phase === 'done' ? now : undefined) };
+          return { ...s, phase: { ...s.phase, [caseId]: phase }, caseTime: { ...s.caseTime, [caseId]: time } };
+        }),
       phaseOf,
       setVisAtlas: (caseId) => update((s) => ({ ...s, visAtlas: { ...s.visAtlas, [caseId]: true } })),
       setPage1: (caseId, value) => update((s) => ({ ...s, page1: { ...s.page1, [caseId]: value } })),

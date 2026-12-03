@@ -85,6 +85,7 @@ export function titleProblem(title) {
 function question(it, type, extra = {}) {
   const description = [];
   if (it.privacyLine) description.push(`<p><em>${esc(nb(instrument.privacyLine))}</em></p>`);
+  if (it.hint) description.push(para(nb(it.hint)));
   return {
     elementType: type,
     text: it.text.nb,

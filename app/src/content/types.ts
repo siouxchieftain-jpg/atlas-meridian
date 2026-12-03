@@ -458,6 +458,8 @@ export interface InstrumentItem {
    * scale has no such choice, so the form gets a row of single choices, 1 to 7 and this one (codebook value «vet_ikke»).
    */
   dontKnow?: T;
+  /** 3.9.2 (B-14): one line under the question, for example the certainty items after «Ikke bestemt». */
+  hint?: T;
   required: boolean;
   /**
    * 3.9 (ruling B-4): shown only when an earlier choice on the same page has this answer, for example «Hva?» only after
