@@ -200,6 +200,36 @@
         },
         {
           "q": {
+            "nb": "Har du tanker om å ta ditt eget liv, eller planer om det?",
+            "en": "Do you have thoughts of taking your own life, or plans to?"
+          },
+          "a": {
+            "nb": "Nei",
+            "en": "No"
+          }
+        },
+        {
+          "q": {
+            "nb": "Har du forsøkt å ta ditt eget liv tidligere?",
+            "en": "Have you tried to take your own life before?"
+          },
+          "a": {
+            "nb": "Nei",
+            "en": "No"
+          }
+        },
+        {
+          "q": {
+            "nb": "Hvor mye alkohol drikker du, og bruker du andre rusmidler?",
+            "en": "How much alcohol do you drink, and do you use other substances?"
+          },
+          "a": {
+            "nb": "Lite alkohol. Ingen andre rusmidler.",
+            "en": "Little alcohol. No other substances."
+          }
+        },
+        {
+          "q": {
             "nb": "Hva ønsker du hjelp til?",
             "en": "What would you like help with?"
           },

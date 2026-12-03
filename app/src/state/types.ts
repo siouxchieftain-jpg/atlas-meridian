@@ -188,6 +188,8 @@ export interface StudyState {
   /** «Jeg har svart på side 1», per case. */
   page1: Partial<Record<CoreCaseId, boolean>>;
   phase: Partial<Record<CaseId, CasePhase>>;
+  /** 3.9.2 (B-16): when each case was first shown without ATLAS, after the briefing, and when it was done (ms), for the minutes per case in S2. */
+  caseTime?: Partial<Record<CaseId, { start?: number; end?: number }>>;
   gp: Partial<Record<CaseId, GpWork>>;
   dps: Partial<Record<CaseId, DpsWork>>;
   /** `started`: past the card before the tour («Start omvisningen»). */

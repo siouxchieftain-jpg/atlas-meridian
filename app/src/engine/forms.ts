@@ -153,6 +153,7 @@ export function studyLocked(
   intervju: Intervju | undefined,
   visAtlas: Partial<Record<CoreCaseId, boolean>>,
   studienavn?: string,
+  caseTime?: Partial<Record<string, { start?: number; end?: number }>>,
 ): LockedFields {
   const fields: LockedFields = {
     rolle: rolleValue(roleChoice),
@@ -163,7 +164,29 @@ export function studyLocked(
   const vignett = STEP_VIGNETT[step];
   if (vignett) fields.vignett = vignett;
   fields.versjon = versjonValue();
+  if (step === 'S2' && caseTime) fields.minutter = minutesValue(caseTime);
   return fields;
+}
+
+const CASE_LABEL: Record<CoreCaseId, string> = { kari: 'Kari', erlend: 'Erlend', astrid: 'Astrid', torbjorn: 'Torbjørn' };
+
+/**
+ * 3.9.2 (B-16): minutes per core case, from the case shown without ATLAS (after the briefing) to its end, then the sum
+ * of the rounded values: «Kari 7, Erlend 9, i alt 16». Only cases with both times; pauses and form time inside a case
+ * are counted in. Empty when no case is done (never sent).
+ */
+export function minutesValue(caseTime: Partial<Record<string, { start?: number; end?: number }>>): string {
+  const parts: string[] = [];
+  let sum = 0;
+  (Object.keys(CASE_LABEL) as CoreCaseId[]).forEach((c) => {
+    const t = caseTime[c];
+    // A case skipped without being worked has the same start and end (one «done»): it is left out (check 17, S8).
+    if (t?.start === undefined || t.end === undefined || t.end - t.start < 1000) return;
+    const m = Math.max(1, Math.round((t.end - t.start) / 60000));
+    sum += m;
+    parts.push(`${CASE_LABEL[c]} ${m}`);
+  });
+  return parts.length ? `${parts.join(', ')}, i alt ${sum}` : '';
 }
 
 /**

@@ -237,8 +237,8 @@
       "en": "Assessment"
     },
     "text": {
-      "nb": "Tre utfall i fast rekkefølge, skilt med ord og ikon og ikke med farge, og ingen er forhåndsvalgt. Det eneste som kreves, er det et svar består av: en retur trenger en årsak og et råd, en forespørsel trenger et spørsmål, og «Rett til helsehjelp» trenger ikke mer.",
-      "en": "Three outcomes in a fixed order, told apart by word and icon and not by colour, with none pre-selected. The only required content is what a reply consists of: a return needs a reason and advice, a request needs a question, and ‘Right to health care’ needs nothing more."
+      "nb": "Tre utfall i fast rekkefølge, skilt med ord og ikon og ikke med farge, og ingen er forhåndsvalgt. Det eneste som kreves, er det et svar består av: en retur trenger en årsak og et råd, en forespørsel trenger et spørsmål, og «Rett til nødvendig helsehjelp» trenger ikke mer.",
+      "en": "Three outcomes in a fixed order, told apart by word and icon and not by colour, with none pre-selected. The only required content is what a reply consists of: a return needs a reason and advice, a request needs a question, and ‘Right to necessary health care’ needs nothing more."
     }
   },
   "dps-retur": {

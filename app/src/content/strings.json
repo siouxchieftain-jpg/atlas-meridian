@@ -288,8 +288,8 @@
     "en": "The task"
   },
   "bandTitle": {
-    "nb": "Usikkerhetsskala: saken mot DPS-kriteriene",
-    "en": "Uncertainty scale: the case against the DPS criteria"
+    "nb": "Usikkerhetsskala: saken mot kriteriene i prioriteringsveilederen",
+    "en": "Uncertainty scale: the case against the criteria in the priority guideline"
   },
   "bandPlace": {
     "nb": "Plasser saken",
@@ -612,20 +612,20 @@
     "en": "With ATLAS"
   },
   "placeholderHidden": {
-    "nb": "Her vises ATLAS etter at du har svart på side 1.",
-    "en": "ATLAS is shown here after you have answered page 1."
+    "nb": "Her vises ATLAS etter at du har svart på første del av skjemaet.",
+    "en": "ATLAS is shown here after you have answered the first part of the form."
   },
   "caseOnlyLine": {
-    "nb": "Saken vises uten ATLAS. Tenk gjennom hva du ville gjort med saken, og svar på side 1 i skjemaet ut fra det du ser her.",
-    "en": "The case is shown without ATLAS. Think through what you would do with the case, and answer page 1 of the form from what you see here."
+    "nb": "Saken vises uten ATLAS. Tenk gjennom hva du ville gjort med saken, og svar på første del av skjemaet ut fra det du ser her.",
+    "en": "The case is shown without ATLAS. Think through what you would do with the case, and answer the first part of the form from what you see here."
   },
   "caseOnlyLineDps": {
-    "nb": "Saken vises uten ATLAS. Tenk gjennom hvilket utfall du ville valgt, og svar på side 1 i skjemaet ut fra det du ser her.",
-    "en": "The case is shown without ATLAS. Think through which outcome you would choose, and answer page 1 of the form from what you see here."
+    "nb": "Saken vises uten ATLAS. Tenk gjennom hvilket utfall du ville valgt, og svar på første del av skjemaet ut fra det du ser her.",
+    "en": "The case is shown without ATLAS. Think through which outcome you would choose, and answer the first part of the form from what you see here."
   },
   "caseOnlyLineDpsAstrid": {
-    "nb": "Saken vises uten ATLAS. Tenk gjennom hvordan du ville svart fastlegen, og svar på side 1 i skjemaet ut fra det du ser her.",
-    "en": "The case is shown without ATLAS. Think through how you would answer the GP, and answer page 1 of the form based on what you see here."
+    "nb": "Saken vises uten ATLAS. Tenk gjennom hvordan du ville svart fastlegen, og svar på første del av skjemaet ut fra det du ser her.",
+    "en": "The case is shown without ATLAS. Think through how you would answer the GP, and answer the first part of the form from what you see here."
   },
   "dbDpsAstridSkippedTitle": {
     "nb": "Et spørsmål som ble stående",
@@ -680,8 +680,8 @@
     "en": "The new referral has been sent. The case ends here, without a reply from DPS."
   },
   "showAtlasReason": {
-    "nb": "Svar på side 1 og gå videre til «Stopp her» i skjemaet.",
-    "en": "Answer page 1 and go on to the ‘Stop here’ page in the form."
+    "nb": "Svar på første del av skjemaet, og gå videre til stoppsiden.",
+    "en": "Answer the first part of the form, and go on to the stop page."
   },
   "placeholderHiddenReview": {
     "nb": "Slik ser deltakeren saken før ATLAS vises.",
@@ -1672,16 +1672,16 @@
     "en": "I have sent the form"
   },
   "formPage1Confirm": {
-    "nb": "Jeg har svart på side 1",
-    "en": "I have answered page 1"
+    "nb": "Jeg har svart på første del",
+    "en": "I have answered the first part"
   },
   "formPage1ConfirmAgain": {
-    "nb": "Ja, jeg har svart på side 1",
-    "en": "Yes, I have answered page 1"
+    "nb": "Ja, jeg har svart på første del",
+    "en": "Yes, I have answered the first part"
   },
   "formPage1NotMoved": {
-    "nb": "ATLAS kan ikke se at skjemaet har gått videre. Svar på side 1 og trykk Neste i skjemaet. Har du gjort det, trykk på knappen igjen.",
-    "en": "ATLAS cannot see that the form has moved on. Answer page 1 and press Next in the form. If you have done so, press the button again."
+    "nb": "ATLAS kan ikke se at skjemaet har gått videre. Svar på første del og trykk Neste i skjemaet. Har du gjort det, trykk på knappen igjen.",
+    "en": "ATLAS cannot see that the form has moved on. Answer the first part and press Next in the form. If you have done so, press the button again."
   },
   "formSkip": {
     "nb": "Hopp over skjemaet",
@@ -1712,8 +1712,8 @@
     "en": "Contact: {{contact}}"
   },
   "formRestLater": {
-    "nb": "Skjemaet åpnes igjen etter beslutningen din, og resten på oppsummeringen",
-    "en": "The form opens again after your decision, and the rest on the summary"
+    "nb": "Skjemaet åpnes igjen når ATLAS ber om det, og resten på oppsummeringen",
+    "en": "The form opens again when ATLAS asks you to, and the rest on the summary"
   },
   "formGoOn": {
     "nb": "Gå videre i skjemaet og svar på resten nå.",
@@ -1764,8 +1764,8 @@
     "en": "Open the form in a new tab"
   },
   "formMovedOn": {
-    "nb": "Skjemaet har gått videre. Trykk på knappen når du har svart på side 1.",
-    "en": "The form has moved on. Press the button once you have answered page 1."
+    "nb": "Skjemaet har gått videre. Trykk på knappen når du har svart på første del.",
+    "en": "The form has moved on. Press the button once you have answered the first part."
   },
   "formLockedHeading": {
     "nb": "Fylt ut automatisk av ATLAS",
@@ -2008,8 +2008,8 @@
     "en": "Closing questions"
   },
   "avslutningIntro": {
-    "nb": "Det siste skjemaet har noen korte spørsmål om hva du sitter igjen med. Etterpå kan du avslutte, eller se på ekstra saker.",
-    "en": "The last form has a few short questions about what you take away. Afterwards you can finish, or look at extra cases."
+    "nb": "Det siste skjemaet har noen korte spørsmål om hva du sitter igjen med. Etterpå kan du avslutte, eller se på ekstradelen.",
+    "en": "The last form has a few short questions about what you take away. Afterwards you can finish, or look at the extra part."
   },
   "toExtra": {
     "nb": "Ekstra (valgfritt)",
@@ -2184,16 +2184,16 @@
     "en": "Form skipped"
   },
   "helpHow1": {
-    "nb": "Studien har ni steg. Telleren øverst viser hvor du er.",
-    "en": "The study has nine steps. The counter at the top shows where you are."
+    "nb": "Studien går i steg. Telleren øverst viser hvor du er.",
+    "en": "The study runs in steps. The counter at the top shows where you are."
   },
   "helpHow2": {
     "nb": "Spørsmålene ligger i korte skjemaer fra Nettskjema. Et skjema åpnes i et panel til høyre, eller i en ny fane. Når du har sendt et skjema, går du videre her i ATLAS.",
     "en": "The questions are in short forms from Nettskjema. A form opens in a panel on the right, or in a new tab. Once you have sent a form, you continue here in ATLAS."
   },
   "helpHow3": {
-    "nb": "Hver sak har ett skjema med tre sider. Side 1 besvares mens saken vises uten ATLAS. Deretter kommer en side som sier «Stopp her». Da går du tilbake til ATLAS og trykker på «Vis ATLAS». Når du har gjort saken ferdig, ber ATLAS deg gå videre i skjemaet.",
-    "en": "Each case has one form with three pages. Page 1 is answered while the case is shown without ATLAS. Then comes a page that says ‘Stop here’. You then go back to ATLAS and press ‘Show ATLAS’. Once you have finished the case, ATLAS asks you to go on in the form."
+    "nb": "Hver sak har ett skjema i flere deler. Den første delen svarer du på mens saken vises uten ATLAS. Så kommer en stoppside: da går du tilbake til ATLAS og trykker «Vis ATLAS». ATLAS åpner skjemaet igjen når du skal svare videre, blant annet på spørsmålene om beslutningen din, og resten besvarer du på oppsummeringen. ATLAS sier fra hver gang.",
+    "en": "Each case has one form in several parts. You answer the first part while the case is shown without ATLAS. Then comes a stop page: you go back to ATLAS and press ‘Show ATLAS’. ATLAS opens the form again when you are to answer more, among them the questions about your decision, and you answer the rest on the summary. ATLAS tells you each time."
   },
   "helpHow4": {
     "nb": "Du kan hoppe over et skjema. Et skjema du har hoppet over, kan du åpne igjen fra «Studien» med «Svar likevel».",
@@ -2796,44 +2796,44 @@
     "en": "You are here"
   },
   "helpCaseFormTitle": {
-    "nb": "Hver sak har ett skjema med tre sider",
-    "en": "Each case has one form with three pages"
+    "nb": "Hver sak har ett skjema i flere deler",
+    "en": "Each case has one form in several parts"
   },
   "helpFlowForm": {
     "nb": "Skjemaet",
     "en": "The form"
   },
   "helpFlow1Title": {
-    "nb": "Side 1",
-    "en": "Page 1"
+    "nb": "Før ATLAS",
+    "en": "Before ATLAS"
   },
   "helpFlow1Text": {
-    "nb": "Svar mens saken vises uten ATLAS.",
-    "en": "Answer while the case is shown without ATLAS."
+    "nb": "Svar på første del mens saken vises uten ATLAS.",
+    "en": "Answer the first part while the case is shown without ATLAS."
   },
   "helpFlow2Title": {
-    "nb": "Side 2: «Stopp her»",
-    "en": "Page 2: ‘Stop here’"
+    "nb": "Stoppsiden",
+    "en": "The stop page"
   },
   "helpFlow2Text": {
-    "nb": "Gå tilbake til ATLAS.",
-    "en": "Go back to ATLAS."
+    "nb": "Gå tilbake til ATLAS og trykk «Vis ATLAS».",
+    "en": "Go back to ATLAS and press ‘Show ATLAS’."
   },
   "helpFlow3Title": {
-    "nb": "Trykk «Vis ATLAS»",
-    "en": "Press ‘Show ATLAS’"
+    "nb": "Med ATLAS",
+    "en": "With ATLAS"
   },
   "helpFlow3Text": {
-    "nb": "Gjør saken ferdig med ATLAS.",
-    "en": "Finish the case with ATLAS."
+    "nb": "Arbeid med saken til og med beslutningen din, og svar i skjemaet når ATLAS ber om det.",
+    "en": "Work on the case up to and including your decision, and answer in the form when ATLAS asks."
   },
   "helpFlow4Title": {
-    "nb": "Side 3",
-    "en": "Page 3"
+    "nb": "Oppsummeringen",
+    "en": "The summary"
   },
   "helpFlow4Text": {
-    "nb": "Svar på resten når ATLAS ber deg gå videre.",
-    "en": "Answer the rest when ATLAS asks you to go on."
+    "nb": "Svar på resten av skjemaet, og send det.",
+    "en": "Answer the rest of the form, and send it."
   },
   "helpRowPanel": {
     "nb": "Skjemaet åpnes i et panel til høyre, eller i en ny fane. Når du har sendt det, går du videre her i ATLAS.",
@@ -3248,8 +3248,8 @@
     "en": "A practice patient, Sofie Lund, shows you where everything is. Nothing you do there is saved."
   },
   "studyCardTourTextDps": {
-    "nb": "En øvingshenvisning for Sofie Lund viser deg hvor alt er. Ingenting du gjør der, lagres.",
-    "en": "A practice referral for Sofie Lund shows you where everything is. Nothing you do there is saved."
+    "nb": "En øvingshenvisning for pasienten Sofie Lund viser deg hvor alt er. Ingenting du gjør der, lagres.",
+    "en": "A practice referral for the patient Sofie Lund shows you where everything is. Nothing you do there is saved."
   },
   "studyCardLockedGp": {
     "nb": "Sakene åpner seg etter omvisningen.",
@@ -3352,8 +3352,8 @@
     "en": "How a case runs"
   },
   "tourStartCaseText": {
-    "nb": "Først uten ATLAS, så med ATLAS. Skjemaet har en stoppside som sender deg tilbake til ATLAS.",
-    "en": "First without ATLAS, then with ATLAS. The form has a stop page that sends you back to ATLAS."
+    "nb": "Først uten ATLAS, så med ATLAS. Skjemaet har stoppsider som sender deg tilbake til ATLAS.",
+    "en": "First without ATLAS, then with ATLAS. The form has stop pages that send you back to ATLAS."
   },
   "tourStartFaqTitle": {
     "nb": "Vanlige spørsmål",
@@ -3520,8 +3520,8 @@
     "en": "The overview is the starting point. You come back to it after each part."
   },
   "helpRowFeedback": {
-    "nb": "Med «Gi tilbakemelding» ved høyre kant kan du når som helst si hva du mener om et skjermbilde.",
-    "en": "With ‘Give feedback’ on the right edge you can say what you think about a screen at any time."
+    "nb": "Med «Gi tilbakemelding» ved høyre kant kan du si fra ved behov, hvis noe er uklart eller i veien.",
+    "en": "With ‘Give feedback’ on the right edge you can tell us when needed, if something is unclear or in the way."
   },
   "velkommenChipNoRight": {
     "nb": "Ingen riktige svar",
@@ -3732,8 +3732,8 @@
     "en": "the referrals that have come in. You open them from the list of received referrals, one at a time."
   },
   "studyMapFeedbackText": {
-    "nb": "når som helst, på hvert skjermbilde.",
-    "en": "at any time, on every screen."
+    "nb": "ved behov, hvis noe er uklart eller i veien.",
+    "en": "when needed, if something is unclear or in the way."
   },
   "studyMapHelpText": {
     "nb": "slik foregår studien, ordlisten og om prototypen.",
@@ -3764,12 +3764,12 @@
     "en": "What you did. Then on with the study."
   },
   "studyStopLabel": {
-    "nb": "Side 2 av skjemaet for en sak",
-    "en": "Page 2 of a case form"
+    "nb": "En stoppside i skjemaet for en sak",
+    "en": "A stop page in a case form"
   },
   "studyStopCaption": {
-    "nb": "Etter «Vis ATLAS» gjør du saken ferdig. Deretter ber ATLAS deg gå videre i skjemaet.",
-    "en": "After ‘Show ATLAS’ you finish the case. Then ATLAS asks you to go on in the form."
+    "nb": "Etter «Vis ATLAS» arbeider du med saken til og med beslutningen din. ATLAS sier fra når du skal svare i skjemaet, og resten kommer på oppsummeringen.",
+    "en": "After ‘Show ATLAS’ you work on the case up to and including your decision. ATLAS tells you when to answer in the form, and the rest comes on the summary."
   },
   "studyNameLabel": {
     "nb": "Toppen av et skjema",
@@ -4152,8 +4152,8 @@
     "en": "Not part of this evaluation"
   },
   "formGoOnNext": {
-    "nb": "Nå skal du svare på resten av skjemaet. Trykk nå: «Neste side» nederst i skjemaet. Teksten «Stopp her» gjelder ikke lenger.",
-    "en": "Now answer the rest of the form. Press now: ‘Next page’ at the bottom of the form. The text ‘Stop here’ no longer applies."
+    "nb": "Nå skal du svare på resten av skjemaet. Trykk nå: «Neste side» nederst i skjemaet. Teksten på stoppsiden gjelder ikke lenger.",
+    "en": "Now answer the rest of the form. Press now: ‘Next page’ at the bottom of the form. The text on the stop page no longer applies."
   },
   "formTurnToAtlas": {
     "nb": "Nå følger resten av spørsmålene om {{name}}. Send skjemaet på siste side.",
@@ -4172,24 +4172,24 @@
     "en": "Press now: {{what}}"
   },
   "stopRestLater": {
-    "nb": "Resten av skjemaet kommer tilbake her når du har gjort saken ferdig.",
-    "en": "The rest of the form comes back here when you have finished the case."
+    "nb": "ATLAS sier fra når du skal tilbake til skjemaet, blant annet etter beslutningen din og på oppsummeringen.",
+    "en": "ATLAS tells you when to go back to the form, among other times after your decision and on the summary."
   },
   "stopChangePage1": {
-    "nb": "Endre svarene på side 1",
-    "en": "Change the answers on page 1"
+    "nb": "Endre svarene i første del",
+    "en": "Change the answers in the first part"
   },
   "pressNowInForm": {
-    "nb": "Trykk nå: {{what}} nederst i skjemaet, når du har svart på side 1.",
-    "en": "Press now: {{what}} at the bottom of the form, when you have answered page 1."
+    "nb": "Trykk nå: {{what}} nederst i skjemaet, når du har svart på første del.",
+    "en": "Press now: {{what}} at the bottom of the form, when you have answered the first part."
   },
   "formNextPage": {
     "nb": "«Neste side»",
     "en": "‘Next page’"
   },
   "formPage1Fallback": {
-    "nb": "Går ikke ATLAS videre etter side 1?",
-    "en": "Does ATLAS not go on after page 1?"
+    "nb": "Går ikke ATLAS videre etter første del?",
+    "en": "Does ATLAS not go on after the first part?"
   },
   "formSentFallback": {
     "nb": "Sendt, men ATLAS går ikke videre?",
@@ -4220,8 +4220,8 @@
     "en": "start the case"
   },
   "remainPage1": {
-    "nb": "svar på side 1 i skjemaet, og trykk «Vis ATLAS»",
-    "en": "answer page 1 of the form, and press ‘Show ATLAS’"
+    "nb": "svar på første del av skjemaet, og trykk «Vis ATLAS»",
+    "en": "answer the first part of the form, and press ‘Show ATLAS’"
   },
   "remainRest": {
     "nb": "svar på spørsmålene om beslutningen din i skjemaet, og trykk «Jeg har svart»",
@@ -4304,8 +4304,8 @@
     "en": "The link has been copied."
   },
   "avslutningPressFinish": {
-    "nb": "Skjemaet er sendt. Trykk nå: «{{finish}}». De ekstra sakene er valgfrie.",
-    "en": "The form has been sent. Press now: ‘{{finish}}’. The extra cases are optional."
+    "nb": "Skjemaet er sendt. Trykk nå: «{{finish}}». Ekstradelen er valgfri.",
+    "en": "The form has been sent. Press now: ‘{{finish}}’. The extra part is optional."
   },
   "fromAtlasConfidence": {
     "nb": "Hvor sikker du er",
@@ -4344,12 +4344,12 @@
     "en": "see the reply from DPS, answer it if you like, and go to the summary"
   },
   "stopPeekLine": {
-    "nb": "Trykk «Forrige side» i skjemaet for å endre svarene på side 1. Trykk deretter «Neste side»: da kommer «Vis ATLAS» tilbake.",
-    "en": "Press ‘Previous page’ in the form to change the answers on page 1. Then press ‘Next page’: ‘Show ATLAS’ comes back."
+    "nb": "Trykk «Forrige side» i skjemaet for å endre svarene i første del. Trykk deretter «Neste side»: da kommer «Vis ATLAS» tilbake.",
+    "en": "Press ‘Previous page’ in the form to change the answers in the first part. Then press ‘Next page’: ‘Show ATLAS’ comes back."
   },
   "stopPeekLineAfter": {
-    "nb": "Har du endret svarene på side 1, trykker du «Neste side». Da kommer «Vis ATLAS» tilbake.",
-    "en": "If you have changed the answers on page 1, press ‘Next page’. Then ‘Show ATLAS’ comes back."
+    "nb": "Har du endret svarene i første del, trykker du «Neste side». Da kommer «Vis ATLAS» tilbake.",
+    "en": "If you have changed the answers in the first part, press ‘Next page’. Then ‘Show ATLAS’ comes back."
   },
   "markHere": {
     "nb": "Trykk her",
@@ -4420,8 +4420,8 @@
     "en": "write and send the referral"
   },
   "lockedLead": {
-    "nb": "ATLAS åpner her når du har svart på side 1 og trykket «Vis ATLAS».",
-    "en": "ATLAS opens here once you have answered page 1 and pressed ‘Show ATLAS’."
+    "nb": "ATLAS åpner her når du har svart på første del og trykket «Vis ATLAS».",
+    "en": "ATLAS opens here once you have answered the first part and pressed ‘Show ATLAS’."
   },
   "lockedThinkGp": {
     "nb": "Tenk gjennom hva du ville gjort med saken ut fra det du ser her.",
@@ -4572,8 +4572,8 @@
     "en": "I have answered"
   },
   "decisionPauseNotMoved": {
-    "nb": "ATLAS ser ikke at skjemaet har gått videre til siden med «Stopp her». Har du svart på spørsmålene om beslutningen din, trykker du på knappen igjen.",
-    "en": "ATLAS cannot see that the form has moved on to the page with ‘Stopp her’. If you have answered the questions on your decision, press the button again."
+    "nb": "ATLAS ser ikke at skjemaet har gått videre til stoppsiden etter spørsmålene om beslutningen din. Har du svart på dem, trykker du på knappen igjen.",
+    "en": "ATLAS cannot see that the form has moved on to the stop page after the questions on your decision. If you have answered them, press the button again."
   },
   "decisionPauseDoneAgain": {
     "nb": "Ja, jeg har svart",

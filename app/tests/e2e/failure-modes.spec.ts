@@ -62,7 +62,7 @@ test('a reload in the case-only state reopens page 1 with S3 and asks for page 1
   await expect(page.locator('iframe[data-form-frame]')).toBeVisible();
   expect(await frameSteg(page)).toBe('S3');
   // Page 1 is asked for again: the form shows it, and the panel names the press in the form, with no «Vis ATLAS» (3.8).
-  await expect(panel(page).getByText('Trykk nå: «Neste side» nederst i skjemaet, når du har svart på side 1.')).toBeVisible();
+  await expect(panel(page).getByText('Trykk nå: «Neste side» nederst i skjemaet, når du har svart på første del.')).toBeVisible();
   await expect(panel(page).getByRole('button', { name: 'Vis ATLAS' })).toHaveCount(0);
 });
 
@@ -103,11 +103,11 @@ test('a vignette form sent whole before «Vis ATLAS» counts as sent, and is not
   await page.getByRole('button', { name: 'Start saken' }).click();
   // 3.8: past page 1 the stop card covers the form; sending it whole means showing it again on purpose.
   await toStopPage(page);
-  await panel(page).getByRole('button', { name: 'Endre svarene på side 1' }).click();
+  await panel(page).getByRole('button', { name: 'Endre svarene i første del' }).click();
   // 3.9.1: the form has a second stop page; on it the stop card comes back, and showing the form again goes on.
   for (let i = 0; i < 10; i++) {
     if (await frame(page).locator('#send').isVisible()) break;
-    const peek = panel(page).getByRole('button', { name: 'Endre svarene på side 1' });
+    const peek = panel(page).getByRole('button', { name: 'Endre svarene i første del' });
     if (await peek.isVisible()) await peek.click();
     else await frame(page).locator('#next').click();
   }
@@ -134,7 +134,7 @@ test('the stop card covers the form until «Vis ATLAS», and the form can still 
   await expect(panel(page).locator('[data-next-step="show-atlas"]')).toBeVisible();
   await expect(page.locator('iframe[data-form-frame]')).not.toBeInViewport();
   // Going back to page 1 on purpose shows the form again, at the stop page.
-  await panel(page).getByRole('button', { name: 'Endre svarene på side 1' }).click();
+  await panel(page).getByRole('button', { name: 'Endre svarene i første del' }).click();
   await expect(frame(page).locator('#page')).toHaveText('Side 2 av 5');
 });
 

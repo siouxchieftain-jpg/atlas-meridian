@@ -256,7 +256,7 @@ function PreviewFormInner({
             const anchorsId = `${idFor(it.codebook)}-anchors`;
             return (
               <div key={it.id} id={idFor(it.codebook)} className={cls.item}>
-                <Field label={label} required={it.required} {...fieldState}>
+                <Field label={label} hint={it.hint ? t(it.hint) : undefined} required={it.required} {...fieldState}>
                   <RadioGroup
                     layout="horizontal"
                     value={values[it.codebook] ?? ''}
@@ -292,7 +292,7 @@ function PreviewFormInner({
           if ((it.type === 'choice' || it.type === 'importance3') && it.options) {
             return (
               <div key={it.id} id={idFor(it.codebook)} className={cls.item}>
-                <Field label={label} required={it.required} {...fieldState}>
+                <Field label={label} hint={it.hint ? t(it.hint) : undefined} required={it.required} {...fieldState}>
                   <RadioGroup
                     value={values[it.codebook] ?? ''}
                     onChange={(_, d) => {
@@ -313,7 +313,7 @@ function PreviewFormInner({
             const yes = it.options[0];
             return (
               <div key={it.id} id={idFor(it.codebook)} className={cls.item}>
-                <Field label={label} required={it.required} {...fieldState}>
+                <Field label={label} hint={it.hint ? t(it.hint) : undefined} required={it.required} {...fieldState}>
                   <Checkbox
                     label={t(yes)}
                     checked={values[it.codebook] === yes.nb}
@@ -329,7 +329,7 @@ function PreviewFormInner({
           if (it.type === 'text') {
             return (
               <div key={it.id} id={idFor(it.codebook)} className={cls.item}>
-                <Field label={label} required={it.required} {...fieldState}>
+                <Field label={label} hint={it.hint ? t(it.hint) : undefined} required={it.required} {...fieldState}>
                   <Input value={values[it.codebook] ?? ''} onChange={(_, d) => setValues({ ...values, [it.codebook]: d.value })} />
                 </Field>
               </div>
@@ -338,7 +338,7 @@ function PreviewFormInner({
           return (
             <div key={it.id} id={idFor(it.codebook)} className={cls.item}>
               {it.privacyLine && <p className={cls.privacy}>{t(instrument.privacyLine)}</p>}
-              <Field label={label} required={it.required} {...fieldState}>
+              <Field label={label} hint={it.hint ? t(it.hint) : undefined} required={it.required} {...fieldState}>
                 <GrowingTextarea
                   value={values[it.codebook] ?? ''}
                   maxLength={3800}

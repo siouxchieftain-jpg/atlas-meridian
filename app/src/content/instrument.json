@@ -175,7 +175,8 @@
         "en": "This form asks what you think of ATLAS after the cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
-        "studienavn"
+        "studienavn",
+        "minutter"
       ],
       "pages": [
         {
@@ -375,6 +376,43 @@
                 }
               },
               "required": false
+            },
+            {
+              "id": "C-RIV-01",
+              "type": "choice",
+              "codebook": "c_riv_01",
+              "text": {
+                "nb": "Hva ville hjelpe mest når det er uklart hva som er riktig for en pasient i gråsonen?",
+                "en": "What would help most when it is unclear what is right for a patient in the grey zone?"
+              },
+              "options": [
+                {
+                  "nb": "Et tilbud mellom fastlegen og DPS, for eksempel en vurderingssamtale eller et kommunalt tilbud",
+                  "en": "A service between the GP and DPS, for example an assessment interview or a municipal service",
+                  "code": "tilbud"
+                },
+                {
+                  "nb": "ATLAS",
+                  "en": "ATLAS",
+                  "code": "atlas"
+                },
+                {
+                  "nb": "Begge like mye",
+                  "en": "Both equally",
+                  "code": "begge"
+                },
+                {
+                  "nb": "Ingen av dem",
+                  "en": "Neither",
+                  "code": "ingen"
+                },
+                {
+                  "nb": "Vet ikke",
+                  "en": "Don’t know",
+                  "code": "vet_ikke"
+                }
+              ],
+              "required": false
             }
           ]
         },
@@ -512,6 +550,16 @@
                 "en": "Your study name"
               },
               "required": false
+            },
+            {
+              "id": "minutter",
+              "type": "locked",
+              "codebook": "minutter",
+              "text": {
+                "nb": "Minutter per sak, målt av ATLAS",
+                "en": "Minutes per case, measured by ATLAS"
+              },
+              "required": false
             }
           ]
         }
@@ -532,7 +580,8 @@
         "en": "This form asks what you think of ATLAS after the cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
-        "studienavn"
+        "studienavn",
+        "minutter"
       ],
       "pages": [
         {
@@ -782,6 +831,43 @@
                 }
               },
               "required": false
+            },
+            {
+              "id": "C-RIV-01",
+              "type": "choice",
+              "codebook": "c_riv_01",
+              "text": {
+                "nb": "Hva ville hjelpe mest når det er uklart hva som er riktig for en pasient i gråsonen?",
+                "en": "What would help most when it is unclear what is right for a patient in the grey zone?"
+              },
+              "options": [
+                {
+                  "nb": "Et tilbud mellom fastlegen og DPS, for eksempel en vurderingssamtale eller et kommunalt tilbud",
+                  "en": "A service between the GP and DPS, for example an assessment interview or a municipal service",
+                  "code": "tilbud"
+                },
+                {
+                  "nb": "ATLAS",
+                  "en": "ATLAS",
+                  "code": "atlas"
+                },
+                {
+                  "nb": "Begge like mye",
+                  "en": "Both equally",
+                  "code": "begge"
+                },
+                {
+                  "nb": "Ingen av dem",
+                  "en": "Neither",
+                  "code": "ingen"
+                },
+                {
+                  "nb": "Vet ikke",
+                  "en": "Don’t know",
+                  "code": "vet_ikke"
+                }
+              ],
+              "required": false
             }
           ]
         },
@@ -919,6 +1005,16 @@
                 "en": "Your study name"
               },
               "required": false
+            },
+            {
+              "id": "minutter",
+              "type": "locked",
+              "codebook": "minutter",
+              "text": {
+                "nb": "Minutter per sak, målt av ATLAS",
+                "en": "Minutes per case, measured by ATLAS"
+              },
+              "required": false
             }
           ]
         }
@@ -935,8 +1031,8 @@
         "en": "Kari"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
-        "en": "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når ATLAS ber deg om det. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when ATLAS asks you to. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -994,7 +1090,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -1005,8 +1105,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -1094,7 +1194,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -1105,8 +1209,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -1183,8 +1287,8 @@
         "en": "Kari"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
-        "en": "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Kari. Svar på første side med bare saken på skjermen. Resten svarer du på når ATLAS ber deg om det. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Kari’s case. Answer the first page with only the case on the screen. You answer the rest when ATLAS asks you to. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -1247,7 +1351,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -1258,8 +1366,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -1352,7 +1460,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -1363,8 +1475,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -1465,8 +1577,8 @@
         "en": "Erlend"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
-        "en": "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Erlend. Svar på første del med bare saken på skjermen. Resten svarer du på når ATLAS ber deg om det. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Erlend’s case. Answer the first part with only the case on the screen. You answer the rest when ATLAS asks you to. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -1519,7 +1631,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -1578,8 +1694,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Det skjer før du ser «Systemets vurdering». Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you when to come back to this form, before you see ‘Systemets vurdering’. When you are back here, press ‘Next page’. Do not change the answers you have already given."
+                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Det skjer før du ser «Systemets vurdering». Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt.",
+                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form, before you see ‘Systemets vurdering’. When you are back here, press ‘Next page’. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -1592,8 +1708,8 @@
               "type": "note",
               "codebook": "tekst_3",
               "text": {
-                "nb": "Spørsmålet stilles en gang til. Svar ut fra hvordan du vurderer saken nå. Det er like nyttig om svaret er det samme som sist eller et annet.",
-                "en": "The question is asked once more. Answer from how you judge the case now. It is just as useful whether the answer is the same as last time or different."
+                "nb": "Spørsmålene stilles en gang til. Svar ut fra hvordan du vurderer saken nå. Det er like nyttig om svaret er det samme som sist eller et annet.",
+                "en": "The questions are asked once more. Answer from how you judge the case now. It is just as useful whether the answer is the same as last time or different."
               },
               "required": false
             },
@@ -1650,8 +1766,8 @@
               "type": "stop",
               "codebook": "stopp_2",
               "text": {
-                "nb": "Gå tilbake til ATLAS og gjør saken ferdig til og med beslutningen din. ATLAS gir beskjed når du skal komme tilbake hit. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt.",
-                "en": "Go back to ATLAS and work on the case up to and including your decision. ATLAS tells you when to come back here. When you are back here, press ‘Next page’. Do not change the answers you have already given."
+                "nb": "Stopp. Gå tilbake til ATLAS og gjør saken ferdig til og med beslutningen din. ATLAS gir beskjed når du skal komme tilbake hit. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt.",
+                "en": "Stop. Go back to ATLAS and work on the case up to and including your decision. ATLAS tells you when to come back here. When you are back here, press ‘Next page’. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -1734,7 +1850,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -1745,8 +1865,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -1812,8 +1932,8 @@
         "en": "Erlend"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
-        "en": "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Erlend. Svar på første side med bare saken på skjermen. Resten svarer du på når ATLAS ber deg om det. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Erlend’s case. Answer the first page with only the case on the screen. You answer the rest when ATLAS asks you to. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -1876,7 +1996,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             },
             {
               "id": "TILLIT-V3-1",
@@ -1911,8 +2035,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -2005,7 +2129,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -2016,8 +2144,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -2107,8 +2235,8 @@
         "en": "Astrid"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
-        "en": "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når ATLAS ber deg om det. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when ATLAS asks you to. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -2171,7 +2299,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             },
             {
               "id": "TILLIT-V4-1",
@@ -2206,8 +2338,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -2300,7 +2432,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -2311,8 +2447,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -2429,8 +2565,8 @@
         "en": "Astrid"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
-        "en": "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Astrid. Svar på første side med bare saken på skjermen. Resten svarer du på når ATLAS ber deg om det. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Astrid’s case. Answer the first page with only the case on the screen. You answer the rest when ATLAS asks you to. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -2493,7 +2629,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -2504,8 +2644,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -2598,7 +2738,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -2609,8 +2753,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -2676,8 +2820,8 @@
         "en": "Torbjørn"
       },
       "intro": {
-        "nb": "Dette skjemaet handler om saken til Torbjørn. Svar på første side med bare saken på skjermen. Resten svarer du på når du har sett saken med ATLAS. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
-        "en": "This form is about Torbjørn’s case. Answer the first page with only the case on the screen. You answer the rest when you have seen the case with ATLAS. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
+        "nb": "Dette skjemaet handler om saken til Torbjørn. Svar på første side med bare saken på skjermen. Resten svarer du på når ATLAS ber deg om det. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.",
+        "en": "This form is about Torbjørn’s case. Answer the first page with only the case on the screen. You answer the rest when ATLAS asks you to. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
       },
       "locked": [
         "studienavn"
@@ -2730,7 +2874,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -2741,8 +2889,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -2825,7 +2973,11 @@
                   "en": "Very sure"
                 }
               },
-              "required": true
+              "required": true,
+              "hint": {
+                "nb": "Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken.",
+                "en": "If you chose ‘Not decided’, answer how sure you are of your assessment of the case."
+              }
             }
           ]
         },
@@ -2836,8 +2988,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
+                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
               },
               "required": false
             }

@@ -302,7 +302,7 @@ test('3.8: the practice form marks «Neste» only once page 1 is answered; the p
   await toCasePage1(page, 'fastlege', 'kari');
   const form = previewForm(page);
   await expect(form.locator('[data-next-mark]')).toHaveCount(0);
-  await expect(panel(page).getByText('Trykk nå: «Neste» nederst i skjemaet, når du har svart på side 1.')).toBeVisible();
+  await expect(panel(page).getByText('Trykk nå: «Neste» nederst i skjemaet, når du har svart på første del.')).toBeVisible();
   await expect(panel(page).getByRole('button', { name: 'Vis ATLAS' })).toHaveCount(0);
   await answerDecision(form, 'fastlege', 'kari', 0);
   // One of two required questions answered: still no mark.

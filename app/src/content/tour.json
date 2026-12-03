@@ -15,8 +15,8 @@
               "en": "The overview"
             },
             "body": {
-              "nb": "Oversikten er der dagen din starter. Kortet øverst viser neste steg i studien, og under det ligger nøkkeltallene, dagen, innboksen, henvisningene dine og det som kommer. Sakene åpner du fra timelisten, og dit kommer du tilbake etter sak 1 og 2. Mitt henvisningsmønster og Delt oversikt åpnes her når sakene er ferdige. Med «Gi tilbakemelding» ved høyre kant kan du når som helst si hva du mener om et skjermbilde.",
-              "en": "The overview is where your day starts. The card at the top shows the next step in the study, with the key figures, your day, the inbox, your referrals and what is coming up below it. You open the cases from the appointment list, and you come back there after cases 1 and 2. My referral pattern and the shared overview open here when the cases are done. With ‘Give feedback’ on the right edge you can say what you think about a screen at any time."
+              "nb": "Oversikten er der dagen din starter. Kortet øverst viser neste steg i studien, og under det ligger nøkkeltallene, dagen, innboksen, henvisningene dine og det som kommer. Sakene åpner du fra timelisten, og dit kommer du tilbake mellom sakene. Mitt henvisningsmønster og Delt oversikt åpnes her når sakene er ferdige. Med «Gi tilbakemelding» ved høyre kant kan du si fra ved behov, hvis noe er uklart eller i veien.",
+              "en": "The overview is where your day starts. The card at the top shows the next step in the study, with the key figures, your day, the inbox, your referrals and what is coming up below it. You open the cases from the appointment list, and you come back there between the cases. My referral pattern and the shared overview open here when the cases are done. With ‘Give feedback’ on the right edge you can tell us when needed, if something is unclear or in the way."
             },
             "reason": {
               "nb": "Et utgangspunkt som likner en vanlig arbeidsdag, gjør det lettere å vite hvor du er og hva som kommer etterpå.",
@@ -31,8 +31,8 @@
               "en": "How a case runs"
             },
             "body": {
-              "nb": "Hver sak starter med en kort orientering. Du ser saken først uten ATLAS og svarer på første side av skjemaet. Så trykker du på «Vis ATLAS», gjør saken ferdig og svarer på resten. Til slutt kommer en oppsummering, og du går tilbake til oversikten.",
-              "en": "Each case starts with a short briefing. You see the case first without ATLAS and answer the first page of the form. Then you press ‘Show ATLAS’, finish the case and answer the rest. Finally there is a summary, and you go back to the overview."
+              "nb": "Hver sak starter med en kort orientering. Du ser saken først uten ATLAS og svarer på første del av skjemaet. Så trykker du «Vis ATLAS» og arbeider med saken til og med beslutningen din. Da ber ATLAS deg svare på noen spørsmål om beslutningen. Så ser du hva som skjer videre i saken, og til slutt kommer en oppsummering der du svarer på resten av skjemaet.",
+              "en": "Each case starts with a short briefing. You see the case first without ATLAS and answer the first part of the form. Then you press ‘Show ATLAS’ and work on the case up to and including your decision. ATLAS then asks you a few questions about the decision. Then you see what happens next in the case, and finally there is a summary where you answer the rest of the form."
             },
             "reason": {
               "nb": "Svar både før og etter ATLAS viser hva som endrer seg når ATLAS er med, og hva som ikke gjør det.",
@@ -43,16 +43,16 @@
           {
             "id": "gp-studien-stopp",
             "title": {
-              "nb": "Stoppsiden i skjemaet",
-              "en": "The stop page in the form"
+              "nb": "Stoppsidene i skjemaet",
+              "en": "The stop pages in the form"
             },
             "body": {
-              "nb": "Skjemaet for hver sak har en side som sier «Stopp her». Der går du tilbake til ATLAS og trykker på «Vis ATLAS». Resten av skjemaet åpnes når du har gjort saken ferdig.",
-              "en": "The form for each case has a page that says ‘Stop here’. There you go back to ATLAS and press ‘Show ATLAS’. The rest of the form opens once you have finished the case."
+              "nb": "Skjemaet for hver sak har stoppsider. På den første går du tilbake til ATLAS og trykker «Vis ATLAS». ATLAS sier fra hver gang du skal tilbake til skjemaet, blant annet etter beslutningen din og på oppsummeringen.",
+              "en": "The form for each case has stop pages. At the first one you go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you each time you are to go back to the form, among other times after your decision and on the summary."
             },
             "reason": {
-              "nb": "Stoppsiden holder svarene uten ATLAS adskilt fra svarene med ATLAS.",
-              "en": "The stop page keeps the answers without ATLAS apart from the answers with ATLAS."
+              "nb": "Stoppsidene holder svarene uten ATLAS adskilt fra svarene med ATLAS.",
+              "en": "The stop pages keep the answers without ATLAS apart from the answers with ATLAS."
             },
             "frame": "studyStop"
           },
@@ -323,8 +323,8 @@
               "en": "Shared overview: Calibration"
             },
             "body": {
-              "nb": "Kalibrering viser anonymiserte tall for opptaksområdet til DPS Skjærgården og de vanligste returårsakene. Ingen enkeltklinikere vises, og tallene er fiktive.",
-              "en": "Calibration shows anonymised figures for the catchment area of DPS Skjærgården and the most common return reasons. No individual clinicians are shown, and the figures are fictional."
+              "nb": "Her betyr kalibrering at fastlegene og DPS ser de samme tallene for hvordan henvisningene i området blir vurdert. Når sakene er ferdige, viser Kalibrering anonymiserte tall for opptaksområdet til DPS Skjærgården og de vanligste returårsakene. Ingen enkeltklinikere vises, og tallene er fiktive.",
+              "en": "Here, calibration means that the GPs and DPS see the same figures for how the referrals in the area are assessed. When the cases are done, Calibration shows anonymised figures for the catchment area of DPS Skjærgården and the most common return reasons. No individual clinicians are shown, and the figures are fictional."
             },
             "reason": {
               "nb": "Kriterier som endres uten at det synes, blir et mål som flytter seg. Felles tall og en felles logg gir begge sider samme bilde, uten å vise enkeltpersoner.",
@@ -343,8 +343,8 @@
               "en": "Dialogue gathers the threads for your referrals and an anonymised professional discussion between GPs and DPS. In the threads the parties appear as roles, not names, and your own messages sit on the right. The discussion is not linked to individual patients."
             },
             "tryIt": {
-              "nb": "Prøv: åpne en tråd.",
-              "en": "Try: open a thread."
+              "nb": "Prøv: åpne meldingen om Sofie Lund.",
+              "en": "Try: open the message about Sofie Lund."
             },
             "reason": {
               "nb": "Et spørsmål om en retur hører hjemme i tråden for henvisningen, ikke i en ny henvisning. Fagdiskusjonen gir plass til spørsmål om kriterier som gjelder mange saker.",
@@ -372,8 +372,8 @@
               "en": "The overview"
             },
             "body": {
-              "nb": "Oversikten er der dagen din i inntaket starter. Kortet øverst viser neste steg i studien, og under det ligger nøkkeltallene, inntaket i dag, fristene, meldingene, dagen og det som kommer. Henvisningene åpner du fra listen over mottatte henvisninger, og dit kommer du tilbake etter sak 1 og 2. Delt oversikt åpnes her når sakene er ferdige. Med «Gi tilbakemelding» ved høyre kant kan du når som helst si hva du mener om et skjermbilde.",
-              "en": "The overview is where your day in intake starts. The card at the top shows the next step in the study, with the key figures, today’s intake, the deadlines, the messages, your day and what is coming up below it. You open the referrals from the list of received referrals, and you come back there after cases 1 and 2. The shared overview opens here when the cases are done. With ‘Give feedback’ on the right edge you can say what you think about a screen at any time."
+              "nb": "Oversikten er der dagen din i inntaket starter. Kortet øverst viser neste steg i studien, og under det ligger nøkkeltallene, inntaket i dag, fristene, meldingene, dagen og det som kommer. Henvisningene åpner du fra listen over mottatte henvisninger, og dit kommer du tilbake mellom sakene. Delt oversikt åpnes her når sakene er ferdige. Med «Gi tilbakemelding» ved høyre kant kan du si fra ved behov, hvis noe er uklart eller i veien.",
+              "en": "The overview is where your day in intake starts. The card at the top shows the next step in the study, with the key figures, today’s intake, the deadlines, the messages, your day and what is coming up below it. You open the referrals from the list of received referrals, and you come back there between the cases. The shared overview opens here when the cases are done. With ‘Give feedback’ on the right edge you can tell us when needed, if something is unclear or in the way."
             },
             "reason": {
               "nb": "Et utgangspunkt som likner en vanlig arbeidsdag, gjør det lettere å vite hvor du er og hva som kommer etterpå.",
@@ -388,8 +388,8 @@
               "en": "How a case runs"
             },
             "body": {
-              "nb": "Hver sak starter med en kort orientering. Du ser saken først uten ATLAS og svarer på første side av skjemaet. Så trykker du på «Vis ATLAS», gjør saken ferdig og svarer på resten. Til slutt kommer en oppsummering, og du går tilbake til oversikten.",
-              "en": "Each case starts with a short briefing. You see the case first without ATLAS and answer the first page of the form. Then you press ‘Show ATLAS’, finish the case and answer the rest. Finally there is a summary, and you go back to the overview."
+              "nb": "Hver sak starter med en kort orientering. Du ser saken først uten ATLAS og svarer på første del av skjemaet. Så trykker du «Vis ATLAS» og arbeider med saken til og med beslutningen din. Da ber ATLAS deg svare på noen spørsmål om beslutningen. Så ser du hva som skjer videre i saken, og til slutt kommer en oppsummering der du svarer på resten av skjemaet.",
+              "en": "Each case starts with a short briefing. You see the case first without ATLAS and answer the first part of the form. Then you press ‘Show ATLAS’ and work on the case up to and including your decision. ATLAS then asks you a few questions about the decision. Then you see what happens next in the case, and finally there is a summary where you answer the rest of the form."
             },
             "reason": {
               "nb": "Svar både før og etter ATLAS viser hva som endrer seg når ATLAS er med, og hva som ikke gjør det.",
@@ -400,16 +400,16 @@
           {
             "id": "dps-studien-stopp",
             "title": {
-              "nb": "Stoppsiden i skjemaet",
-              "en": "The stop page in the form"
+              "nb": "Stoppsidene i skjemaet",
+              "en": "The stop pages in the form"
             },
             "body": {
-              "nb": "Skjemaet for hver sak har en side som sier «Stopp her». Der går du tilbake til ATLAS og trykker på «Vis ATLAS». Resten av skjemaet åpnes når du har gjort saken ferdig.",
-              "en": "The form for each case has a page that says ‘Stop here’. There you go back to ATLAS and press ‘Show ATLAS’. The rest of the form opens once you have finished the case."
+              "nb": "Skjemaet for hver sak har stoppsider. På den første går du tilbake til ATLAS og trykker «Vis ATLAS». ATLAS sier fra hver gang du skal tilbake til skjemaet, blant annet etter beslutningen din og på oppsummeringen.",
+              "en": "The form for each case has stop pages. At the first one you go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you each time you are to go back to the form, among other times after your decision and on the summary."
             },
             "reason": {
-              "nb": "Stoppsiden holder svarene uten ATLAS adskilt fra svarene med ATLAS.",
-              "en": "The stop page keeps the answers without ATLAS apart from the answers with ATLAS."
+              "nb": "Stoppsidene holder svarene uten ATLAS adskilt fra svarene med ATLAS.",
+              "en": "The stop pages keep the answers without ATLAS apart from the answers with ATLAS."
             },
             "frame": "studyStop"
           },
@@ -464,8 +464,8 @@
               "en": "What the GP was unsure about"
             },
             "body": {
-              "nb": "Henvisningen står slik fastlegen sendte den, med notatet som vedlegg. Sammen med den kommer det fastlegen selv skrev om usikkerheten: merkelappene, beskrivelsen som sitat og hvor sikker fastlegen er på denne henvisningen, i ord og uten tall. Ingen historikk for den enkelte fastlege vises.",
-              "en": "The referral appears as the GP sent it, with the note attached. With it comes what the GP wrote about the uncertainty: the tags, the description as a quotation and how sure the GP is about this referral, in words and with no number. No history for the individual GP is shown."
+              "nb": "Henvisningen står slik fastlegen sendte den, med notatet som vedlegg. Sammen med den kommer det fastlegen selv skrev om usikkerheten: merkelappene, beskrivelsen og hvor sikker fastlegen er på denne henvisningen. Ingen historikk for den enkelte fastlege vises.",
+              "en": "The referral appears as the GP sent it, with the note attached. With it comes what the GP wrote about the uncertainty: the tags, the description and how sure the GP is about this referral. No history for the individual GP is shown."
             },
             "reason": {
               "nb": "Usikkerheten står for seg selv, så du slipper å lete etter den i notatet. Hvor sikker fastlegen er, gjelder bare denne henvisningen, så ingen fastlege får et rykte i systemet.",
@@ -600,8 +600,8 @@
               "en": "Shared overview: Calibration"
             },
             "body": {
-              "nb": "Kalibrering viser anonymiserte tall for opptaksområdet til DPS Skjærgården og de vanligste returårsakene. Ingen enkeltfastlege vises, og tallene er fiktive.",
-              "en": "Calibration shows anonymised figures for the catchment area of DPS Skjærgården and the most common return reasons. No individual GP is shown, and the figures are fictional."
+              "nb": "Her betyr kalibrering at fastlegene og DPS ser de samme tallene for hvordan henvisningene i området blir vurdert. Det er noe annet enn kalibreringen mellom inntaksteam. Når sakene er ferdige, viser Kalibrering anonymiserte tall for opptaksområdet til DPS Skjærgården og de vanligste returårsakene. Ingen enkeltfastlege vises, og tallene er fiktive.",
+              "en": "Here, calibration means that the GPs and DPS see the same figures for how the referrals in the area are assessed. It is not the calibration between intake teams. When the cases are done, Calibration shows anonymised figures for the catchment area of DPS Skjærgården and the most common return reasons. No individual GP is shown, and the figures are fictional."
             },
             "reason": {
               "nb": "Tall for hele området gir et felles bilde uten å gjøre enkeltfastleger synlige. Loggen viser når kriteriene er endret.",
@@ -620,8 +620,8 @@
               "en": "Dialogue gathers the threads for the referrals and an anonymised professional discussion between GPs and DPS. In the threads the parties appear as roles, not names. The discussion is not linked to individual patients."
             },
             "tryIt": {
-              "nb": "Prøv: åpne en tråd.",
-              "en": "Try: open a thread."
+              "nb": "Prøv: åpne meldingen om Sofie Lund.",
+              "en": "Try: open the message about Sofie Lund."
             },
             "reason": {
               "nb": "En tråd per henvisning gir plass til et spørsmål og et svar uten en ny henvisning. Fagdiskusjonen gir plass til det som gjelder mange saker.",

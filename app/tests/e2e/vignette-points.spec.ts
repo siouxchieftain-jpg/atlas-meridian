@@ -164,7 +164,7 @@ for (const [role, v] of CASES) {
       await expect(page.getByRole('button', { name: 'Vis skjemaet' })).toHaveCount(0);
       await ownDecision(page, role, v);
       await toSummaryForm(page);
-      await expect(panel(page).getByText('Nå skal du svare på resten av skjemaet. Trykk nå: «Neste side» nederst i skjemaet. Teksten «Stopp her» gjelder ikke lenger.')).toBeVisible();
+      await expect(panel(page).getByText('Nå skal du svare på resten av skjemaet. Trykk nå: «Neste side» nederst i skjemaet. Teksten på stoppsiden gjelder ikke lenger.')).toBeVisible();
       await expect(frame(page).locator('#body')).toHaveText(/^Stopp her/);
       await sendForm(page);
       await expect(panel(page)).toBeHidden();

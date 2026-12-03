@@ -98,7 +98,7 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
       const st = ref.current.state;
       const role = ref.current.role ?? 'gp';
       const caseId = STEP_CASE[step];
-      const locked = studyLocked(step, st.roleChoice, st.intervju, st.visAtlas, st.studienavn);
+      const locked = studyLocked(step, st.roleChoice, st.intervju, st.visAtlas, st.studienavn, st.caseTime);
       const route = routeFor(step);
       hostRef.current.open({
         step,
@@ -379,7 +379,7 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
           return;
         }
         // Built at the click: a case form opened again after «Vis ATLAS» carries its -etter value.
-        const locked = open.caseId ? studyLocked(open.step, st.roleChoice, st.intervju, st.visAtlas, st.studienavn) : open.locked;
+        const locked = open.caseId ? studyLocked(open.step, st.roleChoice, st.intervju, st.visAtlas, st.studienavn, st.caseTime) : open.locked;
         window.open(buildFormUrl(address, locked, false, open.formKey), '_blank', 'noopener');
         writeJSON(PENDING_KEY, { form: open.step, steg: locked.steg ?? '', at: new Date().toISOString() });
         study.setPendingTab({ form: open.step, steg: locked.steg ?? open.step, at: new Date().toISOString() });

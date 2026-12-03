@@ -86,7 +86,11 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
   // 3.8, part C: the role and the interview answer in S1 only; the study name in every form joins them.
   expect(sent[0].fields.rolle).toBe('DPS-inntak');
   expect(sent[0].fields.intervju).toBe('Ja');
-  for (const s of sent.slice(1)) expect(s.fields, s.key).toEqual({ studienavn: sent[0].fields.studienavn });
+  for (const s of sent.slice(1, -1)) expect(s.fields, s.key).toEqual({ studienavn: sent[0].fields.studienavn });
+  // 3.9.2 (B-16): the closing form also carries the minutes per case (three DPS cases) and the sum.
+  const closing = sent[sent.length - 1];
+  expect(closing.fields.studienavn).toBe(sent[0].fields.studienavn);
+  expect(closing.fields.minutter).toMatch(/^Kari \d+, Erlend \d+, Astrid \d+, i alt \d+$/);
 });
 
 test('the DPS card covers every role in intake, sends DPS-inntak and the study name shown on Om deg', async ({ page }) => {
