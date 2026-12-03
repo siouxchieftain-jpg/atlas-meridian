@@ -176,7 +176,8 @@
       },
       "locked": [
         "studienavn",
-        "minutter"
+        "minutter",
+        "versjon"
       ],
       "pages": [
         {
@@ -560,6 +561,16 @@
                 "en": "Minutes per case, measured by ATLAS"
               },
               "required": false
+            },
+            {
+              "id": "versjon",
+              "type": "locked",
+              "codebook": "versjon",
+              "text": {
+                "nb": "Versjon",
+                "en": "Version"
+              },
+              "required": false
             }
           ]
         }
@@ -581,7 +592,8 @@
       },
       "locked": [
         "studienavn",
-        "minutter"
+        "minutter",
+        "versjon"
       ],
       "pages": [
         {
@@ -1013,6 +1025,16 @@
               "text": {
                 "nb": "Minutter per sak, målt av ATLAS",
                 "en": "Minutes per case, measured by ATLAS"
+              },
+              "required": false
+            },
+            {
+              "id": "versjon",
+              "type": "locked",
+              "codebook": "versjon",
+              "text": {
+                "nb": "Versjon",
+                "en": "Version"
               },
               "required": false
             }
@@ -1527,30 +1549,25 @@
               },
               "required": true,
               "privacyLine": true
-            },
+            }
+          ]
+        },
+        {
+          "items": [
             {
-              "id": "D-V1-05",
-              "type": "scale7",
-              "codebook": "d_v1_05",
+              "id": "FORSTA-V1",
+              "type": "longtext",
+              "codebook": "forsta_v1",
               "text": {
-                "nb": "Hvor nyttig var feltet «Hva fastlegen var usikker på» for vurderingen din?",
-                "en": "How useful was the field ‘What the GP was unsure about’ for your assessment?"
+                "nb": "Var fastlegen usikker på noe i denne saken? Hvis ja: hva?",
+                "en": "Was the GP unsure about anything in this case? If so, what?"
               },
-              "required": false,
-              "anchors": {
-                "low": {
-                  "nb": "Ikke nyttig i det hele tatt",
-                  "en": "Not useful at all"
-                },
-                "high": {
-                  "nb": "Svært nyttig",
-                  "en": "Very useful"
-                }
+              "hint": {
+                "nb": "Hvis du ikke vet, skriv «Vet ikke».",
+                "en": "If you do not know, write ‘Do not know’."
               },
-              "dontKnow": {
-                "nb": "Jeg la ikke merke til feltet",
-                "en": "I did not notice the field"
-              }
+              "required": true,
+              "privacyLine": true
             },
             {
               "id": "studienavn",

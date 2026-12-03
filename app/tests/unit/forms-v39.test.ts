@@ -39,10 +39,12 @@ describe('every core case asks the same frame (matrix section 10)', () => {
         expect(what.text).toEqual({ nb: 'Hvis ja: hva?', en: 'If yes: what?' });
         expect(what.required).toBe(false);
         expect(what.showIf).toBeUndefined();
-        const last = form(key).pages.at(-1)!.items.map((it) => it.id);
+        // 3.9.3 (B-17, check 19): Kari's DPS form ends with one more page, the DP9 reading question on its own.
+        const off = key === 'S3.dps' ? 1 : 0;
+        const last = form(key).pages.at(-1 - off)!.items.map((it) => it.id);
         expect(last.indexOf(`HVA-${v}`)).toBe(last.indexOf(`ENDRET-${v}`) + 1);
         // Ruling B-11: B2 comes before the reply, on the page before the last stop page; what changed comes on the summary.
-        expect(form(key).pages.at(-3)!.items.map((it) => it.id)).toContain(`D-${v}-B2`);
+        expect(form(key).pages.at(-3 - off)!.items.map((it) => it.id)).toContain(`D-${v}-B2`);
       });
     }
   }

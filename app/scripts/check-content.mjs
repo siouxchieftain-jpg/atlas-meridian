@@ -230,8 +230,13 @@ if (instrument) {
       const stops = f.pages.map((p, i) => (p.items.some((it) => it.type === 'stop') ? i : -1)).filter((i) => i >= 0);
       const stopPagesClean = stops.every((i) => f.pages[i].items.length === 1);
       // 3.9.1 (ruling B-11): the decision and B2 after ATLAS have a page of their own, then a stop page, then the rest.
-      const shapeOk = f.key === 'S4.fastlege' ? f.pages.length === 10 && JSON.stringify(stops) === '[3,6,8]' : f.pages.length === 5 && JSON.stringify(stops) === '[1,3]';
+      // 3.9.3 (ruling B-17, check 19): Kari's DPS form ends with one more page, the DP9 reading question on its own,
+      // so it cannot be seen while the scored items on the page before it are answered.
+      const pagesWanted = f.key === 'S3.dps' ? 6 : 5;
+      const shapeOk = f.key === 'S4.fastlege' ? f.pages.length === 10 && JSON.stringify(stops) === '[3,6,8]' : f.pages.length === pagesWanted && JSON.stringify(stops) === '[1,3]';
       if (!shapeOk) fail(`instrument.json ${f.key}: a case form has ${f.pages.length} pages with stop pages at ${stops.map((i) => i + 1).join(', ')}`);
+      // 3.9.3 (check 20): that sixth page holds the DP9 question and the study name, and nothing else, and the question is nowhere else.
+      else if (f.key === 'S3.dps' && (f.pages[5].items.map((it) => it.id).join(',') !== 'FORSTA-V1,studienavn' || f.pages.slice(0, 5).some((p) => p.items.some((it) => it.id === 'FORSTA-V1')))) fail('instrument.json S3.dps: the last page holds FORSTA-V1 and the study name, and nothing else');
       else if (!stopPagesClean) fail(`instrument.json ${f.key}: a stop page holds more than the stop text`);
       else {
         // 3.6 (I-1): the decision comes first on page 1, before B1, and again on the last page after the check item and

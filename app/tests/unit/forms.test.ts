@@ -72,7 +72,7 @@ describe('locked context', () => {
       const sent = [...url.matchAll(/CB([a-z_]+)=/g)].map((m) => m[1]);
       expect([...sent].sort(), key).toEqual([...form!.locked].sort());
       // 3.9.2 (B-16): the closing form also carries the minutes per case.
-      expect(form!.locked, key).toEqual(step === 'S1' ? ['rolle', 'intervju', 'studienavn'] : step === 'S2' ? ['studienavn', 'minutter'] : ['studienavn']);
+      expect(form!.locked, key).toEqual(step === 'S1' ? ['rolle', 'intervju', 'studienavn'] : step === 'S2' ? ['studienavn', 'minutter', 'versjon'] : ['studienavn']);
     }
   });
 });

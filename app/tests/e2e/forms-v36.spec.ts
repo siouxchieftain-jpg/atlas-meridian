@@ -242,7 +242,8 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
       // The decision page is two before the last: a stop page and the rest follow.
       const heading = (await form.getByRole('heading', { level: 2 }).textContent()) ?? '';
       const [, at, of] = /Side (\d+) av (\d+)/.exec(heading) ?? [];
-      expect(Number(at)).toBe(Number(of) - 2);
+      // 3.9.3 (B-17, check 19): Kari's DPS form ends with one more page, the DP9 reading question on its own.
+      expect(Number(at)).toBe(Number(of) - (role === 'dps-kliniker' && c === 'kari' ? 3 : 2));
       const names = await questionNames(form);
       expect(names[0]).toMatch(/^Har du nå sett saken med ATLAS\?/);
       expect(names[1]).toMatch(DECISION[role][c].q);

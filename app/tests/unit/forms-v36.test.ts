@@ -45,18 +45,22 @@ describe('Kari has one form per role (I-1)', () => {
       ...f,
       key: '',
       // 3.8 (F36): the item on what was unclear names each role's own part of ATLAS, so it differs by role too.
-      pages: f.pages.map((p) => ({ ...p, items: p.items.filter((it) => !/^D-V1-(D[12]|05)$/.test(it.id)) })),
+      pages: f.pages.map((p) => ({ ...p, items: p.items.filter((it) => !/^(D-V1-(D[12]|05)|FORSTA-V1)$/.test(it.id)) })),
     });
-    expect(strip(form('S3.dps'))).toEqual(strip(form('S3.fastlege')));
+    // 3.9.3 (check 19): FORSTA-V1 sits on a page of its own after the scored items, with the study name, so DPS has one page more.
+    const flat = (f: InstrumentForm) => ({ ...strip(f), pages: strip(f).pages.flatMap((p) => p.items) });
+    expect(flat(form('S3.dps'))).toEqual(flat(form('S3.fastlege')));
+    expect(form('S3.dps').pages.length).toBe(form('S3.fastlege').pages.length + 1);
     // B1, the locked fields, the stop page, the check item and B2 are all still there.
     // 3.9: D-V1-04 is cut; what changed, «Hva?» and what is unclear are added (matrix section 10).
     expect(form('S3.fastlege').pages.flatMap((p) => p.items).map((it) => it.id)).toEqual(expect.arrayContaining(['D-V1-B1', 'STOPP-V1', 'E11-V1', 'D-V1-B2', 'ENDRET-V1', 'HVA-V1', 'UKLART-V1', 'studienavn']));
-    // 3.9 (B-7): D-V1-DS is cut in both roles, and D-V1-05 is asked of DPS only.
+    // 3.9 (B-7): D-V1-DS is cut in both roles. 3.9.3 (B-17): D-V1-05 is cut for DPS too; FORSTA-V1 takes its place.
     const ids = (k: string) => form(k).pages.flatMap((p) => p.items).map((it) => it.id);
     expect(ids('S3.fastlege')).not.toContain('D-V1-DS');
     expect(ids('S3.dps')).not.toContain('D-V1-DS');
     expect(ids('S3.fastlege')).not.toContain('D-V1-05');
-    expect(item('S3.dps', 'D-V1-05').type).toBe('scale7');
+    expect(ids('S3.dps')).not.toContain('D-V1-05');
+    expect(item('S3.dps', 'FORSTA-V1').type).toBe('longtext');
   });
 });
 
@@ -72,8 +76,10 @@ describe('the decision without and with ATLAS (I-1)', () => {
         expect(questions(p1.items).slice(0, 2).map((it) => it.id)).toEqual([`D-${v}-D1`, `D-${v}-B1`]);
         if (key !== 'S4.fastlege') expect(questions(p2.items).map((it) => it.type)).toEqual(['stop']);
         // 3.9.1 (ruling B-11): the decision and B2 after ATLAS have a page of their own, then a stop page, then the rest.
-        expect(questions(pages.at(-3)!.items).slice(0, 3).map((it) => it.id)).toEqual([`E11-${v}`, `D-${v}-D2`, `D-${v}-B2`]);
-        expect(questions(pages.at(-2)!.items).map((it) => it.type)).toEqual(['stop']);
+        // 3.9.3 (B-17, check 19): Kari's DPS form ends with one more page, the DP9 reading question on its own.
+        const off = key === 'S3.dps' ? 1 : 0;
+        expect(questions(pages.at(-3 - off)!.items).slice(0, 3).map((it) => it.id)).toEqual([`E11-${v}`, `D-${v}-D2`, `D-${v}-B2`]);
+        expect(questions(pages.at(-2 - off)!.items).map((it) => it.type)).toEqual(['stop']);
         const d1 = item(key, `D-${v}-D1`);
         const d2 = item(key, `D-${v}-D2`);
         for (const d of [d1, d2]) {
@@ -230,7 +236,8 @@ describe('the Nettskjema elements (nettskjema.mjs)', () => {
         // answer it), the decision and B2.
         // 3.9.1 (B-11): that page is the third from the end, before the stop page and the rest.
         const pageIds = ids.join(',').split('|').map((p) => p.split(',').filter(Boolean));
-        const last = pageIds.at(-3)!;
+        // 3.9.3: one page further from the end in Kari's DPS form (the DP9 reading question has the last page).
+        const last = pageIds.at(`${step}.${variant}` === 'S3.dps' ? -4 : -3)!;
         expect(last.slice(0, 4), `${step}.${variant}`).toEqual(['kontroll', 'TEXT', `d_${lv}_d2`, `d_${lv}_b2`]);
         // Page 1 holds the decision and B1 first, and nothing to fill in by ATLAS (F19); 3.9 adds the trust item after
         // them in Astrid (GP) and Erlend (DPS).

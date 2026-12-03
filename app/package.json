@@ -1,7 +1,7 @@
 {
   "name": "atlas-meridian-app",
   "private": true,
-  "version": "3.9.2",
+  "version": "3.9.3",
   "description": "ATLAS v3 on Meridian: a formative evaluation prototype (fictional patients only).",
   "type": "module",
   "scripts": {
