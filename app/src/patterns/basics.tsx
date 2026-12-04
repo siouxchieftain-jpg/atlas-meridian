@@ -394,9 +394,10 @@ export function GuideImage({ variant, art, className }: { variant: GuideVariant;
  * The one start action on a guide surface (Meridian: «Sheen»): a role card's start, «Fortsett der du slapp», the study
  * card's next step, the tour's way on, the briefing's «Start saken». Never in a clinical view.
  */
-export function SheenButton(props: ButtonProps) {
+export function SheenButton({ mark, ...props }: ButtonProps & { /** 3.9.4 (pilot 3): the «Trykk her» marker on the study's way on. */ mark?: boolean }) {
   const cls = useGuide();
-  return <Button appearance="primary" size="large" {...props} className={mergeClasses(cls.sheen, props.className)} />;
+  const button = <Button appearance="primary" size="large" {...props} className={mergeClasses(cls.sheen, props.className)} />;
+  return mark ? <NextMark on>{button}</NextMark> : button;
 }
 
 /** The one action of a working page (a form page, «Sendt»): a solid primary, as in any Fluent app. */

@@ -621,33 +621,33 @@ function Hero({ onStartTour }: { onStartTour: () => void }) {
   let action: ReactNode;
   if (step.kind === 'tour') {
     action = (
-      <SheenButton className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={onStartTour} data-start-tour="">
+      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={onStartTour} data-start-tour="">
         {s('studyCardStartTour')}
       </SheenButton>
     );
   } else if (step.kind === 'tourGoOn') {
     action = (
-      <SheenButton className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate('/studie/omvisning')}>
+      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate('/studie/omvisning')}>
         {s('studyCardTourGoOn')}
       </SheenButton>
     );
   } else if (step.kind === 'case' && current && caseInProgress(st, current)) {
     // A case left in the middle goes on where it was; every new case starts from the list.
     action = (
-      <SheenButton className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate(`/studie/sak/${current}`)} data-open-case={current}>
+      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate(`/studie/sak/${current}`)} data-open-case={current}>
         {s('continueCase')}
       </SheenButton>
     );
   } else if (step.kind === 'case') {
     action = (
-      <SheenButton className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate(LIST_PATH)} data-to-list="">
+      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate(LIST_PATH)} data-to-list="">
         {s(role === 'gp' ? 'startToListGp' : 'startToListDps')}
       </SheenButton>
     );
   } else {
     const atHelhet = st.furthest === 'helhet';
     action = (
-      <SheenButton className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => (atHelhet ? ctl.goToStep('helhet') : navigate(ctl.currentPath()))}>
+      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => (atHelhet ? ctl.goToStep('helhet') : navigate(ctl.currentPath()))}>
         {atHelhet ? s('studyCardToEnd') : s('continue')}
       </SheenButton>
     );

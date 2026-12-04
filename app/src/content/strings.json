@@ -396,8 +396,24 @@
     "en": "If you refer, DPS sees how sure you are about this referral, in words and never as a history."
   },
   "guideTitle": {
-    "nb": "Informasjonsguiden",
-    "en": "Information completeness guide"
+    "nb": "Henvisningen mot prioriteringsveilederen",
+    "en": "The referral against the priority-setting guideline"
+  },
+  "guideTitleNote": {
+    "nb": "Notatet mot prioriteringsveilederen",
+    "en": "The note against the priority-setting guideline"
+  },
+  "guideShowDetail": {
+    "nb": "Vis hva DPS ser etter",
+    "en": "Show what DPS looks for"
+  },
+  "guideHideDetail": {
+    "nb": "Skjul hva DPS ser etter",
+    "en": "Hide what DPS looks for"
+  },
+  "guideSourceLink": {
+    "nb": "Åpne denne delen av veilederen (ny fane)",
+    "en": "Open this part of the guideline (new tab)"
   },
   "guideCount": {
     "nb": "{{n}} av 5 kriterier omtalt",
@@ -472,8 +488,8 @@
     "en": "The plan can no longer be changed once the new referral has been written."
   },
   "decisionHold": {
-    "nb": "Behold",
-    "en": "Keep in general practice"
+    "nb": "Ikke henvis",
+    "en": "Do not refer"
   },
   "decisionRefer": {
     "nb": "Henvis",
@@ -496,8 +512,8 @@
     "en": "Save decision"
   },
   "decisionSaveReason": {
-    "nb": "Velg «Behold» eller «Henvis» for å lagre.",
-    "en": "Choose ‘Keep in general practice’ or ‘Refer’ to save."
+    "nb": "Velg «Ikke henvis» eller «Henvis» for å lagre.",
+    "en": "Choose ‘Do not refer’ or ‘Refer’ to save."
   },
   "decisionSaved": {
     "nb": "Beslutningen er lagret.",
@@ -1148,8 +1164,8 @@
     "en": "What the case was made to try out"
   },
   "dbHold": {
-    "nb": "behold",
-    "en": "keep in general practice"
+    "nb": "ikke henvis",
+    "en": "do not refer"
   },
   "dbReferSent": {
     "nb": "henvis, og henvisningen ble sendt",
@@ -1440,8 +1456,8 @@
     "en": "Draft saved"
   },
   "chipHeld": {
-    "nb": "Beholdt",
-    "en": "Kept"
+    "nb": "Ikke henvist",
+    "en": "Not referred"
   },
   "chipReply": {
     "nb": "Svar fra DPS",
@@ -1924,8 +1940,8 @@
     "en": "Tour · {{role}} · stop {{n}} of {{total}}"
   },
   "tourPart": {
-    "nb": "Del {{n}} av {{total}}: {{title}}",
-    "en": "Part {{n}} of {{total}}: {{title}}"
+    "nb": "{{title}}",
+    "en": "{{title}}"
   },
   "tourNextPart": {
     "nb": "Neste del",
@@ -1956,8 +1972,8 @@
     "en": "See again"
   },
   "tourOpenedNote": {
-    "nb": "Åpnet. I studien kommer du først til en kort beskrivelse av saken.",
-    "en": "Opened. In the study you first come to a short description of the case."
+    "nb": "Åpnet. Her i omvisningen skjer det ikke mer. I studien kommer du først til en kort beskrivelse av saken.",
+    "en": "Opened. Nothing more happens here in the tour. In the study you first come to a short description of the case."
   },
   "tourBackToDialog": {
     "nb": "Tilbake til Dialog",
@@ -2200,8 +2216,8 @@
     "en": "You can skip a form. A form you have skipped can be opened again from ‘The study’ with ‘Answer anyway’."
   },
   "helpHow5": {
-    "nb": "Framdriften lagres i denne nettleseren. Bruk samme nettleser hvis du tar en pause.",
-    "en": "Your progress is saved in this browser. Use the same browser if you take a break."
+    "nb": "Framdriften lagres i denne nettleseren (programmet du bruker for å gå på nett, for eksempel Microsoft Edge eller Google Chrome). Bruk samme nettleser hvis du tar en pause.",
+    "en": "Your progress is saved in this browser (the program you use to go online, for example Microsoft Edge or Google Chrome). Use the same browser if you take a break."
   },
   "helpAbout1": {
     "nb": "ATLAS er en forskningsprototype for henvisninger fra fastleger til DPS. Alle pasienter, klinikere og tall er fiktive.",
@@ -4228,8 +4244,8 @@
     "en": "answer the questions on your decision in the form, and press ‘I have answered’"
   },
   "remainAtlasGpKari": {
-    "nb": "velg «Behold» eller «Henvis» under «Din beslutning» og lagre. Henviser du, skriver og sender du henvisningen",
-    "en": "choose ‘Keep’ or ‘Refer’ under ‘Your decision’ and save. If you refer, write and send the referral"
+    "nb": "velg «Ikke henvis» eller «Henvis» under «Din beslutning» og lagre. Henviser du, skriver og sender du henvisningen",
+    "en": "choose ‘Do not refer’ or ‘Refer’ under ‘Your decision’ and save. If you refer, write and send the referral"
   },
   "remainAtlasGpErlend": {
     "nb": "skriv henvisningen, og send den eller lagre utkastet",
@@ -4560,8 +4576,8 @@
     "en": "The questions on your decision"
   },
   "decisionPauseText": {
-    "nb": "Svar nå i skjemaet på spørsmålene om beslutningen din, før saken går videre. Trykk «Neste side» i skjemaet om du ikke ser dem. Kom så tilbake hit og trykk «Jeg har svart».",
-    "en": "Answer the questions on your decision in the form now, before the case goes on. Press ‘Next page’ in the form if you do not see them. Then come back here and press ‘I have answered’."
+    "nb": "Trykk «Neste side» i skjemaet og svar på spørsmålene om beslutningen din. Kom så tilbake hit og trykk «Jeg har svart».",
+    "en": "Press ‘Next page’ in the form and answer the questions on your decision. Then come back here and press ‘I have answered’."
   },
   "decisionPauseOpen": {
     "nb": "Åpne skjemaet",

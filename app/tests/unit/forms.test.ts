@@ -68,11 +68,11 @@ describe('locked context', () => {
       const form = instrument.forms.find((f) => f.key === key);
       expect(form, key).toBeDefined();
       // The address carries only the form's own fields (3.8, part C: «studienavn» alone, S1 also role and interview).
-      const url = buildFormUrl('https://nettskjema.no/a/1', studyLocked(step, role === 'gp' ? 'fastlege' : 'dps-kliniker', 'Ja', {}, 'Glad hval 63', { kari: { start: 0, end: 60000 } }), true, key);
+      const url = buildFormUrl('https://nettskjema.no/a/1', studyLocked(step, role === 'gp' ? 'fastlege' : 'dps-kliniker', 'Ja', { kari: true }, 'Glad hval 63', { kari: { start: 0, end: 60000 } }, { kari: true }), true, key);
       const sent = [...url.matchAll(/CB([a-z_]+)=/g)].map((m) => m[1]);
       expect([...sent].sort(), key).toEqual([...form!.locked].sort());
-      // 3.9.2 (B-16): the closing form also carries the minutes per case.
-      expect(form!.locked, key).toEqual(step === 'S1' ? ['rolle', 'intervju', 'studienavn'] : step === 'S2' ? ['studienavn', 'minutter', 'versjon'] : ['studienavn']);
+      // 3.9.2 (B-16): the closing form also carries the minutes per case; 3.9.4: and whether the detail was opened.
+      expect(form!.locked, key).toEqual(step === 'S1' ? ['rolle', 'intervju', 'studienavn'] : step === 'S2' ? ['studienavn', 'minutter', 'detaljer', 'versjon'] : ['studienavn']);
     }
   });
 });

@@ -28,6 +28,17 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await expect(page.getByText('Systemets vurdering', { exact: true })).toHaveCount(0);
   await place(page, 3);
   await expect(page.locator('[data-reading]')).toBeVisible();
+  // 3.9.4: the criteria overview shows at once; what DPS looks for, with its place in the guideline, opens on request.
+  const guide = page.locator('[data-section="guide"]').filter({ visible: true }).first();
+  await expect(guide.getByRole('heading', { name: 'Notatet mot prioriteringsveilederen' })).toBeVisible();
+  await expect(guide.locator('li')).toHaveCount(6);
+  await expect(guide.locator('[data-guide-detail-row]')).toHaveCount(0);
+  await guide.locator('[data-guide-detail-toggle]').click();
+  await expect(guide.locator('[data-guide-detail-row]')).toHaveCount(5);
+  for (const link of await guide.locator('[data-guide-detail-row] a').all()) {
+    expect(await link.getAttribute('href')).toMatch(/^https:\/\/www\.helsedirektoratet\.no\/veiledere\/prioriteringsveiledere\/psykisk-helsevern-for-voksne\/(fagspesifikk-innledning|tilstander-for)-/);
+    expect(await link.getAttribute('target')).toBe('_blank');
+  }
   await page.getByLabel('Henvis', { exact: true }).check({ force: true });
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   await page.getByRole('button', { name: 'Skriv henvisningen' }).click();
@@ -72,6 +83,10 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await expect(pause).toHaveCount(0);
   await expect(panel(page)).toBeHidden();
   await page.getByRole('button', { name: 'Lagre utkast' }).click();
+  // 3.9.4: a press after Erlend's own decision (the draft saved) is not recorded («Erlend nei» below).
+  const erlendGuide = page.locator('[data-section="guide"]').filter({ visible: true }).first();
+  await erlendGuide.locator('[data-guide-detail-toggle]').click();
+  await expect(erlendGuide.locator('[data-guide-detail-row]')).toHaveCount(5);
   await pastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await expect(page.getByRole('heading', { name: 'Din plan', level: 1 })).toBeVisible();
@@ -106,6 +121,11 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await page.getByLabel('Henvis', { exact: true }).check({ force: true });
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   await page.getByRole('button', { name: 'Skriv henvisningen' }).click();
+  // 3.9.4: a press after the GP's own decision is not recorded (the closing form says «Torbjørn nei» below).
+  const after = page.locator('[data-section="guide"]').filter({ visible: true }).first();
+  await expect(after.getByRole('heading', { name: 'Henvisningen mot prioriteringsveilederen' })).toBeVisible();
+  await after.locator('[data-guide-detail-toggle]').click();
+  await expect(after.locator('[data-guide-detail-row]')).toHaveCount(5);
   await page.getByRole('button', { name: 'Send henvisning' }).click();
   await pastDecisionPause(page);
   await page.getByRole('button', { name: /^(Fortsett|Gå til oppsummeringen)$/ }).first().click();
@@ -137,4 +157,6 @@ test('a GP completes the whole study on the panel route, with the right locked v
   const closing = sent[sent.length - 1];
   expect(closing.fields.studienavn).toBe(name);
   expect(closing.fields.minutter).toMatch(/^Kari \d+, Erlend \d+, Astrid \d+, Torbjørn \d+, i alt \d+$/);
+  // 3.9.4: and whether the detail under the criteria overview was opened, per case (opened in Kari only).
+  expect(closing.fields.detaljer).toBe('Kari ja, Erlend nei, Torbjørn nei');
 });

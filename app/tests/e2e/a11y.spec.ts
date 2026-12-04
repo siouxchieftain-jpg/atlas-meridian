@@ -74,7 +74,8 @@ test('study screens have no serious or critical axe violations', async ({ page }
   }
   await page.getByRole('button', { name: 'Neste del' }).click();
   await scan(page, 'tour timeliste', found);
-  for (let i = 0; i < 3; i++) await page.getByRole('button', { name: /^(Neste|Neste del)$/ }).click();
+  // 3.9.4: the scale is one tour step (it was two), so the scale is two presses on from the list.
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: /^(Neste|Neste del)$/ }).click();
   await place(page, 2);
   await scan(page, 'tour band placed', found);
   await clickThroughTour(page);

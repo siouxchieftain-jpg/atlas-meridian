@@ -524,7 +524,7 @@ export function AtlasPanelDps({
       {show('guide') && (
         <section className={cls.section} aria-label={s('guideTitle')} data-section="guide">
           <h3 className={cls.h3}>{s('guideTitle')}</h3>
-          <InfoGuide mentioned={received.mentioned} mode="received" />
+          <InfoGuide mentioned={received.mentioned} mode="received" onDetail={work.mode === 'study' && !work.sandbox && work.phase(caseId) === 'atlas' ? () => work.updateDps(caseId, { guideDetail: true }) : undefined} />
         </section>
       )}
       {withOutcome && show('vurdering') && (

@@ -193,7 +193,11 @@ export async function toSummaryForm(page: Page) {
     if (await page.locator('[data-decision-pause]').isVisible()) await pastDecisionPause(page);
     const plan = page.getByLabel('Følg opp i allmennpraksis').first();
     const save = page.getByRole('button', { name: 'Lagre plan' });
-    if ((await save.isVisible()) && (await plan.isEnabled()) && !(await plan.isChecked())) {
+    // 3.9.4: where only one plan is possible it is already chosen; «Lagre plan» is what is left.
+    if ((await save.isVisible()) && (await plan.isEnabled()) && (await save.isEnabled())) {
+      if (!(await plan.isChecked())) await plan.check({ force: true });
+      await save.click();
+    } else if ((await save.isVisible()) && (await plan.isEnabled()) && !(await plan.isChecked())) {
       await plan.check({ force: true });
       await save.click();
     }

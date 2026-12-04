@@ -15,7 +15,7 @@ import { PageHeading } from '../shell/PageHeading';
 import { focusAfterOverlay, useAtlasAnnounce } from '../patterns/announce';
 import { HOME_PATH } from './controller';
 import { Deadlines } from './homeParts';
-import { CORE_DPS, CORE_GP, caseInProgress, coreCases, currentCase } from './parts';
+import { CORE_DPS, CORE_GP, caseInProgress, coreCases, currentCase, coreOf } from './parts';
 import { StudyCard } from './StudyCard';
 import { CaseRemaining, ScenarioLine } from '../case/Scenario';
 import { TourStartDialog } from './TourStart';
@@ -234,11 +234,15 @@ function CaseFoot({ caseId, nameId }: { caseId: CoreCaseId; nameId: string }) {
       </>
     );
   // The cases are done in order (F16): a later case names the one to finish first (3.8.2, F126).
-  const cur = currentCase(st);
+  // 3.9.4 (pilot 3): the case just before this one in the role's order, not the case in progress (every locked row
+  // said «ferdig med Kari»).
+  const order = coreOf(st);
+  const at = order.indexOf(caseId);
+  const before = at > 0 ? order[at - 1] : currentCase(st);
   return (
     <span className={cls.later}>
       <LockClosed16Regular aria-hidden="true" />
-      {cur ? s('listAfterCase', { name: cases[cur].patient.name.split(' ')[0] }) : s('listLaterInStudy')}
+      {before ? s('listAfterCase', { name: cases[before].patient.name.split(' ')[0] }) : s('listLaterInStudy')}
     </span>
   );
 }

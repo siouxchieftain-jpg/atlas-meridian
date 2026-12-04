@@ -69,7 +69,12 @@
       "dpsLooksFor": {
         "nb": "DPS ser etter hvor alvorlige plagene er.",
         "en": "DPS looks for how severe the symptoms are."
-      }
+      },
+      "source": {
+        "nb": "Fra prioriteringsveilederen, kapittel 2 «Tilstander»: hver tilstand er delt inn etter alvorlighetsgrad.",
+        "en": "From the priority-setting guideline, chapter 2 ‘Conditions’: each condition is divided by severity."
+      },
+      "sourceUrl": "https://www.helsedirektoratet.no/veiledere/prioriteringsveiledere/psykisk-helsevern-for-voksne/tilstander-for-psykisk-helsevern-for-voksne"
     },
     "funksjon": {
       "label": {
@@ -79,7 +84,12 @@
       "dpsLooksFor": {
         "nb": "DPS ser etter funksjon i arbeid, sosialt og i hverdagen.",
         "en": "DPS looks for functioning at work, socially and in daily life."
-      }
+      },
+      "source": {
+        "nb": "Fra prioriteringsveilederen, kapittel 1, «Individuelle forhold»: punktet «Funksjonsfall».",
+        "en": "From the priority-setting guideline, chapter 1, ‘Individual factors’: the point ‘Loss of function’."
+      },
+      "sourceUrl": "https://www.helsedirektoratet.no/veiledere/prioriteringsveiledere/psykisk-helsevern-for-voksne/fagspesifikk-innledning-psykisk-helsevern-for-voksne#individuelle-forhold-som-br-vurderes-ved-den-individuelle-rettighets-og-fristtildelingen"
     },
     "varighet": {
       "label": {
@@ -89,7 +99,12 @@
       "dpsLooksFor": {
         "nb": "DPS ser etter hvor lenge plagene har vart.",
         "en": "DPS looks for how long the symptoms have lasted."
-      }
+      },
+      "source": {
+        "nb": "Fra prioriteringsveilederen, kapittel 1, «Individuelle forhold»: punktet «Funksjonsfall», om hvor raskt funksjonsfallet kom og hvor lenge plagene har vart.",
+        "en": "From the priority-setting guideline, chapter 1, ‘Individual factors’: the point ‘Loss of function’, on how quickly the loss of function came and how long the problems have lasted."
+      },
+      "sourceUrl": "https://www.helsedirektoratet.no/veiledere/prioriteringsveiledere/psykisk-helsevern-for-voksne/fagspesifikk-innledning-psykisk-helsevern-for-voksne#individuelle-forhold-som-br-vurderes-ved-den-individuelle-rettighets-og-fristtildelingen"
     },
     "behandling": {
       "label": {
@@ -99,7 +114,12 @@
       "dpsLooksFor": {
         "nb": "DPS ser ofte etter behandlingsforsøk hos fastlegen eller i kommunen.",
         "en": "DPS often looks for treatment tried by the GP or the municipality."
-      }
+      },
+      "source": {
+        "nb": "Ikke et eget punkt i prioriteringsveilederen. Nærmest er «Kostnadseffektivitet» i kapittel 1, om hvorvidt behandling er prøvd.",
+        "en": "Not a point of its own in the priority-setting guideline. The nearest is ‘Cost-effectiveness’ in chapter 1, on whether treatment has been tried."
+      },
+      "sourceUrl": "https://www.helsedirektoratet.no/veiledere/prioriteringsveiledere/psykisk-helsevern-for-voksne/fagspesifikk-innledning-psykisk-helsevern-for-voksne#kostnadseffektivitet"
     },
     "risiko": {
       "label": {
@@ -109,7 +129,12 @@
       "dpsLooksFor": {
         "nb": "DPS ser etter om selvmordsrisiko er vurdert, også når den er lav.",
         "en": "DPS looks for whether suicide risk has been assessed, even when it is low."
-      }
+      },
+      "source": {
+        "nb": "Fra prioriteringsveilederen, kapittel 1, «Individuelle forhold»: punktet «Suicidalitet».",
+        "en": "From the priority-setting guideline, chapter 1, ‘Individual factors’: the point ‘Suicidality’."
+      },
+      "sourceUrl": "https://www.helsedirektoratet.no/veiledere/prioriteringsveiledere/psykisk-helsevern-for-voksne/fagspesifikk-innledning-psykisk-helsevern-for-voksne#individuelle-forhold-som-br-vurderes-ved-den-individuelle-rettighets-og-fristtildelingen"
     }
   },
   "behandlingsnytte": {

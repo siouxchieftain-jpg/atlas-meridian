@@ -60,9 +60,9 @@ test('keyboard only, GP: place, tag, confidence, decide, write and send the refe
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('radio', { name: 'Middels' })).toBeChecked();
 
-  await tabTo(page, page.getByRole('radio', { name: 'Behold' }));
+  await tabTo(page, page.getByRole('radio', { name: 'Ikke henvis' }));
   await page.keyboard.press('ArrowRight');
-  await expect(page.getByRole('radio', { name: 'Henvis' })).toBeChecked();
+  await expect(page.getByRole('radio', { name: 'Henvis', exact: true })).toBeChecked();
   await tabTo(page, page.getByRole('button', { name: 'Lagre beslutning' }));
   await page.keyboard.press('Enter');
   const write = page.getByRole('button', { name: 'Skriv henvisningen' });

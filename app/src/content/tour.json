@@ -15,8 +15,8 @@
               "en": "The overview"
             },
             "body": {
-              "nb": "Oversikten er der dagen din starter. Kortet øverst viser neste steg i studien, og under det ligger nøkkeltallene, dagen, innboksen, henvisningene dine og det som kommer. Sakene åpner du fra timelisten, og dit kommer du tilbake mellom sakene. Mitt henvisningsmønster og Delt oversikt åpnes her når sakene er ferdige. Med «Gi tilbakemelding» ved høyre kant kan du si fra ved behov, hvis noe er uklart eller i veien.",
-              "en": "The overview is where your day starts. The card at the top shows the next step in the study, with the key figures, your day, the inbox, your referrals and what is coming up below it. You open the cases from the appointment list, and you come back there between the cases. My referral pattern and the shared overview open here when the cases are done. With ‘Give feedback’ on the right edge you can tell us when needed, if something is unclear or in the way."
+              "nb": "Tallene i bildet viser hvor ting er på oversikten, og listen under sier hva hvert av dem er. Sakene åpner du fra timelisten, og dit kommer du tilbake mellom sakene. «Mitt henvisningsmønster» og «Delt oversikt» åpnes her når sakene er ferdige.",
+              "en": "The numbers in the picture show where things are on the overview, and the list below says what each of them is. You open the cases from the appointment list, and you come back there between the cases. ‘My referral pattern’ and the shared overview open here when the cases are done."
             },
             "reason": {
               "nb": "Et utgangspunkt som likner en vanlig arbeidsdag, gjør det lettere å vite hvor du er og hva som kommer etterpå.",
@@ -91,8 +91,8 @@
               "en": "The appointment list shows today’s patients by time, with name, age and type of visit. The tags show only the status of a referral case, never urgency or risk. Sofie Lund is the practice patient; the other patients cannot be opened."
             },
             "tryIt": {
-              "nb": "Prøv: åpne Sofie Lund.",
-              "en": "Try: open Sofie Lund."
+              "nb": "Prøv: trykk «Åpne» ved Sofie Lund. Her i omvisningen åpnes ikke saken; det kommer bare en kort melding under listen. I studien er det denne knappen som åpner saken.",
+              "en": "Try: press ‘Open’ by Sofie Lund. Here in the tour the case does not open; a short message appears below the list. In the study this is the button that opens the case."
             },
             "reason": {
               "nb": "En liste sortert etter en score ville ført blikket dit systemet mener det haster. Klokkeslettet holder rekkefølgen din.",
@@ -107,12 +107,12 @@
               "en": "Patient profile and record"
             },
             "body": {
-              "nb": "Konsultasjonen viser profilen i en egen kolonne og notatet, legemidlene og historikken i faner. Selvrapporten viser pasientens egne svar fra før timen. Hver del er merket med kilden: journalen, notatet eller pasientens selvrapport. Profilen rangerer ikke pasienten.",
-              "en": "The consultation shows the profile in its own column and the note, medicines and history in tabs. The self-report shows the patient’s own answers from before the visit. Each part is labelled with its source: the record, the note or the patient’s self-report. The profile does not rank the patient."
+              "nb": "Konsultasjonen viser profilen i én kolonne. Notatet, legemidlene og historikken vises i den andre, og du bytter mellom dem med knappene øverst. Selvrapporten viser pasientens egne svar fra før timen. Hver del er merket med kilden: journalen, notatet eller pasientens selvrapport. Profilen rangerer ikke pasienten.",
+              "en": "The consultation shows the profile in one column. The note, the medicines and the history show in the other, and you switch between them with the buttons at the top. The self-report shows the patient’s own answers from before the visit. Each part is labelled with its source: the record, the note or the patient’s self-report. The profile does not rank the patient."
             },
             "tryIt": {
-              "nb": "Prøv: åpne selvrapporten.",
-              "en": "Try: open the self-report."
+              "nb": "Prøv: trykk «Vis selvrapporten».",
+              "en": "Try: press ‘Show the self-report’."
             },
             "reason": {
               "nb": "Opplysningene i en sak kommer fra ulike kilder. Når kilden står ved hver del, er det tydelig hva som står i journalen, hva pasienten selv har svart og hva som er din egen vurdering.",
@@ -129,38 +129,18 @@
         },
         "steps": [
           {
-            "id": "gp-band",
+            "id": "gp-lesning",
             "title": {
               "nb": "Usikkerhetsskala",
               "en": "Uncertainty scale"
             },
             "body": {
-              "nb": "ATLAS ligger i boksene under «Oppgaven din», med teksten «Viser usikkerhet, anbefaler ikke». Hver boks åpner én del og krysses av når den er gjort. Usikkerhetsskalaen går fra «Klart utenfor» via «Gråsone» til «Klart innenfor» kriteriene i prioriteringsveilederen. Du plasserer saken selv, og skalaen viser ingen tall.",
-              "en": "ATLAS sits in the boxes under ‘Your task’, with the caption ‘Shows uncertainty, does not recommend’. Each box opens one part and is ticked when that part is done. The uncertainty scale runs from ‘Clearly outside’ through ‘Grey zone’ to ‘Clearly within’ the criteria in the priority-setting guideline. You place the case yourself, and the scale shows no number."
+              "nb": "Usikkerhetsskalaen går fra «Klart utenfor» via «Gråsone» til «Klart innenfor» kriteriene i prioriteringsveilederen. Du plasserer saken selv, og skalaen viser ingen tall. Når du har plassert saken, viser skalaen systemets vurdering: en lilla markør og én setning, med en begrunnelse som sier hvilke kilder vurderingen bygger på. Vurderingen er skrevet for saken, ikke beregnet. Det du legger inn selv, er merket «Din vurdering».",
+              "en": "The uncertainty scale runs from ‘Clearly outside’ through ‘Grey zone’ to ‘Clearly within’ the criteria in the priority-setting guideline. You place the case yourself, and the scale shows no number. When you have placed the case, the scale shows the system’s assessment: a lavender marker and one sentence, with a reasoning that names the sources the assessment draws on. The assessment is written for the case, not calculated. What you enter yourself is labelled ‘Your assessment’."
             },
             "tryIt": {
-              "nb": "Prøv: plasser saken på skalaen.",
-              "en": "Try: place the case on the scale."
-            },
-            "reason": {
-              "nb": "Klinikere vurderer gråsonesaker ulikt. En skala viser hvor saken ligger, uten å gjøre den til et ja eller nei.",
-              "en": "Clinicians assess grey-zone cases differently. A scale shows where the case lies without turning it into a yes or no."
-            },
-            "frame": "band"
-          },
-          {
-            "id": "gp-lesning",
-            "title": {
-              "nb": "Systemets vurdering",
-              "en": "The system’s assessment"
-            },
-            "body": {
-              "nb": "Når du har plassert saken, viser skalaen systemets vurdering: en lilla markør og én setning, med et resonnement som sier hvilke kilder vurderingen bygger på. Vurderingen er skrevet for saken, ikke beregnet. Det du legger inn selv, er merket «Din vurdering».",
-              "en": "When you have placed the case, the scale shows the system’s assessment: a lavender marker and one sentence, with a reasoning that names the sources the assessment draws on. The assessment is written for the case, not calculated. What you enter yourself is labelled ‘Your assessment’."
-            },
-            "tryIt": {
-              "nb": "Prøv: plasser saken hvis du ikke har gjort det, og åpne Resonnement.",
-              "en": "Try: place the case if you have not done so, and open Reasoning."
+              "nb": "Prøv: plasser saken på skalaen, og trykk «Les begrunnelsen».",
+              "en": "Try: place the case on the scale, and press ‘Read the reasoning’."
             },
             "reason": {
               "nb": "Vurderingen kommer etter din egen plassering, så den blir noe å sammenlikne med, ikke noe å følge. Merkingen sier rett ut at den ikke er en beregning.",
@@ -179,8 +159,8 @@
               "en": "Three tags describe what is unclear: ‘Unclear diagnosis’, ‘Unclear whether the criteria are met’ and ‘Not enough information’, each with a short explanation. Below them is a field where you describe it in your own words. Everything starts empty, and what you fill in goes with a referral as a separate part."
             },
             "tryIt": {
-              "nb": "Prøv: velg en merkelapp.",
-              "en": "Try: choose a tag."
+              "nb": "Prøv: velg en merkelapp, og beskriv kort hva som er uklart.",
+              "en": "Try: choose a tag, and describe briefly what is unclear."
             },
             "reason": {
               "nb": "Usikkerhet kan gjelde diagnosen, om kriteriene er oppfylt, eller om opplysningene er nok. Som en egen del må den ikke leses mellom linjene.",
@@ -191,18 +171,22 @@
           {
             "id": "gp-guide",
             "title": {
-              "nb": "Informasjonsguiden",
-              "en": "The information completeness guide"
+              "nb": "Notatet mot prioriteringsveilederen",
+              "en": "The note against the priority-setting guideline"
             },
             "body": {
-              "nb": "Informasjonsguiden leser konsultasjonsnotatet og viser hvilke av de fem kriteriene i prioriteringsveilederen det omtaler: symptomenes alvorlighetsgrad, funksjonsnivå, varighet, tidligere behandling og risikovurdering. Behandlingsnytte er ikke ett av de fem, og DPS vurderer den selv. Guiden ser etter vanlige ord og kan ta feil begge veier. Den er kun til informasjon, og du kan henvise uansett hva den viser.",
-              "en": "The information guide reads the consultation note and shows which of the five criteria in the priority-setting guideline it mentions: severity of symptoms, level of functioning, duration, previous treatment and risk assessment. Benefit of treatment is not one of the five, and DPS assesses it itself. The guide looks for common words and can be wrong both ways. It is for information only, and you can refer whatever it shows."
+              "nb": "Denne delen leser konsultasjonsnotatet og viser hvilke av de fem kriteriene i prioriteringsveilederen det omtaler: symptomenes alvorlighetsgrad, funksjonsnivå, varighet, tidligere behandling og risikovurdering. Først ser du oversikten. Trykker du «Vis hva DPS ser etter», står det ved hvert kriterium hva DPS ser etter, hvor i veilederen det kommer fra, og en lenke dit. Behandlingsnytte er ikke ett av de fem, og DPS vurderer den selv. Guiden ser etter vanlige ord og kan ta feil begge veier. Den er kun til informasjon, og du kan henvise uansett hva den viser.",
+              "en": "This part reads the consultation note and shows which of the five criteria in the priority-setting guideline it mentions: severity of symptoms, level of functioning, duration, previous treatment and risk assessment. You see the overview first. If you press ‘Show what DPS looks for’, each criterion says what DPS looks for, where in the guideline it comes from, and gives a link there. Benefit of treatment is not one of the five, and DPS assesses it itself. The guide looks for common words and can be wrong both ways. It is for information only, and you can refer whatever it shows."
             },
             "reason": {
               "nb": "Returer skyldes ofte manglende opplysninger. Guiden viser hva den finner omtalt før DPS må spørre, uten å stoppe noen henvisning.",
               "en": "Returns are often due to missing information. The guide shows what it finds mentioned before DPS has to ask, without stopping any referral."
             },
-            "frame": "guide"
+            "frame": "guide",
+            "tryIt": {
+              "nb": "Prøv: trykk «Vis hva DPS ser etter».",
+              "en": "Try: press ‘Show what DPS looks for’."
+            }
           }
         ]
       },
@@ -239,12 +223,12 @@
               "en": "Your decision"
             },
             "body": {
-              "nb": "Behold og Henvis står side om side, med lik vekt og uten forhåndsvalg. Du kan skrive en kort begrunnelse om du vil, og ingen dialog spør om du er sikker. Ved beslutningen står «Du har det endelige kliniske ansvaret».",
-              "en": "‘Keep in general practice’ and ‘Refer’ sit side by side, with equal weight and nothing pre-selected. You can write a short reason if you wish, and no dialogue asks whether you are sure. Beside the decision is the line ‘You have the final clinical responsibility’."
+              "nb": "«Ikke henvis» og «Henvis» står side om side, med lik vekt og uten forhåndsvalg. Du kan skrive en kort begrunnelse om du vil, og ingen dialog spør om du er sikker. Ved beslutningen står «Du har det endelige kliniske ansvaret».",
+              "en": "‘Do not refer’ and ‘Refer’ sit side by side, with equal weight and nothing pre-selected. You can write a short reason if you wish, and no dialogue asks whether you are sure. Beside the decision is the line ‘You have the final clinical responsibility’."
             },
             "tryIt": {
-              "nb": "Prøv: velg Behold eller Henvis.",
-              "en": "Try: choose ‘Keep in general practice’ or ‘Refer’."
+              "nb": "Prøv: velg «Ikke henvis» eller «Henvis».",
+              "en": "Try: choose ‘Do not refer’ or ‘Refer’."
             },
             "reason": {
               "nb": "En ekstra bekreftelse ved det ene valget gjør det andre til standard. Like valg holder beslutningen hos deg.",
@@ -255,8 +239,8 @@
           {
             "id": "gp-margin",
             "title": {
-              "nb": "Hva DPS ser etter",
-              "en": "What DPS looks for"
+              "nb": "I henvisningen: hva DPS ser etter i hver del",
+              "en": "In the referral: what DPS looks for in each part"
             },
             "body": {
               "nb": "Ny henvisning har fem deler. Ved hver del står hva DPS ser etter, hentet fra prioriteringsveilederen, og om teksten omtaler det. ATLAS prøver å hoppe over setninger som sier at noe ikke er vurdert, men kan likevel telle dem. «Omtalt» betyr ikke at det som står, er nok. Tekst fra notatet er merket «Hentet fra notatet» og kan endres. «Fra ATLAS» er kopiert fra det du valgte i ATLAS.",
@@ -339,8 +323,8 @@
               "en": "Shared overview: Dialogue"
             },
             "body": {
-              "nb": "Dialog samler trådene for henvisningene dine og en anonymisert fagdiskusjon mellom fastleger og DPS. I trådene står partene som roller, ikke navn, og egne meldinger står til høyre. Fagdiskusjonen er ikke knyttet til enkeltpasienter.",
-              "en": "Dialogue gathers the threads for your referrals and an anonymised professional discussion between GPs and DPS. In the threads the parties appear as roles, not names, and your own messages sit on the right. The discussion is not linked to individual patients."
+              "nb": "Dialog har to deler. Trådene er samtalen mellom deg som fastlege og DPS om henvisningene dine; der står partene som roller, ikke navn, og dine egne meldinger står til høyre. Fagdiskusjonen er en anonymisert samtale mellom fastleger og DPS om kriterier og praksis, og er ikke knyttet til enkeltpasienter.",
+              "en": "Dialogue has two parts. The threads are the conversation between you as a GP and DPS about your referrals; the parties appear as roles, not names, and your own messages sit on the right. The professional discussion is an anonymised conversation between GPs and DPS about criteria and practice, and is not linked to individual patients."
             },
             "tryIt": {
               "nb": "Prøv: åpne meldingen om Sofie Lund.",
@@ -372,8 +356,8 @@
               "en": "The overview"
             },
             "body": {
-              "nb": "Oversikten er der dagen din i inntaket starter. Kortet øverst viser neste steg i studien, og under det ligger nøkkeltallene, inntaket i dag, fristene, meldingene, dagen og det som kommer. Henvisningene åpner du fra listen over mottatte henvisninger, og dit kommer du tilbake mellom sakene. Delt oversikt åpnes her når sakene er ferdige. Med «Gi tilbakemelding» ved høyre kant kan du si fra ved behov, hvis noe er uklart eller i veien.",
-              "en": "The overview is where your day in intake starts. The card at the top shows the next step in the study, with the key figures, today’s intake, the deadlines, the messages, your day and what is coming up below it. You open the referrals from the list of received referrals, and you come back there between the cases. The shared overview opens here when the cases are done. With ‘Give feedback’ on the right edge you can tell us when needed, if something is unclear or in the way."
+              "nb": "Tallene i bildet viser hvor ting er på oversikten, og listen under sier hva hvert av dem er. Henvisningene åpner du fra listen over mottatte henvisninger, og dit kommer du tilbake mellom sakene. «Delt oversikt» åpnes her når sakene er ferdige.",
+              "en": "The numbers in the picture show where things are on the overview, and the list below says what each of them is. You open the referrals from the list of received referrals, and you come back there between the cases. The shared overview opens here when the cases are done."
             },
             "reason": {
               "nb": "Et utgangspunkt som likner en vanlig arbeidsdag, gjør det lettere å vite hvor du er og hva som kommer etterpå.",
@@ -448,8 +432,8 @@
               "en": "The queue shows the referrals in the order they arrived, with the patient, the sender as a role and the assessment deadline as a date. There is no column for risk or score. New messages from the GP are marked."
             },
             "tryIt": {
-              "nb": "Prøv: åpne henvisningen for Sofie Lund.",
-              "en": "Try: open the referral for Sofie Lund."
+              "nb": "Prøv: trykk «Åpne» ved henvisningen for Sofie Lund. Her i omvisningen åpnes ikke saken; det kommer bare en kort melding under listen. I studien er det denne knappen som åpner saken.",
+              "en": "Try: press ‘Open’ by the referral for Sofie Lund. Here in the tour the case does not open; a short message appears below the list. In the study this is the button that opens the case."
             },
             "reason": {
               "nb": "Sortering etter systemets vurdering ville gjort ATLAS til portvakt. Rekkefølgen og fristen er de samme som uten ATLAS.",
@@ -482,38 +466,18 @@
         },
         "steps": [
           {
-            "id": "dps-band",
+            "id": "dps-markorer",
             "title": {
               "nb": "Usikkerhetsskala",
               "en": "Uncertainty scale"
             },
             "body": {
-              "nb": "ATLAS ligger i boksene under «Oppgaven din», med teksten «Viser usikkerhet, anbefaler ikke». Hver boks åpner én del og krysses av når den er gjort. Du plasserer saken selv på skalaen fra «Klart utenfor» via «Gråsone» til «Klart innenfor» kriteriene i prioriteringsveilederen. Skalaen viser ingen tall, og fastlegens plassering og systemets vurdering er skjult til du har plassert saken.",
-              "en": "ATLAS sits in the boxes under ‘Your task’, with the caption ‘Shows uncertainty, does not recommend’. Each box opens one part and is ticked when that part is done. You place the case yourself on the scale from ‘Clearly outside’ through ‘Grey zone’ to ‘Clearly within’ the criteria in the priority-setting guideline. The scale shows no number, and the GP’s placement and the system’s assessment stay hidden until you have placed the case."
+              "nb": "Du plasserer saken selv på skalaen fra «Klart utenfor» via «Gråsone» til «Klart innenfor» kriteriene i prioriteringsveilederen. Skalaen viser ingen tall, og fastlegens plassering og systemets vurdering er skjult til du har plassert saken. Etter din plassering viser skalaen tre markører med forklaring: din egen, fastlegens (hvit) og systemets vurdering (lilla). Systemets vurdering har én setning og en begrunnelse med kildene. Den er skrevet for saken, ikke beregnet.",
+              "en": "You place the case yourself on the scale from ‘Clearly outside’ through ‘Grey zone’ to ‘Clearly within’ the criteria in the priority-setting guideline. The scale shows no number, and the GP’s placement and the system’s assessment stay hidden until you have placed the case. After your placement the scale shows three markers with a legend: your own, the GP’s (white) and the system’s assessment (lavender). The system’s assessment has one sentence and a reasoning with its sources. It is written for the case, not calculated."
             },
             "tryIt": {
-              "nb": "Prøv: plasser saken på skalaen.",
-              "en": "Try: place the case on the scale."
-            },
-            "reason": {
-              "nb": "Det du ser først, påvirker det du ser etterpå. Derfor kommer din egen vurdering før de andre.",
-              "en": "What you see first shapes what you see afterwards. That is why your own assessment comes before the others."
-            },
-            "frame": "dpsBand"
-          },
-          {
-            "id": "dps-markorer",
-            "title": {
-              "nb": "Fastlegens markør og systemets vurdering",
-              "en": "The GP’s marker and the system’s assessment"
-            },
-            "body": {
-              "nb": "Etter din plassering viser skalaen tre markører med forklaring: din egen, fastlegens (hvit) og systemets vurdering (lilla). Systemets vurdering har én setning og et resonnement med kildene. Den er skrevet for saken, ikke beregnet.",
-              "en": "After your placement the scale shows three markers with a legend: your own, the GP’s (white) and the system’s assessment (lavender). The system’s assessment has one sentence and a reasoning with its sources. It is written for the case, not calculated."
-            },
-            "tryIt": {
-              "nb": "Prøv: plasser saken hvis du ikke har gjort det, og åpne Resonnement.",
-              "en": "Try: place the case if you have not done so, and open Reasoning."
+              "nb": "Prøv: plasser saken på skalaen, og trykk «Les begrunnelsen».",
+              "en": "Try: place the case on the scale, and press ‘Read the reasoning’."
             },
             "reason": {
               "nb": "Avstanden mellom markørene viser hvor vurderingene skiller seg, uten at noen av dem er fasiten.",
@@ -524,18 +488,22 @@
           {
             "id": "dps-guide",
             "title": {
-              "nb": "Informasjonsguiden",
-              "en": "The information completeness guide"
+              "nb": "Henvisningen mot prioriteringsveilederen",
+              "en": "The referral against the priority-setting guideline"
             },
             "body": {
-              "nb": "Informasjonsguiden leste henvisningen og viser hvilke av de fem kriteriene i prioriteringsveilederen den omtalte da den ble sendt, slik fastlegen så det. Guiden ser om hver del sier noe om kriteriet, ikke om det er nok, og den kan ta feil. Behandlingsnytte er ikke ett av de fem, og DPS vurderer den selv.",
-              "en": "The information guide read the referral and shows which of the five criteria in the priority-setting guideline it mentioned when it was sent, as the GP saw it. The guide sees whether each section says something about the criterion, not whether it is enough, and it can be wrong. Benefit of treatment is not one of the five, and DPS assesses it itself."
+              "nb": "Denne delen leste henvisningen og viser hvilke av de fem kriteriene i prioriteringsveilederen den omtalte da den ble sendt, slik fastlegen så det. Først ser du oversikten. Trykker du «Vis hva DPS ser etter», står det ved hvert kriterium hva DPS ser etter, hvor i veilederen det kommer fra, og en lenke dit. Guiden ser om hver del sier noe om kriteriet, ikke om det er nok, og den kan ta feil. Behandlingsnytte er ikke ett av de fem, og DPS vurderer den selv.",
+              "en": "This part read the referral and shows which of the five criteria in the priority-setting guideline it mentioned when it was sent, as the GP saw it. You see the overview first. If you press ‘Show what DPS looks for’, each criterion says what DPS looks for, where in the guideline it comes from, and gives a link there. The guide sees whether each section says something about the criterion, not whether it is enough, and it can be wrong. Benefit of treatment is not one of the five, and DPS assesses it itself."
             },
             "reason": {
               "nb": "Når begge sider ser de samme kriteriene, er det lettere å se om noe mangler i saken eller bare i teksten.",
               "en": "When both sides see the same criteria, it is easier to tell whether something is missing in the case or only in the text."
             },
-            "frame": "dpsGuide"
+            "frame": "dpsGuide",
+            "tryIt": {
+              "nb": "Prøv: trykk «Vis hva DPS ser etter».",
+              "en": "Try: press ‘Show what DPS looks for’."
+            }
           }
         ]
       },
@@ -616,8 +584,8 @@
               "en": "Shared overview: Dialogue"
             },
             "body": {
-              "nb": "Dialog samler trådene for henvisningene og en anonymisert fagdiskusjon mellom fastleger og DPS. I trådene står partene som roller, ikke navn. Fagdiskusjonen er ikke knyttet til enkeltpasienter.",
-              "en": "Dialogue gathers the threads for the referrals and an anonymised professional discussion between GPs and DPS. In the threads the parties appear as roles, not names. The discussion is not linked to individual patients."
+              "nb": "Dialog har to deler. Trådene er samtalen mellom DPS og fastlegen om hver henvisning; der står partene som roller, ikke navn. Fagdiskusjonen er en anonymisert samtale mellom fastleger og DPS om kriterier og praksis, og er ikke knyttet til enkeltpasienter.",
+              "en": "Dialogue has two parts. The threads are the conversation between DPS and the GP about each referral; the parties appear as roles, not names. The professional discussion is an anonymised conversation between GPs and DPS about criteria and practice, and is not linked to individual patients."
             },
             "tryIt": {
               "nb": "Prøv: åpne meldingen om Sofie Lund.",

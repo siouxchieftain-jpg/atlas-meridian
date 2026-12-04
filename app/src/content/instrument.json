@@ -75,8 +75,8 @@
               "type": "choice",
               "codebook": "a_03",
               "text": {
-                "nb": "Omtrent hvor mange henvisninger til DPS håndterer du per måned? (For DPS: henvisninger fra fastleger.)",
-                "en": "Approximately how many referrals to DPS do you handle per month? (For DPS: referrals from GPs.)"
+                "nb": "Omtrent hvor mange pasienter henviser du til DPS per måned? (Arbeider du i DPS: omtrent hvor mange henvisninger fra fastleger vurderer du per måned?)",
+                "en": "About how many patients do you refer to DPS per month? (If you work in DPS: about how many referrals from GPs do you assess per month?)"
               },
               "options": [
                 {
@@ -177,6 +177,7 @@
       "locked": [
         "studienavn",
         "minutter",
+        "detaljer",
         "versjon"
       ],
       "pages": [
@@ -563,6 +564,16 @@
               "required": false
             },
             {
+              "id": "detaljer",
+              "type": "locked",
+              "codebook": "detaljer",
+              "text": {
+                "nb": "Åpnet «Vis hva DPS ser etter», per sak, registrert av ATLAS",
+                "en": "Opened ‘Show what DPS looks for’, per case, recorded by ATLAS"
+              },
+              "required": false
+            },
+            {
               "id": "versjon",
               "type": "locked",
               "codebook": "versjon",
@@ -593,6 +604,7 @@
       "locked": [
         "studienavn",
         "minutter",
+        "detaljer",
         "versjon"
       ],
       "pages": [
@@ -1025,6 +1037,16 @@
               "text": {
                 "nb": "Minutter per sak, målt av ATLAS",
                 "en": "Minutes per case, measured by ATLAS"
+              },
+              "required": false
+            },
+            {
+              "id": "detaljer",
+              "type": "locked",
+              "codebook": "detaljer",
+              "text": {
+                "nb": "Åpnet «Vis hva DPS ser etter», per sak, registrert av ATLAS",
+                "en": "Opened ‘Show what DPS looks for’, per case, recorded by ATLAS"
               },
               "required": false
             },
@@ -3155,8 +3177,8 @@
               "type": "longtext",
               "codebook": "s9_01",
               "text": {
-                "nb": "Hva la du merke til her? Noe som var uklart, nyttig eller i veien?",
-                "en": "What did you notice here? Anything unclear, useful or in the way?"
+                "nb": "Hva la du merke til i denne delen av ATLAS? Noe som var uklart, nyttig eller i veien?",
+                "en": "What did you notice in this part of ATLAS? Anything unclear, useful or in the way?"
               },
               "required": false,
               "privacyLine": true
@@ -3197,8 +3219,8 @@
               "type": "choice",
               "codebook": "s9_04",
               "text": {
-                "nb": "Leste du noe her som et råd om hva du skulle gjøre?",
-                "en": "Did you read anything here as advice on what to do?"
+                "nb": "Opplevde du noe i denne delen som et råd fra ATLAS om hva du skulle gjøre?",
+                "en": "Did you take anything in this part as advice from ATLAS on what to do?"
               },
               "options": [
                 {
@@ -3221,8 +3243,8 @@
               "type": "longtext",
               "codebook": "s9_05",
               "text": {
-                "nb": "Hva?",
-                "en": "What?"
+                "nb": "Hvis ja: hva? Forklar gjerne.",
+                "en": "If yes: what? Feel free to explain."
               },
               "required": false,
               "privacyLine": true

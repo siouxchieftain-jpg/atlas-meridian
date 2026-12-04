@@ -30,7 +30,7 @@ test('AX-01: at 1366 px the rest of the case form, on the summary (3.9, D-3), si
   await toKari(page);
   await caseOnlyThenAtlas(page);
   await place(page, 3);
-  await page.getByLabel('Behold', { exact: true }).check({ force: true });
+  await page.getByLabel('Ikke henvis', { exact: true }).check({ force: true });
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   await maybePastDecisionPause(page);
   await expect(panel(page)).toBeHidden();
@@ -498,7 +498,7 @@ test('r4A-02: at 320 × 256 the summary opens the rest of the form at its top, w
   await panel(page).getByRole('button', { name: 'Vis ATLAS' }).click();
   await showAllParts(page);
   await place(page, 3);
-  await page.getByLabel('Behold', { exact: true }).check({ force: true });
+  await page.getByLabel('Ikke henvis', { exact: true }).check({ force: true });
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   // 3.9 (D-3): the rest of the form opens on the summary.
   await toSummaryForm(page);
@@ -548,7 +548,7 @@ test('r4F-01, r4F-02: the guide counts each criterion in its own section, as the
 });
 
 test('r4F-03: in the tour, «Send henvisning» leaves focus on the line that says it was sent', async ({ page }) => {
-  await tourTo(page, 'fastlege', 'Hva DPS ser etter');
+  await tourTo(page, 'fastlege', 'I henvisningen: hva DPS ser etter i hver del');
   const frame = page.locator('[data-tour-frame]');
   await frame.getByRole('button', { name: 'Send henvisning' }).click();
   await expect(frame.getByText(/^Henvisningen ble sendt/)).toBeFocused();

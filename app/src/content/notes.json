@@ -68,8 +68,8 @@
   "informasjonsguiden": {
     "id": "informasjonsguiden",
     "title": {
-      "nb": "Informasjonsguiden",
-      "en": "The information completeness guide"
+      "nb": "Notatet og henvisningen mot prioriteringsveilederen",
+      "en": "The note and the referral against the priority-setting guideline"
     },
     "text": {
       "nb": "Guiden viser hvilke av kriteriene i prioriteringsveilederen den finner i teksten, uten prosent og uten «felt mangler», og den stopper aldri en henvisning. I henvisningen leses hver del for seg. I Tidligere behandling, Funksjonsfall og Risikovurdering teller det som står om temaet, og guiden prøver å hoppe over setninger som sier at noe ikke er vurdert, er ukjent eller overlates til DPS, men kan likevel telle dem; i Aktuelt og problemstilling og i notatet ser guiden etter vanlige ord og kan overse egne formuleringer. «Omtalt» sier ikke at det som står, er nok, og «Ikke funnet ennå» betyr ikke at noe mangler. Behandlingsnytte står som vurdert av DPS, fordi fastlegen ikke kan dokumentere den.",
@@ -94,8 +94,8 @@
       "en": "Your decision"
     },
     "text": {
-      "nb": "Behold og Henvis har lik vekt, fast rekkefølge og ingen forhåndsvalg, og ingen dialog spør «Er du sikker?», fordi en ekstra bekreftelse på det ene valget gjør det andre til standard. Linjen «Du har det endelige kliniske ansvaret» står ved hver beslutning.",
-      "en": "‘Keep in general practice’ and ‘Refer’ have equal weight, a fixed order and nothing pre-selected, and no dialogue asks ‘Are you sure?’, because an extra confirmation on one choice makes the other the default. The line ‘You have the final clinical responsibility’ sits beside every decision."
+      "nb": "Ikke henvis og Henvis har lik vekt, fast rekkefølge og ingen forhåndsvalg, og ingen dialog spør «Er du sikker?», fordi en ekstra bekreftelse på det ene valget gjør det andre til standard. Linjen «Du har det endelige kliniske ansvaret» står ved hver beslutning.",
+      "en": "‘Do not refer’ and ‘Refer’ have equal weight, a fixed order and nothing pre-selected, and no dialogue asks ‘Are you sure?’, because an extra confirmation on one choice makes the other the default. The line ‘You have the final clinical responsibility’ sits beside every decision."
     }
   },
   "henvisning-margin": {
@@ -160,8 +160,8 @@
       "en": "Your plan"
     },
     "text": {
-      "nb": "Følg opp i allmennpraksis og Henvis på nytt har lik vekt og ingen forhåndsvalg. Planen kommer etter en retur, og etter Behold eller et lagret utkast, så også det å ikke henvise blir en synlig klinisk beslutning.",
-      "en": "Follow up in general practice and Refer again have equal weight and nothing pre-selected. The plan comes after a return, and after ‘Keep in general practice’ or a saved draft, so not referring also becomes a visible clinical decision."
+      "nb": "Følg opp i allmennpraksis og Henvis på nytt har lik vekt og ingen forhåndsvalg der begge er mulige. Er bare én plan mulig, er den valgt på forhånd. Planen kommer etter en retur, og etter Ikke henvis eller et lagret utkast, så også det å ikke henvise blir en synlig klinisk beslutning.",
+      "en": "Follow up in general practice and Refer again have equal weight and nothing pre-selected where both are possible. Where only one plan is possible, it is already chosen. The plan comes after a return, and after ‘Do not refer’ or a saved draft, so not referring also becomes a visible clinical decision."
     }
   },
   "monster": {

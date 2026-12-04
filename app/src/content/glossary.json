@@ -61,8 +61,8 @@
       "en": "Priority-setting guideline (prioriteringsveileder)"
     },
     "text": {
-      "nb": "Helsedirektoratets veileder for hvordan spesialisthelsetjenesten vurderer rett til nødvendig helsehjelp. Det finnes én veileder per fagområde; kriteriene i Informasjonsguiden og «Hva DPS ser etter» bygger på veilederen for psykisk helsevern for voksne.",
-      "en": "The Norwegian Directorate of Health’s guideline for how specialist services assess the right to necessary health care. There is one guideline per specialty; the criteria in the information completeness guide and ‘What DPS looks for’ draw on the one for adult mental health care."
+      "nb": "Helsedirektoratets veileder for hvordan spesialisthelsetjenesten vurderer rett til nødvendig helsehjelp. Det finnes én veileder per fagområde; kriteriene i «Notatet mot prioriteringsveilederen», «Henvisningen mot prioriteringsveilederen» og «Hva DPS ser etter» bygger på veilederen for psykisk helsevern for voksne.",
+      "en": "The Norwegian Directorate of Health’s guideline for how specialist services assess the right to necessary health care. There is one guideline per specialty; the criteria in ‘The note against the priority-setting guideline’, ‘The referral against the priority-setting guideline’ and ‘What DPS looks for’ draw on the one for adult mental health care."
     }
   },
   {
@@ -123,12 +123,12 @@
   {
     "group": "atlas",
     "term": {
-      "nb": "Informasjonsguiden",
-      "en": "The information completeness guide (Informasjonsguiden)"
+      "nb": "Notatet eller henvisningen mot prioriteringsveilederen",
+      "en": "The note or the referral against the priority-setting guideline"
     },
     "text": {
-      "nb": "Viser hvor mange av fem kriterier fra prioriteringsveilederen et notat eller en henvisning omtaler, for eksempel «3 av 5 kriterier omtalt». Behandlingsnytte er merket «Vurderes av DPS». Guiden ser om teksten sier noe om hvert kriterium, ikke om det er nok, og den kan ta feil begge veier. Den er ikke et krav for å henvise.",
-      "en": "Shows how many of five criteria from the priority-setting guideline a note or a referral mentions, for example ‘3 of 5 criteria mentioned’. Benefit of treatment is marked ‘Assessed by DPS’. The guide sees whether the text says something about each criterion, not whether it is enough, and it can be wrong both ways. It is not a requirement for referring."
+      "nb": "Viser hvilke av fem kriterier fra prioriteringsveilederen et notat eller en henvisning omtaler, for eksempel «3 av 5 kriterier omtalt». Med «Vis hva DPS ser etter» står det ved hvert kriterium hva DPS ser etter og hvor i veilederen det kommer fra. Behandlingsnytte er merket «Vurderes av DPS». Guiden ser om teksten sier noe om hvert kriterium, ikke om det er nok, og den kan ta feil begge veier. Den er ikke et krav for å henvise.",
+      "en": "Shows which of five criteria from the priority-setting guideline a note or a referral mentions, for example ‘3 of 5 criteria mentioned’. With ‘Show what DPS looks for’, each criterion says what DPS looks for and where in the guideline it comes from. Benefit of treatment is labelled ‘Assessed by DPS’. The guide sees whether the text says something about each criterion, not whether it is enough, and it can be wrong both ways. It is not a requirement for referring."
     }
   },
   {

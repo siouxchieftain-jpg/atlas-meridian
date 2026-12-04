@@ -154,6 +154,7 @@ export function studyLocked(
   visAtlas: Partial<Record<CoreCaseId, boolean>>,
   studienavn?: string,
   caseTime?: Partial<Record<string, { start?: number; end?: number }>>,
+  guideDetail?: Partial<Record<string, boolean>>,
 ): LockedFields {
   const fields: LockedFields = {
     rolle: rolleValue(roleChoice),
@@ -165,6 +166,7 @@ export function studyLocked(
   if (vignett) fields.vignett = vignett;
   fields.versjon = versjonValue();
   if (step === 'S2' && caseTime) fields.minutter = minutesValue(caseTime);
+  if (step === 'S2' && caseTime) fields.detaljer = detailValue(caseTime, visAtlas, guideDetail ?? {});
   return fields;
 }
 
@@ -187,6 +189,28 @@ export function minutesValue(caseTime: Partial<Record<string, { start?: number; 
     parts.push(`${CASE_LABEL[c]} ${m}`);
   });
   return parts.length ? `${parts.join(', ')}, i alt ${sum}` : '';
+}
+
+/**
+ * 3.9.4: for each core case that was worked to its end with ATLAS shown, whether the participant opened the detail under
+ * the criteria overview («Vis hva DPS ser etter») before their own decision: «Kari ja, Erlend nei». The cases with minutes,
+ * except Astrid; empty when no case is done (never sent). It is a record of one press, kept in the browser until the closing form is sent.
+ */
+export function detailValue(
+  caseTime: Partial<Record<string, { start?: number; end?: number }>>,
+  visAtlas: Partial<Record<string, boolean>>,
+  guideDetail: Partial<Record<string, boolean>>,
+): string {
+  const parts: string[] = [];
+  (Object.keys(CASE_LABEL) as CoreCaseId[]).forEach((c) => {
+    const t = caseTime[c];
+    if (t?.start === undefined || t.end === undefined || t.end - t.start < 1000) return;
+    if (!visAtlas[c]) return;
+    // Astrid's detail stays open from the start, as in 3.9.3 (her screens carry a tested principle): nothing to record.
+    if (c === 'astrid') return;
+    parts.push(`${CASE_LABEL[c]} ${guideDetail[c] ? 'ja' : 'nei'}`);
+  });
+  return parts.join(', ');
 }
 
 /**

@@ -33,6 +33,8 @@ export interface GpWork {
   plan?: 'folgOpp' | 'henvisPaNytt';
   planReason: string;
   planSaved?: boolean;
+  /** 3.9.4: the detail under the criteria overview was opened in this case (sent with the closing form, never shown). */
+  guideDetail?: boolean;
   secondDraft?: Partial<Record<SectionId, string>>;
   secondReferral?: 'sent' | 'draft';
   /** The new referral's date: never before the last message in the thread (r5F-05). */
@@ -44,6 +46,8 @@ export interface DpsWork {
   /** 3.9 (B-2): what the DPS clinician finds unclear (Kari), in the GP side's field; kept in ATLAS, never sent. */
   tags?: TagId[];
   description?: string;
+  /** 3.9.4: the detail under the criteria overview was opened in this case (sent with the closing form, never shown). */
+  guideDetail?: boolean;
   placement?: number;
   /** The first placement, before the GP's marker and the system's reading were shown. */
   placementFirst?: number;

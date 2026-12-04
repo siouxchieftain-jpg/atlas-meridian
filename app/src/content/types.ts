@@ -391,7 +391,8 @@ export interface Vocab {
   confidence: Record<ConfLevel, T>;
   /** The order the confidence steps are shown in. */
   confidenceOrder: ConfLevel[];
-  criteria: Record<CriterionId, { label: T; dpsLooksFor: T }>;
+  /** `source`: the part of the priority guideline the criterion comes from, and its address there (3.9.4). */
+  criteria: Record<CriterionId, { label: T; dpsLooksFor: T; source: T; sourceUrl: string }>;
   behandlingsnytte: { label: T; text: T };
   sections: Record<SectionId, { label: T; guide: T; criterion?: CriterionId }>;
   sectionOrder: SectionId[];

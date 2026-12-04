@@ -7,7 +7,7 @@
         "konsultasjon",
         "henvisning"
       ],
-      "tour": "gp-band",
+      "tour": "gp-lesning",
       "seksjon": "band",
       "part": {
         "nb": "Usikkerhetsskala",
@@ -74,28 +74,28 @@
       "tour": "gp-guide",
       "seksjon": "guide",
       "part": {
-        "nb": "Informasjonsguiden",
-        "en": "Information completeness guide"
+        "nb": "Mot prioriteringsveilederen",
+        "en": "Against the priority-setting guideline"
       },
       "where": {
         "nb": "Under «Hva er uklart i saken?».",
         "en": "Under ‘What is unclear in the case?’."
       },
       "do": {
-        "nb": "Kun til informasjon: les hva guiden fant. Listen med kriteriene står åpen.",
-        "en": "For information only: read what the guide found. The list of criteria is open."
+        "nb": "Kun til informasjon: se hvilke kriterier notatet eller henvisningen omtaler. Vil du se mer, trykker du «Vis hva DPS ser etter».",
+        "en": "For information only: see which criteria the note or the referral mentions. To see more, press ‘Show what DPS looks for’."
       },
       "lookFor": {
-        "nb": "Hvilke av de fem kriteriene i prioriteringsveilederen konsultasjonsnotatet omtaler.",
-        "en": "Which of the five criteria in the priority-setting guideline the consultation note mentions."
+        "nb": "Hvilke av de fem kriteriene i prioriteringsveilederen notatet eller henvisningen omtaler.",
+        "en": "Which of the five criteria in the priority-setting guideline the note or the referral mentions."
       },
       "tellUs": {
         "nb": "Uklart eller i veien? «Gi tilbakemelding», del 3.",
         "en": "Unclear or in the way? ‘Give feedback’, part 3."
       },
       "box": {
-        "nb": "Informasjons­guiden",
-        "en": "Information completeness guide"
+        "nb": "Mot veilederen",
+        "en": "Against the guideline"
       }
     },
     {
@@ -112,8 +112,8 @@
         "en": "How sure are you now?"
       },
       "where": {
-        "nb": "Under informasjonsguiden.",
-        "en": "Under the information guide."
+        "nb": "Under kriteriene fra prioriteringsveilederen.",
+        "en": "Below the criteria from the priority-setting guideline."
       },
       "do": {
         "nb": "Velg det som passer, fra «Veldig usikker» til «Veldig sikker».",
@@ -128,8 +128,8 @@
         "en": "Unclear or in the way? ‘Give feedback’, part 4."
       },
       "box": {
-        "nb": "Hvor sikker nå",
-        "en": "How sure now"
+        "nb": "Hvor sikker er du nå?",
+        "en": "How sure are you now?"
       }
     },
     {
@@ -149,8 +149,8 @@
         "en": "At the bottom of ATLAS."
       },
       "do": {
-        "nb": "Velg «Behold» eller «Henvis», og lagre.",
-        "en": "Choose ‘Keep in general practice’ or ‘Refer’, and save."
+        "nb": "Velg «Ikke henvis» eller «Henvis», og lagre.",
+        "en": "Choose ‘Do not refer’ or ‘Refer’, and save."
       },
       "lookFor": {
         "nb": "Neste steg vises når du har lagret.",
@@ -285,7 +285,7 @@
       "views": [
         "vurdering"
       ],
-      "tour": "dps-band",
+      "tour": "dps-markorer",
       "seksjon": "band",
       "part": {
         "nb": "Usikkerhetsskala",
@@ -321,16 +321,16 @@
       "tour": "dps-guide",
       "seksjon": "guide",
       "part": {
-        "nb": "Informasjonsguiden",
-        "en": "Information completeness guide"
+        "nb": "Henvisningen mot prioriteringsveilederen",
+        "en": "The referral against the priority-setting guideline"
       },
       "where": {
         "nb": "Under skalaen.",
         "en": "Under the scale."
       },
       "do": {
-        "nb": "Kun til informasjon: les hva guiden fant i henvisningen.",
-        "en": "For information only: read what the guide found in the referral."
+        "nb": "Kun til informasjon: se hvilke kriterier henvisningen omtaler. Vil du se mer, trykker du «Vis hva DPS ser etter».",
+        "en": "For information only: see which criteria the referral mentions. To see more, press ‘Show what DPS looks for’."
       },
       "lookFor": {
         "nb": "Hvilke av de fem kriteriene i prioriteringsveilederen henvisningen omtaler, slik den ble sendt.",
@@ -341,8 +341,8 @@
         "en": "Unclear or in the way? ‘Give feedback’, part 3."
       },
       "box": {
-        "nb": "Informasjons­guiden",
-        "en": "Information completeness guide"
+        "nb": "Henvisningen mot veilederen",
+        "en": "The referral against the guideline"
       }
     },
     {
