@@ -237,6 +237,9 @@ export function PlanPanel({ caseId, status, titled }: { caseId: CaseId; status: 
   // Once the new referral is written, the plan is what happened; it no longer changes (R2GP-01).
   const lockedBySecond = !!gp.secondReferral;
   const locked = lockedBySecond || (work.mode === 'study' && (work.phase(caseId) === 'debrief' || work.phase(caseId) === 'done'));
+  // 3.9.4 (pilot 3, B1): where only one plan is possible, it is already chosen. The single option looked like a plain
+  // card, «Lagre plan» stayed grey, and nothing on the page led on.
+  const plan = gp.plan ?? (status.planKind === 'gpOnly' ? ('folgOpp' as const) : undefined);
   const choices =
     status.planKind === 'both'
       ? [
@@ -258,7 +261,7 @@ export function PlanPanel({ caseId, status, titled }: { caseId: CaseId; status: 
         legend={s('planTitle')}
         hideLegend={titled}
         chip={<ProvenanceChip source="own" />}
-        value={gp.plan}
+        value={plan}
         disabled={locked}
         onChange={(v) => work.updateGp(caseId, { plan: v, planSaved: false })}
         choices={choices}
@@ -275,31 +278,35 @@ export function PlanPanel({ caseId, status, titled }: { caseId: CaseId; status: 
       )}
       {!locked && (
         <Actions>
-          <Button
-            appearance={gp.plan && !gp.planSaved ? 'primary' : 'secondary'}
-            disabledFocusable={!gp.plan || gp.planSaved === true}
-            aria-describedby={!gp.plan ? reasonId : undefined}
-            onClick={() => {
-              if (!gp.plan) return;
-              work.updateGp(caseId, { planSaved: true });
-              announce(planLine);
-            }}
-          >
-            {s('planSave')}
-          </Button>
+          <NextMark on={!!plan && !gp.planSaved}>
+            <Button
+              appearance={plan && !gp.planSaved ? 'primary' : 'secondary'}
+              disabledFocusable={!plan || gp.planSaved === true}
+              aria-describedby={!plan ? reasonId : undefined}
+              onClick={() => {
+                if (!plan) return;
+                work.updateGp(caseId, { plan, planSaved: true });
+                announce(s('planSavedAs', { v: plan === 'henvisPaNytt' ? s('planReferAgain') : s('planFollowUp') }));
+              }}
+            >
+              {s('planSave')}
+            </Button>
+          </NextMark>
           {gp.planSaved && gp.plan === 'henvisPaNytt' && !gp.secondReferral && (
             <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => navigate(work.casePath(caseId, 'henvisning'))}>
               {s('writeNewReferral')}
             </Button>
           )}
           {gp.planSaved && gp.plan === 'folgOpp' && (
-            <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.toSummary(caseId)}>
-              {s('toSummary')}
-            </Button>
+            <NextMark on>
+              <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.toSummary(caseId)}>
+                {s('toSummary')}
+              </Button>
+            </NextMark>
           )}
         </Actions>
       )}
-      {!gp.plan && !locked && (
+      {!plan && !locked && (
         <p className={cls.reason} id={reasonId} data-muted="">
           {s('planSaveReason')}
         </p>

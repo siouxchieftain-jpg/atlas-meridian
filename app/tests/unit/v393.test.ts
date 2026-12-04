@@ -37,7 +37,7 @@ describe('3.9.3', () => {
 
   it('sends the build version with the closing form, and with no other study form', () => {
     for (const key of ['S2.fastlege', 'S2.dps'] as const) {
-      expect(form(key).locked).toEqual(['studienavn', 'minutter', 'versjon']);
+      expect(form(key).locked).toEqual(['studienavn', 'minutter', 'detaljer', 'versjon']);
       expect(items(key).find((x) => x.id === 'versjon')?.type).toBe('locked');
     }
     const locked = studyLocked('S2', 'dps-kliniker', undefined, {}, 'Rolig elg 27', {});

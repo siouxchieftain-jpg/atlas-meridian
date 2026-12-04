@@ -190,7 +190,7 @@ export function TourStartDialog({ open, onClose }: { open: boolean; onClose: () 
           <p className={cls.footNote}>{s('tourStartRequired')}</p>
           {/* Meridian: the primary goes first, left of the other action. */}
           <div className={cls.footActions}>
-            <SheenButton
+            <SheenButton mark
               icon={<ArrowRight20Regular />}
               iconPosition="after"
               onClick={() => {

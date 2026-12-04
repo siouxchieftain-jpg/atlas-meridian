@@ -146,7 +146,7 @@ export function SelfReport({ content, defaultOpen = false }: { content: CaseCont
 }
 
 /** Notat, Legemidler, Historikk, with the self-report above the note. */
-export function RecordTabs({ content, extraTop }: { content: CaseContent; extraTop?: ReactNode }) {
+export function RecordTabs({ content, extraTop, selfReportOpen = true }: { content: CaseContent; extraTop?: ReactNode; /** 3.9.4: the tour asks the participant to open it, so it starts closed there. */ selfReportOpen?: boolean }) {
   const cls = useStyles();
   const { s, t, lang } = useLang();
   const [tab, setTab] = useState<'note' | 'meds' | 'history'>('note');
@@ -169,7 +169,7 @@ export function RecordTabs({ content, extraTop }: { content: CaseContent; extraT
         {extraTop}
         {tab === 'note' && (
           <div role="tabpanel" className={cls.tabsWrap}>
-            <SelfReport content={content} defaultOpen />
+            <SelfReport content={content} defaultOpen={selfReportOpen} />
             <div className={cls.noteHead}>
               <h2 className={cls.noteTitle}>{s('noteTitle')}</h2>
               <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>

@@ -309,7 +309,7 @@ function FrameProfil() {
           <ProfileRail content={c} />
         </div>
         <div className={cls.centre}>
-          <RecordTabs content={c} />
+          <RecordTabs content={c} selfReportOpen={false} />
         </div>
       </div>
     </div>
@@ -477,7 +477,7 @@ export function TourFrame({ frame, role, hold }: { frame: string; role: Role; ho
       );
       break;
     case 'guide':
-      body = <InfoGuide mentioned={mentionedCriteria(t(c.gp.note.text))} mode="note" defaultOpen />;
+      body = <InfoGuide mentioned={mentionedCriteria(t(c.gp.note.text))} mode="note" />;
       break;
     case 'confidence':
       body = <ConfidenceScale value={gp.confidence} onChange={(confidence) => work.updateGp(SOFIE, { confidence })} />;
@@ -512,7 +512,7 @@ export function TourFrame({ frame, role, hold }: { frame: string; role: Role; ho
       body = <FrameDpsBand reading />;
       break;
     case 'dpsGuide':
-      body = <InfoGuide mentioned={c.dps!.guideAsReceived} mode="received" defaultOpen />;
+      body = <InfoGuide mentioned={c.dps!.guideAsReceived} mode="received" />;
       break;
     case 'outcome':
       body = <DpsOutcomeSection caseId={SOFIE} onSent={focusSentAssessment} />;

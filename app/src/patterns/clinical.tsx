@@ -46,8 +46,11 @@ const useGuide = makeStyles({
   },
   state: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3, whiteSpace: 'nowrap', '@media (max-width: 400px)': { whiteSpace: 'normal', overflowWrap: 'anywhere' } },
   looksFor: { gridColumn: '2 / 4', ...typographyStyles.caption1, color: tokens.colorNeutralForeground3 },
+  // 3.9.4: the detail under a criterion: what DPS looks for, where in the guideline it comes from, and the way there.
+  detail: { gridColumn: '2 / 4', display: 'flex', flexDirection: 'column', gap: '2px', ...typographyStyles.caption1, color: tokens.colorNeutralForeground2, paddingBottom: tokens.spacingVerticalXXS },
+  source: { color: tokens.colorNeutralForeground3 },
   icon: { marginTop: '2px', color: tokens.colorNeutralForeground2 },
-  toggle: { alignSelf: 'flex-start', paddingInline: 0, minWidth: 0 },
+  toggle: { alignSelf: 'flex-start' },
   more: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground2, margin: 0, paddingTop: tokens.spacingVerticalXS },
   moreLink: { display: 'inline-flex', alignItems: 'center', gap: '4px' },
 });
@@ -59,14 +62,20 @@ export const PRIORITY_GUIDELINE_URL = 'https://www.helsedirektoratet.no/veileder
 export function InfoGuide({
   mentioned,
   mode,
-  // Open from the start: «Vis detaljer» was not seen until shown (3.8, F106). It can still be folded.
-  defaultOpen = true,
+  // 3.9.4: an overview first, the detail on request. The five criteria and the state of each always show (in 3.8 the
+  // whole list hid behind «Vis detaljer» and was missed, F106). What DPS looks for, where in the guideline it comes
+  // from and the link there open with one button, closed from the start.
+  defaultOpen = false,
   showLooksFor = true,
+  onDetail,
 }: {
   mentioned: CriterionId[];
   mode: 'note' | 'draft' | 'received' | 'sent';
+  /** The detail open from the start. */
   defaultOpen?: boolean;
   showLooksFor?: boolean;
+  /** Called the first time the detail is opened here. */
+  onDetail?: () => void;
 }) {
   const cls = useGuide();
   const { s, t } = useLang();
@@ -91,24 +100,13 @@ export function InfoGuide({
     <div className={cls.root} data-guide={mode} ref={rootRef}>
       <div className={cls.head}>
         <span className={cls.count}>{s('guideCount', { n: mentioned.length })}</span>
-        <Button
-          appearance="transparent"
-          size="small"
-          className={cls.toggle}
-          icon={open ? <ChevronDown16Regular /> : <ChevronRight16Regular />}
-          aria-expanded={open}
-          aria-controls={listId}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? s('hideDetails') : s('showDetails')}
-        </Button>
       </div>
       {/* Read only: nothing to do here (3.8, F28). */}
       <span className={cls.state} data-info-only="">
         {s('guideInfoOnly')}
       </span>
       <span className={cls.hint}>{hint}</span>
-      <ul className={cls.list} id={listId} hidden={!open}>
+      <ul className={cls.list} id={listId} data-guide-detail={open ? 'open' : 'closed'}>
         {CRITERIA_ORDER.map((c) => {
           const on = mentioned.includes(c);
           return (
@@ -119,7 +117,16 @@ export function InfoGuide({
               <span>{t(vocab.criteria[c].label)}</span>
               {/* The same words as the margin beside a draft: «Ikke funnet ennå» while it is written (r5A-04). */}
               <span className={cls.state}>{on ? s('mentioned') : mode === 'draft' ? s('notMentionedYet') : s('notMentioned')}</span>
-              {showLooksFor && <span className={cls.looksFor}>{t(vocab.criteria[c].dpsLooksFor)}</span>}
+              {showLooksFor && open && (
+                <span className={cls.detail} data-guide-detail-row={c}>
+                  <span>{t(vocab.criteria[c].dpsLooksFor)}</span>
+                  <span className={cls.source}>{t(vocab.criteria[c].source)}</span>
+                  <Link href={vocab.criteria[c].sourceUrl} target="_blank" rel="noopener noreferrer" className={cls.moreLink}>
+                    {s('guideSourceLink')}
+                    <Open16Regular aria-hidden="true" />
+                  </Link>
+                </span>
+              )}
             </li>
           );
         })}
@@ -133,6 +140,23 @@ export function InfoGuide({
           <span className={cls.looksFor}>{s('behandlingsnytteNote')}</span>
         </li>
       </ul>
+      {showLooksFor && (
+        <Button
+          appearance="secondary"
+          size="small"
+          className={cls.toggle}
+          icon={open ? <ChevronDown16Regular /> : <ChevronRight16Regular />}
+          aria-expanded={open}
+          aria-controls={listId}
+          data-guide-detail-toggle=""
+          onClick={() => {
+            if (!open) onDetail?.();
+            setOpen(!open);
+          }}
+        >
+          {open ? s('guideHideDetail') : s('guideShowDetail')}
+        </Button>
+      )}
       {/* The five criteria are the main direction only; the guideline weighs more (3.8.2, F137). */}
       <p className={cls.more} data-guideline-link="">
         {s('guideFullGuideline')}{' '}

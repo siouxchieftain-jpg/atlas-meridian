@@ -182,26 +182,26 @@ export function StudyCard({ onStartTour }: { onStartTour: () => void }) {
   let action: ReactNode;
   if (step.kind === 'tour') {
     action = (
-      <SheenButton className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={onStartTour} data-start-tour="">
+      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={onStartTour} data-start-tour="">
         {s('studyCardStartTour')}
       </SheenButton>
     );
   } else if (step.kind === 'tourGoOn') {
     action = (
-      <SheenButton className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate('/studie/omvisning')}>
+      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate('/studie/omvisning')}>
         {s('studyCardTourGoOn')}
       </SheenButton>
     );
   } else if (step.kind === 'case' && current) {
     action = (
-      <SheenButton className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate(`/studie/sak/${current}`)} data-open-case={current}>
+      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate(`/studie/sak/${current}`)} data-open-case={current}>
         {caseInProgress(st, current) ? s('continueCase') : role === 'gp' ? s('listOpenCase') : s('listOpenReferral')}
       </SheenButton>
     );
   } else {
     const atHelhet = st.furthest === 'helhet';
     action = (
-      <SheenButton className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => (atHelhet ? ctl.goToStep('helhet') : navigate(ctl.currentPath()))}>
+      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => (atHelhet ? ctl.goToStep('helhet') : navigate(ctl.currentPath()))}>
         {atHelhet ? s('studyCardToEnd') : s('continue')}
       </SheenButton>
     );

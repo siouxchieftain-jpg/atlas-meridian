@@ -110,7 +110,7 @@ test('r8F-03, r8F-06: the caption shows where a row rests on an example, and onl
   await expect(page.getByText(/er (?:eksempelsvar|eksempler)\.$/)).toHaveCount(0);
   // «Behold»: DPS reads the example referral, and its summary says so.
   await go(page, '#/gjennomgang/fastlege/sak/kari/konsultasjon');
-  await page.getByLabel('Behold', { exact: true }).check({ force: true });
+  await page.getByLabel('Ikke henvis', { exact: true }).check({ force: true });
   await page.getByRole('button', { name: 'Lagre beslutning' }).click();
   await go(page, '#/gjennomgang/fastlege/sak/kari/oppsummering');
   await expect(page.getByText(/er (?:eksempelsvar|eksempler)\.$/)).toHaveCount(0);

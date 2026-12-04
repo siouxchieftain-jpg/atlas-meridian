@@ -215,9 +215,14 @@ export function AtlasPanelGp({ caseId, variant, only }: { caseId: CaseId; varian
         <DesignNote id="hva-er-uklart" show={work.notes} />
       </div>}
       {div}
-      {show('guide') && <section className={cls.section} aria-label={s('guideTitle')} data-section="guide">
-        <h3 className={cls.h3}>{s('guideTitle')}</h3>
-        <InfoGuide mentioned={mentioned} mode={readsDraft ? (gp.referral === 'sent' || locked ? 'sent' : 'draft') : 'note'} />
+      {show('guide') && <section className={cls.section} aria-label={s(readsDraft ? 'guideTitle' : 'guideTitleNote')} data-section="guide">
+        <h3 className={cls.h3}>{s(readsDraft ? 'guideTitle' : 'guideTitleNote')}</h3>
+        <InfoGuide
+          mentioned={mentioned}
+          mode={readsDraft ? (gp.referral === 'sent' || locked ? 'sent' : 'draft') : 'note'}
+          // 3.9.4: whether the detail was opened in this case goes with the closing form (study only, never the tour).
+          onDetail={work.mode === 'study' && !work.sandbox && work.phase(caseId) === 'atlas' && !gp.decisionSaved ? () => work.updateGp(caseId, { guideDetail: true }) : undefined}
+        />
         <DesignNote id="informasjonsguiden" show={work.notes} />
         {held && <FormPauseCard caseId={caseId} />}
       </section>}

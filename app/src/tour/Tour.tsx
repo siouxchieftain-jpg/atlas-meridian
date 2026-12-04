@@ -307,14 +307,14 @@ const TRY_TARGET: Record<string, string> = {
   'gp-timeliste': '[data-try-target="open"]',
   'dps-ko': '[data-try-target="open"]',
   'gp-profil': '[data-try-target="self-report"]',
-  'gp-band': '[data-section="band"] [role="combobox"]',
-  'dps-band': '[data-section="band"] [role="combobox"]',
   'gp-lesning': '[data-section="band"] [role="combobox"]',
   'dps-markorer': '[data-section="band"] [role="combobox"]',
   'gp-tags': '[data-section="tags"] [role="group"], [data-section="tags"] fieldset',
   'gp-trygghet': '[data-section="confidence"] [role="radiogroup"], [data-section="confidence"] fieldset',
   'gp-beslutning': '[data-section="decision"] [role="radiogroup"], [data-section="decision"] fieldset',
   'gp-margin': '[data-section="henvisning-risiko"] textarea',
+  'gp-guide': '[data-guide-detail-toggle]',
+  'dps-guide': '[data-guide-detail-toggle]',
   'gp-retur': '[data-try-target="unmet"]',
   'dps-vurdering': '[data-section="vurdering"] fieldset, [data-section="vurdering"] [role="radiogroup"]',
   'gp-dialog': '[data-section="delt-dialog"] ul button',
@@ -514,7 +514,7 @@ export function TourView({
             <Button size="large" icon={<ArrowLeft20Regular />} disabled={pos.part === 0 && stepIdx === 0} onClick={prev}>
               {s('previous')}
             </Button>
-            <SheenButton icon={<ArrowRight20Regular />} iconPosition="after" onClick={next}>
+            <SheenButton mark={!step.tryIt} icon={<ArrowRight20Regular />} iconPosition="after" onClick={next}>
               {!lastInPart ? s('next') : !lastPart ? s('tourNextPart') : s('tourFinish')}
             </SheenButton>
           </Actions>

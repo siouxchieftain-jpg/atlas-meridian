@@ -5,8 +5,8 @@ import { useLang } from '../i18n/i18n';
 import { STEP_CASE, buildFormUrl, feedbackLocked, formKeyFor, getConfig, prefersNewTab, previewFlag, stegValue, studyLocked } from '../engine/forms';
 import { navigate } from '../router/router';
 import { readJSON, writeJSON } from '../state/persist';
-import { PENDING_KEY, SENDT_KEY, forRole, stepIndex, useStudy } from '../state/study';
-import { CASE_FORM, type FormStep, type StepId } from '../state/types';
+import { PENDING_KEY, SENDT_KEY, forRole, roleOf, stepIndex, useStudy } from '../state/study';
+import { CASE_FORM, type FormStep, type StepId, type StudyState } from '../state/types';
 import type { StudyWorkActions } from '../state/work';
 import { useAtlasAnnounce } from '../patterns/announce';
 import { useFormHost, type CaseFormStage, type FormRoute, type OpenForm } from './formHost';
@@ -67,6 +67,16 @@ export interface StudyController {
 
 const Ctx = createContext<StudyController | null>(null);
 
+/** 3.9.4: per case, whether the detail under the criteria overview was opened, on the participant's own side. */
+function guideDetailOf(st: StudyState): Partial<Record<string, boolean>> {
+  const side = roleOf(st.roleChoice) === 'dps' ? st.dps : st.gp;
+  const out: Partial<Record<string, boolean>> = {};
+  Object.entries(side).forEach(([c, w]) => {
+    if (w?.guideDetail) out[c] = true;
+  });
+  return out;
+}
+
 function isCore(caseId: CaseId): caseId is CoreCaseId {
   return caseId === 'kari' || caseId === 'erlend' || caseId === 'astrid' || caseId === 'torbjorn';
 }
@@ -98,7 +108,7 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
       const st = ref.current.state;
       const role = ref.current.role ?? 'gp';
       const caseId = STEP_CASE[step];
-      const locked = studyLocked(step, st.roleChoice, st.intervju, st.visAtlas, st.studienavn, st.caseTime);
+      const locked = studyLocked(step, st.roleChoice, st.intervju, st.visAtlas, st.studienavn, st.caseTime, guideDetailOf(st));
       const route = routeFor(step);
       hostRef.current.open({
         step,
@@ -379,7 +389,7 @@ export function StudyControllerProvider({ children }: { children: ReactNode }) {
           return;
         }
         // Built at the click: a case form opened again after «Vis ATLAS» carries its -etter value.
-        const locked = open.caseId ? studyLocked(open.step, st.roleChoice, st.intervju, st.visAtlas, st.studienavn, st.caseTime) : open.locked;
+        const locked = open.caseId ? studyLocked(open.step, st.roleChoice, st.intervju, st.visAtlas, st.studienavn, st.caseTime, guideDetailOf(st)) : open.locked;
         window.open(buildFormUrl(address, locked, false, open.formKey), '_blank', 'noopener');
         writeJSON(PENDING_KEY, { form: open.step, steg: locked.steg ?? '', at: new Date().toISOString() });
         study.setPendingTab({ form: open.step, steg: locked.steg ?? open.step, at: new Date().toISOString() });
