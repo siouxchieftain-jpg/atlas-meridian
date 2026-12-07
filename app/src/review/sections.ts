@@ -201,7 +201,7 @@ export function sectionsFor(side: string, second = false): ReviewSection[] {
 /** The cases each role can open in review mode, in list order. */
 export const REVIEW_CASES: Record<'fastlege' | 'dps', CaseId[]> = {
   fastlege: ['kari', 'erlend', 'astrid', 'torbjorn'],
-  dps: ['kari', 'erlend', 'astrid'],
+  dps: ['kari', 'erlend', 'astrid', 'torbjorn'],
 };
 
 /** The screens of the overview, per role: list and case screens, then the views beside the cases. */

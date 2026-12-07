@@ -5,17 +5,27 @@ import type { StepId, StudyState } from '../state/types';
 
 /** The GP's four cases, in the study's fixed order (decision 8; Torbjørn core since 3.9, B-1). */
 export const CORE_GP: CoreCaseId[] = ['kari', 'erlend', 'astrid', 'torbjorn'];
-/** DPS works three: Torbjørn has no DPS side. */
-export const CORE_DPS: CoreCaseId[] = ['kari', 'erlend', 'astrid'];
+/** DPS works four since 3.9.5: Torbjørn is the clear case on both sides (DP1 and DP3 read on the DPS side too). */
+export const CORE_DPS: CoreCaseId[] = ['kari', 'erlend', 'astrid', 'torbjorn'];
 
 /** The role's core cases, in order. With no role yet, the GP's list (the longer one). */
 export function coreCases(role: Role | undefined): CoreCaseId[] {
   return role === 'dps' ? CORE_DPS : CORE_GP;
 }
 
-/** The core cases of the participant this state belongs to. */
+/**
+ * The core cases of the participant this state belongs to. A DPS participant who went past Torbjørn's step under 3.9.4
+ * (three cases, then «Avslutning») keeps the three: Torbjørn is never put in front of them after the fact (check 24).
+ */
 export function coreOf(state: StudyState): CoreCaseId[] {
-  return coreCases(roleOf(state.roleChoice));
+  const role = roleOf(state.roleChoice);
+  if (role === 'dps' && legacyDps(state)) return CORE_DPS.filter((c) => c !== 'torbjorn');
+  return coreCases(role);
+}
+
+/** 3.9.4 and earlier: DPS went from Astrid straight to «helhet»; such a state has Astrid done, no Torbjørn, and a step past his. */
+function legacyDps(state: StudyState): boolean {
+  return !state.phase?.torbjorn && state.phase?.astrid === 'done' && stepIndex(state.furthest) > stepIndex('torbjorn');
 }
 
 /** The last core case of the role: where part 2 ends and what comes before «helhet». */
@@ -33,7 +43,7 @@ export type StudyPart = 1 | 2 | 3;
 export function partOf(furthest: StepId): StudyPart {
   const i = stepIndex(furthest);
   if (i <= stepIndex('omvisning')) return 1;
-  // «torbjorn» is the GP's last case; DPS never stops there, so it closes part 2 for both roles.
+  // «torbjorn» is the last case for both roles (3.9.5), so it closes part 2.
   if (i <= stepIndex('torbjorn')) return 2;
   return 3;
 }

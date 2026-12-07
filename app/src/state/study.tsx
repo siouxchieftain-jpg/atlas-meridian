@@ -142,9 +142,9 @@ export function rolleValue(choice: RoleChoice | undefined): string {
   return choice === 'fastlege' ? 'Fastlege' : 'DPS-inntak';
 }
 
-/** DPS has no Torbjørn case (3.9, B-1): a DPS participant past Astrid is at «helhet», never at «torbjorn». */
-export function forRole(step: StepId, choice: RoleChoice | undefined): StepId {
-  return step === 'torbjorn' && roleOf(choice) === 'dps' ? 'helhet' : step;
+/** Both roles work Torbjørn since 3.9.5 (DPS had none in 3.9 to 3.9.4); kept so a call site needs no change. */
+export function forRole(step: StepId, _choice: RoleChoice | undefined): StepId {
+  return step;
 }
 
 export function stepIndex(step: StepId): number {

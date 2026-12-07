@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { mockNettskjema, configWithoutForms } from './mock';
-import { answerOnSummary, clickThroughTour, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toHome, toStopPage, confirmPage1, showAllParts, maybePastDecisionPause } from './helpers';
+import { answerOnSummary, clickThroughTour, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toHome, toStopPage, confirmPage1, showAllParts, maybePastDecisionPause, startCase } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -89,7 +89,7 @@ test('study screens have no serious or critical axe violations', async ({ page }
   await scan(page, 'the list', found);
   await openCurrentCase(page);
   await scan(page, 'kari briefing', found);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await toStopPage(page);
   await scan(page, 'kari case-only', found);
   await confirmPage1(page);

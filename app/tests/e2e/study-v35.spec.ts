@@ -16,8 +16,8 @@ type Phase = 'case1' | 'case2' | 'end';
 async function seed(page: Page, role: 'fastlege' | 'dps-kliniker', phase: Phase) {
   const at = '2026-10-19T00:00:00.000Z';
   const sent = (steg: string) => ({ status: 'sent', at, steg, via: 'panel' });
-  // 3.9 (B-1): the GP's cases end with Torbjørn; DPS has three.
-  const done = phase === 'case1' ? [] : phase === 'case2' ? ['kari'] : role === 'fastlege' ? ['kari', 'erlend', 'astrid', 'torbjorn'] : ['kari', 'erlend', 'astrid'];
+  // 3.9 (B-1) and 3.9.5 (B-21): both roles' cases end with Torbjørn.
+  const done = phase === 'case1' ? [] : phase === 'case2' ? ['kari'] : ['kari', 'erlend', 'astrid', 'torbjorn'];
   const state = {
     v: 2,
     roleChoice: role,
@@ -197,9 +197,9 @@ test('DPS’s start page: the figures, the intake beside its deadlines, the day,
   await home(page, 'dps-kliniker', 'case1', 1920, 1080);
   await expect(page.locator('[data-columns]')).toHaveAttribute('data-columns', '4');
   const fig = await figures(page);
-  expect(fig.henvisninger).toBe('Henvisningene i dag 3 henvisninger 2 nye og 1 med en melding fra fastlegen');
+  expect(fig.henvisninger).toBe('Henvisningene i dag 4 henvisninger 3 nye og 1 med en melding fra fastlegen');
   expect(fig.meldinger).toBe('Meldinger 1 ny Fra henvisende fastlege');
-  expect(fig.frist).toBe('Neste vurderingsfrist 31. mars Kari Nordli og Erlend Bakken');
+  expect(fig.frist).toBe('Neste vurderingsfrist 31. mars Kari Nordli, Erlend Bakken og Torbjørn Viken');
   expect(fig.mote).toBe('Inntaksmøte kl. 11:00 Ni andre henvisninger venter på vurdering denne uka');
   // «Frister» keeps its room beside the intake (G-39).
   const deadlines = (await page.locator('[data-home-part="frister"]').boundingBox())!;
@@ -220,24 +220,25 @@ test('DPS’s start page: the figures, the intake beside its deadlines, the day,
 
 test('DPS’s figures follow the study: a deadline leaves when its referral is done, and the message once Astrid’s case is', async ({ page }) => {
   await home(page, 'dps-kliniker', 'case2');
-  expect((await figures(page)).frist).toBe('Neste vurderingsfrist 31. mars Erlend Bakken');
-  expect((await figures(page)).henvisninger).toBe('Henvisningene i dag 3 henvisninger 1 ny, 1 med en melding fra fastlegen og 1 ferdig');
+  expect((await figures(page)).frist).toBe('Neste vurderingsfrist 31. mars Erlend Bakken og Torbjørn Viken');
+  expect((await figures(page)).henvisninger).toBe('Henvisningene i dag 4 henvisninger 2 nye, 1 med en melding fra fastlegen og 1 ferdig');
   await noOutcome(page);
   await page.evaluate(() => window.sessionStorage.clear());
   const at = '2026-10-19T00:00:00.000Z';
   await page.evaluate((stamp) => {
     const s = JSON.parse(window.localStorage.getItem('atlas.study.v2')!);
-    s.phase = { kari: 'done', erlend: 'done', astrid: 'done' };
+    s.phase = { kari: 'done', erlend: 'done', astrid: 'done', torbjorn: 'done' };
     s.furthest = 'helhet';
     s.ledger.S4 = { status: 'sent', at: stamp, steg: 'S4', via: 'panel' };
     s.ledger.S5 = { status: 'sent', at: stamp, steg: 'S5', via: 'panel' };
+    s.ledger.S7 = { status: 'sent', at: stamp, steg: 'S7', via: 'panel' };
     window.localStorage.setItem('atlas.study.v2', JSON.stringify(s));
     window.sessionStorage.setItem('seeded', '1');
   }, at);
   await page.reload();
   await expect(page.locator('[data-home-part="tall"]')).toBeVisible();
   const fig = await figures(page);
-  expect(fig.henvisninger).toBe('Henvisningene i dag 3 henvisninger Alle tre er ferdige');
+  expect(fig.henvisninger).toBe('Henvisningene i dag 4 henvisninger Alle fire er ferdige');
   expect(fig.frist).toBe('Neste vurderingsfrist Ingen åpne De nye henvisningene i studien er vurdert');
   expect(fig.meldinger).toBe('Meldinger Ingen nye Alt er lest');
   await expect(page.locator('[data-home-part="frister"]')).toContainText('Ingen åpne frister i studien.');

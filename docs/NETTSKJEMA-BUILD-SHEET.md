@@ -36,9 +36,9 @@ The values are Norwegian whatever language the app shows.
 | `versjon` | The build: the package version and the commit (for example `3.9.4-66ca8de`); in the pilot round it ends in `-pilot` |
 | `side`, `seksjon` | R1 and S9: the screen (for example `fastlege/kari/konsultasjon`, or `fastlege/kari/saken` for a case as a whole) and the part of it |
 
-## The case forms (S3, S4, S5)
+## The case forms (S3, S4, S5, S7)
 
-Each case form has three pages, and each case has one form per role, so each role sees its own choices (Nettskjema cannot route on a locked field). Page 1 holds the decision item (D1: what the clinician would do, in the role's and the case's words, ending with «Ikke bestemt»), then B1, both marked «Obligatorisk». Page 2 is the stop page: text only, no question (check in the pilot that a page with text only is allowed). The last page opens with the check item «Har du arbeidet med denne saken i ATLAS før du svarer på denne siden?» (also required), then the decision item again (D2, the same words and choices) and B2, then the rest. Check in the pilot whether the back button can be turned off on the last page.
+Each case has one form per role, so each role sees its own choices (Nettskjema cannot route on a locked field). Page 1 holds the decision item (D1: what the clinician would do, in the role's and the case's words, ending with «Ikke bestemt»), then B1, both marked «Obligatorisk». After page 1 and any further pages answered before ATLAS comes a stop page: text only, no question (check in the pilot that a page with text only is allowed). After it, the check item «Har du nå sett saken med ATLAS?» (also required), then the decision item again (D2, the same words and choices) and B2; then a second stop page; then the rest, answered on the summary. Each form's pages are listed below. Check in the pilot whether the back button can be turned off on the last page.
 
 ## Forms
 
@@ -65,7 +65,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 
 ### S2.fastlege: «Avslutning» / "Closing questions"
 
-- **Used by:** Step S2, «Avslutning» (after the three cases; S6 merged into it in 3.8), GPs.
+- **Used by:** Step S2, «Avslutning» (after the cases, four for each role since 3.9.5; S6 merged into it in 3.8), GPs.
 - **Address goes in:** `forms["S2.fastlege"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`, `minutter`, `detaljer`, `versjon`.
 - **Intro:** «Dette skjemaet spør om hva du synes om ATLAS etter sakene, og har noen spørsmål til slutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form asks what you think of ATLAS after the cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
@@ -109,7 +109,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 
 ### S2.dps: «Avslutning» / "Closing questions"
 
-- **Used by:** Step S2, «Avslutning» (after the three cases; S6 merged into it in 3.8), DPS participants.
+- **Used by:** Step S2, «Avslutning» (after the cases, four for each role since 3.9.5; S6 merged into it in 3.8), DPS participants.
 - **Address goes in:** `forms["S2.dps"]` in `app/public/atlas-config.json`.
 - **Locked fields:** `studienavn`, `minutter`, `detaljer`, `versjon`.
 - **Intro:** «Dette skjemaet spør om hva du synes om ATLAS etter sakene, og har noen spørsmål til slutt. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form asks what you think of ATLAS after the cases, and has a few questions at the end. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
@@ -168,13 +168,13 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V1-D1 | `d_v1_d1` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Beholde og følge opp med en plan for ny vurdering / Keep and follow up with a plan for reassessment (`beholde_plan`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V1-B1 | `d_v1_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 2: the stop page**
+**Page 2: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | STOPP-V1 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
 
-**Page 3: the last page**
+**Page 3**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -183,7 +183,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V1-D2 | `d_v1_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Beholde og følge opp med en plan for ny vurdering / Keep and follow up with a plan for reassessment (`beholde_plan`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V1-B2 | `d_v1_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 4: the last page**
+**Page 4: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -214,13 +214,13 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V1-D1 | `d_v1_d1` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V1-B1 | `d_v1_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 2: the stop page**
+**Page 2: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | STOPP-V1 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
 
-**Page 3: the last page**
+**Page 3**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -229,13 +229,13 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V1-D2 | `d_v1_d2` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V1-B2 | `d_v1_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 4: the last page**
+**Page 4: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | STOPP3-V1 | `stopp_3` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given. |  |
 
-**Page 5: the last page**
+**Page 5**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -266,44 +266,44 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V3-D1 | `d_v3_d1` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V3-B1 | `d_v3_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 2: the last page**
+**Page 2**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | ALV-V3-1 | `alv_v3_1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor alvorlig mener du at Erlends situasjon er? / How severe do you think Erlend’s situation is? | 1 to 7: Ikke alvorlig / Not severe … Svært alvorlig / Very severe |
 
-**Page 3: the last page**
+**Page 3**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | BESKR-V3-1 | `beskr_v3_1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvis du skulle henvise Erlend til DPS, hvor alvorlig ville du beskrive situasjonen hans i henvisningen? / If you were to refer Erlend to DPS, how severe would you describe his situation in the referral? | 1 to 7: Ikke alvorlig / Not severe … Svært alvorlig / Very severe |
 
-**Page 4: the last page**
+**Page 4: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | STOPP-V3 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Det skjer før du ser «Systemets vurdering». Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form, before you see ‘Systemets vurdering’. When you are back here, press ‘Next page’. Do not change the answers you have already given. |  |
 
-**Page 5: the last page**
+**Page 5**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | NOTE3-V3 | `tekst_3` | Tekst (no question) | No | Spørsmålene stilles en gang til. Svar ut fra hvordan du vurderer saken nå. Det er like nyttig om svaret er det samme som sist eller et annet. / The questions are asked once more. Answer from how you judge the case now. It is just as useful whether the answer is the same as last time or different. |  |
 | ALV-V3-2 | `alv_v3_2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor alvorlig mener du at Erlends situasjon er? / How severe do you think Erlend’s situation is? | 1 to 7: Ikke alvorlig / Not severe … Svært alvorlig / Very severe |
 
-**Page 6: the last page**
+**Page 6**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | BESKR-V3-2 | `beskr_v3_2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvis du skulle henvise Erlend til DPS, hvor alvorlig ville du beskrive situasjonen hans i henvisningen? / If you were to refer Erlend to DPS, how severe would you describe his situation in the referral? | 1 to 7: Ikke alvorlig / Not severe … Svært alvorlig / Very severe |
 
-**Page 7: the last page**
+**Page 7: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | STOPP2-V3 | `stopp_2` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og gjør saken ferdig til og med beslutningen din. ATLAS gir beskjed når du skal komme tilbake hit. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and work on the case up to and including your decision. ATLAS tells you when to come back here. When you are back here, press ‘Next page’. Do not change the answers you have already given. |  |
 
-**Page 8: the last page**
+**Page 8**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -312,7 +312,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V3-D2 | `d_v3_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V3-B2 | `d_v3_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 9: the last page**
+**Page 9: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -343,13 +343,13 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V3-B1 | `d_v3_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 | TILLIT-V3-1 | `tillit_v3_1` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | Obligatorisk | Hvor mye stoler du på at beskrivelsen av Erlend i henvisningen gir et riktig bilde av situasjonen hans? / How far do you trust that the referral’s description of Erlend gives an accurate picture of his situation? | 1 to 7: Stoler ikke på den / Do not trust it … Stoler helt på den / Trust it fully; then Vet ikke / Don't know, coded `vet_ikke` |
 
-**Page 2: the stop page**
+**Page 2: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | STOPP-V3 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
 
-**Page 3: the last page**
+**Page 3**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -358,7 +358,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V3-D2 | `d_v3_d2` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V3-B2 | `d_v3_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 4: the last page**
+**Page 4: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -390,13 +390,13 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V4-B1 | `d_v4_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 | TILLIT-V4-1 | `tillit_v4_1` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | Obligatorisk | Hvor mye stoler du på vurderingen DPS gjorde av denne henvisningen? / How much do you trust the assessment DPS made of this referral? | 1 to 7: Stoler ikke på den / Do not trust it … Stoler helt på den / Trust it fully; then Vet ikke / Don't know, coded `vet_ikke` |
 
-**Page 2: the stop page**
+**Page 2: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | STOPP-V4 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
 
-**Page 3: the last page**
+**Page 3**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -405,7 +405,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V4-D2 | `d_v4_d2` | Flervalg (én) | Obligatorisk | Hva vil du gjøre videre for Astrid? / What will you do next for Astrid? | Følge opp selv / Follow up myself (`folge_opp`); Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste) / Follow up myself and refer to another service (for example the municipal mental health service) (`folge_opp_annet`); Henvise til DPS på nytt med samme innhold / Re-refer to DPS with the same content (`henvise_samme`); Henvise til DPS på nytt med ny eller endret informasjon / Re-refer to DPS with new or changed information (`henvise_ny`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V4-B2 | `d_v4_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 4: the last page**
+**Page 4: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -437,13 +437,13 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V4-D1 | `d_v4_d1` | Flervalg (én) | Obligatorisk | Hva ville du svart fastlegen? / What would you answer the GP? | Stå ved avslaget slik det er / Stand by the rejection as it is (`sta_ved_returen`); Stå ved avslaget og forklare mer / Stand by the rejection and explain more (`sta_ved_forklare`); Be om en ny henvisning / Ask for a new referral (`ny_henvisning`); Vurdere henvisningen på nytt / Reassess the referral (`vurdere_pa_nytt`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V4-B1 | `d_v4_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 2: the stop page**
+**Page 2: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | STOPP-V4 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
 
-**Page 3: the last page**
+**Page 3**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -452,7 +452,7 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V4-D2 | `d_v4_d2` | Flervalg (én) | Obligatorisk | Hva ville du svart fastlegen? / What would you answer the GP? | Stå ved avslaget slik det er / Stand by the rejection as it is (`sta_ved_returen`); Stå ved avslaget og forklare mer / Stand by the rejection and explain more (`sta_ved_forklare`); Be om en ny henvisning / Ask for a new referral (`ny_henvisning`); Vurdere henvisningen på nytt / Reassess the referral (`vurdere_pa_nytt`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V4-B2 | `d_v4_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 4: the last page**
+**Page 4: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -482,13 +482,13 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V2-D1 | `d_v2_d1` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V2-B1 | `d_v2_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 2: the stop page**
+**Page 2: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | STOPP-V2 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
 
-**Page 3: the last page**
+**Page 3**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
@@ -497,7 +497,53 @@ Each case form has three pages, and each case has one form per role, so each rol
 | D-V2-D2 | `d_v2_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V2-B2 | `d_v2_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
-**Page 4: the last page**
+**Page 4: a stop page**
+
+| ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
+|---|---|---|---|---|---|
+| STOPP3-V2 | `stopp_3` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given. |  |
+
+**Page 5: the last page**
+
+| ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
+|---|---|---|---|---|---|
+| ENDRET-V2 | `endret_v2` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
+| HVA-V2 | `hva_v2` | Tekstsvar (langt), at most 3,800 characters | No | Hvis ja: hva? / If yes: what? |  |
+| D-V2-01 | `d_v2_01` | Tekstsvar (langt), at most 3,800 characters | No | Er ATLAS raskere, tregere eller like raskt som slik du jobber i dag med denne typen henvisning? / Is ATLAS faster, slower or as fast as the way you work today with this kind of referral? |  |
+| studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
+
+- **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."
+
+### S7.dps: «Torbjørn» / "Torbjørn"
+
+- **Used by:** Step S7 (V2 Torbjørn, a core case for DPS since 3.9.5), DPS participants.
+- **Address goes in:** `forms["S7.dps"]` in `app/public/atlas-config.json`.
+- **Locked fields:** `studienavn`.
+- **Intro:** «Dette skjemaet handler om saken til Torbjørn. Svar på første side med bare saken på skjermen. Resten svarer du på når ATLAS ber deg om det. Kritikk er like nyttig som ros. Ved å sende skjemaet samtykker du i at svarene dine, som ikke er knyttet til navnet ditt, brukes i forskningsprosjektet.» / "This form is about Torbjørn’s case. Answer the first page with only the case on the screen. You answer the rest when ATLAS asks you to. Criticism is as useful as praise. By sending the form, you consent to your answers, which are not linked to your name, being used in the research project."
+
+**Page 1**
+
+| ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
+|---|---|---|---|---|---|
+| D-V2-D1 | `d_v2_d1` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V2-B1 | `d_v2_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
+
+**Page 2: a stop page**
+
+| ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
+|---|---|---|---|---|---|
+| STOPP-V2 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
+
+**Page 3**
+
+| ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
+|---|---|---|---|---|---|
+| E11-V2 | `kontroll` | Flervalg (én) | Obligatorisk | Har du nå sett saken med ATLAS? / Have you now seen the case with ATLAS? | Ja / Yes; Nei / No |
+| NOTE-V2 | `tekst` | Tekst (no question) | No | Spørsmålene under handler om saken etter at du har sett den med ATLAS. Svar på nytt, uansett hva du svarte på side 1. / The questions below are about the case after you have seen it with ATLAS. Answer again, whatever you answered on page 1. |  |
+| D-V2-D2 | `d_v2_d2` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V2-B2 | `d_v2_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
+
+**Page 4: a stop page**
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mockNettskjema, recordSubmissions, submissions, configWithoutForms } from './mock';
-import { caseOnlyThenAtlas, frame, frameSteg, openCurrentCase, panel, pastDecisionPause, place, sendForm, startStudy, toFirstCase, toStopPage, confirmPage1, showAllParts, maybePastDecisionPause } from './helpers';
+import { caseOnlyThenAtlas, frame, frameSteg, openCurrentCase, panel, pastDecisionPause, place, sendForm, startStudy, toFirstCase, toStopPage, confirmPage1, showAllParts, maybePastDecisionPause, startCase } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -55,7 +55,7 @@ test('a reload during the ATLAS work reopens the form as S3-etter on the summary
 test('a reload in the case-only state reopens page 1 with S3 and asks for page 1 again', async ({ page }) => {
   await mockNettskjema(page);
   await toKari(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await toStopPage(page);
   await confirmPage1(page);
   await page.reload();
@@ -80,7 +80,7 @@ test('a failed send offers a retry in the same form, and the retry counts', asyn
 test('a skipped vignette form lets the case go on, and «Svar likevel» opens it as S3-etter', async ({ page }) => {
   await mockNettskjema(page);
   await toKari(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await panel(page).getByRole('button', { name: 'Hopp over skjemaet' }).click();
   await expect(panel(page)).toHaveCount(0);
   await page.getByRole('button', { name: 'Vis ATLAS' }).first().click();
@@ -100,7 +100,7 @@ test('a vignette form sent whole before «Vis ATLAS» counts as sent, and is not
   await mockNettskjema(page);
   await recordSubmissions(page);
   await toKari(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   // 3.8: past page 1 the stop card covers the form; sending it whole means showing it again on purpose.
   await toStopPage(page);
   await panel(page).getByRole('button', { name: 'Endre svarene i første del' }).click();
@@ -128,7 +128,7 @@ test('a vignette form sent whole before «Vis ATLAS» counts as sent, and is not
 test('the stop card covers the form until «Vis ATLAS», and the form can still be shown on purpose', async ({ page }) => {
   await mockNettskjema(page);
   await toKari(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await toStopPage(page);
   // 3.8: the stop card covers the form, so its «Neste» cannot be pressed past the stop page by mistake.
   await expect(panel(page).locator('[data-next-step="show-atlas"]')).toBeVisible();
@@ -141,7 +141,7 @@ test('the stop card covers the form until «Vis ATLAS», and the form can still 
 test('resizing across the inline threshold keeps the open form where it was', async ({ page }) => {
   await mockNettskjema(page);
   await toKari(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await toStopPage(page);
   await expect(panel(page)).toHaveAttribute('data-inline', 'true');
   await page.setViewportSize({ width: 1000, height: 800 });
@@ -212,7 +212,7 @@ test('restarting unfinished steps keeps the sent ledger, the role and the «Vis 
   await expect(page).toHaveURL(/#\/studie\/hjem$/);
   await expect(page.getByText('Fastlege', { exact: true }).first()).toBeVisible();
   await openCurrentCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   // ATLAS was shown before, so the form opens as S3-etter.
   expect(await frameSteg(page)).toBe('S3-etter');
 });

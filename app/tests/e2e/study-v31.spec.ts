@@ -15,8 +15,7 @@ import {
   startStudy,
   toFirstCase,
   toHome,
-  maybePastDecisionPause,
-} from './helpers';
+  maybePastDecisionPause, startCase } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -138,7 +137,7 @@ test('S9 from the overview opens in the panel with the role, the study name, the
 test('S9 never replaces an open step form: during a case it opens in a new tab, and its receipt marks no step', async ({ page, context }) => {
   await mockNettskjema(context);
   await toFirstCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await expect(frame(page).locator('#page')).toHaveText('Side 1 av 5');
   expect(await frameSteg(page)).toBe('S3');
 
@@ -201,7 +200,7 @@ test('the end of a case asks once about its screens; from then on the tab is the
 test('the study link opened again asks first; «Fortsett der du slapp» goes back into the case and its form', async ({ page, context }) => {
   await mockNettskjema(context);
   await toFirstCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await expect(frame(page).locator('#page')).toHaveText('Side 1 av 5');
   // The same link in a new tab, as a participant (or the next one on a shared computer) would open it.
   const again = await context.newPage();

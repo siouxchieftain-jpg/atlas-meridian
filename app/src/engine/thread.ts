@@ -66,6 +66,9 @@ export function deriveThread(input: ThreadInput): ThreadOutput {
   const { caseId } = input;
   if (caseId === 'astrid') return withNewReferral(input, astridThread(input));
   if (caseId === 'kari' || caseId === 'erlend') return withNewReferral(input, referralThread(input));
+  // 3.9.5 (ruling B-21): Torbjørn's referral reaches DPS too. On the DPS side it runs as Kari's does, the GP's reply
+  // scripted; the GP side's case still ends with the referral sent, so a played GP side never answers DPS here (review).
+  if (caseId === 'torbjorn' && input.viewer === 'dps') return referralThread({ ...input, gpPlayed: false });
   return { messages: [], awaiting: null, heldReply: false, ended: true };
 }
 

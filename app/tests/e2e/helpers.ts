@@ -77,22 +77,37 @@ export async function doTour(page: Page) {
 }
 
 /**
- * The current case's briefing (3.4): from the start page, its sheen leads to the list and the study card there opens
- * the case (a case left in the middle goes on from the start page's sheen); from the list, the study card.
+ * Opens the current case (3.9.5, ruling B-21): from the start page its sheen leads to the list (a case left in the middle
+ * goes on from the start page's sheen), and the case starts from its own card in the list, past the briefing.
  */
 export async function openCurrentCase(page: Page) {
   const hero = page.locator('[data-start-hero]');
+  const listStart = page.locator('[data-list-case] [data-open-case]');
   // Wait for the start page or the list to draw before choosing the way in: isVisible() does not wait (3.6 review S1).
-  await expect(hero.or(page.locator('[data-study-card] [data-open-case]')).first()).toBeVisible();
+  await expect(hero.or(listStart).first()).toBeVisible();
   if (await hero.isVisible()) {
-    if (await hero.locator('[data-open-case]').isVisible()) await hero.locator('[data-open-case]').click();
-    else {
+    if (await hero.locator('[data-open-case]').isVisible()) {
+      await hero.locator('[data-open-case]').click();
+      // A case not yet started opens on its briefing from the start page: start it there (wait for either page first).
+      const start = page.getByRole('button', { name: 'Start saken' });
+      await expect(start.or(page.locator('[data-case-head], [data-atlas-card]')).first()).toBeVisible();
+      if (await start.isVisible()) await start.click();
+    } else {
       await hero.locator('[data-to-list]').click();
       await expect(page.getByRole('heading', { level: 1, name: LIST_HEADING })).toBeVisible();
-      await page.locator('[data-study-card] [data-open-case]').click();
+      await listStart.click();
     }
-  } else await page.locator('[data-study-card] [data-open-case]').click();
-  await expect(page.getByRole('button', { name: /^(Start saken|Fortsett saken)$/ })).toBeVisible();
+  } else await listStart.click();
+  await expect(page.locator('[data-case-head], [data-atlas-card]').first()).toBeVisible();
+}
+
+/**
+ * 3.9.5: the case starts from the list's card, so a test that pressed «Start saken» on the briefing finds the case
+ * already started. Presses it only where the briefing is on screen (a case opened another way).
+ */
+export async function startCase(page: Page) {
+  const start = page.getByRole('button', { name: 'Start saken' });
+  if (await start.isVisible().catch(() => false)) await start.click();
 }
 
 /** S1, the overview, the tour and Kari's briefing: ready for the first case (v3.1). */
@@ -136,7 +151,7 @@ export async function confirmPage1(page: Page) {
 
 /** Start a case and answer page 1 up to the stop page, then press «Vis ATLAS» from the panel. */
 export async function caseOnlyThenAtlas(page: Page) {
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await expect(page.getByText('Uten ATLAS', { exact: true }).first()).toBeVisible();
   await toStopPage(page);
   await confirmPage1(page);

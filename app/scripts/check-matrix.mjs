@@ -21,8 +21,8 @@ if (start < 0) throw new Error('the matrix page has no section 10');
 const end = page.indexOf('\n## ', start + 5);
 const section = page.slice(start, end < 0 ? undefined : end);
 
-const CASE_FORMS = { V1: ['S3.fastlege', 'S3.dps'], V3: ['S4.fastlege', 'S4.dps'], V4: ['S5.fastlege', 'S5.dps'], V2: ['S7.fastlege'] };
-const CORE = ['S1', 'S2.fastlege', 'S2.dps', 'S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps', 'S7.fastlege'];
+const CASE_FORMS = { V1: ['S3.fastlege', 'S3.dps'], V3: ['S4.fastlege', 'S4.dps'], V4: ['S5.fastlege', 'S5.dps'], V2: ['S7.fastlege', 'S7.dps'] };
+const CORE = ['S1', 'S2.fastlege', 'S2.dps', 'S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps', 'S7.fastlege', 'S7.dps'];
 const QUESTION = (it) => !['locked', 'stop', 'note', 'heading'].includes(it.type);
 const SKIP_TEXT = new Set(['', '(unchanged)', '(per case)']);
 const SKIP_OPTS = new Set(['', '(unchanged)', '(per case)']);

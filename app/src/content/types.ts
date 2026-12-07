@@ -422,6 +422,7 @@ export type FormKey =
   | 'S5.fastlege'
   | 'S5.dps'
   | 'S7.fastlege'
+  | 'S7.dps'
   | 'S8'
   | 'S9'
   | 'R1'

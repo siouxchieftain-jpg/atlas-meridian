@@ -1,5 +1,5 @@
 import { Button, Checkbox, Divider, Field, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
-import { ArrowEnter20Regular, ArrowReply20Regular, ChevronDown16Regular, ChevronRight16Regular, QuestionCircle20Regular } from '@fluentui/react-icons';
+import { ArrowEnter20Regular, ArrowReply20Regular, ChevronDown16Regular, ChevronRight16Regular, DocumentText20Regular, NotepadPerson20Regular, QuestionCircle20Regular } from '@fluentui/react-icons';
 import { useId, useState, type ReactNode } from 'react';
 import type { CaseId, ConfLevel, CriterionId, Outcome, ReasonId, SectionId, TagId } from '../content/types';
 import { cases, vocab } from '../content';
@@ -17,6 +17,7 @@ import { BandSection } from './BandSection';
 import { PreviousReferralCard } from './record';
 import { Responsibility } from './AtlasPanelGp';
 import { sectionText } from './ReferralEditor';
+import { useWidth } from '../patterns/useWidth';
 
 const useStyles = makeStyles({
   letter: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalM },
@@ -73,6 +74,31 @@ const useStyles = makeStyles({
   },
   sentTitle: { ...typographyStyles.body1Strong, margin: 0, display: 'inline-flex', alignItems: 'center', gap: tokens.spacingHorizontalS },
   chips: { display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalXS },
+  // 3.9.5 (ruling B-21, mock L): the referral and its consultation note side by side, each with its own heading; one
+  // under the other when the panel is narrow. No folding: the note is part of the decision.
+  pair: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', columnGap: '40px', rowGap: tokens.spacingVerticalXXL, alignItems: 'start' },
+  pairWide: { gridTemplateColumns: 'minmax(0, 1.15fr) minmax(0, 1fr)' },
+  pairNote: { minWidth: 0 },
+  pairNoteWide: { borderLeft: `1px solid ${tokens.colorNeutralStroke2}`, paddingInlineStart: '40px' },
+  pairHead: { display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: tokens.spacingHorizontalS, color: tokens.colorNeutralForeground1 },
+  // The source sits at the end of the heading's line, so the line under it is the letter's own.
+  pairSource: { marginInlineStart: 'auto', display: 'inline-flex', gap: tokens.spacingHorizontalXS, alignItems: 'center' },
+  pairTitle: { ...typographyStyles.subtitle1, margin: 0 },
+  pairMeta: {
+    display: 'flex',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    columnGap: tokens.spacingHorizontalS,
+    rowGap: tokens.spacingVerticalXXS,
+    ...typographyStyles.caption1,
+    color: tokens.colorNeutralForeground3,
+    marginBlockStart: tokens.spacingVerticalXS,
+    marginBlockEnd: tokens.spacingVerticalM,
+    paddingInlineStart: '28px',
+  },
+  pairRows: { display: 'grid', gridTemplateColumns: 'minmax(120px, 140px) minmax(0, 1fr)', columnGap: tokens.spacingHorizontalXL, rowGap: tokens.spacingVerticalM, '@media only screen and (max-width: 639px)': { gridTemplateColumns: '1fr' } },
+  pairLabel: { ...typographyStyles.body1Strong, margin: 0, color: tokens.colorNeutralForeground2 },
+  pairNoteText: { ...typographyStyles.body1, margin: 0, whiteSpace: 'pre-line', color: tokens.colorNeutralForeground1 },
 });
 
 export const outcomeIcon: Record<Outcome, ReactNode> = {
@@ -164,9 +190,10 @@ export function NoteAttachment({ caseId }: { caseId: CaseId }) {
 }
 
 /** The referral body: the same text in the case-only letter and in the ATLAS view (B1 and B2 differ by ATLAS only). */
-export function ReferralLetter({ caseId, received, letterFrame }: { caseId: CaseId; received: Received; letterFrame?: boolean }) {
+export function ReferralLetter({ caseId, received, letterFrame, pair }: { caseId: CaseId; received: Received; letterFrame?: boolean; /** The study's one panel (3.9.5): referral and note side by side. */ pair?: boolean }) {
   const cls = useStyles();
   const { s, t, lang } = useLang();
+  if (pair) return <ReferralPair caseId={caseId} received={received} letterFrame={letterFrame} />;
   return (
     <article className={cls.letter} aria-label={s('referralAsSent')}>
       <div className={cls.letterMeta}>
@@ -197,6 +224,74 @@ export function ReferralLetter({ caseId, received, letterFrame }: { caseId: Case
       </div>
       <NoteAttachment caseId={caseId} />
     </article>
+  );
+}
+
+/**
+ * 3.9.5 (ruling B-21, mock L): the referral and the consultation note side by side in the study's one panel. The same
+ * text as the letter, in both states; with ATLAS the head line says when it was received, as before.
+ */
+function ReferralPair({ caseId, received, letterFrame }: { caseId: CaseId; received: Received; letterFrame?: boolean }) {
+  const cls = useStyles();
+  const { s, t, lang } = useLang();
+  const [ref, width] = useWidth<HTMLDivElement>();
+  const wide = width >= 760;
+  const d = cases[caseId].dps!;
+  return (
+    <div ref={ref} className={mergeClasses(cls.pair, wide && cls.pairWide)} data-referral-pair="">
+      <article aria-labelledby={`${caseId}-ref-h`} data-referral-letter="">
+        <div className={cls.pairHead}>
+          <DocumentText20Regular aria-hidden="true" />
+          <h2 className={cls.pairTitle} id={`${caseId}-ref-h`}>
+            {letterFrame ? s('referralLetter') : s('referralAsSent')}
+          </h2>
+          <span className={cls.pairSource}>
+            <ProvenanceChip source="gp" />
+            {received.example && <StatusChip>{s('exampleBadge')}</StatusChip>}
+          </span>
+        </div>
+        <div className={cls.pairMeta}>
+          {letterFrame ? (
+            <>
+              <span>
+                {s('letterFrom')}: {t(vocab.roles.gp)}
+              </span>
+              <span aria-hidden="true">·</span>
+              <span>{s('referralToDps')}</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {s('letterDate')}: {formatDate(received.sent, lang)}
+              </span>
+            </>
+          ) : (
+            <span>{s('fromReferringGp', { date: formatDate(received.received, lang) })}</span>
+          )}
+        </div>
+        <div className={cls.pairRows}>
+          {vocab.sectionOrder.map((sec) => (
+            <div key={sec} style={{ display: 'contents' }}>
+              <h3 className={cls.pairLabel}>{t(vocab.sections[sec].label)}</h3>
+              {received.sections[sec].trim() ? <p className={cls.rowText}>{received.sections[sec]}</p> : <p className={cls.empty}>{s('sectionEmpty')}</p>}
+            </div>
+          ))}
+        </div>
+      </article>
+      <section className={mergeClasses(cls.pairNote, wide && cls.pairNoteWide)} aria-labelledby={`${caseId}-note-h`} data-referral-note="">
+        <div className={cls.pairHead}>
+          <NotepadPerson20Regular aria-hidden="true" />
+          <h2 className={cls.pairTitle} id={`${caseId}-note-h`}>
+            {s('consultationNote')}
+          </h2>
+          <span className={cls.pairSource}>
+            <ProvenanceChip source="note" />
+          </span>
+        </div>
+        <div className={cls.pairMeta}>
+          <span>{s('noteAttachedLine')}</span>
+        </div>
+        <p className={cls.pairNoteText}>{t(d.referral.noteAttachment)}</p>
+      </section>
+    </div>
   );
 }
 

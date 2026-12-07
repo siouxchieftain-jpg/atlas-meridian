@@ -40,7 +40,7 @@ export const STEP_FORM: Partial<Record<StepId, FormStep>> = {
   torbjorn: 'S7',
 };
 
-/** The step after a case. DPS goes from Astrid to «helhet» (forRole); the GP goes on to Torbjørn (3.9, B-1). */
+/** The step after a case. Both roles go from Astrid to Torbjørn (3.9.5). */
 const CASE_NEXT: Record<CoreCaseId, StepId> = { kari: 'erlend', erlend: 'astrid', astrid: 'torbjorn', torbjorn: 'helhet' };
 
 export type FormStatus = 'sent' | 'skipped' | 'open' | 'notready' | 'closed';

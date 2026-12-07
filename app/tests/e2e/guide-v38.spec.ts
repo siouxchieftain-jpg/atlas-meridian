@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { mockNettskjema } from './mock';
-import { doTour, openCurrentCase, panel, place, sendForm, startStudy, toHome, toStopPage } from './helpers';
+import { doTour, openCurrentCase, panel, place, sendForm, startStudy, toHome, toStopPage, startCase } from './helpers';
 
 /** 3.8: one next step at a time, marked; the task's parts as a checklist that ticks itself. */
 
@@ -10,10 +10,12 @@ test('3.8: the stop card carries the «Trykk her» mark; the checklist under the
   await sendForm(page);
   await toHome(page);
   await doTour(page);
-  await openCurrentCase(page);
-  // The briefing's one way on is marked.
+  // 3.9.5 (B-21): the list's card marks its one way on, and starts the case past the briefing.
+  await page.locator('[data-start-hero] [data-to-list]').click();
+  await expect(page.locator('[data-list-case="kari"] [data-next-mark]')).toHaveCount(1);
   await expect(page.locator('[data-next-mark]')).toHaveCount(1);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await openCurrentCase(page);
+  await startCase(page);
   // Before «Vis ATLAS», the locked ATLAS card stands where ATLAS will open.
   const locked = page.locator('[data-atlas-card="locked"]');
   await expect(locked).toContainText('ATLAS åpner her når du har svart på første del og trykket «Vis ATLAS».');
@@ -94,7 +96,7 @@ test('3.8: the study map opens from the header as a panel; «Fortsett» goes bac
   await toHome(page);
   await doTour(page);
   await openCurrentCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   const url = page.url();
   // The rail holds the system's own pages only (Jishnu, 24 November).
   await expect(page.getByRole('link', { name: 'Studien' })).toHaveCount(0);

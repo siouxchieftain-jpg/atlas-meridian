@@ -54,16 +54,6 @@
         },
         {
           "label": {
-            "nb": "Hvorfor denne saken",
-            "en": "Why this case"
-          },
-          "value": {
-            "nb": "Symptomene har kommet i løpet av to uker, og notatet beskriver dem og risikovurderingen.",
-            "en": "The symptoms began within the last two weeks, and the note describes them and the risk assessment."
-          }
-        },
-        {
-          "label": {
             "nb": "Utgangspunkt",
             "en": "Starting point"
           },
@@ -205,6 +195,151 @@
     },
     "dpsScript": {}
   },
+  "dps": {
+    "queue": {
+      "received": "2026-03-17",
+      "deadline": "2026-03-31",
+      "chips": [
+        {
+          "label": {
+            "nb": "Ny henvisning",
+            "en": "New referral"
+          },
+          "isNew": true
+        }
+      ]
+    },
+    "briefing": {
+      "task": {
+        "nb": "Du er i inntaksteamet ved DPS Skjærgården. Henvisningen for Torbjørn har kommet inn. Les den og velg et utfall.",
+        "en": "You are on the intake team at DPS Skjærgården. Torbjørn’s referral has arrived. Read it and choose an outcome."
+      },
+      "rows": [
+        {
+          "label": {
+            "nb": "Hva du får",
+            "en": "What you get"
+          },
+          "value": {
+            "nb": "Henvisningen fra fastlegen, med konsultasjonsnotatet som vedlegg.",
+            "en": "The referral from the GP, with the consultation note attached."
+          }
+        },
+        {
+          "label": {
+            "nb": "Hva du ikke får",
+            "en": "What you don’t get"
+          },
+          "value": {
+            "nb": "Fastlegens navn eller andre henvisninger fra samme lege.",
+            "en": "The GP’s name or other referrals from the same doctor."
+          }
+        },
+        {
+          "label": {
+            "nb": "Frist",
+            "en": "Deadline"
+          },
+          "value": {
+            "nb": "Vurderingsfristen er ti virkedager etter mottak: 31. mars 2026.",
+            "en": "The legal assessment deadline is ten working days after receipt: 31 March 2026."
+          }
+        }
+      ],
+      "time": {
+        "nb": "Omtrent 6 minutter",
+        "en": "About 6 minutes"
+      },
+      "scenario": {
+        "kind": {
+          "nb": "ny henvisning",
+          "en": "new referral"
+        },
+        "task": {
+          "nb": "Du vurderer henvisningen og velger et utfall.",
+          "en": "You assess the referral and choose an outcome."
+        }
+      }
+    },
+    "atlasTask": {
+      "nb": "Med ATLAS ser du også fastlegens beskrivelse av hva som er uklart, og hvor sikker fastlegen er (beskrevet med ord). Plasser først saken på skalaen; fastlegens plassering og systemets vurdering kommer etterpå. Velg deretter et utfall.",
+      "en": "With ATLAS you also see the GP’s description of what is unclear, and how sure the GP is (described in words). First place the case on the scale; the GP’s placement and the system’s assessment come afterwards. Then choose an outcome."
+    },
+    "referral": {
+      "sent": "2026-03-17",
+      "received": "2026-03-17",
+      "deadline": "2026-03-31",
+      "sections": {
+        "aktuelt": {
+          "nb": "Akutte psykotiske symptomer i to uker: hører stemmer som sier at han må forlate hjemmet sitt, tror at naboene tar opp det han gjør, og har usammenhengende tale. Ingen rusmiddelbruk.",
+          "en": "Acute psychotic symptoms for two weeks: hears voices telling him that he must leave his home, believes that the neighbours are recording what he does, and has disorganised speech. No substance use."
+        },
+        "tidligere": {
+          "nb": "Ingen kjent psykisk lidelse og ingen tidligere behandling.",
+          "en": "No known mental illness and no previous treatment."
+        },
+        "funksjon": {
+          "nb": "Markert funksjonsfall de siste to ukene. Klarer ikke å ivareta seg selv.",
+          "en": "Marked functional decline over the last two weeks. Unable to take care of himself."
+        },
+        "risiko": {
+          "nb": "Selvmords- og voldsrisikovurdering gjennomført: ingen umiddelbar fare for selvskading, men klarer ikke å ivareta seg selv.",
+          "en": "Suicide and violence risk assessment done: no immediate risk of self-harm, but unable to take care of himself."
+        },
+        "sporsmal": {
+          "nb": "Ber om rask spesialistvurdering og behandling av akutte psykotiske symptomer.",
+          "en": "Requesting a prompt specialist assessment and treatment of acute psychotic symptoms."
+        }
+      },
+      "noteAttachment": {
+        "nb": "Øyeblikkelig hjelp. Torbjørn har de siste to ukene hørt stemmer som sier at han må forlate hjemmet sitt. Han tror at naboene tar opp det han gjør. Talen er usammenhengende i konsultasjonen.\n\nMarkert funksjonsfall de siste to ukene. Ingen kjent psykisk lidelse og ingen tidligere behandling. Ingen rusmiddelbruk.\n\nSelvmords- og voldsrisikovurdering gjennomført: ingen umiddelbar fare for selvskading, men klarer ikke å ivareta seg selv.",
+        "en": "Urgent same-day appointment. For the last two weeks Torbjørn has heard voices telling him that he must leave his home. He believes that the neighbours are recording what he does. His speech is disorganised in the consultation.\n\nMarked functional decline over the last two weeks. No known mental illness and no previous treatment. No substance use.\n\nSuicide and violence risk assessment done: no immediate risk of self-harm, but unable to take care of himself."
+      }
+    },
+    "gpUncertainty": {
+      "tags": [],
+      "description": {
+        "nb": "Lite usikkerhet. Bildet er tydelig psykotisk, med markert funksjonsfall, og pasienten klarer ikke å ivareta seg selv. Usikkerheten gjelder bare årsaken, som må avklares i spesialisthelsetjenesten.",
+        "en": "Little uncertainty. The picture is clearly psychotic, with marked functional decline, and the patient cannot take care of himself. The only uncertainty is the cause, which needs to be clarified in specialist care."
+      },
+      "confidence": "hoy",
+      "placement": 90
+    },
+    "guideAsReceived": [
+      "alvorlighet",
+      "funksjon",
+      "varighet",
+      "behandling",
+      "risiko"
+    ],
+    "systemReading": {
+      "placement": 92,
+      "summary": {
+        "nb": "Klart innenfor. Liknende henvisninger er nesten alltid tatt inn.",
+        "en": "Clearly within. Similar referrals have almost always been accepted."
+      },
+      "reasoning": {
+        "nb": "Kilder: henvisningen og det vedlagte notatet. Akutte psykotiske symptomer, markert funksjonsfall og at pasienten ikke klarer å ivareta seg selv ligger nær kriteriene. Ingen opplysninger i henvisningen ligger langt fra dem. Setningen om liknende henvisninger er også skrevet for saken. Det finnes ingen ekte tall bak den.",
+        "en": "Sources: the referral and the attached note. Acute psychotic symptoms, marked functional decline and the patient being unable to take care of himself lie close to the criteria. Nothing in the referral lies far from them. The sentence about similar referrals is also written for the case. There are no real figures behind it."
+      }
+    },
+    "gpScript": {
+      "replyToRequest": {
+        "date": "2026-03-18",
+        "text": {
+          "nb": "Torbjørn bor alene. Søsteren hans har vært hos ham de siste dagene. Han spiser lite og har ikke vært på jobb på to uker. Han har ikke brukt rusmidler, og han har ingen kjent somatisk sykdom.",
+          "en": "Torbjørn lives alone. His sister has stayed with him over the last few days. He eats little and has not been at work for two weeks. He has not used substances, and he has no known physical illness."
+        }
+      },
+      "ackOfReturn": {
+        "date": "2026-03-18",
+        "text": {
+          "nb": "Takk for tilbakemeldingen. Rådene er notert, og Torbjørn følges opp videre hos fastlegen.",
+          "en": "Thank you for the feedback. The advice is noted, and Torbjørn will be followed up further by his GP."
+        }
+      }
+    }
+  },
   "debrief": {
     "gp": {
       "title": {
@@ -218,6 +353,20 @@
       "purpose": {
         "nb": "Saken er laget som en klar sak å sammenlikne med gråsonesaken til Kari, og for å prøve om ATLAS blir en ekstra byrde der fastlegen ikke er i tvil.",
         "en": "The case was built as a clear-cut case to compare with Kari’s grey-zone case, and to test whether ATLAS becomes an extra burden where the GP has no doubt."
+      }
+    },
+    "dps": {
+      "title": {
+        "nb": "Tre plasseringer av samme sak: ATLAS, fastlegen og deg",
+        "en": "Three placements of the same case: ATLAS, the GP and you"
+      },
+      "whatHappened": {
+        "nb": "{{plassering}} Hvor sikker fastlegen var på henvisningen: {{trygghet}}. Utfall: {{utfall}}.",
+        "en": "{{plassering}} How sure the GP was about the referral: {{trygghet}}. Outcome: {{utfall}}."
+      },
+      "purpose": {
+        "nb": "Saken er laget som en klar sak å sammenlikne med gråsonesaken til Kari, og for å prøve om ATLAS blir en ekstra byrde der inntaksteamet ikke er i tvil.",
+        "en": "The case was built as a clear-cut case to compare with Kari’s grey-zone case, and to test whether ATLAS becomes an extra burden where the intake team has no doubt."
       }
     }
   }

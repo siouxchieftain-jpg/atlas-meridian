@@ -462,8 +462,8 @@ export function StudyMap({ inPanel, here, onGo }: { inPanel?: boolean; here?: st
   const role = study.role ?? 'gp';
   const parts: { n: 1 | 2 | 3; title: string; steps: StepId[] }[] = [
     { n: 1, title: s('partIntro'), steps: STEP_ORDER.filter((x) => partOf(x) === 1) },
-    // DPS has no Torbjørn case (3.9, B-1).
-    { n: 2, title: s(partTwoLabel(role)), steps: STEP_ORDER.filter((x) => partOf(x) === 2 && !(x === 'torbjorn' && role === 'dps')) },
+    // Both roles work Torbjørn since 3.9.5 (ruling B-21).
+    { n: 2, title: s(partTwoLabel(role)), steps: STEP_ORDER.filter((x) => partOf(x) === 2) },
     { n: 3, title: s('partEnd'), steps: STEP_ORDER.filter((x) => partOf(x) === 3) },
   ];
   const H = inPanel ? 'h3' : 'h2';

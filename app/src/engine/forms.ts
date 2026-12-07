@@ -8,7 +8,7 @@ import { instrument } from '../content';
 export type Round = 'pilot' | 'study';
 
 /** The study's own forms. R1 and R2 (review mode) are the same in both rounds. */
-export const STUDY_FORM_KEYS: FormKey[] = ['S1', 'S2.fastlege', 'S2.dps', 'S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps', 'S7.fastlege', 'S8', 'S9'];
+export const STUDY_FORM_KEYS: FormKey[] = ['S1', 'S2.fastlege', 'S2.dps', 'S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps', 'S7.fastlege', 'S7.dps', 'S8', 'S9'];
 
 /** Runtime configuration, edited by the owner in public/atlas-config.json. */
 export interface AtlasConfig {
@@ -121,7 +121,8 @@ export function formKeyFor(step: FormStep, role: Role): FormKey {
     case 'S5':
       return `S5.${r}` as FormKey;
     case 'S7':
-      return 'S7.fastlege';
+      // Both roles since 3.9.5 (DPS had no Torbjørn before).
+      return `S7.${r}` as FormKey;
     case 'S8':
       return 'S8';
     case 'S9':

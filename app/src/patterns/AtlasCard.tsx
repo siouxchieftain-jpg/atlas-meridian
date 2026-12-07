@@ -1,9 +1,9 @@
 import { makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
-import { Eye16Regular, LockClosed16Regular } from '@fluentui/react-icons';
+import { Eye16Regular, LockClosed16Regular, LockClosed20Regular } from '@fluentui/react-icons';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { vocab } from '../content';
 import { useLang } from '../i18n/i18n';
-import { band } from '../theme/constants';
+import { band, guideImage } from '../theme/constants';
 
 /**
  * ATLAS as one card on a case page (3.8, Jishnu 24 November): the same card in both states, so the participant sees where
@@ -29,6 +29,8 @@ const lavender = band.systemMarker.colour;
 const useStyles = makeStyles({
   card: {
     position: 'relative',
+    // The fade's cloth paints under the card's words (3.9.5, check 24).
+    isolation: 'isolate',
     display: 'flex',
     flexDirection: 'column',
     gap: tokens.spacingVerticalM,
@@ -84,6 +86,101 @@ const useStyles = makeStyles({
   },
   pillLocked: { backgroundColor: tokens.colorNeutralBackground4, color: tokens.colorNeutralForeground2 },
   arrived: { ...typographyStyles.body1Strong, margin: 0, color: tokens.colorBrandForeground1 },
+  // 3.9.5 (ruling B-21, mock L): locked, the card is ATLAS's place on the page: the organza in black and white behind
+  // white, a lock in a white circle, what opens here, and «Uten ATLAS». Nothing moves while it is locked.
+  lockedCard: {
+    position: 'relative',
+    isolation: 'isolate',
+    overflow: 'hidden',
+    display: 'flex',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    columnGap: tokens.spacingHorizontalL,
+    rowGap: tokens.spacingVerticalM,
+    minHeight: '96px',
+    paddingInline: tokens.spacingHorizontalXXL,
+    paddingBlock: tokens.spacingVerticalXL,
+    borderRadius: tokens.borderRadiusMedium,
+    border: `1px solid ${tokens.colorNeutralStroke2}`,
+    backgroundColor: tokens.colorNeutralBackground1,
+    scrollMarginTop: 'calc(var(--atlas-header-h, 48px) + 12px)',
+    '@media (forced-colors: active)': { border: '1px solid CanvasText' },
+  },
+  art: {
+    position: 'absolute',
+    inset: 0,
+    zIndex: -2,
+    backgroundImage: guideImage,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center 60%',
+    filter: 'grayscale(1) contrast(1.05)',
+    opacity: 0.45,
+    pointerEvents: 'none',
+    '@media (forced-colors: active)': { display: 'none' },
+    '@media print': { display: 'none' },
+  },
+  // White from the left, so the words sit on white and the cloth shows on the right.
+  artWash: {
+    position: 'absolute',
+    inset: 0,
+    zIndex: -1,
+    background: 'linear-gradient(90deg, #FFFFFF 18%, rgba(255, 255, 255, 0.55) 55%, rgba(255, 255, 255, 0.15) 100%)',
+    pointerEvents: 'none',
+    '@media (forced-colors: active)': { display: 'none' },
+  },
+  lockCircle: {
+    flex: '0 0 44px',
+    width: '44px',
+    height: '44px',
+    boxSizing: 'border-box',
+    borderRadius: tokens.borderRadiusCircular,
+    backgroundColor: tokens.colorNeutralBackground1,
+    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    boxShadow: tokens.shadow2,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: tokens.colorNeutralForeground2,
+  },
+  lockedBody: { flex: '1 1 320px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXS },
+  lockedName: {
+    ...typographyStyles.caption1Strong,
+    margin: 0,
+    color: tokens.colorNeutralForeground3,
+    letterSpacing: '0.04em',
+    ':focus': { outline: 'none' },
+    ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '2px' },
+  },
+  badge: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '4px',
+    minHeight: '24px',
+    paddingInline: '10px',
+    borderRadius: tokens.borderRadiusMedium,
+    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    backgroundColor: tokens.colorNeutralBackground1,
+    ...typographyStyles.caption1Strong,
+    color: tokens.colorNeutralForeground1,
+  },
+  // When ATLAS opens, the black-and-white cloth fades out (200 ms) as the card arrives; no motion where motion is reduced.
+  fadeArt: {
+    position: 'absolute',
+    inset: 0,
+    backgroundImage: guideImage,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center 60%',
+    filter: 'grayscale(1)',
+    pointerEvents: 'none',
+    zIndex: -1,
+    borderRadius: 'inherit',
+    opacity: 0,
+    animationName: { from: { opacity: 0.45 }, to: { opacity: 0 } },
+    animationDuration: '200ms',
+    animationTimingFunction: 'ease-out',
+    '@media (prefers-reduced-motion: reduce)': { display: 'none' },
+    '@media (forced-colors: active)': { display: 'none' },
+  },
 });
 
 export function AtlasCard({
@@ -123,6 +220,26 @@ export function AtlasCard({
     }, 80);
     return () => window.clearTimeout(id);
   }, [arrive]);
+  if (!on)
+    return (
+      <section ref={rootRef} className={cls.lockedCard} aria-labelledby={headId} data-atlas-card="locked" data-case-only={locked ? '' : undefined}>
+        <div className={cls.art} aria-hidden="true" />
+        <div className={cls.artWash} aria-hidden="true" />
+        <span className={cls.lockCircle} aria-hidden="true">
+          <LockClosed20Regular />
+        </span>
+        <div className={cls.lockedBody}>
+          <h2 className={cls.lockedName} id={headId} ref={headRef} tabIndex={-1}>
+            ATLAS
+          </h2>
+          {children}
+        </div>
+        <span className={cls.badge}>
+          <LockClosed16Regular aria-hidden="true" />
+          {s('utenAtlas')}
+        </span>
+      </section>
+    );
   return (
     <section
       ref={rootRef}
@@ -131,6 +248,7 @@ export function AtlasCard({
       data-atlas-card={on ? 'on' : 'locked'}
       data-case-only={locked ? '' : undefined}
     >
+      {arrive && <div className={cls.fadeArt} aria-hidden="true" />}
       <div className={cls.head}>
         <h2 className={mergeClasses(cls.title, !on && cls.titleLocked)} id={headId} ref={headRef} tabIndex={-1}>
           ATLAS

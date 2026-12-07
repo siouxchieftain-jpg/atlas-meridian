@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { instrument } from '../../src/content';
+import { formKeyFor } from '../../src/engine/forms';
 import type { InstrumentForm, InstrumentItem } from '../../src/content/types';
 
 // ATLAS 3.9: the question set of the vault matrix, section 10 (2 December 2026), and rulings B-1 to B-4. The full
@@ -16,7 +17,7 @@ const item = (key: string, id: string): InstrumentItem => {
   if (!it) throw new Error(`${key} has no ${id}`);
   return it;
 };
-const CASE_FORMS = { V1: ['S3.fastlege', 'S3.dps'], V3: ['S4.fastlege', 'S4.dps'], V4: ['S5.fastlege', 'S5.dps'], V2: ['S7.fastlege'] } as const;
+const CASE_FORMS = { V1: ['S3.fastlege', 'S3.dps'], V3: ['S4.fastlege', 'S4.dps'], V4: ['S5.fastlege', 'S5.dps'], V2: ['S7.fastlege', 'S7.dps'] } as const;
 
 describe('every core case asks the same frame (matrix section 10)', () => {
   for (const [v, keys] of Object.entries(CASE_FORMS)) {
@@ -63,6 +64,18 @@ describe('Torbjørn is a core case for GPs (ruling B-1)', () => {
     expect(f.intro.nb).not.toMatch(/valgfri/);
     expect(items('S7.fastlege').map((it) => it.id)).not.toEqual(expect.arrayContaining(['D-V2-02']));
     expect(items('S7.fastlege').map((it) => it.id)).not.toEqual(expect.arrayContaining(['D-V2-03']));
+  });
+});
+
+describe('Torbjørn is a core case for DPS too (3.9.5, ruling B-21)', () => {
+  it('asks the same pages as the GP form, with the decision in the DPS outcomes', () => {
+    const ids = (key: string) => form(key).pages.map((p) => p.items.map((it) => it.id));
+    expect(ids('S7.dps')).toEqual(ids('S7.fastlege'));
+    for (const n of [1, 2]) {
+      const codes = (key: string, id: string) => item(key, id).options?.map((o) => [o.nb, o.code]);
+      expect(codes('S7.dps', `D-V2-D${n}`)).toEqual(codes('S3.dps', `D-V1-D${n}`));
+    }
+    expect(formKeyFor('S7', 'dps')).toBe('S7.dps');
   });
 });
 

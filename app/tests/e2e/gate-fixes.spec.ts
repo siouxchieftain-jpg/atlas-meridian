@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mockNettskjema, configWithoutForms } from './mock';
-import { answerOnSummary, caseOnlyThenAtlas, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toFirstCase, toStopPage, toSummaryForm, confirmPage1, showAllParts, maybePastDecisionPause } from './helpers';
+import { doTour, toHome, answerOnSummary, caseOnlyThenAtlas, finishCaseHome, openCurrentCase, panel, place, sendForm, startStudy, toFirstCase, toStopPage, toSummaryForm, confirmPage1, showAllParts, maybePastDecisionPause, startCase } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -15,6 +15,17 @@ test.beforeEach(async ({ context }) => {
 
 async function toKari(page: Page, role: 'Fastlege' | 'DPS-kliniker' = 'Fastlege') {
   await toFirstCase(page, role);
+}
+
+/** 3.9.5 (B-21): to the list after the tour, then a 320 × 256 window, then the case from its card, as the briefing did. */
+async function toListSmall(page: Page, width = 320, height = 256) {
+  await startStudy(page, 'Fastlege');
+  await sendForm(page);
+  await toHome(page);
+  await doTour(page);
+  await page.locator('[data-start-hero] [data-to-list]').click();
+  await page.setViewportSize({ width, height });
+  await page.locator('[data-list-case="kari"] [data-open-case]').click();
 }
 
 /** Move within the app without a reload, as the in-app links do. */
@@ -50,7 +61,7 @@ test('AX-01: below the inline width, Escape hides the form panel from anywhere o
   await page.setViewportSize({ width: 1000, height: 800 });
   await mockNettskjema(page);
   await toKari(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await expect(panel(page)).toBeVisible();
   await expect(panel(page)).toHaveAttribute('data-inline', 'false');
   await page.getByRole('heading', { level: 1 }).focus();
@@ -179,7 +190,7 @@ test('R2GP-01: Astrid «Henvis på nytt» then «Send henvisning» leads on to t
   await seedGpAtAstrid(page);
   await page.goto('/#/studie/hjem');
   await openCurrentCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await toStopPage(page);
   await confirmPage1(page);
   await panel(page).getByRole('button', { name: 'Vis ATLAS' }).click();
@@ -295,7 +306,7 @@ test('R2V-02: the DPS Astrid case-only line asks how to answer the GP, not for a
   }, state);
   await page.goto('/#/studie/hjem');
   await openCurrentCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await expect(page.getByText(/Tenk gjennom hvordan du ville svart fastlegen/)).toBeVisible();
   await expect(page.getByText(/hvilket utfall du ville valgt/)).toHaveCount(0);
 });
@@ -312,8 +323,7 @@ async function notUnderFormPanel(page: Page, selector: ReturnType<Page['locator'
 
 test('R3A-01: at 1366 × 500 the form panel hides at «Vis ATLAS», so ATLAS can be worked', async ({ page }) => {
   await mockNettskjema(page);
-  await toKari(page);
-  await page.setViewportSize({ width: 1366, height: 500 });
+  await toListSmall(page, 1366, 500);
   await caseOnlyThenAtlas(page);
   await expect(panel(page)).toBeHidden();
   const combo = page.getByRole('combobox', { name: 'Plasser saken' }).filter({ visible: true }).first();
@@ -324,9 +334,7 @@ test('R3A-01: at 1366 × 500 the form panel hides at «Vis ATLAS», so ATLAS can
 
 test('R3A-01: at 320 × 256 «Skjul skjemaet» and «Vis ATLAS» both hide the form panel', async ({ page }) => {
   await mockNettskjema(page);
-  await toKari(page);
-  await page.setViewportSize({ width: 320, height: 256 });
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await toListSmall(page);
   await expect(panel(page)).toBeVisible();
   await panel(page).getByRole('button', { name: 'Skjul skjemaet' }).click();
   await expect(panel(page)).toBeHidden();
@@ -472,9 +480,7 @@ test('R3F-07: in the DPS queue Astrid’s question shows its status and when the
 
 test('r4A-01: at 1366 × 500 an inline form panel leaves the header controls clear', async ({ page }) => {
   await mockNettskjema(page);
-  await toKari(page);
-  await page.setViewportSize({ width: 1366, height: 500 });
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await toListSmall(page, 1366, 500);
   await expect(panel(page)).toBeVisible();
   await expect(panel(page)).toHaveAttribute('data-inline', 'true');
   await page.evaluate(() => window.scrollTo(0, 0));
@@ -488,9 +494,7 @@ test('r4A-01: at 1366 × 500 an inline form panel leaves the header controls cle
 
 test('r4A-02: at 320 × 256 the summary opens the rest of the form at its top, with the heading in view', async ({ page }) => {
   await mockNettskjema(page);
-  await toKari(page);
-  await page.setViewportSize({ width: 320, height: 256 });
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await toListSmall(page);
   await toStopPage(page);
   // Page 1's scroll would otherwise be kept.
   await panel(page).evaluate((el) => (el.scrollTop = el.scrollHeight));
@@ -617,9 +621,7 @@ test('r5A-01: with R1 open beside the page, the «Gi tilbakemelding» tab sits b
 
 test('r5A-02, r5A-03: at 320 × 256 focus is brought into view, and the form keeps its place when shown again', async ({ page }) => {
   await mockNettskjema(page);
-  await toKari(page);
-  await page.setViewportSize({ width: 320, height: 256 });
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await toListSmall(page);
   await expect(panel(page)).toBeVisible();
   // Scrolled into the form, the reader hides it with Escape (the close button is at the top).
   await panel(page).evaluate((el) => (el.scrollTop = 150));
@@ -668,7 +670,7 @@ test('r5F-05: Astrid’s new referral is dated after the last message in the thr
   await seedGpAtAstrid(page);
   await page.goto('/#/studie/hjem');
   await openCurrentCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await toStopPage(page);
   await confirmPage1(page);
   await panel(page).getByRole('button', { name: 'Vis ATLAS' }).click();
@@ -854,7 +856,7 @@ test('r6A-03: at 320 × 256 focus after hiding the form is fully in view and cle
   await mockNettskjema(page);
   await toKari(page, 'DPS-kliniker');
   await page.setViewportSize({ width: 320, height: 256 });
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await expect(panel(page)).toBeVisible();
   await panel(page).getByRole('button', { name: 'Skjul skjemaet' }).click();
   await expect(panel(page)).toBeHidden();

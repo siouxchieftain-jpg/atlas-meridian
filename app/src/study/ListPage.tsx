@@ -1,5 +1,5 @@
 import { Button, SearchBox, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
-import { ArrowRight16Regular, CheckmarkCircle16Filled, LockClosed16Regular } from '@fluentui/react-icons';
+import { ArrowRight20Regular, CheckmarkCircle16Filled, LockClosed16Regular } from '@fluentui/react-icons';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useWidth } from '../patterns/useWidth';
 import type { CoreCaseId, Role } from '../content/types';
@@ -9,11 +9,11 @@ import { NotInEvaluation } from '../patterns/Faded';
 import { DPS_TODAY, GP_TODAY } from '../engine/clock';
 import { navigate } from '../router/router';
 import { useStudy } from '../state/study';
-import { SrOnly, StatusChip } from '../patterns/basics';
+import { NextMark, SrOnly, StatusChip } from '../patterns/basics';
 import { Breadcrumbs, PageCard } from '../patterns/layout';
 import { PageHeading } from '../shell/PageHeading';
 import { focusAfterOverlay, useAtlasAnnounce } from '../patterns/announce';
-import { HOME_PATH } from './controller';
+import { HOME_PATH, useStudyController } from './controller';
 import { Deadlines } from './homeParts';
 import { CORE_DPS, CORE_GP, caseInProgress, coreCases, currentCase, coreOf } from './parts';
 import { StudyCard } from './StudyCard';
@@ -199,6 +199,7 @@ function CaseFoot({ caseId, nameId }: { caseId: CoreCaseId; nameId: string }) {
   const cls = useStyles();
   const { s } = useLang();
   const study = useStudy();
+  const ctl = useStudyController();
   const role: Role = study.role ?? 'gp';
   const st = study.state;
   const n = coreCases(role).indexOf(caseId) + 1;
@@ -216,23 +217,30 @@ function CaseFoot({ caseId, nameId }: { caseId: CoreCaseId; nameId: string }) {
         {n === 1 ? s('homeAfterTour') : s('listLaterInStudy')}
       </span>
     );
-  if (caseId === currentCase(st))
+  if (caseId === currentCase(st)) {
+    // 3.9.5 (ruling B-21): the case starts from its own card, one press, past the briefing; what the briefing said is in
+    // the case page's head. A case in the middle goes on where it was.
+    const going = caseInProgress(st, caseId);
+    const first = cases[caseId].patient.name.split(' ')[0];
     return (
       <>
-      {caseInProgress(st, caseId) && <CaseRemaining className={cls.remain} caseId={caseId} role={role} phase={st.phase[caseId] ?? 'briefing'} />}
-      <Button
-        appearance="transparent"
-        className={cls.open}
-        icon={<ArrowRight16Regular />}
-        iconPosition="after"
-        aria-describedby={nameId}
-        onClick={() => navigate(`/studie/sak/${caseId}`)}
-        data-list-open={caseId}
-      >
-        {caseInProgress(st, caseId) ? s('continueCase') : role === 'gp' ? s('listOpenCase') : s('listOpenReferral')}
-      </Button>
+        {going && <CaseRemaining className={cls.remain} caseId={caseId} role={role} phase={st.phase[caseId] ?? 'briefing'} />}
+        <NextMark on>
+          <Button
+            appearance="primary"
+            icon={<ArrowRight20Regular />}
+            iconPosition="after"
+            aria-describedby={nameId}
+            onClick={() => (going ? navigate(`/studie/sak/${caseId}`) : ctl.work.startCase(caseId))}
+            data-list-open={caseId}
+            data-open-case={caseId}
+          >
+            {going ? s('continueCase') : s('listStartCase', { name: first })}
+          </Button>
+        </NextMark>
       </>
     );
+  }
   // The cases are done in order (F16): a later case names the one to finish first (3.8.2, F126).
   // 3.9.4 (pilot 3): the case just before this one in the role's order, not the case in progress (every locked row
   // said «ferdig med Kari»).
@@ -262,14 +270,12 @@ function GpCards({ query }: { query: string }) {
         <ul className={cls.grid} aria-label={s('listCasesLabel')}>
           {studyCases.map((c) => {
             const x = cases[c];
-            const n = CORE_GP.indexOf(c) + 1;
             const nameId = `list-name-${c}`;
             return (
               <li key={c} className={cls.item}>
                 <article className={mergeClasses(cls.card, c === now && cls.cardNow)} aria-labelledby={nameId} data-list-case={c}>
                   <div className={cls.cardTop}>
                     <span className={cls.time}>{x.gp.timeliste.time}</span>
-                    <span className={mergeClasses(cls.tag, c === now && cls.tagNow)}>{s('listCaseTag', { n })}</span>
                   </div>
                   <div className={cls.who}>
                     <span className={cls.avatar} aria-hidden="true">
@@ -349,7 +355,6 @@ function DpsCards({ query }: { query: string }) {
     const x = cases[c];
     const q = x.dps!.queue;
     const answered = x.dps!.returnSent;
-    const n = CORE_DPS.indexOf(c) + 1;
     const nameId = `list-name-${c}`;
     // A case the participant has done reads as done: its «Ny …» chips and its deadline go (3.4).
     const done = st.phase[c] === 'done';
@@ -358,7 +363,6 @@ function DpsCards({ query }: { query: string }) {
         <article className={mergeClasses(cls.card, c === now && cls.cardNow)} aria-labelledby={nameId} data-list-case={c}>
           <div className={cls.cardTop}>
             <span className={cls.received}>{s('listReceived', { date: formatDayMonth(q.received, lang) })}</span>
-            <span className={mergeClasses(cls.tag, c === now && cls.tagNow)}>{s('listCaseTag', { n })}</span>
           </div>
           <div className={cls.who}>
             <span className={cls.avatar} aria-hidden="true">
@@ -376,7 +380,7 @@ function DpsCards({ query }: { query: string }) {
           {!done && (
             <div className={cls.chips}>
               {q.chips.map((ch) => (
-                <StatusChip key={t(ch.label)} isNew={ch.isNew}>
+                <StatusChip key={t(ch.label)}>
                   {t(ch.label)}
                 </StatusChip>
               ))}

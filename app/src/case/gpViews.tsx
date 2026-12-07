@@ -213,15 +213,31 @@ export function GpConsultation({ caseId }: { caseId: CaseId }) {
   const compact = !without && c.gp.systemReading ? <CompactBand own={gp.placement} reading={readingHeld(work, caseId, c.gp.formPauseBeforeReading) ? undefined : c.gp.systemReading} /> : undefined;
   return (
     <CaseLayout side={side} compactSummary={compact}>
-      <CaseTitle
-        caseId={caseId}
-        docTitle={s('consultation')}
-        crumbs={[{ label: s('navTimeliste'), to: work.listPath }, { label: s('consultation') }]}
-        sub={visitLine(caseId, t)}
-      />
-      {/* Notices sit under the title (G-16). */}
-      <CaseModeBar caseId={caseId} />
-      <AtlasTaskBar caseId={caseId} modules={modules} summaries={summaries} />
+      {work.mode === 'study' ? (
+        // 3.9.5 (ruling B-21, mock L): the study's case head, with ATLAS's place in the same panel.
+        <CaseTitle
+          caseId={caseId}
+          docTitle={s('consultation')}
+          crumbs={[{ label: s('navTimeliste'), to: work.listPath }, { label: s('consultation') }]}
+          sub={visitLine(caseId, t)}
+          intro
+        >
+          <CaseModeBar caseId={caseId} />
+          <AtlasTaskBar caseId={caseId} modules={modules} summaries={summaries} />
+        </CaseTitle>
+      ) : (
+        <>
+          <CaseTitle
+            caseId={caseId}
+            docTitle={s('consultation')}
+            crumbs={[{ label: s('navTimeliste'), to: work.listPath }, { label: s('consultation') }]}
+            sub={visitLine(caseId, t)}
+          />
+          {/* Notices sit under the title (G-16). */}
+          <CaseModeBar caseId={caseId} />
+          <AtlasTaskBar caseId={caseId} modules={modules} summaries={summaries} />
+        </>
+      )}
       {caseId === 'erlend' && without && c.gp.caseOnlyLetter && (
         <Panel aria-label={s('previousRefusalLetter')}>
           <PlainLetter letter={c.gp.caseOnlyLetter} source="dps" />

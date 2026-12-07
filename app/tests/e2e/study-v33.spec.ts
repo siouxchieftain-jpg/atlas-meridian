@@ -173,20 +173,25 @@ test('the guide surfaces keep their contrast and roles: axe on Velkommen, Om deg
   await doTour(page);
   await page.locator('[data-start-hero] [data-to-list]').click();
   await check('timelisten');
-  await page.locator('[data-study-card] [data-open-case]').click();
+  // 3.9.5 (B-21): the case starts from the list's card; the briefing stays where the case is opened by address.
+  await page.goto('/#/studie/sak/kari');
   await expect(page.locator('[data-guide-card]')).toBeVisible();
   await check('orienteringen');
+  await page.getByRole('button', { name: 'Start saken' }).click();
+  await expect(page.locator('[data-case-head="kari"]')).toBeVisible();
+  await check('saken');
   expect(found, found.join('\n')).toEqual([]);
 });
 
-test('a case page reaches the footer too, and the briefing starts the case with the sheen', async ({ page }) => {
+test('a case page reaches the footer too, and the briefing, opened by address, starts the case with the sheen', async ({ page }) => {
   await page.setViewportSize({ width: 1920, height: 1000 });
   await mockNettskjema(page);
   await startStudy(page, 'Fastlege');
   await sendForm(page);
   await toHome(page);
   await doTour(page);
-  await openCurrentCase(page);
+  // 3.9.5 (B-21): the list starts the case; the briefing is still there by address.
+  await page.goto('/#/studie/sak/kari');
   const start = page.getByRole('button', { name: 'Start saken' });
   await expect(start).toBeVisible();
   expect(await hasSheen(start)).toBe(true);
