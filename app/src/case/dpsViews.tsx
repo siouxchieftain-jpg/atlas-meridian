@@ -31,6 +31,8 @@ const useStyles = makeStyles({
     ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '2px', borderRadius: tokens.borderRadiusSmall },
   },
   frist: { whiteSpace: 'nowrap' },
+  // The work under ATLAS's place in the study's one panel (3.9.5): a line above it.
+  sheetWork: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL, paddingBlockStart: tokens.spacingVerticalXXL, borderTop: `1px solid ${tokens.colorNeutralStroke2}` },
   stack: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL },
   head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalS, flexWrap: 'wrap' },
   h2: { ...typographyStyles.subtitle1, margin: 0 },
@@ -240,6 +242,7 @@ export function DpsAssessment({ caseId }: { caseId: CaseId }) {
   };
   // 3.8: in the study, the ATLAS parts sit in the boxes under «Oppgaven din»; no side panel (Jishnu, 24 November).
   const inTask = work.mode === 'study' && !without && caseId !== 'astrid';
+  const sheet = work.mode === 'study';
   const modules = inTask
     ? {
         // What the GP was unsure about comes with ATLAS, so it is ATLAS's first part, in the card (review R5).
@@ -274,35 +277,66 @@ export function DpsAssessment({ caseId }: { caseId: CaseId }) {
   ) : undefined;
   return (
     <CaseLayout side={side} compactSummary={compact}>
-      <CaseTitle
-        caseId={caseId}
-        docTitle={s('assessmentTitle')}
-        crumbs={[{ label: s('navQueue'), to: work.listPath }, { label: s('referralOn', { date: formatDate(d.referral.received, lang) }) }]}
-        sub={s('fromReferringGp', { date: formatDate(d.referral.received, lang) })}
-        side={d.returnSent ? <Assessed date={d.returnSent.date} /> : <Frist date={d.referral.deadline} />}
-      />
-      {/* Notices sit under the title (G-16). */}
-      <CaseModeBar caseId={caseId} />
-      <AtlasTaskBar caseId={caseId} modules={modules} summaries={summaries} />
+      {sheet ? (
+        // 3.9.5 (ruling B-21, mock L): one panel in the study: the head with its band and facts, ATLAS's place, then the
+        // referral and the consultation note side by side.
+        <CaseTitle
+          caseId={caseId}
+          docTitle={s('assessmentTitle')}
+          crumbs={[{ label: s('navQueue'), to: work.listPath }, { label: s('referralOn', { date: formatDate(d.referral.received, lang) }) }]}
+          sub={s('fromReferringGp', { date: formatDate(d.referral.received, lang) })}
+          side={d.returnSent ? <Assessed date={d.returnSent.date} /> : <Frist date={d.referral.deadline} />}
+          intro
+        >
+          <CaseModeBar caseId={caseId} />
+          <AtlasTaskBar caseId={caseId} modules={modules} summaries={summaries} />
+          {caseId !== 'astrid' && (
+            <div className={cls.sheetWork}>
+              {d.ownRecordLine && (
+                <p className={cls.ownLine}>
+                  <ProvenanceChip source="dpsRecord" />
+                  {t(d.ownRecordLine)}
+                </p>
+              )}
+              <ReferralLetter caseId={caseId} received={received} letterFrame={without} pair />
+            </div>
+          )}
+        </CaseTitle>
+      ) : (
+        <>
+          <CaseTitle
+            caseId={caseId}
+            docTitle={s('assessmentTitle')}
+            crumbs={[{ label: s('navQueue'), to: work.listPath }, { label: s('referralOn', { date: formatDate(d.referral.received, lang) }) }]}
+            sub={s('fromReferringGp', { date: formatDate(d.referral.received, lang) })}
+            side={d.returnSent ? <Assessed date={d.returnSent.date} /> : <Frist date={d.referral.deadline} />}
+          />
+          {/* Notices sit under the title (G-16). */}
+          <CaseModeBar caseId={caseId} />
+          <AtlasTaskBar caseId={caseId} modules={modules} summaries={summaries} />
+        </>
+      )}
       {caseId === 'astrid' ? (
         <AstridDps without={without} />
       ) : (
         <>
-          {d.ownRecordLine && (
+          {!sheet && d.ownRecordLine && (
             <p className={cls.ownLine}>
               <ProvenanceChip source="dpsRecord" />
               {t(d.ownRecordLine)}
             </p>
           )}
-          <div ref={pairRef} className={mergeClasses(cls.twoUp, !without && !inTask && pairWidth >= 1200 && cls.twoUpWide)} data-two-up={!without && !inTask && pairWidth >= 1200 ? '' : undefined}>
-            <Panel aria-label={s('referralAsSent')}>
-              <div className={cls.stack}>
-                <h2 className={cls.h2}>{without ? s('referralLetter') : s('referralAsSent')}</h2>
-                <ReferralLetter caseId={caseId} received={received} letterFrame={without} />
-              </div>
-            </Panel>
-            {!without && !inTask && <GpUnsureBlock received={received} />}
-          </div>
+          {!sheet && (
+            <div ref={pairRef} className={mergeClasses(cls.twoUp, !without && !inTask && pairWidth >= 1200 && cls.twoUpWide)} data-two-up={!without && !inTask && pairWidth >= 1200 ? '' : undefined}>
+              <Panel aria-label={s('referralAsSent')}>
+                <div className={cls.stack}>
+                  <h2 className={cls.h2}>{without ? s('referralLetter') : s('referralAsSent')}</h2>
+                  <ReferralLetter caseId={caseId} received={received} letterFrame={without} />
+                </div>
+              </Panel>
+              {!without && !inTask && <GpUnsureBlock received={received} />}
+            </div>
+          )}
           {dps.sent && !work.held(caseId) && (
             <Actions>
               <NextMark on={work.mode === 'study'}>

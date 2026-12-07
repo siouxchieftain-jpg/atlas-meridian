@@ -471,8 +471,6 @@ function StudyRoutes({ path, igjen }: { path: string[]; igjen: boolean }) {
       return guard('omvisning') ? <ListPage /> : <Redirect to={current} />;
     case 'sak': {
       if (!isCaseId(a) || a === 'sofie') return <Redirect to={current} />;
-      // Torbjørn is the GP's fourth case (3.9, B-1); DPS has none.
-      if (a === 'torbjorn' && study.role !== 'gp') return <Redirect to={current} />;
       // A case opens once the tour is done, and only in its turn.
       if (!guard(a as 'kari') || !st.tour.done) return <Redirect to={current} />;
       return (

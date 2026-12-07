@@ -116,14 +116,13 @@ test('keyboard only, study: the overview, the tour card, the form panel and «Vi
   await clickThroughTour(page);
   await tabTo(page, page.getByRole('button', { name: 'Til oversikten' }));
   await page.keyboard.press('Enter');
-  // 3.4: the start page's sheen leads to the list, where the study card opens the case.
+  // 3.4: the start page's sheen leads to the list; 3.9.5 (B-21): the case starts from its own card there.
   await tabTo(page, page.locator('[data-start-hero] [data-to-list]'));
   await page.keyboard.press('Enter');
   await expect(page.getByRole('heading', { level: 1, name: 'Timeliste i dag' })).toBeVisible();
-  await tabTo(page, page.locator('[data-study-card] [data-open-case]'));
+  await tabTo(page, page.locator('[data-list-case="kari"] [data-open-case]'));
   await page.keyboard.press('Enter');
-  await tabTo(page, page.getByRole('button', { name: 'Start saken' }));
-  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-case-head="kari"]')).toBeVisible();
   await toStopPage(page);
   // 3.8: the stop card takes page 1 as answered; its one action is «Vis ATLAS».
   await expect(panel(page).locator('[data-next-step="show-atlas"]')).toBeVisible();

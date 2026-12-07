@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { configWithoutForms } from './mock';
-import { HOME_HEADING, openCurrentCase, panel, place, confirmPage1, showAllParts } from './helpers';
+import { HOME_HEADING, openCurrentCase, panel, place, confirmPage1, showAllParts, startCase } from './helpers';
 
 // ATLAS 3.6, the form pass, in the app's own preview forms (built from the same instrument as the Nettskjema forms): the
 // decision without ATLAS comes before B1 and again with ATLAS before B2, in each role's and case's words, with «Ikke
@@ -49,8 +49,8 @@ const DECISION: Record<Role, Record<Case, { q: RegExp; options: string[] }>> = {
 
 /** A participant's stored progress at a case (the tour done, the cases before it done), with the preview flag on. */
 async function seed(page: Page, role: Role, at: Case | 'end') {
-  // 3.9 (B-1): the GP's fourth case, Torbjørn (S7), is done too at the end.
-  const done: string[] = at === 'end' ? (role === 'fastlege' ? [...ORDER, 'torbjorn'] : ORDER) : ORDER.slice(0, ORDER.indexOf(at));
+  // 3.9 (B-1) and 3.9.5 (B-21): the fourth case, Torbjørn (S7), is done too at the end, for both roles.
+  const done: string[] = at === 'end' ? [...ORDER, 'torbjorn'] : ORDER.slice(0, ORDER.indexOf(at));
   const steps: Record<string, string> = { ...STEP, torbjorn: 'S7' };
   const sent = (steg: string) => ({ status: 'sent', at: '2026-10-20T00:00:00.000Z', steg, via: 'panel' });
   const ledger: Record<string, object> = { S1: sent('S1') };
@@ -103,7 +103,7 @@ async function toCasePage1(page: Page, role: Role, c: Case) {
   // The start page first: opening a case before it has drawn took the wrong way in (review S1).
   await expect(page.getByRole('heading', { level: 1, name: HOME_HEADING })).toBeVisible();
   await openCurrentCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await expect(previewForm(page).getByRole('heading', { level: 2 })).toContainText(/Side 1 av \d/);
 }
 

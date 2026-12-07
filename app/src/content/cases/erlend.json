@@ -61,16 +61,6 @@
         },
         {
           "label": {
-            "nb": "Hvorfor denne saken",
-            "en": "Why this case"
-          },
-          "value": {
-            "nb": "Det forrige avslaget sa ikke hva som manglet, og plagene har vart siden.",
-            "en": "The previous rejection did not say what was missing, and the symptoms have continued since."
-          }
-        },
-        {
-          "label": {
             "nb": "Utgangspunkt",
             "en": "Starting point"
           },

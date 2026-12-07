@@ -17,10 +17,10 @@ async function seedAtClosing(page: Page, role: 'fastlege' | 'dps-kliniker') {
     furthest: 'helhet',
     route: 'panel',
     // 3.9 (B-1): the GP's fourth case, Torbjørn (S7), is done too.
-    ledger: { S1: sent('S1'), S3: sent('S3'), S4: sent('S4'), S5: sent('S5'), ...(role === 'fastlege' ? { S7: sent('S7') } : {}) },
-    visAtlas: { kari: true, erlend: true, astrid: true, ...(role === 'fastlege' ? { torbjorn: true } : {}) },
+    ledger: { S1: sent('S1'), S3: sent('S3'), S4: sent('S4'), S5: sent('S5'), S7: sent('S7') },
+    visAtlas: { kari: true, erlend: true, astrid: true, torbjorn: true },
     page1: {},
-    phase: { kari: 'done', erlend: 'done', astrid: 'done', ...(role === 'fastlege' ? { torbjorn: 'done' } : {}) },
+    phase: { kari: 'done', erlend: 'done', astrid: 'done', torbjorn: 'done' },
     gp: {},
     dps: {},
     tour: { part: 0, step: 0, done: true, started: true },

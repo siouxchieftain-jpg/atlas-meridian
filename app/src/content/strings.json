@@ -2620,8 +2620,8 @@
     "en": "You are in the intake team and assess the referrals that come in from GPs."
   },
   "velkommenRoleDpsNote": {
-    "nb": "Tre saker, og én kort ekstravisning hvis du vil. Gjelder også andre roller i inntaket.",
-    "en": "Three cases, and one short extra view if you like. Also for other roles in intake."
+    "nb": "Fire saker, og én kort ekstravisning hvis du vil. Gjelder også andre roller i inntaket.",
+    "en": "Four cases, and one short extra view if you like. Also for other roles in intake."
   },
   "velkommenRoleDpsStart": {
     "nb": "Start som ansatt i DPS",
@@ -2908,8 +2908,8 @@
     "en": "Four patients"
   },
   "partCasesDps": {
-    "nb": "Tre henvisninger",
-    "en": "Three referrals"
+    "nb": "Fire henvisninger",
+    "en": "Four referrals"
   },
   "partEnd": {
     "nb": "Avslutning",
@@ -3524,8 +3524,8 @@
     "en": "Your role, one question about you, and the tour."
   },
   "helpPart2Text": {
-    "nb": "Tre saker. Hver sak har ett skjema: først uten ATLAS, så med.",
-    "en": "Three cases. Each case has one form: first without ATLAS, then with it."
+    "nb": "Fire saker. Hver sak har ett skjema: først uten ATLAS, så med.",
+    "en": "Four cases. Each case has one form: first without ATLAS, then with it."
   },
   "helpPart3Text": {
     "nb": "Ett avsluttende skjema om ATLAS som helhet, og én kort, frivillig ekstradel.",
@@ -3576,8 +3576,8 @@
     "en": "You start it yourself"
   },
   "vStep4Title": {
-    "nb": "Tre saker",
-    "en": "Three cases"
+    "nb": "Fire saker",
+    "en": "Four cases"
   },
   "vStep4Text": {
     "nb": "Først uten ATLAS, så med",
@@ -4040,8 +4040,8 @@
     "en": "{{n}} done"
   },
   "figDpsAllDone": {
-    "nb": "Alle tre er ferdige",
-    "en": "All three are done"
+    "nb": "Alle fire er ferdige",
+    "en": "All four are done"
   },
   "figuresNote": {
     "nb": "Tallene teller med eksemplene på en vanlig dag.",
@@ -4594,5 +4594,85 @@
   "decisionPauseDoneAgain": {
     "nb": "Ja, jeg har svart",
     "en": "Yes, I have answered"
+  },
+  "listStartCase": {
+    "nb": "Start {{name}}s sak",
+    "en": "Start {{name}}’s case"
+  },
+  "guideCasesTitleGp": {
+    "nb": "Dine fire pasienter",
+    "en": "Your four patients"
+  },
+  "guideCasesTitleDps": {
+    "nb": "Dine fire henvisninger",
+    "en": "Your four referrals"
+  },
+  "guideTimeGp": {
+    "nb": "Omtrent 8 til 10 minutter per sak",
+    "en": "About 8 to 10 minutes per case"
+  },
+  "guideTimeDps": {
+    "nb": "Omtrent 5 til 8 minutter per sak",
+    "en": "About 5 to 8 minutes per case"
+  },
+  "guideInOrder": {
+    "nb": "I rekkefølge",
+    "en": "In order"
+  },
+  "guideStepsLabel": {
+    "nb": "Hver sak i tre steg",
+    "en": "Each case in three steps"
+  },
+  "guideStepReadTitle": {
+    "nb": "Les uten ATLAS",
+    "en": "Read without ATLAS"
+  },
+  "guideStepReadText": {
+    "nb": "Svar så på første del av skjemaet.",
+    "en": "Then answer the first part of the form."
+  },
+  "guideStepAtlasTitle": {
+    "nb": "Vis ATLAS",
+    "en": "Show ATLAS"
+  },
+  "guideStepAtlasText": {
+    "nb": "Gå gjennom saken igjen med ATLAS.",
+    "en": "Go through the case again with ATLAS."
+  },
+  "guideStepDecideGp": {
+    "nb": "Bestem deg",
+    "en": "Decide"
+  },
+  "guideStepDecideDps": {
+    "nb": "Velg et utfall",
+    "en": "Choose an outcome"
+  },
+  "guideStepDecideText": {
+    "nb": "De siste spørsmålene kommer på oppsummeringen.",
+    "en": "The last questions come on the summary."
+  },
+  "guideListGp": {
+    "nb": "Dine pasienter",
+    "en": "Your patients"
+  },
+  "guideListDps": {
+    "nb": "Dine henvisninger",
+    "en": "Your referrals"
+  },
+  "guideLocked": {
+    "nb": "Låst til forrige sak er ferdig",
+    "en": "Locked until the case before is done"
+  },
+  "aboutReferral": {
+    "nb": "Om henvisningen",
+    "en": "About the referral"
+  },
+  "consultationNote": {
+    "nb": "Konsultasjonsnotat",
+    "en": "Consultation note"
+  },
+  "noteAttachedLine": {
+    "nb": "Vedlagt henvisningen",
+    "en": "Attached to the referral"
   }
 }

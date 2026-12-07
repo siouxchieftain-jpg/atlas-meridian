@@ -84,7 +84,7 @@ export function remainingKey(
         if (status && !status.referralSent) return 'remainReplyGpPlan';
         return caseId === 'kari' ? 'remainReplyGpKariReferral' : 'remainReplyGpKari';
       }
-      return caseId === 'kari' ? 'remainReplyDpsKari' : 'remainSummary';
+      return caseId === 'kari' || caseId === 'torbjorn' ? 'remainReplyDpsKari' : 'remainSummary';
     case 'debrief':
       // 3.9 (D-3): the summary holds the rest of the form.
       return 'remainSummaryForm';

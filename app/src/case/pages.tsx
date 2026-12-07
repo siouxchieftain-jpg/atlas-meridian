@@ -114,7 +114,8 @@ export function BriefingPage({ caseId }: { caseId: CaseId }) {
   const b = work.viewer === 'gp' ? c.gp.briefing : c.dps?.briefing;
   if (!b) return null;
   const index = ({ kari: 1, erlend: 2, astrid: 3, torbjorn: 4 } as Partial<Record<CaseId, number>>)[caseId];
-  const total = work.viewer === 'gp' ? 4 : 3;
+  // Four cases for both roles since 3.9.5 (ruling B-21).
+  const total = 4;
   const role = work.viewer === 'gp' ? s('roleGp') : s('roleDps');
   const where = index ? `${s('caseOf', { n: index, total })} · ${role}` : `${s('extraCase')} · ${role}`;
   const startLabel = work.mode === 'study' && work.phase(caseId) !== 'briefing' ? s('continueCase') : s('startCase');

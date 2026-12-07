@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { mockNettskjema, recordSubmissions, submissions, configWithoutForms } from './mock';
-import { HOME_HEADING, frame, frameSteg, openCurrentCase, panel, place, sendForm, toStopPage, toSummaryForm, confirmPage1, showAllParts } from './helpers';
+import { HOME_HEADING, frame, frameSteg, openCurrentCase, panel, place, sendForm, toStopPage, toSummaryForm, confirmPage1, showAllParts, startCase as beginCase } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -101,7 +101,7 @@ async function startCase(page: Page) {
   await page.goto('/#/studie/hjem');
   await expect(page.getByRole('heading', { level: 1, name: HOME_HEADING })).toBeVisible();
   await openCurrentCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await beginCase(page);
   await expect(page.getByText('Uten ATLAS', { exact: true }).first()).toBeVisible();
 }
 
@@ -185,7 +185,7 @@ for (const [role, v] of CASES) {
       // The case is no longer in progress: back on the overview, with the case on its card.
       await expect(page).toHaveURL(/#\/studie\/hjem$/);
       await openCurrentCase(page);
-      await page.getByRole('button', { name: 'Start saken' }).click();
+      await startCase(page);
       expect(await frameSteg(page)).toBe(`${steg}-etter`);
     });
 

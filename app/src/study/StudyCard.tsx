@@ -1,5 +1,16 @@
 import { Button, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
-import { ArrowRight20Regular, CalendarLtr16Regular, CheckmarkCircle20Filled, LockClosed16Regular, Map16Regular } from '@fluentui/react-icons';
+import {
+  ArrowRight20Regular,
+  CalendarLtr16Regular,
+  CheckmarkCircle16Regular,
+  CheckmarkCircle20Filled,
+  Clock16Regular,
+  Document16Regular,
+  Eye16Regular,
+  LockClosed16Regular,
+  Map16Regular,
+  TextNumberListLtr16Regular,
+} from '@fluentui/react-icons';
 import { useId, type ReactNode } from 'react';
 import type { Role } from '../content/types';
 import { cases } from '../content';
@@ -10,7 +21,6 @@ import { GuideImage, SheenButton, SrOnly, guideCardSurface } from '../patterns/b
 import { guide } from '../theme/constants';
 import { useStudyController } from './controller';
 import { caseInProgress, coreOf, currentCase, partTwoLabel } from './parts';
-import { ScenarioLine } from '../case/Scenario';
 
 /**
  * Where the participant is in the study, said once for the two places that say it: the start page's greeting (with
@@ -149,6 +159,86 @@ const useStyles = makeStyles({
   caseNameRow: { flex: '0 1 auto' },
   caseStatus: { ...typographyStyles.caption1Strong, color: guide.ink },
   caseStatusDone: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground2 },
+  // 3.9.5 (ruling B-21, mock K): beside the list, the card says how a case runs; the case starts from its own card.
+  guideTitle: { ...typographyStyles.subtitle1, margin: 0, color: tokens.colorNeutralForeground1 },
+  chipRow: { display: 'flex', flexWrap: 'wrap', gap: '8px' },
+  chip: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '4px',
+    minHeight: '24px',
+    paddingInline: '8px',
+    borderRadius: tokens.borderRadiusMedium,
+    backgroundColor: tokens.colorNeutralBackground1,
+    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    ...typographyStyles.caption1,
+    color: tokens.colorNeutralForeground2,
+  },
+  label: { ...typographyStyles.caption1Strong, margin: 0, color: tokens.colorNeutralForeground2 },
+  steps: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' },
+  step: { position: 'relative', display: 'grid', gridTemplateColumns: '24px minmax(0, 1fr)', columnGap: '12px', paddingBlockEnd: '16px', ':last-child': { paddingBlockEnd: 0 } },
+  // The line between two steps' nodes: one pixel, neutral.
+  stepLine: { position: 'absolute', insetInlineStart: '11.5px', top: '24px', bottom: 0, width: '1px', backgroundColor: tokens.colorNeutralStroke1 },
+  node: {
+    width: '24px',
+    height: '24px',
+    boxSizing: 'border-box',
+    borderRadius: tokens.borderRadiusCircular,
+    backgroundColor: tokens.colorNeutralBackground1,
+    border: `1px solid ${tokens.colorNeutralStroke1}`,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: tokens.colorNeutralForeground2,
+  },
+  stepTitle: { display: 'block', ...typographyStyles.body1Strong, color: tokens.colorNeutralForeground1, marginBlockStart: '2px' },
+  stepText: { display: 'block', ...typographyStyles.body1, color: tokens.colorNeutralForeground2 },
+  // The cases in a white panel on the card's wash (acrylic): the same list as the steps above, one row each.
+  listPanel: {
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    backdropFilter: 'blur(24px)',
+    border: `1px solid ${tokens.colorNeutralStroke2}`,
+    borderRadius: tokens.borderRadiusMedium,
+    '@media (forced-colors: active)': { backgroundColor: 'Canvas', border: '1px solid CanvasText' },
+  },
+  listLabel: { ...typographyStyles.caption1Strong, margin: 0, color: tokens.colorNeutralForeground2, paddingInline: '16px', paddingBlockStart: '12px', paddingBlockEnd: '4px' },
+  panelCases: { listStyle: 'none', margin: 0, padding: 0 },
+  panelRow: {
+    minHeight: '40px',
+    display: 'flex',
+    alignItems: 'center',
+    gap: '12px',
+    paddingInline: '16px',
+    ...typographyStyles.body1,
+    color: tokens.colorNeutralForeground2,
+    '& + &': { borderTop: `1px solid ${tokens.colorNeutralStroke3}` },
+  },
+  panelRowNow: { ...typographyStyles.body1Strong, color: tokens.colorNeutralForeground1 },
+  num: {
+    flex: '0 0 20px',
+    width: '20px',
+    height: '20px',
+    borderRadius: tokens.borderRadiusCircular,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...typographyStyles.caption1Strong,
+    backgroundColor: tokens.colorNeutralBackground4,
+    color: tokens.colorNeutralForeground2,
+    fontVariantNumeric: 'tabular-nums',
+    '@media (forced-colors: active)': { border: '1px solid CanvasText' },
+  },
+  numNow: { backgroundColor: tokens.colorBrandBackground, color: tokens.colorNeutralForegroundOnBrand },
+  numDone: { backgroundColor: 'transparent', color: tokens.colorNeutralForeground2 },
+  nowPill: {
+    ...typographyStyles.caption2Strong,
+    paddingInline: '8px',
+    paddingBlock: '2px',
+    borderRadius: tokens.borderRadiusCircular,
+    backgroundColor: tokens.colorBrandBackground2,
+    color: tokens.colorBrandForeground2,
+  },
+  rowIcon: { display: 'inline-flex', color: tokens.colorNeutralForeground3 },
 });
 
 /** The study step's line with its calendar (when: Meridian keeps the clock for deadlines) or its lock. */
@@ -176,9 +266,7 @@ export function StudyCard({ onStartTour }: { onStartTour: () => void }) {
   const ctl = useStudyController();
   const step = useStudyStep();
   const titleId = useId();
-  const role: Role = study.role ?? 'gp';
   const st = study.state;
-  const current = currentCase(st);
   let action: ReactNode;
   if (step.kind === 'tour') {
     action = (
@@ -192,12 +280,6 @@ export function StudyCard({ onStartTour }: { onStartTour: () => void }) {
         {s('studyCardTourGoOn')}
       </SheenButton>
     );
-  } else if (step.kind === 'case' && current) {
-    action = (
-      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => navigate(`/studie/sak/${current}`)} data-open-case={current}>
-        {caseInProgress(st, current) ? s('continueCase') : role === 'gp' ? s('listOpenCase') : s('listOpenReferral')}
-      </SheenButton>
-    );
   } else {
     const atHelhet = st.furthest === 'helhet';
     action = (
@@ -206,6 +288,7 @@ export function StudyCard({ onStartTour }: { onStartTour: () => void }) {
       </SheenButton>
     );
   }
+  if (step.kind === 'case') return <CaseGuide titleId={titleId} />;
   return (
     <section className={cls.card} aria-labelledby={titleId} data-study-card="" data-guide-card="">
       <GuideImage variant="band" className={cls.band} />
@@ -213,10 +296,8 @@ export function StudyCard({ onStartTour }: { onStartTour: () => void }) {
       <h2 id={titleId} className={cls.title}>
         {step.title}
       </h2>
-      {step.kind === 'case' && current && <ScenarioLine caseId={current} role={role} quiet />}
-      {step.kind === 'case' && <StudyMeta meta={step.meta} />}
       {step.text && <p className={cls.text}>{step.text}</p>}
-      {step.kind !== 'case' && <StudyMeta meta={step.meta} />}
+      <StudyMeta meta={step.meta} />
       {action}
       <StudyCases />
       {st.tour.done && (
@@ -224,6 +305,91 @@ export function StudyCard({ onStartTour }: { onStartTour: () => void }) {
           {s('guideTourAgain')}
         </Button>
       )}
+    </section>
+  );
+}
+
+/**
+ * 3.9.5 (ruling B-21, mock K): the card beside the list while the cases run. It says how a case runs, in three steps, and
+ * where the participant is; each case starts from its own card in the list, so this card has no button.
+ */
+function CaseGuide({ titleId }: { titleId: string }) {
+  const cls = useStyles();
+  const { s } = useLang();
+  const study = useStudy();
+  const role: Role = study.role ?? 'gp';
+  const st = study.state;
+  const current = currentCase(st);
+  const gp = role === 'gp';
+  const steps: [ReactNode, string, string][] = [
+    [<Document16Regular key="d" />, s('guideStepReadTitle'), s('guideStepReadText')],
+    [<Eye16Regular key="e" />, s('guideStepAtlasTitle'), s('guideStepAtlasText')],
+    [<CheckmarkCircle16Regular key="c" />, s(gp ? 'guideStepDecideGp' : 'guideStepDecideDps'), s('guideStepDecideText')],
+  ];
+  return (
+    <section className={cls.card} aria-labelledby={titleId} data-study-card="" data-guide-card="" data-case-guide="">
+      <GuideImage variant="band" className={cls.band} />
+      <h2 id={titleId} className={cls.guideTitle}>
+        {s(gp ? 'guideCasesTitleGp' : 'guideCasesTitleDps')}
+      </h2>
+      <div className={cls.chipRow}>
+        <span className={cls.chip}>
+          <Clock16Regular aria-hidden="true" />
+          {s(gp ? 'guideTimeGp' : 'guideTimeDps')}
+        </span>
+        <span className={cls.chip}>
+          <TextNumberListLtr16Regular aria-hidden="true" />
+          {s('guideInOrder')}
+        </span>
+      </div>
+      <h3 className={cls.label}>{s('guideStepsLabel')}</h3>
+      <ol className={cls.steps}>
+        {steps.map(([icon, title, text], i) => (
+          <li key={title} className={cls.step}>
+            {i < steps.length - 1 && <span className={cls.stepLine} aria-hidden="true" />}
+            <span className={cls.node} aria-hidden="true">
+              {icon}
+            </span>
+            <span>
+              <span className={cls.stepTitle}>{title}</span>
+              <span className={cls.stepText}>{text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className={cls.listPanel}>
+        <h3 className={cls.listLabel} id={`${titleId}-list`}>
+          {s(gp ? 'guideListGp' : 'guideListDps')}
+        </h3>
+        <ol className={cls.panelCases} aria-labelledby={`${titleId}-list`} data-study-cases="">
+          {coreOf(st).map((c, i) => {
+            const done = st.phase[c] === 'done';
+            const now = c === current;
+            return (
+              <li key={c} className={mergeClasses(cls.panelRow, now && cls.panelRowNow)} aria-current={now ? 'step' : undefined} data-study-case={c}>
+                <span className={mergeClasses(cls.num, now && cls.numNow, done && cls.numDone)} aria-hidden="true">
+                  {done ? <CheckmarkCircle20Filled /> : i + 1}
+                </span>
+                <span className={cls.caseName}>
+                  <SrOnly>{`${s('listCaseTag', { n: i + 1 })}: `}</SrOnly>
+                  {cases[c].patient.name}
+                </span>
+                {now && <span className={cls.nowPill}>{s('guideNow')}</span>}
+                {done && <span className={cls.caseStatusDone}>{s('chipDone')}</span>}
+                {!now && !done && (
+                  <span className={cls.rowIcon}>
+                    <LockClosed16Regular aria-hidden="true" />
+                    <SrOnly>{s('guideLocked')}</SrOnly>
+                  </span>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+      <Button appearance="transparent" className={cls.tourLink} icon={<Map16Regular />} onClick={() => navigate('/studie/omvisning?igjen')}>
+        {s('guideTourAgain')}
+      </Button>
     </section>
   );
 }

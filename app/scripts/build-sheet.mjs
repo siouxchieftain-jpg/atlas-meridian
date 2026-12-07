@@ -36,8 +36,8 @@ const TYPE = {
 /** Which step and role use each form, and the vignette it carries. */
 const USE = {
   S1: 'Step S1, both roles',
-  'S2.fastlege': 'Step S2, «Avslutning» (after the three cases; S6 merged into it in 3.8), GPs',
-  'S2.dps': 'Step S2, «Avslutning» (after the three cases; S6 merged into it in 3.8), DPS participants',
+  'S2.fastlege': 'Step S2, «Avslutning» (after the cases, four for each role since 3.9.5; S6 merged into it in 3.8), GPs',
+  'S2.dps': 'Step S2, «Avslutning» (after the cases, four for each role since 3.9.5; S6 merged into it in 3.8), DPS participants',
   'S3.fastlege': 'Step S3 (V1 Kari), GPs',
   'S3.dps': 'Step S3 (V1 Kari), DPS participants',
   'S4.fastlege': 'Step S4 (V3 Erlend), GPs',
@@ -45,6 +45,7 @@ const USE = {
   'S5.fastlege': 'Step S5 (V4 Astrid), GPs',
   'S5.dps': 'Step S5 (V4 Astrid), DPS participants',
   'S7.fastlege': 'Step S7 (V2 Torbjørn, a core case since 3.9), GPs',
+  'S7.dps': 'Step S7 (V2 Torbjørn, a core case for DPS since 3.9.5), DPS participants',
   S8: 'Step S8 (V5 two GPs, optional), both roles',
   S9: 'Any study page after S1, per part of a screen (optional feedback along the way), both roles; no step',
   R1: 'Review mode, per part of a screen',
@@ -110,9 +111,9 @@ push(
   `| \`versjon\` | The build: the package version and the commit (for example \`${VERSION}-66ca8de\`); in the pilot round it ends in \`-pilot\` |`,
   '| `side`, `seksjon` | R1 and S9: the screen (for example `fastlege/kari/konsultasjon`, or `fastlege/kari/saken` for a case as a whole) and the part of it |',
   '',
-  '## The case forms (S3, S4, S5)',
+  '## The case forms (S3, S4, S5, S7)',
   '',
-  'Each case form has three pages, and each case has one form per role, so each role sees its own choices (Nettskjema cannot route on a locked field). Page 1 holds the decision item (D1: what the clinician would do, in the role\'s and the case\'s words, ending with «Ikke bestemt»), then B1, both marked «Obligatorisk». Page 2 is the stop page: text only, no question (check in the pilot that a page with text only is allowed). The last page opens with the check item «Har du arbeidet med denne saken i ATLAS før du svarer på denne siden?» (also required), then the decision item again (D2, the same words and choices) and B2, then the rest. Check in the pilot whether the back button can be turned off on the last page.',
+  'Each case has one form per role, so each role sees its own choices (Nettskjema cannot route on a locked field). Page 1 holds the decision item (D1: what the clinician would do, in the role\'s and the case\'s words, ending with «Ikke bestemt»), then B1, both marked «Obligatorisk». After page 1 and any further pages answered before ATLAS comes a stop page: text only, no question (check in the pilot that a page with text only is allowed). After it, the check item «Har du nå sett saken med ATLAS?» (also required), then the decision item again (D2, the same words and choices) and B2; then a second stop page; then the rest, answered on the summary. Each form\'s pages are listed below. Check in the pilot whether the back button can be turned off on the last page.',
   '',
   '## Forms',
 );
@@ -126,7 +127,9 @@ for (const form of instrument.forms) {
   push(`- **Locked fields:** ${form.locked.map((l) => `\`${l}\``).join(', ')}.`);
   push(`- **Intro:** «${form.intro.nb}» / "${form.intro.en}"`);
   form.pages.forEach((page, pi) => {
-    const title = form.pages.length === 1 ? 'Page' : pi === 0 ? 'Page 1' : pi === 1 && page.items.some((i) => i.type === 'stop') ? 'Page 2: the stop page' : `Page ${pi + 1}: the last page`;
+    // 3.9.5: every stop page is named as one, and only the final page is «the last page».
+    const stop = page.items.some((i) => i.type === 'stop');
+    const title = form.pages.length === 1 ? 'Page' : `Page ${pi + 1}${stop ? ': a stop page' : pi === form.pages.length - 1 ? ': the last page' : ''}`;
     push('', `**${title}**`, '');
     push('| ID | Codebook | Type | Required | Text (nb / en) | Scale or options |', '|---|---|---|---|---|---|');
     for (const it of page.items) {

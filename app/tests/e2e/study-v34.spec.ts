@@ -56,10 +56,10 @@ async function seedPartThree(page: Page, role: 'fastlege' | 'dps-kliniker') {
     studienavn: 'Ivrig ugle 42',
     furthest: 'helhet',
     route: 'panel',
-    ledger: { S1: sent('S1'), S3: sent('S3'), S4: sent('S4'), S5: sent('S5'), ...(role === 'fastlege' ? { S7: sent('S7') } : {}) },
+    ledger: { S1: sent('S1'), S3: sent('S3'), S4: sent('S4'), S5: sent('S5'), S7: sent('S7') },
     visAtlas: { kari: true, erlend: true, astrid: true },
     page1: {},
-    phase: { kari: 'done', erlend: 'done', astrid: 'done', ...(role === 'fastlege' ? { torbjorn: 'done' } : {}) },
+    phase: { kari: 'done', erlend: 'done', astrid: 'done', torbjorn: 'done' },
     gp: {},
     dps: {},
     tour: { part: 0, step: 0, done: true, started: true },
@@ -128,7 +128,7 @@ test('the start page before the tour: the next step and its one sheen, the day a
   await expect(page.locator('[data-home-part="innboks"]')).toContainText('2 nye');
 });
 
-test('after the tour: the sheen leads to the list, whose study card holds the same step and opens the case; the list filters', async ({ page }) => {
+test('after the tour: the sheen leads to the list, whose guide card says how a case runs, and whose case card starts the case; the list filters', async ({ page }) => {
   await page.setViewportSize({ width: 1536, height: 713 });
   await mockNettskjema(page);
   await startStudy(page, 'Fastlege');
@@ -149,11 +149,17 @@ test('after the tour: the sheen leads to the list, whose study card holds the sa
 
   await expect(page.getByRole('heading', { level: 1, name: 'Timeliste i dag' })).toBeVisible();
   await expect(page).toHaveTitle('Timeliste i dag · ATLAS');
-  // The study card holds the same step, as one object moving on.
+  // 3.9.5 (B-21, mock K): the card beside the list says how a case runs and where the participant is; it has no button.
   const card = page.locator('[data-study-card]');
-  await expect(card.getByRole('heading', { level: 2 })).toHaveText('Sak 1 av 4: Kari Nordli');
-  expect(await hasSheen(page, '[data-study-card] [data-open-case]')).toBe(true);
-  await expect(page.locator('[data-list-case="kari"] [data-list-open]')).toBeVisible();
+  await expect(card.getByRole('heading', { level: 2 })).toHaveText('Dine fire pasienter');
+  await expect(card).toContainText('Omtrent 8 til 10 minutter per sak');
+  await expect(card.getByRole('listitem').filter({ hasText: 'Les uten ATLAS' })).toHaveCount(1);
+  await expect(card.locator('[aria-current="step"]')).toContainText('Kari Nordli');
+  await expect(card.locator('[data-open-case]')).toHaveCount(0);
+  // The case starts from its own card, marked as the one way on.
+  const start = page.locator('[data-list-case="kari"] [data-open-case]');
+  await expect(start).toHaveText('Start Karis sak');
+  await expect(page.locator('[data-list-case="kari"] [data-next-mark]')).toHaveCount(1);
   await expect(page.locator('[data-list-case="erlend"]')).toContainText('Åpnes når du er ferdig med Kari');
   // Each case's heading carries its time for screen readers, as the card shows it.
   await expect(page.locator('[data-list-case="kari"] h3')).toHaveText('09:00, Kari Nordli, 34 år');
@@ -172,8 +178,11 @@ test('after the tour: the sheen leads to the list, whose study card holds the sa
   await search.fill('');
   await expect(cards).toHaveCount(7);
 
-  await card.locator('[data-open-case]').click();
-  await expect(page.getByRole('button', { name: 'Start saken' })).toBeVisible();
+  await start.click();
+  // Past the briefing: the case page's head holds what it said (3.9.5).
+  await expect(page.locator('[data-case-head="kari"]')).toBeVisible();
+  await expect(page.locator('[data-case-head="kari"]')).toContainText('Sak 1 av 4');
+  await expect(page.locator('[data-atlas-card="locked"]')).toContainText('Uten ATLAS');
   // The case's breadcrumb starts at the list.
   await expect(page.getByRole('navigation', { name: 'Brødsmulesti' }).getByRole('link').first()).toHaveText('Timeliste');
 });
@@ -342,8 +351,8 @@ test('DPS after case 1: a done referral reads as done, its deadline leaves «Fri
   await expect(page.locator('[data-list-case="erlend"]')).toContainText('Frist 31. mars');
   // The cards read dates as the study card beside them does: «17. mars», never «17. mars 2026».
   for (const card of await page.locator('[data-list-case]').all()) expect(await card.innerText()).not.toMatch(/\d{1,2}\. mars 2026/);
-  // «Frister» is a part of its own beside the referrals, never a fourth referral.
-  await expect(page.getByRole('list', { name: 'Henvisningene i studien' }).getByRole('listitem')).toHaveCount(3);
+  // «Frister» is a part of its own beside the referrals, never a fifth referral (four since 3.9.5).
+  await expect(page.getByRole('list', { name: 'Henvisningene i studien' }).getByRole('listitem')).toHaveCount(4);
   await expect(page.locator('[data-home-part="frister"]')).toContainText('31. mars: Erlend Bakken');
   await expect(page.locator('[data-home-part="frister"]')).not.toContainText('Kari Nordli');
   // The start page says the same: Kari is done.

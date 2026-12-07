@@ -215,26 +215,12 @@
   {
     "path": "cases/kari.json#gp.briefing.rows.2.label.nb",
     "source": "prototype",
-    "where": "app-data.md line 39, EN dictionary key 3 (table line 49)",
-    "original": "Hvorfor denne saken",
-    "substitutions": []
-  },
-  {
-    "path": "cases/kari.json#gp.briefing.rows.2.label.en",
-    "source": "prototype",
-    "where": "app-data.md line 39, EN dictionary entry 3 (table line 49)",
-    "original": "Why this case",
-    "substitutions": []
-  },
-  {
-    "path": "cases/kari.json#gp.briefing.rows.3.label.nb",
-    "source": "prototype",
     "where": "app-data.md line 39, EN dictionary key 4 (table line 50)",
     "original": "Utgangspunkt",
     "substitutions": []
   },
   {
-    "path": "cases/kari.json#gp.briefing.rows.3.label.en",
+    "path": "cases/kari.json#gp.briefing.rows.2.label.en",
     "source": "prototype",
     "where": "app-data.md line 39, EN dictionary entry 4 (table line 50)",
     "original": "Starting point",
@@ -888,54 +874,40 @@
   {
     "path": "cases/erlend.json#gp.briefing.rows.2.label.nb",
     "source": "prototype",
-    "where": "app-data.md line 39, EN dictionary key 3 (table line 49)",
-    "original": "Hvorfor denne saken",
-    "substitutions": []
-  },
-  {
-    "path": "cases/erlend.json#gp.briefing.rows.2.label.en",
-    "source": "prototype",
-    "where": "app-data.md line 39, EN dictionary entry 3 (table line 49)",
-    "original": "Why this case",
-    "substitutions": []
-  },
-  {
-    "path": "cases/erlend.json#gp.briefing.rows.3.label.nb",
-    "source": "prototype",
     "where": "app-data.md line 39, EN dictionary key 4 (table line 50)",
     "original": "Utgangspunkt",
     "substitutions": []
   },
   {
-    "path": "cases/erlend.json#gp.briefing.rows.3.label.en",
+    "path": "cases/erlend.json#gp.briefing.rows.2.label.en",
     "source": "prototype",
     "where": "app-data.md line 39, EN dictionary entry 4 (table line 50)",
     "original": "Starting point",
     "substitutions": []
   },
   {
-    "path": "cases/erlend.json#gp.briefing.rows.4.label.nb",
+    "path": "cases/erlend.json#gp.briefing.rows.3.label.nb",
     "source": "prototype",
     "where": "app-data.md line 39, EN dictionary key 8 (table line 54)",
     "original": "Merk",
     "substitutions": []
   },
   {
-    "path": "cases/erlend.json#gp.briefing.rows.4.label.en",
+    "path": "cases/erlend.json#gp.briefing.rows.3.label.en",
     "source": "prototype",
     "where": "app-data.md line 39, EN dictionary entry 8 (table line 54)",
     "original": "Note",
     "substitutions": []
   },
   {
-    "path": "cases/erlend.json#gp.briefing.rows.4.value.nb",
+    "path": "cases/erlend.json#gp.briefing.rows.3.value.nb",
     "source": "prototype",
     "where": "app-data.md line 365, CASES.erlend.gp.rows.3.1",
     "original": "Kliniske detaljer for Erlend er utkast skrevet for prototypen og må kvalitetssikres av klinikere.",
     "substitutions": []
   },
   {
-    "path": "cases/erlend.json#gp.briefing.rows.4.value.en",
+    "path": "cases/erlend.json#gp.briefing.rows.3.value.en",
     "source": "prototype",
     "where": "app-data.md line 39, EN dictionary entry 31 (table line 77)",
     "original": "Clinical details for Erlend are drafts written for the prototype and must be checked by clinicians.",
@@ -1604,33 +1576,19 @@
   {
     "path": "cases/astrid.json#gp.briefing.rows.2.label.nb",
     "source": "prototype",
-    "where": "app-data.md line 39, EN dictionary key 3 (table line 49)",
-    "original": "Hvorfor denne saken",
-    "substitutions": []
-  },
-  {
-    "path": "cases/astrid.json#gp.briefing.rows.2.label.en",
-    "source": "prototype",
-    "where": "app-data.md line 39, EN dictionary entry 3 (table line 49)",
-    "original": "Why this case",
-    "substitutions": []
-  },
-  {
-    "path": "cases/astrid.json#gp.briefing.rows.3.label.nb",
-    "source": "prototype",
     "where": "app-data.md line 39, EN dictionary key 4 (table line 50)",
     "original": "Utgangspunkt",
     "substitutions": []
   },
   {
-    "path": "cases/astrid.json#gp.briefing.rows.3.label.en",
+    "path": "cases/astrid.json#gp.briefing.rows.2.label.en",
     "source": "prototype",
     "where": "app-data.md line 39, EN dictionary entry 4 (table line 50)",
     "original": "Starting point",
     "substitutions": []
   },
   {
-    "path": "cases/astrid.json#gp.briefing.rows.3.value.nb",
+    "path": "cases/astrid.json#gp.briefing.rows.2.value.nb",
     "source": "prototype",
     "where": "app-data.md line 374, CASES.astrid.gp.rows.3.1",
     "original": "Vignetten starter etter at svaret fra DPS er mottatt.",
@@ -1642,7 +1600,7 @@
     ]
   },
   {
-    "path": "cases/astrid.json#gp.briefing.rows.3.value.en",
+    "path": "cases/astrid.json#gp.briefing.rows.2.value.en",
     "source": "prototype",
     "where": "app-data.md line 39, EN dictionary entry 37 (table line 83)",
     "original": "The vignette starts after the reply from DPS has arrived.",
@@ -2032,26 +1990,12 @@
   {
     "path": "cases/torbjorn.json#gp.briefing.rows.2.label.nb",
     "source": "prototype",
-    "where": "app-data.md line 39, EN dictionary key 3 (table line 49)",
-    "original": "Hvorfor denne saken",
-    "substitutions": []
-  },
-  {
-    "path": "cases/torbjorn.json#gp.briefing.rows.2.label.en",
-    "source": "prototype",
-    "where": "app-data.md line 39, EN dictionary entry 3 (table line 49)",
-    "original": "Why this case",
-    "substitutions": []
-  },
-  {
-    "path": "cases/torbjorn.json#gp.briefing.rows.3.label.nb",
-    "source": "prototype",
     "where": "app-data.md line 39, EN dictionary key 4 (table line 50)",
     "original": "Utgangspunkt",
     "substitutions": []
   },
   {
-    "path": "cases/torbjorn.json#gp.briefing.rows.3.label.en",
+    "path": "cases/torbjorn.json#gp.briefing.rows.2.label.en",
     "source": "prototype",
     "where": "app-data.md line 39, EN dictionary entry 4 (table line 50)",
     "original": "Starting point",

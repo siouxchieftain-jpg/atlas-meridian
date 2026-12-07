@@ -148,7 +148,7 @@ export const STEP_ORDER: StepId[] = [
   'kari',
   'erlend',
   'astrid',
-  // 3.9 (B-1): Torbjørn is the GP's fourth case. DPS goes from Astrid straight to «helhet» and never stops here.
+  // 3.9 (B-1): Torbjørn is the GP's fourth case; 3.9.5 (B-21): DPS's fourth case too.
   'torbjorn',
   'helhet',
   'ekstra',

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { mockNettskjema, recordSubmissions, submissions, configWithoutForms } from './mock';
-import { answerOnSummary, caseOnlyThenAtlas, doTour, finishCaseHome, openCurrentCase, panel, pastDecisionPause, place, sendForm, startStudy, toHome, toStopPage, confirmPage1, showAllParts } from './helpers';
+import { answerOnSummary, caseOnlyThenAtlas, doTour, finishCaseHome, openCurrentCase, panel, pastDecisionPause, place, sendForm, startStudy, toHome, toStopPage, confirmPage1, showAllParts, startCase } from './helpers';
 
 // No check depends on the addresses the site holds: with none, review mode gives feedback in its preview forms.
 // A check that needs forms routes them to the stand-in (mockNettskjema), which takes precedence.
@@ -20,7 +20,7 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
 
   // Kari: the case-only letter has no «Hva fastlegen var usikker på».
   await openCurrentCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await expect(page.getByText('Hva fastlegen var usikker på')).toHaveCount(0);
   await toStopPage(page);
   await confirmPage1(page);
@@ -52,7 +52,7 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
 
   // Erlend: the plain line from DPS's own record is there in both states.
   await openCurrentCase(page);
-  await page.getByRole('button', { name: 'Start saken' }).click();
+  await startCase(page);
   await expect(page.getByText('Tidligere henvisning avslått 12. november 2025')).toBeVisible();
   await toStopPage(page);
   await confirmPage1(page);
@@ -75,22 +75,35 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await answerOnSummary(page);
   await finishCaseHome(page);
-  // After the three referrals: S2, the one closing form (S6 merged into it in 3.8, F92).
+
+  // Torbjørn (3.9.5, ruling B-21): a clear case on the DPS side too; the decision in the DPS outcomes.
+  await openCurrentCase(page);
+  await caseOnlyThenAtlas(page);
+  await place(page, 5);
+  await page.getByLabel('Rett til nødvendig helsehjelp, med frist').check({ force: true });
+  await page.getByRole('button', { name: 'Send vurderingen' }).click();
+  await pastDecisionPause(page);
+  await page.getByRole('button', { name: 'Fortsett' }).click();
+  await answerOnSummary(page);
+  await finishCaseHome(page);
+  // After the four referrals: S2, the one closing form (S6 merged into it in 3.8, F92).
   await page.locator('[data-start-hero]').getByRole('button', { name: 'Gå til avslutningen' }).click();
   await sendForm(page);
   await page.getByRole('button', { name: 'Avslutt', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Hvorfor ATLAS ser slik ut' })).toBeVisible();
 
   const sent = await submissions(page);
-  expect(sent.map((s) => s.key)).toEqual(['S1', 'S3.dps', 'S4.dps', 'S5.dps', 'S2.dps']);
+  expect(sent.map((s) => s.key)).toEqual(['S1', 'S3.dps', 'S4.dps', 'S5.dps', 'S7.dps', 'S2.dps']);
   // 3.8, part C: the role and the interview answer in S1 only; the study name in every form joins them.
   expect(sent[0].fields.rolle).toBe('DPS-inntak');
   expect(sent[0].fields.intervju).toBe('Ja');
   for (const s of sent.slice(1, -1)) expect(s.fields, s.key).toEqual({ studienavn: sent[0].fields.studienavn });
-  // 3.9.2 (B-16): the closing form also carries the minutes per case (three DPS cases) and the sum.
+  // 3.9.2 (B-16): the closing form also carries the minutes per case (four DPS cases since 3.9.5) and the sum.
   const closing = sent[sent.length - 1];
   expect(closing.fields.studienavn).toBe(sent[0].fields.studienavn);
-  expect(closing.fields.minutter).toMatch(/^Kari \d+, Erlend \d+, Astrid \d+, i alt \d+$/);
+  expect(closing.fields.minutter).toMatch(/^Kari \d+, Erlend \d+, Astrid \d+, Torbjørn \d+, i alt \d+$/);
+  // 3.9.4 «detaljer» covers Torbjørn on the DPS side too (3.9.5); Astrid's detail is open from the start, so not recorded.
+  expect(closing.fields.detaljer).toMatch(/^Kari (ja|nei), Erlend (ja|nei), Torbjørn (ja|nei)$/);
 });
 
 test('the DPS card covers every role in intake, sends DPS-inntak and the study name shown on Om deg', async ({ page }) => {

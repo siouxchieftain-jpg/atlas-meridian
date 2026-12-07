@@ -188,7 +188,8 @@ test('«Frister» keeps room for its ten days at every width: beside the three r
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     expect(overflow, `${width}`).toBeLessThanOrEqual(0);
   }
-  await expect(page.getByRole('list', { name: 'Henvisningene i studien' }).getByRole('listitem')).toHaveCount(3);
+  // Four referrals since 3.9.5 (B-21), and «Frister» is never one of them.
+  await expect(page.getByRole('list', { name: 'Henvisningene i studien' }).getByRole('listitem')).toHaveCount(4);
 });
 
 test('a big screen gives the pages more columns: the start page four, Delt oversikt two, the referral and the GP’s doubt side by side', async ({ page, context, browser }) => {

@@ -189,7 +189,7 @@ for (const { path, t } of texts) for (const r of retired) if (`${t.nb} ${t.en}`.
 
 /* ---------- 4. Instrument and configuration ---------- */
 
-const STUDY_KEYS = ['S1', 'S2.fastlege', 'S2.dps', 'S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps', 'S7.fastlege', 'S8', 'S9'];
+const STUDY_KEYS = ['S1', 'S2.fastlege', 'S2.dps', 'S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps', 'S7.fastlege', 'S7.dps', 'S8', 'S9'];
 const FORM_KEYS = [...STUDY_KEYS, 'R1', 'R2'];
 const instrument = files['instrument.json'];
 if (instrument) {

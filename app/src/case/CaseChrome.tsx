@@ -24,7 +24,7 @@ import { useCaseStatus } from './useCaseStatus';
 import { AtlasCard, clearArrival, hasArrival, markLockedSeen } from '../patterns/AtlasCard';
 
 const useStyles = makeStyles({
-  lockedLead: { ...typographyStyles.body1Strong, margin: 0, color: tokens.colorNeutralForeground2 },
+  lockedLead: { ...typographyStyles.body1Strong, margin: 0, color: tokens.colorNeutralForeground1 },
   lockedLine: { ...typographyStyles.body1, margin: 0, color: tokens.colorNeutralForeground2 },
   bar: {
     display: 'flex',

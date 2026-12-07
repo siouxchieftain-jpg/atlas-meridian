@@ -51,16 +51,6 @@
         },
         {
           "label": {
-            "nb": "Hvorfor denne saken",
-            "en": "Why this case"
-          },
-          "value": {
-            "nb": "Kari har en tydelig utløsende hendelse, og plagene har vart i fire måneder uten bedring i det kommunale tilbudet.",
-            "en": "Kari has a clear trigger, and the symptoms have lasted four months without improvement in municipal care."
-          }
-        },
-        {
-          "label": {
             "nb": "Utgangspunkt",
             "en": "Starting point"
           },

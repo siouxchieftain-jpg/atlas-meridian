@@ -883,7 +883,7 @@ function V5ReviewPage() {
 
 function RoleRoutes({ role, path }: { role: Role; path: string[] }) {
   const [, , a, b, c] = path;
-  const all: CaseId[] = role === 'gp' ? ['kari', 'erlend', 'astrid', 'torbjorn'] : ['kari', 'erlend', 'astrid'];
+  const all: CaseId[] = ['kari', 'erlend', 'astrid', 'torbjorn'];
   const list = role === 'gp' ? 'timeliste' : 'mottatte';
   switch (a) {
     case 'timeliste':
