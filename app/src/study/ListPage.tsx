@@ -347,10 +347,9 @@ function DpsCards({ query }: { query: string }) {
   const st = study.state;
   const now = st.tour.done ? currentCase(st) : undefined;
   const [ref, width] = useWidth<HTMLDivElement>();
-  // Newest first; the same day keeps the study's order (Meridian: the queue sorts by date received).
-  const rows = CORE_DPS.filter((c) => matches(query, cases[c].patient.name, cases[c].patient.fnr)).sort((a, b) =>
-    cases[b].dps!.queue.received.localeCompare(cases[a].dps!.queue.received),
-  );
+  // 3.9.6 (B-22, F2): the study's order, which is the order the cases unlock (Kari, Erlend, Astrid, Torbjørn). Sorted by
+  // date received, Torbjørn (17 March) stood above Astrid (2 March) and a participant could take him for skipped (pilot 4).
+  const rows = CORE_DPS.filter((c) => matches(query, cases[c].patient.name, cases[c].patient.fnr));
   const items: ReactNode[] = rows.map((c) => {
     const x = cases[c];
     const q = x.dps!.queue;

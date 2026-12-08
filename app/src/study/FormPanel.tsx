@@ -140,7 +140,9 @@ const useStyles = makeStyles({
   },
   held: {
     position: 'fixed',
+    right: tokens.spacingHorizontalL,
     bottom: tokens.spacingVerticalL,
+    margin: 0,
     zIndex: 899,
     maxWidth: 'min(360px, calc(100vw - 32px))',
     display: 'flex',
@@ -174,6 +176,12 @@ export interface FormPanelActions {
   /** «Vis ATLAS» beside «Jeg har svart på side 1», so it is never hidden behind the panel. */
   onShowAtlas?: () => void;
   canShowAtlas?: boolean;
+  /**
+   * 3.9.6 (B-22, F1): «Jeg har svart» after the questions on the decision with ATLAS (D2, B2). Set only while the case
+   * waits for that answer (phase page2), so the card above the form at the stop page after them belongs to that moment
+   * alone. The card is advisory: the form stays in view and in use (check 29).
+   */
+  onDecisionDone?: () => void;
   /** The panel's title, for example «Skjema: Kari». */
   title: string;
   /** The case's first name, for the lines that name it («hvordan ATLAS hjalp deg med Kari»). */
@@ -311,6 +319,20 @@ export function FormPanel({ actions }: { actions: FormPanelActions | null }) {
   const restAt = useRef<{ id: number; at: number } | null>(null);
   if (form && form.stage === 'rest' && restAt.current?.id !== form.id) restAt.current = { id: form.id, at: form.pageChanges };
   const restStart = form && restAt.current?.id === form.id ? restAt.current.at : 0;
+  // 3.9.6 (B-22, F1): the stop page after the questions on the decision with ATLAS gets the page-1 treatment. Two moves
+  // from where the form was held (D2/B2, then the stop page) bring a card above the form with one action, «Jeg har
+  // svart». The card is advisory: the form stays in view and in use, so the stop page in Nettskjema is the only barrier
+  // against answering the rest before the summary (pilot 4; check 29). A form made afresh in this stage (a reload)
+  // starts on page 1, where the count does not hold: there the card in ATLAS alone asks, as before.
+  const midAt = useRef<{ id: number; at: number; fresh: boolean } | null>(null);
+  const decisionMid = !!form && form.stage === 'mid' && !!actions?.onDecisionDone;
+  // Counted from the moment the decision questions are asked (phase page2), not from an earlier 'mid' in the same form:
+  // Erlend's GP form is held mid-case before «Systemets vurdering» too (B-3), and that hold must not count (check 29 e2e).
+  if (!decisionMid) midAt.current = null;
+  else if (form && midAt.current?.id !== form.id) midAt.current = { id: form.id, at: form.pageChanges, fresh: form.pageChanges === 0 };
+  const midMoves = form && decisionMid && midAt.current?.id === form.id && !midAt.current.fresh ? form.pageChanges - midAt.current.at : -1;
+  const atDecisionStop = decisionMid && !!form && (form.route === 'panel' || form.route === 'preview') && midMoves >= 2 && !browseFlag();
+  const showDecisionCard = atDecisionStop;
   // «Endre svarene på side 1» shows the form again until it moves on once more; then the card is back (3.8 review S6).
   const [peek, setPeek] = useState<{ id: number; at: number } | null>(null);
   // From the stop page each move is one page: an even number of moves since then is the stop page again (back to page 1
@@ -331,6 +353,13 @@ export function FormPanel({ actions }: { actions: FormPanelActions | null }) {
     const id = window.requestAnimationFrame(() => cardBtn.current?.focus());
     return () => window.cancelAnimationFrame(id);
   }, [showCard]);
+  // 3.9.6 (F1): the card after the decision questions is said once. It stands above the form and leaves it in view and in
+  // use, and focus stays where it is: the count of page moves holds for the study's path (held at the stop page before),
+  // but a path that was held elsewhere must never lose the form (e2e, Erlend's GP form, 8 Dec).
+  useEffect(() => {
+    if (!showDecisionCard) return;
+    latest.current.announce(`${latest.current.s('decisionStopDone')} ${latest.current.s('pressNow', { what: latest.current.s('decisionPauseDone') })}`);
+  }, [showDecisionCard]);
 
   // The panel's foot stays at the bottom of the window beside the page: the page keeps that much room at its bottom, so a
   // control brought into view is never under the foot (WCAG 2.4.11).
@@ -396,6 +425,14 @@ export function FormPanel({ actions }: { actions: FormPanelActions | null }) {
         <Button className={cls.toggle} appearance="primary" icon={<Form20Regular />} onClick={host.show}>
           {s('formShow')}
         </Button>
+      )}
+      {/* 3.9.6 (B-22, F1): a held case form says where it is, so it never seems to have gone (pilot 4). */}
+      {held && (
+        // Not a live region: «Vis ATLAS» and «Jeg har svart» already say where the form went, once (R2A-08).
+        <p className={cls.held} data-form-held="">
+          <Form20Regular aria-hidden="true" />
+          {s('formHeldHere')}
+        </p>
       )}
 
       <aside
@@ -481,6 +518,21 @@ export function FormPanel({ actions }: { actions: FormPanelActions | null }) {
               </div>
             </section>
           )}
+          {showDecisionCard && (
+            <section className={cls.next} aria-labelledby={`${panelId}-decision`} data-next-step="decision-done">
+              {/* The question is the card's first line and its name (check 29). */}
+              <p className={cls.nextLine} id={`${panelId}-decision`}>
+                {s('decisionStopDone')}
+              </p>
+              <p className={cls.nextQuiet}>{s('pressNow', { what: s('decisionPauseDone') })}</p>
+              <NextMark on>
+                <Button appearance="primary" onClick={() => actions.onDecisionDone?.()} data-press-now="">
+                  {s('decisionPauseDone')}
+                </Button>
+              </NextMark>
+              <p className={cls.nextQuiet}>{s('decisionStopRest')}</p>
+            </section>
+          )}
           {form.route === 'panel' && form.url && (
             <>
               {!form.loaded && !form.timedOut && <Spinner size="small" label={s('formLoading')} delay={1000} />}
@@ -540,7 +592,7 @@ export function FormPanel({ actions }: { actions: FormPanelActions | null }) {
                 locked={form.locked}
                 onPageChange={host.previewPageChanged}
                 onSent={host.previewSent}
-                markForward={!showCard}
+                markForward={!showCard && !showDecisionCard}
                 resumed={caseForm && stage === 'rest'}
               />
             </div>
@@ -651,14 +703,16 @@ export function FormPanel({ actions }: { actions: FormPanelActions | null }) {
                 <Button appearance="transparent" size="small" className={cls.fallbackBtn} onClick={actions.onConfirmSent}>
                   {s('formSentConfirm')}
                 </Button>
-                {tabUrl && (
+                {/* 3.9.6 (B-22, F1): a case form stays in the panel; a new tab is offered only when the panel fails
+                    (the bars above). Pilot 4 opened it here by mistake. */}
+                {tabUrl && !caseForm && (
                   <Button appearance="transparent" size="small" className={cls.fallbackBtn} icon={<Open16Regular />} onClick={openTab}>
                     {s('formOpenTab')}
                   </Button>
                 )}
               </span>
             )}
-            {actions.onSkip && !browseFlag() && !showCard && (
+            {actions.onSkip && !browseFlag() && !showCard && !showDecisionCard && (
               // A quiet way past the form, at least 24 px tall (G-02).
               <Button appearance="transparent" size="small" className={cls.skip} onClick={actions.onSkip}>
                 {actions.skipLabel ?? s('formSkip')}

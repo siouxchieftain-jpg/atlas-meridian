@@ -26,7 +26,8 @@ describe('every core case asks the same frame (matrix section 10)', () => {
         for (const n of [1, 2]) {
           const b = item(key, `D-${v}-B${n}`);
           expect(b.text.nb).toBe('Hvor sikker er du på beslutningen din?');
-          expect(b.anchors).toEqual({ low: { nb: 'Svært usikker', en: 'Very unsure' }, high: { nb: 'Svært sikker', en: 'Very sure' } });
+          // 3.9.6 (B-22, C14): the middle point is labelled too.
+          expect(b.anchors).toEqual({ low: { nb: 'Svært usikker', en: 'Very unsure' }, high: { nb: 'Svært sikker', en: 'Very sure' }, mid: { nb: 'Verken sikker eller usikker', en: 'Neither sure nor unsure' } });
         }
         const changed = item(key, `ENDRET-${v}`);
         expect(changed.text.nb).toBe('Var det noe som endret synet ditt på saken?');
@@ -38,7 +39,9 @@ describe('every core case asks the same frame (matrix section 10)', () => {
         // Ruling B-9 (3.9.1): «Hvis ja: hva?», always shown and optional; Nettskjema's API does not store routing.
         const what = item(key, `HVA-${v}`);
         expect(what.text).toEqual({ nb: 'Hvis ja: hva?', en: 'If yes: what?' });
-        expect(what.required).toBe(false);
+        // 3.9.6 (B-22, decision 2, option C): required in Erlend, the case DP8 reads, with a line for those who answered «Nei».
+        expect(what.required).toBe(v === 'V3');
+        if (v === 'V3') expect(what.hint?.nb).toBe('Svarte du nei, skriv «ingenting».');
         expect(what.showIf).toBeUndefined();
         // 3.9.3 (B-17, check 19): Kari's DPS form ends with one more page, the DP9 reading question on its own.
         const off = key === 'S3.dps' ? 1 : 0;

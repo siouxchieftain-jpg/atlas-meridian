@@ -165,7 +165,7 @@ function MessageItem({ m, viewer }: { m: ThreadMessage; viewer: Role }) {
   const own = m.from === viewer && !m.scripted && !m.example;
   const who = own ? s('you') : t(m.from === 'gp' ? vocab.roles.gp : vocab.roles.dps);
   const label =
-    m.outcome === 'info' || m.outcome === 'rett' || m.outcome === 'retur'
+    m.outcome === 'info' || m.outcome === 'samtale' || m.outcome === 'rett' || m.outcome === 'retur'
       ? t(vocab.outcomes[m.outcome].label)
       : m.outcome === 'question'
         ? s('msgQuestion')
@@ -192,7 +192,7 @@ function MessageItem({ m, viewer }: { m: ThreadMessage; viewer: Role }) {
         <div className={mergeClasses(cls.bubble, own && cls.ownBubble)}>
           {label && (
             <p className={cls.outcome}>
-              {(m.outcome === 'info' || m.outcome === 'rett' || m.outcome === 'retur') && (
+              {(m.outcome === 'info' || m.outcome === 'samtale' || m.outcome === 'rett' || m.outcome === 'retur') && (
                 <span aria-hidden="true" style={{ display: 'inline-flex' }}>
                   {outcomeIcon[m.outcome]}
                 </span>

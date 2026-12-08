@@ -181,7 +181,7 @@ export function SentPage({ caseId }: { caseId: CaseId }) {
   } else {
     title = s('sentTitleDps');
     // What the GP sees depends on the outcome: a request has a question, a grant only the outcome.
-    body = dps.outcome === 'info' ? s('sentBodyDpsInfo') : dps.outcome === 'rett' ? s('sentBodyDpsRett') : s('sentBodyDps');
+    body = dps.outcome === 'info' ? s('sentBodyDpsInfo') : dps.outcome === 'rett' || dps.outcome === 'samtale' ? s('sentBodyDpsRett') : s('sentBodyDps');
     date = dps.sentDate ?? DPS_TODAY;
   }
   const held = work.held(caseId);
@@ -355,7 +355,7 @@ export function debriefWords(
   t: (x: T) => string,
   S: (k: StringKey, v?: Record<string, string | number>) => string,
 ) {
-  const dpsMessages = status.thread.messages.filter((m) => m.from === 'dps' && (m.outcome === 'info' || m.outcome === 'rett' || m.outcome === 'retur'));
+  const dpsMessages = status.thread.messages.filter((m) => m.from === 'dps' && (m.outcome === 'info' || m.outcome === 'samtale' || m.outcome === 'rett' || m.outcome === 'retur'));
   const chain = dpsMessages.map((m) => outcomeWords(m.outcome as Outcome, t));
   const words = chain.length === 0 ? '' : chain.length === 1 ? chain[0] : S('dbThen', { a: chain[0], b: chain[chain.length - 1] });
   // Review mode: an outcome nobody played is an example reply, and the summary says so (r6F-02).

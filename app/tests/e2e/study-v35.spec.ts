@@ -78,7 +78,7 @@ const OUTCOME_WORDS = [
   'Funksjonsnedgang for kort varighet',
   'Utilstrekkelig informasjon',
   'Kommunalt tilbud ikke utprøvd',
-  'Situasjonell krise',
+  'Situasjonsbetinget krise',
   'Annen årsak',
 ];
 

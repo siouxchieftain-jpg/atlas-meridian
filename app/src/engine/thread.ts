@@ -113,7 +113,7 @@ function referralThread(input: ThreadInput): ThreadOutput {
     if (!dps.sent || !dps.outcome) return { messages, awaiting: null, heldReply: false, ended: false };
     const firstDate = dps.sentDate ?? DPS_TODAY;
     messages.push(dpsOutcomeMessage('dps-1', dps.outcome, firstDate, dps.question, dps.reasons, dps.explanation, dps.advice));
-    if (dps.outcome === 'rett') return { messages, awaiting: null, heldReply: false, ended: true };
+    if (dps.outcome === 'rett' || dps.outcome === 'samtale') return { messages, awaiting: null, heldReply: false, ended: true };
     // The GP's side of the exchange. In review mode the GP side's own work answers DPS only when it sent the referral DPS
     // read; a GP side that kept the referral («Behold») leaves the example exchange in place (r8F-03).
     const gpUsesWork = viewer === 'gp' || (mode === 'review' && gpPlayed && gp.referral === 'sent');

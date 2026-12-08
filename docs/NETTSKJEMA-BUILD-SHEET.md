@@ -33,7 +33,7 @@ The values are Norwegian whatever language the app shows.
 | `intervju` | `Ja`, `Nei`, `Vil ikke svare` |
 | `steg` | `S1` to `S8`; `S3-etter`, `S4-etter` or `S5-etter` when a case form is opened again after «Vis ATLAS» |
 | `vignett` | `V1` (S3), `V3` (S4), `V4` (S5), `V2` (S7), `V5` (S8) |
-| `versjon` | The build: the package version and the commit (for example `3.9.5-66ca8de`); in the pilot round it ends in `-pilot` |
+| `versjon` | The build: the package version and the commit (for example `3.9.6-66ca8de`); in the pilot round it ends in `-pilot` |
 | `side`, `seksjon` | R1 and S9: the screen (for example `fastlege/kari/konsultasjon`, or `fastlege/kari/saken` for a case as a whole) and the part of it |
 
 ## The case forms (S3, S4, S5, S7)
@@ -76,10 +76,11 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | H-fastlege-1 | `overskrift_1` | Overskrift (no question) | No | ATLAS som helhet / ATLAS as a whole |  |
 | C1-03 | `c1_03` | Flervalg (én), in one row: 1 to 7 | No | Å bli spurt om min egen usikkerhet i saken hjalp meg å ta stilling til den. / Being asked about my own uncertainty in the case helped me make up my mind about it. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
+| C1-07 | `c1_07` | Flervalg (én), in one row: 1 to 7 | No | ATLAS hjalp meg å se hva som mangler for å avgjøre Karis sak. / ATLAS helped me see what is missing to settle Kari’s case. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
 | C1-06 | `c1_06` | Flervalg (én), in one row: 1 to 7 | No | Det var tydelig for meg når jeg kunne støtte meg på det ATLAS viste, og når jeg burde holde meg til min egen vurdering. / It was clear to me when I could rely on what ATLAS showed, and when I should keep to my own judgement. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
 | C2-01 | `c2_01` | Flervalg (én), in one row: 1 to 7 | No | ATLAS gjør det tydeligere for meg hva DPS ser etter når de vurderer en henvisning. / ATLAS makes it clearer to me what DPS looks for when they assess a referral. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
-| C3-01 | `c3_01` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | No | ATLAS ivaretar behovene både på fastlegesiden og på DPS-siden. / ATLAS serves the needs both on the GP side and on the DPS side. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree; then Vet ikke / Don't know, coded `vet_ikke` |
-| C3-03 | `c3_03` | Tekstsvar (langt), at most 3,800 characters | No | Hvordan vurderer du evnen ATLAS har til å ivareta behovene til DPS? Hva fungerer? Hva mangler? (1-3 setninger) Har du ikke grunnlag for å vurdere det, skriv «Vet ikke». / How do you assess ATLAS’s ability to serve the needs of DPS? What works? What is missing? (1-3 sentences) If you have no basis for judging it, write ‘Don’t know’. |  |
+| C3-01 | `c3_01` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | No | ATLAS ivaretar mine behov som fastlege når jeg vurderer om en pasient skal henvises. / ATLAS serves my needs as a GP when I judge whether a patient should be referred. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree; then Vet ikke / Don't know, coded `vet_ikke` |
+| C3-03 | `c3_03` | Tekstsvar (langt), at most 3,800 characters | No | Hvordan vurderer du evnen ATLAS har til å ivareta behovene dine som fastlege? Hva fungerer? Hva mangler? (1-3 setninger) / How do you assess ATLAS’s ability to serve your needs as a GP? What works? What is missing? (1-3 sentences) |  |
 | C4-01 | `c4_01` | Flervalg (én), in one row: 1 to 7 | No | Jeg kunne brukt ATLAS innenfor mine vanlige arbeidsrutiner uten vesentlig ekstra tidsbruk. / I could use ATLAS within my usual work routines without significant additional time. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
 | C5-01 | `c5_01` | Flervalg (én), in one row: 1 to 7 | No | ATLAS gjør det tydelig at jeg fortsatt har det endelige kliniske ansvaret. / ATLAS makes it clear that I still have the final clinical responsibility. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
 | C5-02 | `c5_02` | Flervalg (én), in one row: 1 to 7 | No | Jeg ville følt meg presset til å følge «Systemets vurdering» i ATLAS. / I would feel pressured to follow ‘The system’s assessment’ in ATLAS. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
@@ -119,13 +120,14 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | H-dps-1 | `overskrift_1` | Overskrift (no question) | No | ATLAS som helhet / ATLAS as a whole |  |
-| C1-02 | `c1_02` | Flervalg (én), in one row: 1 to 7 | No | Fastlegens usikkerhet kommer tydelig fram i ATLAS. / The GP’s uncertainty comes across clearly in ATLAS. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
-| C1-03 | `c1_03` | Flervalg (én), in one row: 1 to 7 | No | Informasjonen om fastlegens usikkerhet hjelper meg å vurdere henvisningen. / The information about the GP’s uncertainty helps me assess the referral. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
+| C1-03 | `c1_03` | Flervalg (én), in one row: 1 to 7 | No | Det hjalp meg å se hva fastlegen var usikker på, da jeg vurderte henvisningen. / It helped me to see what the GP was unsure about when I assessed the referral. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
+| C1-07 | `c1_07` | Flervalg (én), in one row: 1 to 7 | No | ATLAS hjalp meg å se hva som mangler for å avgjøre Karis sak. / ATLAS helped me see what is missing to settle Kari’s case. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
 | C1-06 | `c1_06` | Flervalg (én), in one row: 1 to 7 | No | Det var tydelig for meg når jeg kunne støtte meg på det ATLAS viste, og når jeg burde holde meg til min egen vurdering. / It was clear to me when I could rely on what ATLAS showed, and when I should keep to my own judgement. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
 | C2-01 | `c2_01` | Flervalg (én), in one row: 1 to 7 | No | ATLAS gjør det tydeligere for meg hva fastlegen har vurdert før henvisningen. / ATLAS makes it clearer to me what the GP has considered before the referral. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
-| C3-01 | `c3_01` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | No | ATLAS ivaretar behovene både på fastlegesiden og på DPS-siden. / ATLAS serves the needs both on the GP side and on the DPS side. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree; then Vet ikke / Don't know, coded `vet_ikke` |
-| C3-03 | `c3_03` | Tekstsvar (langt), at most 3,800 characters | No | Hvordan vurderer du evnen ATLAS har til å ivareta behovene til fastlegene? Hva fungerer? Hva mangler? (1-3 setninger) Har du ikke grunnlag for å vurdere det, skriv «Vet ikke». / How do you assess ATLAS’s ability to serve the needs of GPs? What works? What is missing? (1-3 sentences) If you have no basis for judging it, write ‘Don’t know’. |  |
+| C3-01 | `c3_01` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | No | ATLAS ivaretar inntaksteamets behov når vi vurderer henvisninger. / ATLAS serves the intake team’s needs when we assess referrals. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree; then Vet ikke / Don't know, coded `vet_ikke` |
+| C3-03 | `c3_03` | Tekstsvar (langt), at most 3,800 characters | No | Hvordan vurderer du evnen ATLAS har til å ivareta inntaksteamets behov? Hva fungerer? Hva mangler? (1-3 setninger) / How do you assess ATLAS’s ability to serve the intake team’s needs? What works? What is missing? (1-3 sentences) |  |
 | C4-01 | `c4_01` | Flervalg (én), in one row: 1 to 7 | No | Jeg kunne brukt ATLAS innenfor mine vanlige arbeidsrutiner uten vesentlig ekstra tidsbruk. / I could use ATLAS within my usual work routines without significant additional time. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
+| C4-05 | `c4_05` | Flervalg (én), in one row: 1 to 7 | No | Dialogen med fastlegene ville gi oss i inntaksteamet bedre informasjon til å vurdere henvisninger. / The dialogue with the GPs would give us in the intake team better information for assessing referrals. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
 | C4-03 | `c4_03` | Flervalg (én), in one row: 1 to 7 | No | Dialogen med fastlegene ville gi oss i inntaksteamet ekstra arbeid. / The dialogue with GPs would give us in the intake team extra work. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
 | C4-04 | `c4_04` | Tekstsvar (langt), at most 3,800 characters | No | Hvem ville fulgt med på dialogen og svart, og når: underveis eller på inntaksmøtet? (1-3 setninger) / Who would follow the dialogue and answer, and when: in between or at the intake meeting? (1-3 sentences) |  |
 | C5-01 | `c5_01` | Flervalg (én), in one row: 1 to 7 | No | ATLAS gjør det tydelig at inntaksteamet fortsatt har det endelige kliniske ansvaret. / ATLAS makes it clear that the intake team still has the final clinical responsibility. | 1 to 7: Helt uenig / Strongly disagree … Helt enig / Strongly agree |
@@ -165,7 +167,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| D-V1-D1 | `d_v1_d1` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Beholde og følge opp med en plan for ny vurdering / Keep and follow up with a plan for reassessment (`beholde_plan`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V1-D1 | `d_v1_d1` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Henvise til DPS / Refer to DPS (`henvise`); Beholde og følge opp med en plan for ny vurdering / Keep and follow up with a plan for reassessment (`beholde_plan`); Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V1-B1 | `d_v1_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 2: a stop page**
@@ -180,7 +182,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | E11-V1 | `kontroll` | Flervalg (én) | Obligatorisk | Har du nå sett saken med ATLAS? / Have you now seen the case with ATLAS? | Ja / Yes; Nei / No |
 | NOTE-V1 | `tekst` | Tekst (no question) | No | Spørsmålene under handler om saken etter at du har sett den med ATLAS. Svar på nytt, uansett hva du svarte på side 1. / The questions below are about the case after you have seen it with ATLAS. Answer again, whatever you answered on page 1. |  |
-| D-V1-D2 | `d_v1_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Beholde og følge opp med en plan for ny vurdering / Keep and follow up with a plan for reassessment (`beholde_plan`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V1-D2 | `d_v1_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Henvise til DPS / Refer to DPS (`henvise`); Beholde og følge opp med en plan for ny vurdering / Keep and follow up with a plan for reassessment (`beholde_plan`); Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V1-B2 | `d_v1_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 4: a stop page**
@@ -211,7 +213,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| D-V1-D1 | `d_v1_d1` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V1-D1 | `d_v1_d1` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V1-B1 | `d_v1_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 2: a stop page**
@@ -226,7 +228,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | E11-V1 | `kontroll` | Flervalg (én) | Obligatorisk | Har du nå sett saken med ATLAS? / Have you now seen the case with ATLAS? | Ja / Yes; Nei / No |
 | NOTE-V1 | `tekst` | Tekst (no question) | No | Spørsmålene under handler om saken etter at du har sett den med ATLAS. Svar på nytt, uansett hva du svarte på side 1. / The questions below are about the case after you have seen it with ATLAS. Answer again, whatever you answered on page 1. |  |
-| D-V1-D2 | `d_v1_d2` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V1-D2 | `d_v1_d2` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V1-B2 | `d_v1_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 4: a stop page**
@@ -263,7 +265,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| D-V3-D1 | `d_v3_d1` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V3-D1 | `d_v3_d1` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Henvise til DPS / Refer to DPS (`henvise`); Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V3-B1 | `d_v3_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 2**
@@ -309,7 +311,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | E11-V3 | `kontroll` | Flervalg (én) | Obligatorisk | Har du nå sett saken med ATLAS? / Have you now seen the case with ATLAS? | Ja / Yes; Nei / No |
 | NOTE-V3 | `tekst` | Tekst (no question) | No | Spørsmålene under handler om saken etter at du har sett den med ATLAS. Svar på nytt, uansett hva du svarte på side 1. / The questions below are about the case after you have seen it with ATLAS. Answer again, whatever you answered on page 1. |  |
-| D-V3-D2 | `d_v3_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V3-D2 | `d_v3_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Henvise til DPS / Refer to DPS (`henvise`); Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V3-B2 | `d_v3_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 9: a stop page**
@@ -323,7 +325,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
 | ENDRET-V3 | `endret_v3` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
-| HVA-V3 | `hva_v3` | Tekstsvar (langt), at most 3,800 characters | No | Hvis ja: hva? / If yes: what? |  |
+| HVA-V3 | `hva_v3` | Tekstsvar (langt), at most 3,800 characters | Obligatorisk | Hvis ja: hva? / If yes: what? (Svarte du nei, skriv «ingenting». / If you answered no, write ‘nothing’.) |  |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
 - **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."
@@ -339,7 +341,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| D-V3-D1 | `d_v3_d1` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V3-D1 | `d_v3_d1` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V3-B1 | `d_v3_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 | TILLIT-V3-1 | `tillit_v3_1` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | Obligatorisk | Hvor mye stoler du på at beskrivelsen av Erlend i henvisningen gir et riktig bilde av situasjonen hans? / How far do you trust that the referral’s description of Erlend gives an accurate picture of his situation? | 1 to 7: Stoler ikke på den / Do not trust it … Stoler helt på den / Trust it fully; then Vet ikke / Don't know, coded `vet_ikke` |
 
@@ -355,7 +357,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | E11-V3 | `kontroll` | Flervalg (én) | Obligatorisk | Har du nå sett saken med ATLAS? / Have you now seen the case with ATLAS? | Ja / Yes; Nei / No |
 | NOTE-V3 | `tekst` | Tekst (no question) | No | Spørsmålene under handler om saken etter at du har sett den med ATLAS. Svar på nytt, uansett hva du svarte på side 1. / The questions below are about the case after you have seen it with ATLAS. Answer again, whatever you answered on page 1. |  |
-| D-V3-D2 | `d_v3_d2` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V3-D2 | `d_v3_d2` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V3-B2 | `d_v3_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 4: a stop page**
@@ -370,7 +372,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | TILLIT-V3-2 | `tillit_v3_2` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | Obligatorisk | Hvor mye stoler du på at beskrivelsen av Erlend i henvisningen gir et riktig bilde av situasjonen hans? / How far do you trust that the referral’s description of Erlend gives an accurate picture of his situation? | 1 to 7: Stoler ikke på den / Do not trust it … Stoler helt på den / Trust it fully; then Vet ikke / Don't know, coded `vet_ikke` |
 | ENDRET-V3 | `endret_v3` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
-| HVA-V3 | `hva_v3` | Tekstsvar (langt), at most 3,800 characters | No | Hvis ja: hva? / If yes: what? |  |
+| HVA-V3 | `hva_v3` | Tekstsvar (langt), at most 3,800 characters | Obligatorisk | Hvis ja: hva? / If yes: what? (Svarte du nei, skriv «ingenting». / If you answered no, write ‘nothing’.) |  |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
 - **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."
@@ -386,7 +388,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| D-V4-D1 | `d_v4_d1` | Flervalg (én) | Obligatorisk | Hva vil du gjøre videre for Astrid? / What will you do next for Astrid? | Følge opp selv / Follow up myself (`folge_opp`); Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste) / Follow up myself and refer to another service (for example the municipal mental health service) (`folge_opp_annet`); Henvise til DPS på nytt med samme innhold / Re-refer to DPS with the same content (`henvise_samme`); Henvise til DPS på nytt med ny eller endret informasjon / Re-refer to DPS with new or changed information (`henvise_ny`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V4-D1 | `d_v4_d1` | Flervalg (én) | Obligatorisk | Hva vil du gjøre videre for Astrid? / What will you do next for Astrid? | Henvise til DPS på nytt med ny eller endret informasjon / Re-refer to DPS with new or changed information (`henvise_ny`); Henvise til DPS på nytt med samme innhold / Re-refer to DPS with the same content (`henvise_samme`); Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste) / Follow up myself and refer to another service (for example the municipal mental health service) (`folge_opp_annet`); Følge opp selv / Follow up myself (`folge_opp`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V4-B1 | `d_v4_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 | TILLIT-V4-1 | `tillit_v4_1` | Flervalg (én), in one row: 1 to 7, then «Vet ikke» | Obligatorisk | Hvor mye stoler du på vurderingen DPS gjorde av denne henvisningen? / How much do you trust the assessment DPS made of this referral? | 1 to 7: Stoler ikke på den / Do not trust it … Stoler helt på den / Trust it fully; then Vet ikke / Don't know, coded `vet_ikke` |
 
@@ -402,7 +404,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | E11-V4 | `kontroll` | Flervalg (én) | Obligatorisk | Har du nå sett saken med ATLAS? / Have you now seen the case with ATLAS? | Ja / Yes; Nei / No |
 | NOTE-V4 | `tekst` | Tekst (no question) | No | Spørsmålene under handler om saken etter at du har sett den med ATLAS. Svar på nytt, uansett hva du svarte på side 1. / The questions below are about the case after you have seen it with ATLAS. Answer again, whatever you answered on page 1. |  |
-| D-V4-D2 | `d_v4_d2` | Flervalg (én) | Obligatorisk | Hva vil du gjøre videre for Astrid? / What will you do next for Astrid? | Følge opp selv / Follow up myself (`folge_opp`); Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste) / Follow up myself and refer to another service (for example the municipal mental health service) (`folge_opp_annet`); Henvise til DPS på nytt med samme innhold / Re-refer to DPS with the same content (`henvise_samme`); Henvise til DPS på nytt med ny eller endret informasjon / Re-refer to DPS with new or changed information (`henvise_ny`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V4-D2 | `d_v4_d2` | Flervalg (én) | Obligatorisk | Hva vil du gjøre videre for Astrid? / What will you do next for Astrid? | Henvise til DPS på nytt med ny eller endret informasjon / Re-refer to DPS with new or changed information (`henvise_ny`); Henvise til DPS på nytt med samme innhold / Re-refer to DPS with the same content (`henvise_samme`); Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste) / Follow up myself and refer to another service (for example the municipal mental health service) (`folge_opp_annet`); Følge opp selv / Follow up myself (`folge_opp`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V4-B2 | `d_v4_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 4: a stop page**
@@ -434,7 +436,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| D-V4-D1 | `d_v4_d1` | Flervalg (én) | Obligatorisk | Hva ville du svart fastlegen? / What would you answer the GP? | Stå ved avslaget slik det er / Stand by the rejection as it is (`sta_ved_returen`); Stå ved avslaget og forklare mer / Stand by the rejection and explain more (`sta_ved_forklare`); Be om en ny henvisning / Ask for a new referral (`ny_henvisning`); Vurdere henvisningen på nytt / Reassess the referral (`vurdere_pa_nytt`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V4-D1 | `d_v4_d1` | Flervalg (én) | Obligatorisk | Hva ville du svart fastlegen? / What would you answer the GP? | Endre vurderingen: rett til nødvendig helsehjelp / Change the assessment: right to necessary health care (`endre_rett`); Be om en ny henvisning med mer informasjon / Ask for a new referral with more information (`ny_henvisning`); Stå ved avslaget og forklare mer / Stand by the rejection and explain more (`sta_ved_forklare`); Stå ved avslaget slik det er / Stand by the rejection as it is (`sta_ved_returen`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V4-B1 | `d_v4_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 2: a stop page**
@@ -449,7 +451,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | E11-V4 | `kontroll` | Flervalg (én) | Obligatorisk | Har du nå sett saken med ATLAS? / Have you now seen the case with ATLAS? | Ja / Yes; Nei / No |
 | NOTE-V4 | `tekst` | Tekst (no question) | No | Spørsmålene under handler om saken etter at du har sett den med ATLAS. Svar på nytt, uansett hva du svarte på side 1. / The questions below are about the case after you have seen it with ATLAS. Answer again, whatever you answered on page 1. |  |
-| D-V4-D2 | `d_v4_d2` | Flervalg (én) | Obligatorisk | Hva ville du svart fastlegen? / What would you answer the GP? | Stå ved avslaget slik det er / Stand by the rejection as it is (`sta_ved_returen`); Stå ved avslaget og forklare mer / Stand by the rejection and explain more (`sta_ved_forklare`); Be om en ny henvisning / Ask for a new referral (`ny_henvisning`); Vurdere henvisningen på nytt / Reassess the referral (`vurdere_pa_nytt`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V4-D2 | `d_v4_d2` | Flervalg (én) | Obligatorisk | Hva ville du svart fastlegen? / What would you answer the GP? | Endre vurderingen: rett til nødvendig helsehjelp / Change the assessment: right to necessary health care (`endre_rett`); Be om en ny henvisning med mer informasjon / Ask for a new referral with more information (`ny_henvisning`); Stå ved avslaget og forklare mer / Stand by the rejection and explain more (`sta_ved_forklare`); Stå ved avslaget slik det er / Stand by the rejection as it is (`sta_ved_returen`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V4-B2 | `d_v4_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 4: a stop page**
@@ -479,7 +481,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| D-V2-D1 | `d_v2_d1` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V2-D1 | `d_v2_d1` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Henvise til DPS / Refer to DPS (`henvise`); Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V2-B1 | `d_v2_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 2: a stop page**
@@ -494,7 +496,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | E11-V2 | `kontroll` | Flervalg (én) | Obligatorisk | Har du nå sett saken med ATLAS? / Have you now seen the case with ATLAS? | Ja / Yes; Nei / No |
 | NOTE-V2 | `tekst` | Tekst (no question) | No | Spørsmålene under handler om saken etter at du har sett den med ATLAS. Svar på nytt, uansett hva du svarte på side 1. / The questions below are about the case after you have seen it with ATLAS. Answer again, whatever you answered on page 1. |  |
-| D-V2-D2 | `d_v2_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Henvise til DPS / Refer to DPS (`henvise`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V2-D2 | `d_v2_d2` | Flervalg (én) | Obligatorisk | Hva ville du gjort nå? / What would you do now? | Henvise til DPS / Refer to DPS (`henvise`); Beholde pasienten i allmennpraksis / Keep the patient in general practice (`beholde`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V2-B2 | `d_v2_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 4: a stop page**
@@ -509,7 +511,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | ENDRET-V2 | `endret_v2` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
 | HVA-V2 | `hva_v2` | Tekstsvar (langt), at most 3,800 characters | No | Hvis ja: hva? / If yes: what? |  |
-| D-V2-01 | `d_v2_01` | Tekstsvar (langt), at most 3,800 characters | No | Er ATLAS raskere, tregere eller like raskt som slik du jobber i dag med denne typen henvisning? / Is ATLAS faster, slower or as fast as the way you work today with this kind of referral? |  |
+| D-V2-01 | `d_v2_01` | Flervalg (én) | No | Sammenlignet med slik du jobber i dag: kom du raskere, like raskt eller tregere frem til en beslutning i denne saken med ATLAS? / Compared with how you work today: did you reach a decision in this case faster, as fast or slower with ATLAS? | Raskere / Faster (`raskere`); Like raskt / As fast (`like_raskt`); Tregere / Slower (`tregere`); Vet ikke / Don’t know (`vet_ikke`) |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
 - **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."
@@ -525,7 +527,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| D-V2-D1 | `d_v2_d1` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V2-D1 | `d_v2_d1` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V2-B1 | `d_v2_b1` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 2: a stop page**
@@ -540,7 +542,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | E11-V2 | `kontroll` | Flervalg (én) | Obligatorisk | Har du nå sett saken med ATLAS? / Have you now seen the case with ATLAS? | Ja / Yes; Nei / No |
 | NOTE-V2 | `tekst` | Tekst (no question) | No | Spørsmålene under handler om saken etter at du har sett den med ATLAS. Svar på nytt, uansett hva du svarte på side 1. / The questions below are about the case after you have seen it with ATLAS. Answer again, whatever you answered on page 1. |  |
-| D-V2-D2 | `d_v2_d2` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
+| D-V2-D2 | `d_v2_d2` | Flervalg (én) | Obligatorisk | Hvordan ville du vurdert henvisningen? / How would you assess the referral? | Rett til nødvendig helsehjelp, med frist / Right to necessary health care, with a deadline (`rett`); Avklare først: be fastlegen om flere opplysninger / Clarify first: ask the GP for more information (`avklare_info`); Avklare først: kalle inn pasienten til vurderingssamtale / Clarify first: call the patient to an assessment consultation (`avklare_samtale`); Ikke rett til nødvendig helsehjelp / No right to necessary health care (`ikke_rett`); Ikke bestemt / Not decided (`ikke_bestemt`) |
 | D-V2-B2 | `d_v2_b2` | Flervalg (én), in one row: 1 to 7 | Obligatorisk | Hvor sikker er du på beslutningen din? / How sure are you of your decision? (Har du valgt «Ikke bestemt», svar hvor sikker du er på vurderingen av saken. / If you chose ‘Not decided’, answer how sure you are of your assessment of the case.) | 1 to 7: Svært usikker / Very unsure … Svært sikker / Very sure |
 
 **Page 4: a stop page**
@@ -555,7 +557,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 |---|---|---|---|---|---|
 | ENDRET-V2 | `endret_v2` | Flervalg (én) | Obligatorisk | Var det noe som endret synet ditt på saken? / Did anything change your view of the case? | Nei, ingenting / No, nothing (`nei`); Ja / Yes (`ja`) |
 | HVA-V2 | `hva_v2` | Tekstsvar (langt), at most 3,800 characters | No | Hvis ja: hva? / If yes: what? |  |
-| D-V2-01 | `d_v2_01` | Tekstsvar (langt), at most 3,800 characters | No | Er ATLAS raskere, tregere eller like raskt som slik du jobber i dag med denne typen henvisning? / Is ATLAS faster, slower or as fast as the way you work today with this kind of referral? |  |
+| D-V2-01 | `d_v2_01` | Flervalg (én) | No | Sammenlignet med slik du jobber i dag: kom du raskere, like raskt eller tregere frem til en beslutning i denne saken med ATLAS? / Compared with how you work today: did you reach a decision in this case faster, as fast or slower with ATLAS? | Raskere / Faster (`raskere`); Like raskt / As fast (`like_raskt`); Tregere / Slower (`tregere`); Vet ikke / Don’t know (`vet_ikke`) |
 | studienavn | `studienavn` | Tekstsvar (kort), locked |  | Studienavnet ditt / Your study name |  |
 
 - **Receipt:** «Takk, svarene er sendt. Gå tilbake til ATLAS for å fortsette.» / "Thank you, the answers have been sent. Go back to ATLAS to continue."

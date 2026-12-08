@@ -66,9 +66,11 @@ export function DecisionSection({ caseId }: { caseId: CaseId }) {
         value={chosen}
         disabled={locked}
         onChange={(v) => work.updateGp(caseId, { decision: v, decisionSaved: false })}
+        // 3.9.6 (B-22): yes to no, as in the forms. «Ikke henvis» is followed by the plan step, which is where «Beholde og
+        // følge opp med en plan for ny vurdering» is made in ATLAS.
         choices={[
-          { value: 'behold', label: s('decisionHold'), icon: <PauseCircle20Regular /> },
           { value: 'henvis', label: s('decisionRefer'), icon: <ArrowForward20Regular /> },
+          { value: 'behold', label: s('decisionHold'), icon: <PauseCircle20Regular /> },
         ]}
       />
       <Field label={s('decisionReason')} hint={s('decisionReasonHint')}>
