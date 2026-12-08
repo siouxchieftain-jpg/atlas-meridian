@@ -121,14 +121,22 @@ function itemElement(it) {
     if (it.dontKnow && !it.anchors) throw new Error(`«Vet ikke» is built only on a scale with anchors (${it.id})`);
     const [min, max] = SCALES[it.type];
     const points = Array.from({ length: max - min + 1 }, (_, i) => String(min + i));
+    // 3.9.6 (B-22, C14): the labels stand beside their points (1, the middle where set, and 7), as the pilot asked; the
+    // value stays the number, so the data read as before. The description line stays for screen readers and the export.
+    const midPoint = String(Math.round((min + max) / 2));
+    const label = (n) =>
+      !it.anchors ? n : n === String(min) ? `${n} ${nb(it.anchors.low)}` : n === String(max) ? `${n} ${nb(it.anchors.high)}` : it.anchors.mid && n === midPoint ? `${n} ${nb(it.anchors.mid)}` : n;
     const q = question(it, 'RADIO', {
       isHorizontal: true,
       answerOptions: [
-        ...points.map((n, i) => ({ sequence: i + 1, text: n, externalAnswerOptionId: n })),
+        ...points.map((n, i) => ({ sequence: i + 1, text: label(n), externalAnswerOptionId: n })),
         ...(it.dontKnow ? [{ sequence: points.length + 1, text: nb(it.dontKnow), externalAnswerOptionId: 'vet_ikke' }] : []),
       ],
     });
-    if (it.anchors) q.description = (q.description ?? '') + para(`${min} = ${nb(it.anchors.low)}, ${max} = ${nb(it.anchors.high)}`);
+    if (it.anchors)
+      q.description =
+        (q.description ?? '') +
+        para(`${min} = ${nb(it.anchors.low)}, ${it.anchors.mid ? `${midPoint} = ${nb(it.anchors.mid)}, ` : ''}${max} = ${nb(it.anchors.high)}`);
     return q;
   }
   switch (it.type) {

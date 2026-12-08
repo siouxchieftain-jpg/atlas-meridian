@@ -212,8 +212,8 @@
   ],
   "reasons": {
     "situasjonellKrise": {
-      "nb": "Situasjonell krise",
-      "en": "Situational crisis"
+      "nb": "Situasjonsbetinget krise (livsbelastning, ikke psykisk lidelse)",
+      "en": "Situational crisis (a life stressor, not a mental disorder)"
     },
     "kortVarighet": {
       "nb": "Funksjonsnedgang for kort varighet",
@@ -251,6 +251,17 @@
       },
       "icon": "question"
     },
+    "samtale": {
+      "label": {
+        "nb": "Avklare først: vurderingssamtale",
+        "en": "Clarify first: assessment consultation"
+      },
+      "choice": {
+        "nb": "Avklare først: kalle inn pasienten til vurderingssamtale",
+        "en": "Clarify first: call the patient in for an assessment consultation"
+      },
+      "icon": "question"
+    },
     "rett": {
       "label": {
         "nb": "Rett til nødvendig helsehjelp",
@@ -275,8 +286,9 @@
     }
   },
   "outcomeOrder": [
-    "info",
     "rett",
+    "info",
+    "samtale",
     "retur"
   ],
   "sources": {

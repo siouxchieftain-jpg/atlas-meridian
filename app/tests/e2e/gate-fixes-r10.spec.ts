@@ -36,7 +36,7 @@ test('r9F-01: after a return the DPS side played, «Skriv den nye henvisningen»
   await gpSendsKari(page);
   await go(page, '#/gjennomgang/dps/sak/kari/vurdering');
   await page.getByLabel('Ikke rett til nødvendig helsehjelp: tilbake til fastlegen med begrunnelse og råd').check({ force: true });
-  await page.getByLabel('Situasjonell krise').check({ force: true });
+  await page.getByLabel('Situasjonsbetinget krise (livsbelastning, ikke psykisk lidelse)').check({ force: true });
   await page.getByRole('textbox', { name: 'Råd til fastlegen' }).fill('Prøv kommunalt tilbud først.');
   await page.getByRole('button', { name: 'Send vurderingen' }).click();
   await go(page, '#/gjennomgang/fastlege/sak/kari/dialog');

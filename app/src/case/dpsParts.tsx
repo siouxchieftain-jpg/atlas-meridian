@@ -1,5 +1,5 @@
 import { Button, Checkbox, Divider, Field, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
-import { ArrowEnter20Regular, ArrowReply20Regular, ChevronDown16Regular, ChevronRight16Regular, DocumentText20Regular, NotepadPerson20Regular, QuestionCircle20Regular } from '@fluentui/react-icons';
+import { ArrowEnter20Regular, ArrowReply20Regular, ChevronDown16Regular, ChevronRight16Regular, DocumentText20Regular, NotepadPerson20Regular, PeopleChat20Regular, QuestionCircle20Regular } from '@fluentui/react-icons';
 import { useId, useState, type ReactNode } from 'react';
 import type { CaseId, ConfLevel, CriterionId, Outcome, ReasonId, SectionId, TagId } from '../content/types';
 import { cases, vocab } from '../content';
@@ -103,6 +103,8 @@ const useStyles = makeStyles({
 
 export const outcomeIcon: Record<Outcome, ReactNode> = {
   info: <QuestionCircle20Regular />,
+  // 3.9.6 (B-22, F3): the second clarify-first outcome, as in the form (C4).
+  samtale: <PeopleChat20Regular />,
   rett: <ArrowEnter20Regular />,
   retur: <ArrowReply20Regular />,
 };

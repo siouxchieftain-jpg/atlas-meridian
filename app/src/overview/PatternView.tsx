@@ -120,8 +120,8 @@ function SessionRows() {
       phase: work.phase(caseId),
       withoutAtlas: work.withoutAtlas(caseId),
     });
-    const last = [...st.thread.messages].reverse().find((m) => m.from === 'dps' && (m.outcome === 'rett' || m.outcome === 'retur' || m.outcome === 'info'));
-    const outcome = last && (last.outcome === 'rett' || last.outcome === 'retur' || last.outcome === 'info') ? t(vocab.outcomes[last.outcome].label) : s('awaitingReply');
+    const last = [...st.thread.messages].reverse().find((m) => m.from === 'dps' && (m.outcome === 'rett' || m.outcome === 'retur' || m.outcome === 'info' || m.outcome === 'samtale'));
+    const outcome = last && (last.outcome === 'rett' || last.outcome === 'retur' || last.outcome === 'info' || last.outcome === 'samtale') ? t(vocab.outcomes[last.outcome].label) : s('awaitingReply');
     rows.push({ name: c.patient.name, text: `${s('chipReferred')} · ${outcome}` });
   });
   return (

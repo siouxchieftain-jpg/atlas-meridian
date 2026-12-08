@@ -1616,9 +1616,10 @@ function DpsIntake() {
   const cls = useStyles();
   const { s, lang } = useLang();
   const study = useStudy();
-  const rows = [...CORE_DPS].sort((a, b) => cases[b].dps!.queue.received.localeCompare(cases[a].dps!.queue.received));
+  // 3.9.6 (B-22, F2): the study's order, as on the list and in the lock chain.
+  const rows = [...CORE_DPS];
   return (
-    <HomeCard part="inntak" title={s('homeDpsTitle')} sub={s('inboxNewest')}>
+    <HomeCard part="inntak" title={s('homeDpsTitle')} sub={s('inboxStudyOrder')}>
       <ul className={cls.rows}>
         {rows.map((c) => {
           const x = cases[c];

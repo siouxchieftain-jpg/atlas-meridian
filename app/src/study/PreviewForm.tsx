@@ -283,6 +283,8 @@ function PreviewFormInner({
                 {it.anchors && !it.dontKnow && (
                   <div className={cls.anchors} id={anchorsId}>
                     <span>{`${range[0]}: ${t(it.anchors.low)}`}</span>
+                    {/* 3.9.6 (B-22, C14): the middle point's label, where the item sets one. */}
+                    {it.anchors.mid && <span>{`${range[Math.floor(range.length / 2)]}: ${t(it.anchors.mid)}`}</span>}
                     <span>{`${range[range.length - 1]}: ${t(it.anchors.high)}`}</span>
                   </div>
                 )}

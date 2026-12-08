@@ -104,7 +104,7 @@ async function expectKalibreringHeld(win: Locator, line = HELD) {
   for (const l of AREA) await expect(area).toContainText(l);
   expect(await area.innerText(), 'a figure beside the area’s labels').not.toMatch(/\d/);
   const reasons = win.getByRole('region', { name: 'Vanlige årsaker til retur' });
-  await expect(reasons).toContainText('En retur kan ha flere årsaker.');
+  await expect(reasons).toContainText('Et avslag kan ha flere årsaker.');
   // Not even the reasons' names: their order alone would rank them.
   await expect(reasons.getByRole('listitem')).toHaveCount(0);
   // The log of changes to the criteria stays: it names no case's reason and no rate.

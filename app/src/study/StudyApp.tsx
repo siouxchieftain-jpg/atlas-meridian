@@ -251,8 +251,17 @@ function StudyShell() {
       onOpenTab: ctl.openTab,
       onShowAtlas: form.caseId ? () => ctl.work.showAtlas(form.caseId!) : undefined,
       canShowAtlas: form.caseId ? ctl.work.canShowAtlas(form.caseId) : undefined,
+      // The card in the panel counts two moves from where the form was held (D2/B2, then the stop page). In a GP case with
+      // a mid-case pause (Erlend, B-3) whose pair is still unanswered, the form was held earlier, so the count does not
+      // hold: there the card in ATLAS asks alone (check 29, e2e).
+      onDecisionDone:
+        form.caseId &&
+        st.phase[form.caseId] === 'page2' &&
+        !((study.role ?? 'gp') === 'gp' && cases[form.caseId].gp?.formPauseBeforeReading && !st.gp[form.caseId]?.severityPairDone)
+          ? () => ctl.work.decisionPause?.(form.caseId!, false)
+          : undefined,
     };
-  }, [form, ctl, st.page1, s, t, study, host, showNotice]);
+  }, [form, ctl, st.page1, st.phase, st.gp, s, t, study, host, showNotice]);
 
   const chips = [browse ? s('browseChip') : preview ? s('previewForm') : null, getConfig().round === 'pilot' ? s('roundPilot') : null].filter((x): x is string => !!x);
   const feedbackNotice = useMemo(() => (key: Parameters<typeof showNotice>[0]) => showNotice(key, hereRef.current), [showNotice]);

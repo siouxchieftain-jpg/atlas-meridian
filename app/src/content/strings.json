@@ -1304,8 +1304,8 @@
     "en": "Reasons for return"
   },
   "patternReasonsNote": {
-    "nb": "En retur kan ha flere årsaker.",
-    "en": "A return can have several reasons."
+    "nb": "Et avslag kan ha flere årsaker.",
+    "en": "A rejection can have several reasons."
   },
   "patternQuarters": {
     "nb": "Henvisninger per kvartal",
@@ -1564,8 +1564,8 @@
     "en": "Choose an outcome to send."
   },
   "returnNeeds": {
-    "nb": "En retur trenger minst én årsak og et råd.",
-    "en": "A return needs at least one reason and some advice."
+    "nb": "Et avslag trenger minst én årsak og et råd.",
+    "en": "A rejection needs at least one reason and some advice."
   },
   "requestNeeds": {
     "nb": "En forespørsel trenger et spørsmål.",
@@ -3011,6 +3011,10 @@
     "nb": "Nyeste først",
     "en": "Newest first"
   },
+  "inboxStudyOrder": {
+    "nb": "I den rekkefølgen du tar dem",
+    "en": "In the order you take them"
+  },
   "inboxSelfReport": {
     "nb": "Selvrapport, fylt ut før timen kl. {{time}}",
     "en": "Self-report, filled in before the {{time}} appointment"
@@ -4194,6 +4198,18 @@
   "stopChangePage1": {
     "nb": "Endre svarene i første del",
     "en": "Change the answers in the first part"
+  },
+  "decisionStopDone": {
+    "nb": "Har du svart på spørsmålene om beslutningen din?",
+    "en": "Have you answered the questions on your decision?"
+  },
+  "decisionStopRest": {
+    "nb": "Resten av skjemaet svarer du på oppsummeringen av saken.",
+    "en": "You answer the rest of the form on the case summary."
+  },
+  "formHeldHere": {
+    "nb": "Skjemaet venter her. ATLAS sier fra når du skal svare videre.",
+    "en": "The form is waiting here. ATLAS tells you when to answer on."
   },
   "pressNowInForm": {
     "nb": "Trykk nå: {{what}} nederst i skjemaet, når du har svart på første del.",

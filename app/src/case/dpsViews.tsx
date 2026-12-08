@@ -14,7 +14,7 @@ import { CompactBand } from './BandSection';
 import { AtlasPanelHead, CaseLayout } from './CaseLayout';
 import { AtlasPlaceholder, AtlasTaskBar, CaseModeBar, OtherSideButton } from './CaseChrome';
 import { CaseTitle } from './CaseTitle';
-import { AtlasPanelDps, FinalChoiceSection, GpUnsureBlock, NoteAttachment, ReferralLetter, receivedReferral } from './dpsParts';
+import { AtlasPanelDps, FinalChoiceSection, GpUnsureBlock, ReferralLetter, receivedReferral } from './dpsParts';
 import { Composer, StructuredReturnView, ThreadView } from './Thread';
 import { useCaseStatus } from './useCaseStatus';
 import { useWidth } from '../patterns/useWidth';
@@ -133,14 +133,16 @@ function AstridDps({ without }: { without: boolean }) {
   const scriptKind = work.mode === 'review' ? 'example' : 'scripted';
   if (without) {
     const q = d.gpScript.questionPlain!;
+    const receivedPlain = receivedReferral('astrid', work, t);
     return (
       <>
+        {/* 3.9.6 (B-22, decision 5, C18): the referral and its consultation note side by side, as in the other cases and
+            the same with and without ATLAS; ATLAS changes the return only (plain letter here, structured with ATLAS). */}
+        <Panel aria-label={s('referralLetter')}>
+          <ReferralLetter caseId="astrid" received={receivedPlain} letterFrame pair />
+        </Panel>
         <Panel aria-label={s('referralAndReply')}>
-          <div className={cls.stack}>
-            {d.plainLetter && <PlainLetter letter={d.plainLetter} source="dpsRecord" />}
-            {/* The same record as the ATLAS view: the note went with the referral (B1 and B2 differ by ATLAS only). */}
-            <NoteAttachment caseId="astrid" />
-          </div>
+          <div className={cls.stack}>{d.plainLetter && <PlainLetter letter={d.plainLetter} source="dpsRecord" />}</div>
         </Panel>
         <Panel aria-label={s('questionFromGp')}>
           <QuestionFromGp text={t(q.text)} date={q.date} kind={scriptKind} />
@@ -157,13 +159,9 @@ function AstridDps({ without }: { without: boolean }) {
   const q = playedQ ? { text: playedQ.text, date: playedQ.date } : { text: t(scripted.text), date: scripted.date };
   return (
     <>
+      {/* 3.9.6 (B-22, decision 5, C18): the same pair as without ATLAS and as in the other cases. */}
       <Panel aria-label={s('referralAsSent')}>
-        <div className={cls.stack}>
-          <div className={cls.head}>
-            <h2 className={cls.h2}>{s('referralAsSent')}</h2>
-          </div>
-          <ReferralLetter caseId="astrid" received={received} />
-        </div>
+        <ReferralLetter caseId="astrid" received={received} pair />
       </Panel>
       {d.returnSent && (
         <Panel aria-label={s('returnTheTeamSent')}>

@@ -99,33 +99,35 @@ describe('the decision without and with ATLAS (I-1)', () => {
   it('offers the GP keeping or referring, with a plan for reassessment in Kari\'s case (3.9, DP7), and the next step in Astrid\'s', () => {
     const kari = item('S3.fastlege', 'D-V1-D1');
     expect(kari.text.nb).toBe('Hva ville du gjort nå?');
-    expect(nb(kari)).toEqual(['Beholde pasienten i allmennpraksis', 'Beholde og følge opp med en plan for ny vurdering', 'Henvise til DPS', 'Ikke bestemt']);
-    expect(kari.options?.map((o) => o.code)).toEqual(['beholde', 'beholde_plan', 'henvise', 'ikke_bestemt']);
+    // 3.9.6 (B-22, decision 1): yes to no on both sides; the codes keep their meaning.
+    expect(nb(kari)).toEqual(['Henvise til DPS', 'Beholde og følge opp med en plan for ny vurdering', 'Beholde pasienten i allmennpraksis', 'Ikke bestemt']);
+    expect(kari.options?.map((o) => o.code)).toEqual(['henvise', 'beholde_plan', 'beholde', 'ikke_bestemt']);
     for (const [key, id] of [['S4.fastlege', 'D-V3-D1'], ['S7.fastlege', 'D-V2-D1']] as const) {
       const d = item(key, id);
       expect(d.text.nb).toBe('Hva ville du gjort nå?');
-      expect(nb(d)).toEqual(['Beholde pasienten i allmennpraksis', 'Henvise til DPS', 'Ikke bestemt']);
-      expect(d.options?.map((o) => o.code)).toEqual(['beholde', 'henvise', 'ikke_bestemt']);
+      expect(nb(d)).toEqual(['Henvise til DPS', 'Beholde pasienten i allmennpraksis', 'Ikke bestemt']);
+      expect(d.options?.map((o) => o.code)).toEqual(['henvise', 'beholde', 'ikke_bestemt']);
     }
     // 3.9 (DP5; wording check 06; check 09): re-referring unchanged is its own choice, apart from new information.
     const plan = item('S5.fastlege', 'D-V4-D1');
     expect(plan.text.nb).toBe('Hva vil du gjøre videre for Astrid?');
-    expect(plan.options?.map((o) => o.code)).toEqual(['folge_opp', 'folge_opp_annet', 'henvise_samme', 'henvise_ny', 'ikke_bestemt']);
-    expect(nb(plan)[1]).toBe('Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste)');
+    expect(plan.options?.map((o) => o.code)).toEqual(['henvise_ny', 'henvise_samme', 'folge_opp_annet', 'folge_opp', 'ikke_bestemt']);
+    expect(nb(plan)[2]).toBe('Følge opp selv og henvise til et annet tilbud (for eksempel kommunal psykisk helsetjeneste)');
   });
 
   it('offers DPS the outcomes in the words of the law, with clarifying first as two choices (3.9, matrix section 8, check 06)', () => {
-    for (const [key, id] of [['S3.dps', 'D-V1-D1'], ['S4.dps', 'D-V3-D1']] as const) {
+    for (const [key, id] of [['S3.dps', 'D-V1-D1'], ['S4.dps', 'D-V3-D1'], ['S7.dps', 'D-V2-D1']] as const) {
       const d = item(key, id);
       expect(d.text.nb).toBe('Hvordan ville du vurdert henvisningen?');
+      // 3.9.6 (B-22, decision 1): yes, the two clarify-first choices, no; the matrix's wording kept.
       expect(nb(d)).toEqual([
+        'Rett til nødvendig helsehjelp, med frist',
         'Avklare først: be fastlegen om flere opplysninger',
         'Avklare først: kalle inn pasienten til vurderingssamtale',
-        'Rett til nødvendig helsehjelp, med frist',
         'Ikke rett til nødvendig helsehjelp',
         'Ikke bestemt',
       ]);
-      expect(d.options?.map((o) => o.code)).toEqual(['avklare_info', 'avklare_samtale', 'rett', 'ikke_rett', 'ikke_bestemt']);
+      expect(d.options?.map((o) => o.code)).toEqual(['rett', 'avklare_info', 'avklare_samtale', 'ikke_rett', 'ikke_bestemt']);
       expect(d.draft).toBeUndefined();
     }
   });
@@ -134,10 +136,11 @@ describe('the decision without and with ATLAS (I-1)', () => {
     const d = item('S5.dps', 'D-V4-D1');
     expect(d.text.nb).toBe('Hva ville du svart fastlegen?');
     // 3.9.1 (ruling B-12, F201): a rejection, and no «Ikke svare nå».
-    expect(nb(d)).toEqual(['Stå ved avslaget slik det er', 'Stå ved avslaget og forklare mer', 'Be om en ny henvisning', 'Vurdere henvisningen på nytt', 'Ikke bestemt']);
-    expect(d.options?.map((o) => o.en)).toEqual(['Stand by the rejection as it is', 'Stand by the rejection and explain more', 'Ask for a new referral', 'Reassess the referral', 'Not decided']);
-    // The codes stay as they were, so the answers read the same in the analysis.
-    expect(d.options?.map((o) => o.code)).toEqual(['sta_ved_returen', 'sta_ved_forklare', 'ny_henvisning', 'vurdere_pa_nytt', 'ikke_bestemt']);
+    // 3.9.6 (B-22, decision 8): yes to no; «Vurdere henvisningen på nytt» out (reading the question is the reconsideration),
+    // «Endre vurderingen» in. The codes that stay keep their meaning; endre_rett is new, vurdere_pa_nytt retired.
+    expect(nb(d)).toEqual(['Endre vurderingen: rett til nødvendig helsehjelp', 'Be om en ny henvisning med mer informasjon', 'Stå ved avslaget og forklare mer', 'Stå ved avslaget slik det er', 'Ikke bestemt']);
+    expect(d.options?.map((o) => o.en)).toEqual(['Change the assessment: right to necessary health care', 'Ask for a new referral with more information', 'Stand by the rejection and explain more', 'Stand by the rejection as it is', 'Not decided']);
+    expect(d.options?.map((o) => o.code)).toEqual(['endre_rett', 'ny_henvisning', 'sta_ved_forklare', 'sta_ved_returen', 'ikke_bestemt']);
     expect(d.draft).toBeUndefined();
   });
 

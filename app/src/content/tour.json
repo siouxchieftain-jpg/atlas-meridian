@@ -540,8 +540,8 @@
               "en": "The structured feedback"
             },
             "body": {
-              "nb": "En retur består av minst én årsak fra en fast liste og et råd til fastlegen. Årsakene er Situasjonell krise, Funksjonsnedgang for kort varighet, Kommunalt tilbud ikke utprøvd, Utilstrekkelig informasjon og Annen årsak. Fastlegen ser utfallet, årsakene og rådet i tråden for henvisningen.",
-              "en": "A return consists of at least one reason from a fixed list and advice for the GP. The reasons are Situational crisis, Functional decline of short duration, Municipal services not tried, Insufficient information and Other reason. The GP sees the outcome, the reasons and the advice in the thread for the referral."
+              "nb": "Et avslag trenger minst én årsak fra en fast liste og et råd til fastlegen. Årsakene er Situasjonsbetinget krise (livsbelastning, ikke psykisk lidelse), Funksjonsnedgang for kort varighet, Kommunalt tilbud ikke utprøvd, Utilstrekkelig informasjon og Annen årsak. Fastlegen ser utfallet, årsakene og rådet i tråden for henvisningen.",
+              "en": "A rejection needs at least one reason from a fixed list and advice for the GP. The reasons are Situational crisis (a life stressor, not a mental disorder), Functional decline of short duration, Municipal services not tried, Insufficient information and Other reason. The GP sees the outcome, the reasons and the advice in the thread for the referral."
             },
             "tryIt": {
               "nb": "Prøv: velg «Ikke rett til nødvendig helsehjelp» og én årsak.",

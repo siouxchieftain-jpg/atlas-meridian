@@ -60,8 +60,9 @@ test('keyboard only, GP: place, tag, confidence, decide, write and send the refe
   await page.keyboard.press('ArrowRight');
   await expect(page.getByRole('radio', { name: 'Middels' })).toBeChecked();
 
-  await tabTo(page, page.getByRole('radio', { name: 'Ikke henvis' }));
-  await page.keyboard.press('ArrowRight');
+  // 3.9.6 (B-22): «Henvis» comes first, so Tab enters the group on it and Space chooses it.
+  await tabTo(page, page.getByRole('radio', { name: 'Henvis', exact: true }));
+  await page.keyboard.press('Space');
   await expect(page.getByRole('radio', { name: 'Henvis', exact: true })).toBeChecked();
   await tabTo(page, page.getByRole('button', { name: 'Lagre beslutning' }));
   await page.keyboard.press('Enter');
@@ -83,8 +84,9 @@ test('keyboard only, DPS: place, choose an outcome, write the question and send'
   await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await expect(page.getByText(/Henvisende fastlege plasserte saken/).filter({ visible: true }).first()).toBeVisible();
-  await tabTo(page, page.getByRole('radio', { name: 'Avklare først: be fastlegen om flere opplysninger' }));
-  await page.keyboard.press('Space');
+  // 3.9.6 (B-22): the outcomes run yes to no, so Tab enters the group on «Rett …» and one arrow reaches «Avklare først …».
+  await tabTo(page, page.getByRole('radio', { name: 'Rett til nødvendig helsehjelp, med frist' }));
+  await page.keyboard.press('ArrowDown');
   await expect(page.getByRole('radio', { name: 'Avklare først: be fastlegen om flere opplysninger' })).toBeChecked();
   await tabTo(page, page.getByRole('textbox', { name: /Spørsmål til fastlegen/ }));
   await page.keyboard.type('Hvordan er søvnen nå?');

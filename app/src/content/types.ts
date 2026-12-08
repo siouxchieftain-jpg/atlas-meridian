@@ -36,7 +36,7 @@ export type CriterionId = 'alvorlighet' | 'funksjon' | 'varighet' | 'behandling'
 /** The five sections of a referral. */
 export type SectionId = 'aktuelt' | 'tidligere' | 'funksjon' | 'risiko' | 'sporsmal';
 export type ReasonId = 'situasjonellKrise' | 'kortVarighet' | 'kommunaltIkkeProvd' | 'utilstrekkeligInfo' | 'annen';
-export type Outcome = 'info' | 'rett' | 'retur';
+export type Outcome = 'info' | 'samtale' | 'rett' | 'retur';
 /**
  * Where a block of information comes from. Shown as a provenance label on
  * every information block (Analysis check 3).
@@ -454,7 +454,8 @@ export interface InstrumentItem {
   codebook: string;
   text: T;
   options?: InstrumentOption[];
-  anchors?: { low: T; high: T };
+  /** 3.9.6 (B-22, C14): `mid` labels the middle point (the certainty items: «Verken sikker eller usikker»). */
+  anchors?: { low: T; high: T; mid?: T };
   /**
    * An agreement scale with one more choice, «Vet ikke» (3.6, I-18): the label of that choice. Nettskjema's linear
    * scale has no such choice, so the form gets a row of single choices, 1 to 7 and this one (codebook value «vet_ikke»).
