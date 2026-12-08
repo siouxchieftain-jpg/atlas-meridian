@@ -347,6 +347,12 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
       await answerDecisionAt(form, 1, role, c);
       await form.getByRole('radiogroup').nth(2).getByRole('radio', { name: '4', exact: true }).check({ force: true });
       await form.getByRole('button', { name: 'Neste', exact: true }).click();
+      // B-24 (8 Dec): the card in the panel is off until 3.9.7; the case page keeps its one «Jeg har svart».
+      if (DECISION_CARD_OFF) {
+        await expect(card).toHaveCount(0);
+        await expect(page.locator('[data-decision-pause]')).toBeVisible();
+        return;
+      }
       if (role === 'fastlege' && c === 'erlend') {
         // The severity pair (B-3) was not answered first, so the form was held on page 2 and the count of moves does not
         // hold: no card in the panel; the card in ATLAS asks alone (check 29).
@@ -369,6 +375,8 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
     });
   }
 }
+
+const DECISION_CARD_OFF = true;
 
 async function answerDecisionAt(form: Locator, nth: number, role: Role, c: Case) {
   const group = form.getByRole('radiogroup').nth(nth);

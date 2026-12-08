@@ -20,6 +20,9 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { CoreCaseId } from '../content/types';
 import { cases, tourParts } from '../content';
+
+/** B-24 (8 Dec): the decision card in the form panel, off until 3.9.7. */
+const DECISION_CARD_IN_PANEL = false;
 import { useLang } from '../i18n/i18n';
 import { getConfig, previewFlag, setPreviewFlag, studyClosed } from '../engine/forms';
 import { Redirect, navigate, useRoute } from '../router/router';
@@ -254,7 +257,9 @@ function StudyShell() {
       // The card in the panel counts two moves from where the form was held (D2/B2, then the stop page). In a GP case with
       // a mid-case pause (Erlend, B-3) whose pair is still unanswered, the form was held earlier, so the count does not
       // hold: there the card in ATLAS asks alone (check 29, e2e).
+      // B-24 (8 Dec): the card in the panel is off until 3.9.7, whose flow does not count page moves alone.
       onDecisionDone:
+        DECISION_CARD_IN_PANEL &&
         form.caseId &&
         st.phase[form.caseId] === 'page2' &&
         !((study.role ?? 'gp') === 'gp' && cases[form.caseId].gp?.formPauseBeforeReading && !st.gp[form.caseId]?.severityPairDone)
