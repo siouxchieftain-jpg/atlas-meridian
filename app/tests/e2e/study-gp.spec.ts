@@ -51,7 +51,6 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await frame(page).locator('#next').click();
   await frame(page).locator('#next').click();
   await expect(frame(page).locator('#body')).toHaveText(/^Stopp her/);
-  await page.locator('[data-decision-stuck]').click();
   await page.locator('[data-decision-pause]').getByRole('button', { name: 'Jeg har svart' }).click();
   await expect(page.locator('[data-decision-pause]')).toHaveCount(0);
   await expect(panel(page)).toBeHidden();

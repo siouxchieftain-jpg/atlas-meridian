@@ -1,4 +1,4 @@
-import { decisionStopReached } from '../study/decisionStop';
+import { decisionStopPossible, decisionStopReached } from '../study/decisionStop';
 import { findForm } from '../study/PreviewForm';
 import { useAtlasAnnounce } from '../patterns/announce';
 import { Button, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
@@ -254,11 +254,10 @@ function CaseFacts({ caseId, wide }: { caseId: CaseId; wide: boolean }) {
 /**
  * 3.9.1 (ruling B-11): after the participant's own decision, the form opens at the two questions on the decision with
  * ATLAS (D2, B2), before the other side's reply; the rest of the form waits for the summary (D-3).
- * 3.9.7 (ruling B-24): one voice. Where ATLAS can see the form (the panel, the practice form) it moves on by itself
- * once the form reaches the stop page after those questions (`decisionStop.ts`); while the form is shown nothing here is
- * marked to press (only «Åpne skjemaet» is, when the form is hidden).
- * If ATLAS does not move on, a quiet link gives «Jeg har svart». A form in a new tab cannot be seen: there the one
- * marked press is «Jeg har svart».
+ * 3.9.7 (ruling B-24): one voice, one marked press at a time. In the practice form ATLAS sees the page and moves on by
+ * itself. In Nettskjema it cannot (`decisionStop.ts`): the participant presses «Jeg har svart», which is marked only
+ * once the form has moved far enough to be at its «Takk» page; a press before that asks once. In a new tab the press is
+ * marked from the start (ATLAS sees nothing there).
  */
 function DecisionPauseCard({ caseId }: { caseId: CaseId }) {
   const { s } = useLang();
@@ -266,9 +265,11 @@ function DecisionPauseCard({ caseId }: { caseId: CaseId }) {
   const host = useFormHostOptional();
   const announce = useAtlasAnnounce();
   const form = host?.form?.caseId === caseId ? host.form : undefined;
-  const canSee = form?.route === 'panel' || form?.route === 'preview';
-  const reached =
-    !!form && form.stage === 'mid' && decisionStopReached({ route: form.route, pageIndex: form.pageIndex, heights: form.heights, pageChanges: form.pageChanges }, findForm(form.formKey));
+  const def = form ? findForm(form.formKey) : undefined;
+  const sig = form ? { route: form.route, pageIndex: form.pageIndex, pageChanges: form.pageChanges } : undefined;
+  const auto = form?.route === 'preview';
+  const reached = !!form && !!sig && form.stage === 'mid' && decisionStopReached(sig, def);
+  const possible = !!form && !!sig && decisionStopPossible(sig, def);
   const went = useRef(false);
   useEffect(() => {
     if (!reached || went.current) return;
@@ -276,41 +277,47 @@ function DecisionPauseCard({ caseId }: { caseId: CaseId }) {
     announce(s('decisionAutoNext'));
     work.decisionPause?.(caseId, false);
   }, [reached, caseId, work, announce, s]);
-  const [stuck, setStuck] = useState(false);
+  const [asked, setAsked] = useState(false);
   const formShown = !!host?.visible && !!form;
+  const inPanel = form?.route === 'panel';
+  // The press is the next step: in a tab always; in the panel once the form can be at «Takk»; never in the practice form.
+  const marked = !auto && formShown ? !inPanel || possible : !auto && !formShown && !inPanel;
+  const done = () => {
+    if (inPanel && !possible && !asked) {
+      setAsked(true);
+      return;
+    }
+    work.decisionPause?.(caseId, false);
+  };
   return (
     <div data-decision-pause="" role="group" aria-label={s('decisionPauseTitle')} style={{ display: 'grid', gap: 8 }}>
       <strong>{s('decisionPauseTitle')}</strong>
-      <p style={{ margin: 0 }}>{s(canSee ? 'decisionPauseAuto' : 'decisionPauseText')}</p>
+      <p style={{ margin: 0 }}>{s(auto ? 'decisionPauseAuto' : 'decisionPauseText')}</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-        {!formShown && (
-          <NextMark on={canSee}>
-            <Button appearance={canSee ? 'primary' : 'secondary'} onClick={() => work.decisionPause?.(caseId, true)}>
+        {!formShown && (inPanel || auto) && (
+          <NextMark on>
+            <Button appearance="primary" onClick={() => work.decisionPause?.(caseId, true)}>
               {s('decisionPauseOpen')}
             </Button>
           </NextMark>
         )}
-        {!canSee && (
-          <NextMark on>
-            <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.decisionPause?.(caseId, false)}>
-              {s('decisionPauseDone')}
+        {!auto && (
+          <NextMark on={marked}>
+            <Button
+              appearance={marked ? 'primary' : 'secondary'}
+              icon={<ArrowRight16Regular />}
+              iconPosition="after"
+              onClick={done}
+              data-decision-done=""
+            >
+              {asked && !possible ? s('decisionPauseDoneAgain') : s('decisionPauseDone')}
             </Button>
           </NextMark>
         )}
-        {canSee && !stuck && (
-          <Button appearance="transparent" size="small" onClick={() => setStuck(true)} data-decision-stuck="">
-            {s('decisionStuck')}
-          </Button>
-        )}
-        {canSee && stuck && (
-          <Button appearance="secondary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.decisionPause?.(caseId, false)}>
-            {s('decisionPauseDone')}
-          </Button>
-        )}
       </div>
-      {canSee && stuck && (
-        <p style={{ margin: 0 }} data-decision-stuck-help="">
-          {s('decisionStuckHelp')}
+      {asked && !possible && (
+        <p style={{ margin: 0 }} role="status" data-decision-not-moved="">
+          {s('decisionPauseNotMoved')}
         </p>
       )}
     </div>

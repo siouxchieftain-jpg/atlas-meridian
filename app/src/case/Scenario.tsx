@@ -117,9 +117,9 @@ export function CaseRemaining({ caseId, role, phase, className }: { caseId: Case
   const { s } = useLang();
   const status = useCaseStatus(caseId);
   const host = useFormHostOptional();
-  const seen = host?.form?.caseId === caseId ? host.form.route === 'panel' || host.form.route === 'preview' : true;
+  const seen = host?.form?.caseId === caseId ? host.form.route === 'preview' : false;
   const found = remainingKey(caseId, role, phase, status);
-  // 3.9.7 (check 30): a form in a new tab cannot be seen, so there the line says to press «Jeg har svart», as the card does.
+  // 3.9.7: only the practice form is seen; in Nettskjema the line says to press «Jeg har svart» at «Takk», as the card does.
   const key = found === 'remainRest' && !seen ? 'remainRestTab' : found;
   if (!key) return null;
   return (

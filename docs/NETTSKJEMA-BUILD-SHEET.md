@@ -189,7 +189,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V1 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
+| STOPP3-V1 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS og trykk «Jeg har svart». / Thank you. Go back to ATLAS and press ‘I have answered’. |  |
 
 **Page 5: the last page**
 
@@ -235,7 +235,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V1 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
+| STOPP3-V1 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS og trykk «Jeg har svart». / Thank you. Go back to ATLAS and press ‘I have answered’. |  |
 
 **Page 5**
 
@@ -318,7 +318,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V3 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
+| STOPP3-V3 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS og trykk «Jeg har svart». / Thank you. Go back to ATLAS and press ‘I have answered’. |  |
 
 **Page 10: the last page**
 
@@ -364,7 +364,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V3 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
+| STOPP3-V3 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS og trykk «Jeg har svart». / Thank you. Go back to ATLAS and press ‘I have answered’. |  |
 
 **Page 5: the last page**
 
@@ -411,7 +411,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V4 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
+| STOPP3-V4 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS og trykk «Jeg har svart». / Thank you. Go back to ATLAS and press ‘I have answered’. |  |
 
 **Page 5: the last page**
 
@@ -458,7 +458,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V4 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
+| STOPP3-V4 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS og trykk «Jeg har svart». / Thank you. Go back to ATLAS and press ‘I have answered’. |  |
 
 **Page 5: the last page**
 
@@ -503,7 +503,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V2 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
+| STOPP3-V2 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS og trykk «Jeg har svart». / Thank you. Go back to ATLAS and press ‘I have answered’. |  |
 
 **Page 5: the last page**
 
@@ -549,7 +549,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V2 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
+| STOPP3-V2 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS og trykk «Jeg har svart». / Thank you. Go back to ATLAS and press ‘I have answered’. |  |
 
 **Page 5: the last page**
 

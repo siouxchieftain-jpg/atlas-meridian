@@ -188,11 +188,11 @@ export async function pastDecisionPause(page: Page) {
   await expect(card).toBeVisible();
   // In a narrow window the form lies over the page; the participant closes it to reach the card.
   if ((await panel(page).isVisible()) && (await panel(page).getAttribute('data-inline')) === 'false') await panel(page).getByRole('button', { name: 'Skjul skjemaet' }).click();
-  // 3.9.7 (B-24): where ATLAS sees the form it moves on by itself; the test mock's frame reports no page heights, so
-  // the quiet fallback is used: «Har du svart, men ATLAS går ikke videre?», then «Jeg har svart».
-  const stuck = card.locator('[data-decision-stuck]');
-  if (await stuck.isVisible().catch(() => false)) await stuck.click();
+  // 3.9.7 (B-24): in Nettskjema ATLAS cannot see the answers; «Jeg har svart», and once more if the form has not
+  // moved far enough to be at its «Takk» page.
   await card.getByRole('button', { name: 'Jeg har svart' }).click();
+  const again = card.getByRole('button', { name: 'Ja, skjemaet viser «Takk»' });
+  if (await again.isVisible().catch(() => false)) await again.click();
   await expect(card).toHaveCount(0);
 }
 

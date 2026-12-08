@@ -39,8 +39,6 @@ export interface OpenForm {
   height: number;
   /** 3.9.7 (B-24): the practice form's page, 0-based (preview only). */
   pageIndex?: number;
-  /** 3.9.7 (B-24): Nettskjema's last reported height for each count of page changes, unclamped (panel only). */
-  heights?: (number | undefined)[];
   /** Review form: section and page context. */
   review?: boolean;
   /** S9, the study's feedback form: no step, never in the ledger, never the pending form sendt.html marks. */
@@ -208,22 +206,10 @@ export function FormHostProvider({ children }: { children: ReactNode }) {
       if (typeof data === 'number' && Number.isFinite(data)) {
         // 3.8.2 (F135): the cap was 6000 px, and the merged closing form runs to about 10,500 px in the panel, so its
         // «Neste» fell below the cut. 20,000 px still guards against a runaway value.
-        setForm((f) => {
-          if (!f || f.id !== cur.id) return f;
-          // 3.9.7 (B-24): the raw height per page, so the short stop page after the decision questions can be told apart.
-          const heights = [...(f.heights ?? [])];
-          heights[f.pageChanges] = data;
-          return { ...f, loaded: true, timedOut: false, height: Math.max(360, Math.min(20000, data)), heights };
-        });
+        setForm((f) => (f && f.id === cur.id ? { ...f, loaded: true, timedOut: false, height: Math.max(360, Math.min(20000, data)) } : f));
       } else if (data === 'scrollToStart') {
         lastPageChange.current = { id: cur.id, at: Date.now() };
-        // 3.9.7 (check 30): the new page's height slot starts empty, so no height left from an earlier visit is read as it.
-        setForm((f) => {
-          if (!f || f.id !== cur.id) return f;
-          const heights = [...(f.heights ?? [])];
-          heights[f.pageChanges + 1] = undefined;
-          return { ...f, pageChanges: f.pageChanges + 1, heights };
-        });
+        setForm((f) => (f && f.id === cur.id ? { ...f, pageChanges: f.pageChanges + 1 } : f));
         window.setTimeout(askHeight, 50);
         // The receipt's page change after a "submitFailed": the send went through.
         if (pendingFail.current?.id === cur.id) sent(cur);

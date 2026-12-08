@@ -4572,8 +4572,8 @@
     "en": "The questions on your decision"
   },
   "decisionPauseText": {
-    "nb": "Trykk «Neste side» i skjemaet og svar på spørsmålene om beslutningen din. Kom så tilbake hit og trykk «Jeg har svart».",
-    "en": "Press ‘Next page’ in the form and answer the questions on your decision. Then come back here and press ‘I have answered’."
+    "nb": "Trykk «Neste side» i skjemaet og svar på spørsmålene om beslutningen din. Når skjemaet viser «Takk», trykker du «Jeg har svart» her.",
+    "en": "Press ‘Next page’ in the form and answer the questions on your decision. When the form shows ‘Takk’, press ‘I have answered’ here."
   },
   "decisionPauseOpen": {
     "nb": "Åpne skjemaet",
@@ -4675,20 +4675,20 @@
     "nb": "Takk. Svarene om beslutningen din er gitt. ATLAS går videre.",
     "en": "Thank you. Your answers on your decision are given. ATLAS moves on."
   },
-  "decisionStuck": {
-    "nb": "Har du svart, men ATLAS går ikke videre?",
-    "en": "Have you answered, but ATLAS does not move on?"
-  },
-  "decisionStuckHelp": {
-    "nb": "Trykk «Jeg har svart» bare når du har svart på spørsmålene om beslutningen din og skjemaet viser siden der det står «Takk».",
-    "en": "Press ‘I have answered’ only when you have answered the questions on your decision and the form shows the page that says ‘Takk’."
-  },
   "takkContact": {
     "nb": "Spørsmål om studien? Kontakt Jishnu Das, jishnu.das@uia.no.",
     "en": "Questions about the study? Contact Jishnu Das, jishnu.das@uia.no."
   },
   "remainRestTab": {
-    "nb": "svar på spørsmålene om beslutningen din i skjemaet, og trykk «Jeg har svart» her",
-    "en": "answer the questions on your decision in the form, and press ‘I have answered’ here"
+    "nb": "svar på spørsmålene om beslutningen din i skjemaet. Når skjemaet viser «Takk», trykker du «Jeg har svart»",
+    "en": "answer the questions on your decision in the form. When the form shows ‘Takk’, press ‘I have answered’"
+  },
+  "decisionPauseNotMoved": {
+    "nb": "Viser skjemaet «Takk»? Trykk på knappen igjen bare når du har svart på spørsmålene om beslutningen din og skjemaet viser «Takk».",
+    "en": "Does the form show ‘Takk’? Press the button again only when you have answered the questions on your decision and the form shows ‘Takk’."
+  },
+  "decisionPauseDoneAgain": {
+    "nb": "Ja, skjemaet viser «Takk»",
+    "en": "Yes, the form shows ‘Takk’"
   }
 }

@@ -1301,8 +1301,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Takk. Gå tilbake til ATLAS.",
-                "en": "Thank you. Go back to ATLAS."
+                "nb": "Takk. Gå tilbake til ATLAS og trykk «Jeg har svart».",
+                "en": "Thank you. Go back to ATLAS and press ‘I have answered’."
               },
               "required": false
             }
@@ -1575,8 +1575,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Takk. Gå tilbake til ATLAS.",
-                "en": "Thank you. Go back to ATLAS."
+                "nb": "Takk. Gå tilbake til ATLAS og trykk «Jeg har svart».",
+                "en": "Thank you. Go back to ATLAS and press ‘I have answered’."
               },
               "required": false
             }
@@ -1968,8 +1968,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Takk. Gå tilbake til ATLAS.",
-                "en": "Thank you. Go back to ATLAS."
+                "nb": "Takk. Gå tilbake til ATLAS og trykk «Jeg har svart».",
+                "en": "Thank you. Go back to ATLAS and press ‘I have answered’."
               },
               "required": false
             }
@@ -2259,8 +2259,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Takk. Gå tilbake til ATLAS.",
-                "en": "Thank you. Go back to ATLAS."
+                "nb": "Takk. Gå tilbake til ATLAS og trykk «Jeg har svart».",
+                "en": "Thank you. Go back to ATLAS and press ‘I have answered’."
               },
               "required": false
             }
@@ -2574,8 +2574,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Takk. Gå tilbake til ATLAS.",
-                "en": "Thank you. Go back to ATLAS."
+                "nb": "Takk. Gå tilbake til ATLAS og trykk «Jeg har svart».",
+                "en": "Thank you. Go back to ATLAS and press ‘I have answered’."
               },
               "required": false
             }
@@ -2888,8 +2888,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Takk. Gå tilbake til ATLAS.",
-                "en": "Thank you. Go back to ATLAS."
+                "nb": "Takk. Gå tilbake til ATLAS og trykk «Jeg har svart».",
+                "en": "Thank you. Go back to ATLAS and press ‘I have answered’."
               },
               "required": false
             }
@@ -3131,8 +3131,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Takk. Gå tilbake til ATLAS.",
-                "en": "Thank you. Go back to ATLAS."
+                "nb": "Takk. Gå tilbake til ATLAS og trykk «Jeg har svart».",
+                "en": "Thank you. Go back to ATLAS and press ‘I have answered’."
               },
               "required": false
             }
@@ -3426,8 +3426,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Takk. Gå tilbake til ATLAS.",
-                "en": "Thank you. Go back to ATLAS."
+                "nb": "Takk. Gå tilbake til ATLAS og trykk «Jeg har svart».",
+                "en": "Thank you. Go back to ATLAS and press ‘I have answered’."
               },
               "required": false
             }
