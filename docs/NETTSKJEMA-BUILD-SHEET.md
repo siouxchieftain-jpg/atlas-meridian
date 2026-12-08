@@ -174,7 +174,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP-V1 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
+| STOPP-V1 | `stopp` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1. / Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1. |  |
 
 **Page 3**
 
@@ -189,7 +189,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V1 | `stopp_3` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given. |  |
+| STOPP3-V1 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
 
 **Page 5: the last page**
 
@@ -220,7 +220,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP-V1 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
+| STOPP-V1 | `stopp` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1. / Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1. |  |
 
 **Page 3**
 
@@ -235,7 +235,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V1 | `stopp_3` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given. |  |
+| STOPP3-V1 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
 
 **Page 5**
 
@@ -284,7 +284,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP-V3 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Det skjer før du ser «Systemets vurdering». Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form, before you see ‘Systemets vurdering’. When you are back here, press ‘Next page’. Do not change the answers you have already given. |  |
+| STOPP-V3 | `stopp` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Det skjer før du ser «Systemets vurdering». Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. That happens before you see ‘The system’s assessment’. Do not change the answers you have already given. |  |
 
 **Page 5**
 
@@ -318,7 +318,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V3 | `stopp_3` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given. |  |
+| STOPP3-V3 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
 
 **Page 10: the last page**
 
@@ -349,7 +349,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP-V3 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
+| STOPP-V3 | `stopp` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1. / Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1. |  |
 
 **Page 3**
 
@@ -364,7 +364,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V3 | `stopp_3` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given. |  |
+| STOPP3-V3 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
 
 **Page 5: the last page**
 
@@ -396,7 +396,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP-V4 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
+| STOPP-V4 | `stopp` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1. / Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1. |  |
 
 **Page 3**
 
@@ -411,7 +411,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V4 | `stopp_3` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given. |  |
+| STOPP3-V4 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
 
 **Page 5: the last page**
 
@@ -443,7 +443,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP-V4 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
+| STOPP-V4 | `stopp` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1. / Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1. |  |
 
 **Page 3**
 
@@ -458,7 +458,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V4 | `stopp_3` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given. |  |
+| STOPP3-V4 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
 
 **Page 5: the last page**
 
@@ -488,7 +488,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP-V2 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
+| STOPP-V2 | `stopp` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1. / Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1. |  |
 
 **Page 3**
 
@@ -503,7 +503,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V2 | `stopp_3` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given. |  |
+| STOPP3-V2 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
 
 **Page 5: the last page**
 
@@ -534,7 +534,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP-V2 | `stopp` | Tekst (no question) |  | Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1. / Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1. |  |
+| STOPP-V2 | `stopp` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1. / Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1. |  |
 
 **Page 3**
 
@@ -549,7 +549,7 @@ Each case has one form per role, so each role sees its own choices (Nettskjema c
 
 | ID | Codebook | Type | Required | Text (nb / en) | Scale or options |
 |---|---|---|---|---|---|
-| STOPP3-V2 | `stopp_3` | Tekst (no question) |  | Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt. / Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given. |  |
+| STOPP3-V2 | `stopp_3` | Tekst (no question) |  | Takk. Gå tilbake til ATLAS. / Thank you. Go back to ATLAS. |  |
 
 **Page 5: the last page**
 

@@ -138,14 +138,15 @@ function AstridDps({ without }: { without: boolean }) {
       <>
         {/* 3.9.6 (B-22, decision 5, C18): the referral and its consultation note side by side, as in the other cases and
             the same with and without ATLAS; ATLAS changes the return only (plain letter here, structured with ATLAS). */}
-        <Panel aria-label={s('referralLetter')}>
-          <ReferralLetter caseId="astrid" received={receivedPlain} letterFrame pair />
-        </Panel>
+        {/* 3.9.7 (B-24): the conversation in its order, then the referral as background; the same order with ATLAS. */}
         <Panel aria-label={s('referralAndReply')}>
           <div className={cls.stack}>{d.plainLetter && <PlainLetter letter={d.plainLetter} source="dpsRecord" />}</div>
         </Panel>
         <Panel aria-label={s('questionFromGp')}>
           <QuestionFromGp text={t(q.text)} date={q.date} kind={scriptKind} />
+        </Panel>
+        <Panel aria-label={s('referralLetter')}>
+          <ReferralLetter caseId="astrid" received={receivedPlain} letterFrame pair />
         </Panel>
       </>
     );
@@ -159,10 +160,7 @@ function AstridDps({ without }: { without: boolean }) {
   const q = playedQ ? { text: playedQ.text, date: playedQ.date } : { text: t(scripted.text), date: scripted.date };
   return (
     <>
-      {/* 3.9.6 (B-22, decision 5, C18): the same pair as without ATLAS and as in the other cases. */}
-      <Panel aria-label={s('referralAsSent')}>
-        <ReferralLetter caseId="astrid" received={received} pair />
-      </Panel>
+      {/* 3.9.7 (B-24): the conversation in its order (the team's reply, the GP's question and the answer), then the referral as background. */}
       {d.returnSent && (
         <Panel aria-label={s('returnTheTeamSent')}>
           <div className={cls.stack}>
@@ -217,6 +215,10 @@ function AstridDps({ without }: { without: boolean }) {
           )}
           <Responsibility />
         </div>
+      </Panel>
+      {/* 3.9.6 (B-22, decision 5, C18): the same pair as without ATLAS and as in the other cases. */}
+      <Panel aria-label={s('referralAsSent')}>
+        <ReferralLetter caseId="astrid" received={received} pair />
       </Panel>
     </>
   );

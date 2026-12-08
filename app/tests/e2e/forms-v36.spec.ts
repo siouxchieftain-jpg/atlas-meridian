@@ -321,7 +321,7 @@ test('3.8: the practice form marks «Neste» only once page 1 is answered; the p
 // preview marks no «Neste» while the card marks its button. The stop page in Nettskjema is the only barrier.
 for (const role of ['fastlege', 'dps-kliniker'] as const) {
   for (const c of ['kari', 'erlend'] as const) {
-    test(`3.9.6: ${role}, ${c}: the card at the stop page after the decision with ATLAS leaves the form in view`, async ({ page }) => {
+    test(`3.9.7: ${role}, ${c}: at the stop page after the decision with ATLAS, ATLAS moves on by itself`, async ({ page }) => {
       await toCasePage1(page, role, c);
       const form = previewForm(page);
       await answerDecision(form, role, c, 0);
@@ -346,11 +346,15 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
       await form.getByRole('radiogroup').first().getByRole('radio').first().check({ force: true });
       await answerDecisionAt(form, 1, role, c);
       await form.getByRole('radiogroup').nth(2).getByRole('radio', { name: '4', exact: true }).check({ force: true });
+      // Answered but not moved on: ATLAS still waits (check 30, a negative).
+      await expect(page.locator('[data-decision-pause]')).toBeVisible();
       await form.getByRole('button', { name: 'Neste', exact: true }).click();
-      // B-24 (8 Dec): the card in the panel is off until 3.9.7; the case page keeps its one «Jeg har svart».
+      // 3.9.7 (B-24): no card in the panel; ATLAS sees the practice form reach the stop page and moves on by itself.
       if (DECISION_CARD_OFF) {
         await expect(card).toHaveCount(0);
-        await expect(page.locator('[data-decision-pause]')).toBeVisible();
+        await expect(page.locator('[data-decision-pause]')).toHaveCount(0);
+        // ... and the case has gone on to its fourth step (check 30: not only the card's absence).
+        await expect(page.locator('[data-case-remaining]').first()).toContainText('Nå, steg 4 av 4');
         return;
       }
       if (role === 'fastlege' && c === 'erlend') {

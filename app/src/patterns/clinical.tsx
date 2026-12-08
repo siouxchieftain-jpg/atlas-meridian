@@ -10,7 +10,7 @@ import {
   typographyStyles,
 } from '@fluentui/react-components';
 import {
-  CheckmarkCircle16Regular,
+  Circle16Filled,
   ChevronDown16Regular,
   ChevronRight16Regular,
   Circle16Regular,
@@ -112,7 +112,8 @@ export function InfoGuide({
           return (
             <li key={c} className={cls.item}>
               <span className={cls.icon} aria-hidden="true">
-                {on ? <CheckmarkCircle16Regular /> : <Circle16Regular />}
+                {/* 3.9.7 (B-24): a neutral dot, not a tick: «omtalt» is not «oppfylt». */}
+                {on ? <Circle16Filled /> : <Circle16Regular />}
               </span>
               <span>{t(vocab.criteria[c].label)}</span>
               {/* The same words as the margin beside a draft: «Ikke funnet ennå» while it is written (r5A-04). */}

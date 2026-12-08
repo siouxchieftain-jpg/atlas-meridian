@@ -15,6 +15,7 @@ test('a GP who does not refer Kari gets from the decision to the summary without
   await expect(panel(page)).toBeVisible();
   await frame(page).locator('#next').click();
   await frame(page).locator('#next').click();
+  await page.locator('[data-decision-stuck]').click();
   await page.locator('[data-decision-pause]').getByRole('button', { name: 'Jeg har svart' }).click();
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await expect(page.getByRole('heading', { name: 'Din plan', level: 1 })).toBeVisible();

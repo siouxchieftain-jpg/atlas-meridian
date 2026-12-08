@@ -2,8 +2,8 @@ import { getConfig } from '../engine/forms';
 import { Button, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
 import { ArrowRight20Regular, CheckmarkCircle20Regular, Circle20Regular, Delete20Regular, Form20Regular, RecordStop20Regular } from '@fluentui/react-icons';
 import { useRef, useState, type ReactNode } from 'react';
-import type { CaseId, CoreCaseId } from '../content/types';
-import { cases, tour, tourParts, v5 } from '../content';
+import type { CoreCaseId } from '../content/types';
+import { tour, tourParts, v5 } from '../content';
 import { useLang } from '../i18n/i18n';
 import { previewFlag } from '../engine/forms';
 import { browseFlag } from '../state/persist';
@@ -13,14 +13,14 @@ import { stepIndex, useStudy } from '../state/study';
 import { STEP_ORDER, type FormStep, type StepId } from '../state/types';
 import { NextMark, Panel } from '../patterns/basics';
 import { focusAfterOverlay } from '../patterns/announce';
-import { Actions, Body, Card, IntroPage, Lead, Muted, PageCard } from '../patterns/layout';
+import { Actions, Body, IntroPage, Lead, Muted, PageCard } from '../patterns/layout';
 import { FOCUS_HEADING_ON_LOAD, PageHeading } from '../shell/PageHeading';
 import { ConfirmDialog } from '../shell/HeaderParts';
 import { V5View } from '../overview/V5View';
 import { STEP_FORM, STEP_PATH, stepReachable, useStudyController } from './controller';
 import { FormStepCard, FormWaiting } from './FormStepCard';
 import { TourStepDialog } from '../tour/Tour';
-import { allCasesDone, coreOf, partOf, partTwoLabel } from './parts';
+import { allCasesDone, partOf, partTwoLabel } from './parts';
 
 const useStyles = makeStyles({
   h2: { ...typographyStyles.subtitle1, margin: 0 },
@@ -199,15 +199,12 @@ export function V5Page() {
   );
 }
 
-/* ---------- Takk: the reasons open here ---------- */
+/* ---------- Takk (3.9.7, B-24: the reasons stay in review mode; F-25 had put them here) ---------- */
 
 export function TakkPage() {
-  const cls = useStyles();
-  const { s, t } = useLang();
+  const { s } = useLang();
   const study = useStudy();
   const role = study.role ?? 'gp';
-  const steps = tourParts(role).flatMap((p) => p.steps);
-  const caseIds: CaseId[] = [...coreOf(study.state)];
   const browse = browseFlag();
   return (
     <IntroPage
@@ -215,38 +212,6 @@ export function TakkPage() {
       after={
         <>
         {!browse && <BrowseInvite />}
-        <Card aria-label={s('takkReasonsTitle')}>
-          <h2 className={cls.h2}>{s('takkReasonsTitle')}</h2>
-          <Body>{s('takkReasonsIntro')}</Body>
-          <h3 style={{ ...typographyStyles.subtitle2, margin: 0 }}>{s('takkCasesTitle')}</h3>
-          <ul className={cls.reasons}>
-            {caseIds.map((c) => {
-              const d = role === 'gp' ? cases[c].debrief.gp : cases[c].debrief.dps;
-              if (!d) return null;
-              return (
-                <li key={c} className={cls.reasonItem}>
-                  <span className={cls.reasonTitle}>{s('patientAge', { name: cases[c].patient.name, age: cases[c].patient.age })}</span>
-                  <p className={cls.reasonText}>{t(d.purpose)}</p>
-                </li>
-              );
-            })}
-            {study.state.ledger.S8 && (
-              <li className={cls.reasonItem}>
-                <span className={cls.reasonTitle}>{t(v5.title)}</span>
-                <p className={cls.reasonText}>{t(v5.purpose)}</p>
-              </li>
-            )}
-          </ul>
-          <h3 style={{ ...typographyStyles.subtitle2, margin: 0 }}>{s('takkTourTitle')}</h3>
-          <ul className={cls.reasons}>
-            {steps.map((st) => (
-              <li key={st.id} className={cls.reasonItem}>
-                <span className={cls.reasonTitle}>{t(st.title)}</span>
-                <p className={cls.reasonText}>{t(st.reason)}</p>
-              </li>
-            ))}
-          </ul>
-        </Card>
         </>
       }
     >
@@ -257,6 +222,7 @@ export function TakkPage() {
       <Lead>{browse ? s('takkBodyBrowse') : previewFlag() ? s('takkBodyPreview') : s(role === 'gp' ? 'takkBodyGp' : 'takkBodyDps')}</Lead>
       {/* The full name only now, after the last form: it names what the forms ask about. */}
       <Body>{s('takkAtlasName')}</Body>
+      {!browseFlag() && !previewFlag() && <Body>{s('takkContact')}</Body>}
       {/* The browse tab clears itself when it closes; the button would reach the study's own data. */}
       {!browse && <ClearBrowserData />}
       {/* For supervisors trying both roles in the pilot round only; study participants take one role (review S7, R5). */}

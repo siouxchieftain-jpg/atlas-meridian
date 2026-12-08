@@ -110,7 +110,7 @@ function PreviewFormInner({
 }: {
   formKey: string;
   locked: LockedFields;
-  onPageChange: () => void;
+  onPageChange: (page?: number) => void;
   onSent: () => void;
   /** The form's forward press is the study's next step: it carries the «Trykk her» mark (3.8). */
   markForward?: boolean;
@@ -170,7 +170,7 @@ function PreviewFormInner({
   const turn = (to: number) => {
     turned.current = true;
     setPage(to);
-    onPageChange();
+    onPageChange(to);
   };
 
   const send = () => {

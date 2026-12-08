@@ -90,7 +90,9 @@ test('a DPS clinician completes the core study, with the GP marker shown only af
   await page.locator('[data-start-hero]').getByRole('button', { name: 'Gå til avslutningen' }).click();
   await sendForm(page);
   await page.getByRole('button', { name: 'Avslutt', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Hvorfor ATLAS ser slik ut' })).toBeVisible();
+  // 3.9.7 (B-24): the reasons stay in review mode; the study ends with the thank-you and a contact line.
+  await expect(page.getByText('Spørsmål om studien? Kontakt Jishnu Das', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Hvorfor ATLAS ser slik ut' })).toHaveCount(0);
 
   const sent = await submissions(page);
   expect(sent.map((s) => s.key)).toEqual(['S1', 'S3.dps', 'S4.dps', 'S5.dps', 'S7.dps', 'S2.dps']);

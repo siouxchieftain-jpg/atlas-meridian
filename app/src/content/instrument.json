@@ -1193,8 +1193,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -1301,8 +1301,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Takk. Gå tilbake til ATLAS.",
+                "en": "Thank you. Go back to ATLAS."
               },
               "required": false
             }
@@ -1462,8 +1462,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -1575,8 +1575,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Takk. Gå tilbake til ATLAS.",
+                "en": "Thank you. Go back to ATLAS."
               },
               "required": false
             }
@@ -1793,8 +1793,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Det skjer før du ser «Systemets vurdering». Når du er tilbake her, trykker du «Neste side». Ikke endre svarene du allerede har gitt.",
-                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form, before you see ‘Systemets vurdering’. When you are back here, press ‘Next page’. Do not change the answers you have already given."
+                "nb": "Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Det skjer før du ser «Systemets vurdering». Ikke endre svarene du allerede har gitt.",
+                "en": "Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. That happens before you see ‘The system’s assessment’. Do not change the answers you have already given."
               },
               "required": false
             }
@@ -1968,8 +1968,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Takk. Gå tilbake til ATLAS.",
+                "en": "Thank you. Go back to ATLAS."
               },
               "required": false
             }
@@ -2146,8 +2146,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -2259,8 +2259,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Takk. Gå tilbake til ATLAS.",
+                "en": "Thank you. Go back to ATLAS."
               },
               "required": false
             }
@@ -2461,8 +2461,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -2574,8 +2574,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Takk. Gå tilbake til ATLAS.",
+                "en": "Thank you. Go back to ATLAS."
               },
               "required": false
             }
@@ -2775,8 +2775,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -2888,8 +2888,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Takk. Gå tilbake til ATLAS.",
+                "en": "Thank you. Go back to ATLAS."
               },
               "required": false
             }
@@ -3028,8 +3028,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -3131,8 +3131,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Takk. Gå tilbake til ATLAS.",
+                "en": "Thank you. Go back to ATLAS."
               },
               "required": false
             }
@@ -3313,8 +3313,8 @@
               "type": "stop",
               "codebook": "stopp",
               "text": {
-                "nb": "Stopp. Første gang du kommer hit: gå tilbake til ATLAS og trykk «Vis ATLAS». ATLAS gir beskjed når du skal komme tilbake til dette skjemaet. Når du er tilbake her, trykker du «Neste side». Ikke endre svarene på side 1.",
-                "en": "Stop. The first time you get here: go back to ATLAS and press ‘Vis ATLAS’. ATLAS tells you when to come back to this form. When you are back here, press ‘Next page’. Do not change your answers on page 1."
+                "nb": "Stopp. Gå tilbake til ATLAS. ATLAS sier fra når du skal trykke «Neste side». Ikke endre svarene på side 1.",
+                "en": "Stop. Go back to ATLAS. ATLAS tells you when to press ‘Next page’. Do not change your answers on page 1."
               },
               "required": false
             }
@@ -3426,8 +3426,8 @@
               "type": "stop",
               "codebook": "stopp_3",
               "text": {
-                "nb": "Stopp. Gå tilbake til ATLAS og trykk «Jeg har svart». Resten av skjemaet kommer på oppsummeringen, til slutt i saken. Er du på oppsummeringen, trykker du «Neste side» her. Ikke endre svarene du allerede har gitt.",
-                "en": "Stop. Go back to ATLAS and press ‘I have answered’. The rest of the form comes on the summary, at the end of the case. If you are on the summary, press ‘Next page’ here. Do not change the answers you have already given."
+                "nb": "Takk. Gå tilbake til ATLAS.",
+                "en": "Thank you. Go back to ATLAS."
               },
               "required": false
             }
