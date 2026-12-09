@@ -1,0 +1,57 @@
+// 3.9.7 (ruling B-24): where a case form stands against the stop page after the decision questions.
+import { describe, expect, it } from 'vitest';
+import instrumentJson from '../../src/content/instrument.json';
+import type { InstrumentForm } from '../../src/content/types';
+import { decisionStopIndex, decisionStopPossible, decisionStopReached } from '../../src/study/decisionStop';
+
+const forms = (instrumentJson as unknown as { forms: InstrumentForm[] }).forms;
+const CASE_FORMS = ['S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps', 'S7.fastlege', 'S7.dps'];
+const def = (k: string) => forms.find((f) => f.key === k)!;
+
+describe('the stop page after the decision questions', () => {
+  it('every case form has one, which names the press, and the page-1 stop fits any visit', () => {
+    for (const k of CASE_FORMS) {
+      const i = decisionStopIndex(def(k));
+      expect(i, k).toBeGreaterThan(0);
+      const items = def(k).pages[i].items;
+      expect(items, k).toHaveLength(1);
+      expect(items[0].text.nb, k).toBe('Takk. Gå tilbake til ATLAS og trykk «Jeg har svart».');
+      const first = def(k).pages.flatMap((p) => p.items).find((it) => /^STOPP-/.test(it.id))!;
+      expect(first.text.nb, k).not.toMatch(/Første gang/);
+    }
+    // Erlend's GP form keeps its own first stop: the form comes back before «Systemets vurdering» (B-3).
+    const erlend = def('S4.fastlege').pages.flatMap((p) => p.items).find((it) => it.id === 'STOPP-V3')!;
+    expect(erlend.text.nb).toMatch(/før du ser «Systemets vurdering»/);
+  });
+
+  it('the practice form: ATLAS moves on exactly on that page, and nowhere else', () => {
+    const d = def('S3.dps');
+    const i = decisionStopIndex(d);
+    expect(decisionStopReached({ route: 'preview', pageIndex: i, pageChanges: 9 }, d)).toBe(true);
+    expect(decisionStopReached({ route: 'preview', pageIndex: i - 1, pageChanges: 9 }, d)).toBe(false);
+    expect(decisionStopReached({ route: 'preview', pageIndex: 1, pageChanges: 9 }, d)).toBe(false);
+  });
+
+  it('Nettskjema: ATLAS never moves on by itself (its heights do not tell the stop pages apart, 8 Dec)', () => {
+    const d = def('S3.fastlege');
+    expect(decisionStopReached({ route: 'panel', pageIndex: decisionStopIndex(d), pageChanges: 99 }, d)).toBe(false);
+    expect(decisionStopReached({ route: 'tab', pageChanges: 99 }, d)).toBe(false);
+  });
+
+  it('Nettskjema: «Jeg har svart» is marked only once the form can be at «Takk»', () => {
+    const d = def('S3.fastlege');
+    const stop = decisionStopIndex(d);
+    expect(decisionStopPossible({ route: 'panel', pageChanges: stop - 1 }, d)).toBe(false);
+    expect(decisionStopPossible({ route: 'panel', pageChanges: stop }, d)).toBe(true);
+    // Erlend's GP form: its severity stop comes before; the mark waits for all the pages before the decision stop.
+    const e = def('S4.fastlege');
+    expect(decisionStopIndex(e)).toBe(8);
+    expect(decisionStopPossible({ route: 'panel', pageChanges: 6 }, e)).toBe(false);
+    expect(decisionStopPossible({ route: 'panel', pageChanges: 8 }, e)).toBe(true);
+    // A copy made again (a reload) starts at page 1 with no moves: the mark waits again.
+    expect(decisionStopPossible({ route: 'panel', pageChanges: 0 }, d)).toBe(false);
+    // Not for the practice form or a tab (the practice form goes on by itself; a tab is marked from the start).
+    expect(decisionStopPossible({ route: 'preview', pageChanges: 99 }, d)).toBe(false);
+    expect(decisionStopPossible({ route: 'tab', pageChanges: 99 }, d)).toBe(false);
+  });
+});

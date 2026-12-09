@@ -426,14 +426,6 @@ export function FormPanel({ actions }: { actions: FormPanelActions | null }) {
           {s('formShow')}
         </Button>
       )}
-      {/* 3.9.6 (B-22, F1): a held case form says where it is, so it never seems to have gone (pilot 4). */}
-      {held && (
-        // Not a live region: «Vis ATLAS» and «Jeg har svart» already say where the form went, once (R2A-08).
-        <p className={cls.held} data-form-held="">
-          <Form20Regular aria-hidden="true" />
-          {s('formHeldHere')}
-        </p>
-      )}
 
       <aside
         ref={panelRef}

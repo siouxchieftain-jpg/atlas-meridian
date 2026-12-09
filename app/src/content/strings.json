@@ -948,8 +948,8 @@
     "en": "Breadcrumb"
   },
   "criteriaNotMet": {
-    "nb": "Kriterier DPS vurderte som ikke oppfylt",
-    "en": "Criteria DPS judged not met"
+    "nb": "Det DPS vurderte som ikke oppfylt",
+    "en": "What DPS judged not met"
   },
   "explanation": {
     "nb": "Forklaring",
@@ -2114,22 +2114,6 @@
   "takkClearConfirm": {
     "nb": "Ja, fjern dataene",
     "en": "Yes, remove the data"
-  },
-  "takkReasonsTitle": {
-    "nb": "Hvorfor ATLAS ser slik ut",
-    "en": "Why ATLAS looks the way it does"
-  },
-  "takkReasonsIntro": {
-    "nb": "Nå som skjemaene er sendt, kan du lese hva hvert element er ment å gjøre, og hva sakene var laget for å prøve ut.",
-    "en": "Now that the forms are sent, you can read what each element is meant to do, and what the cases were made to try out."
-  },
-  "takkCasesTitle": {
-    "nb": "Sakene",
-    "en": "The cases"
-  },
-  "takkTourTitle": {
-    "nb": "Elementene fra omvisningen",
-    "en": "The elements from the tour"
   },
   "stepperTitle": {
     "nb": "Studien",
@@ -4207,10 +4191,6 @@
     "nb": "Resten av skjemaet svarer du på oppsummeringen av saken.",
     "en": "You answer the rest of the form on the case summary."
   },
-  "formHeldHere": {
-    "nb": "Skjemaet venter her. ATLAS sier fra når du skal svare videre.",
-    "en": "The form is waiting here. ATLAS tells you when to answer on."
-  },
   "pressNowInForm": {
     "nb": "Trykk nå: {{what}} nederst i skjemaet, når du har svart på første del.",
     "en": "Press now: {{what}} at the bottom of the form, when you have answered the first part."
@@ -4256,8 +4236,8 @@
     "en": "answer the first part of the form, and press ‘Show ATLAS’"
   },
   "remainRest": {
-    "nb": "svar på spørsmålene om beslutningen din i skjemaet, og trykk «Jeg har svart»",
-    "en": "answer the questions on your decision in the form, and press ‘I have answered’"
+    "nb": "svar på spørsmålene om beslutningen din i skjemaet. ATLAS går videre av seg selv når du er ferdig",
+    "en": "answer the questions on your decision in the form. ATLAS moves on by itself when you are done"
   },
   "remainAtlasGpKari": {
     "nb": "velg «Ikke henvis» eller «Henvis» under «Din beslutning» og lagre. Henviser du, skriver og sender du henvisningen",
@@ -4592,8 +4572,8 @@
     "en": "The questions on your decision"
   },
   "decisionPauseText": {
-    "nb": "Trykk «Neste side» i skjemaet og svar på spørsmålene om beslutningen din. Kom så tilbake hit og trykk «Jeg har svart».",
-    "en": "Press ‘Next page’ in the form and answer the questions on your decision. Then come back here and press ‘I have answered’."
+    "nb": "Trykk «Neste side» i skjemaet og svar på spørsmålene om beslutningen din. Når skjemaet viser «Takk», trykker du «Jeg har svart» her.",
+    "en": "Press ‘Next page’ in the form and answer the questions on your decision. When the form shows ‘Takk’, press ‘I have answered’ here."
   },
   "decisionPauseOpen": {
     "nb": "Åpne skjemaet",
@@ -4602,14 +4582,6 @@
   "decisionPauseDone": {
     "nb": "Jeg har svart",
     "en": "I have answered"
-  },
-  "decisionPauseNotMoved": {
-    "nb": "ATLAS ser ikke at skjemaet har gått videre til stoppsiden etter spørsmålene om beslutningen din. Har du svart på dem, trykker du på knappen igjen.",
-    "en": "ATLAS cannot see that the form has moved on to the stop page after the questions on your decision. If you have answered them, press the button again."
-  },
-  "decisionPauseDoneAgain": {
-    "nb": "Ja, jeg har svart",
-    "en": "Yes, I have answered"
   },
   "listStartCase": {
     "nb": "Start {{name}}s sak",
@@ -4690,5 +4662,33 @@
   "noteAttachedLine": {
     "nb": "Vedlagt henvisningen",
     "en": "Attached to the referral"
+  },
+  "nowStep": {
+    "nb": "Nå, steg {{n}} av 4",
+    "en": "Now, step {{n}} of 4"
+  },
+  "decisionPauseAuto": {
+    "nb": "Svar på spørsmålene om beslutningen din i skjemaet, og trykk «Neste side». ATLAS går videre av seg selv når du er ferdig.",
+    "en": "Answer the questions on your decision in the form, and press ‘Next page’. ATLAS moves on by itself when you are done."
+  },
+  "decisionAutoNext": {
+    "nb": "Takk. Svarene om beslutningen din er gitt. ATLAS går videre.",
+    "en": "Thank you. Your answers on your decision are given. ATLAS moves on."
+  },
+  "takkContact": {
+    "nb": "Spørsmål om studien? Kontakt Jishnu Das, jishnu.das@uia.no.",
+    "en": "Questions about the study? Contact Jishnu Das, jishnu.das@uia.no."
+  },
+  "remainRestTab": {
+    "nb": "svar på spørsmålene om beslutningen din i skjemaet. Når skjemaet viser «Takk», trykker du «Jeg har svart»",
+    "en": "answer the questions on your decision in the form. When the form shows ‘Takk’, press ‘I have answered’"
+  },
+  "decisionPauseNotMoved": {
+    "nb": "Viser skjemaet «Takk»? Trykk på knappen igjen bare når du har svart på spørsmålene om beslutningen din og skjemaet viser «Takk».",
+    "en": "Does the form show ‘Takk’? Press the button again only when you have answered the questions on your decision and the form shows ‘Takk’."
+  },
+  "decisionPauseDoneAgain": {
+    "nb": "Ja, skjemaet viser «Takk»",
+    "en": "Yes, the form shows ‘Takk’"
   }
 }

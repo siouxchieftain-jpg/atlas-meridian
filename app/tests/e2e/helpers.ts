@@ -188,9 +188,10 @@ export async function pastDecisionPause(page: Page) {
   await expect(card).toBeVisible();
   // In a narrow window the form lies over the page; the participant closes it to reach the card.
   if ((await panel(page).isVisible()) && (await panel(page).getAttribute('data-inline')) === 'false') await panel(page).getByRole('button', { name: 'Skjul skjemaet' }).click();
+  // 3.9.7 (B-24): in Nettskjema ATLAS cannot see the answers; «Jeg har svart», and once more if the form has not
+  // moved far enough to be at its «Takk» page.
   await card.getByRole('button', { name: 'Jeg har svart' }).click();
-  // Unless the form has moved to its stop page, ATLAS asks once more (check 16).
-  const again = card.getByRole('button', { name: 'Ja, jeg har svart' });
+  const again = card.getByRole('button', { name: 'Ja, skjemaet viser «Takk»' });
   if (await again.isVisible().catch(() => false)) await again.click();
   await expect(card).toHaveCount(0);
 }

@@ -368,8 +368,15 @@ export function Composer({
     const all = document.querySelectorAll<HTMLElement>('[data-message]');
     return document.querySelector<HTMLElement>('[data-after-composer]') ?? all[all.length - 1];
   };
+  // 3.9.7 (B-24): a press with nothing written says so, at the field, instead of a grey button.
+  const [tried, setTried] = useState(false);
+  const fieldRef = useRef<HTMLTextAreaElement>(null);
   const send = () => {
-    if (!text.trim()) return;
+    if (!text.trim()) {
+      setTried(true);
+      fieldRef.current?.focus();
+      return;
+    }
     if (clears) setConfirm('send');
     else doSend();
   };
@@ -390,6 +397,7 @@ export function Composer({
       clearExampleAnswer();
     }
     setText('');
+    setTried(false);
     onDone?.(true);
     window.requestAnimationFrame(() => toLastOwn()?.focus());
   };
@@ -407,15 +415,23 @@ export function Composer({
   return (
     <div className={cls.composer} data-section="composer">
       <Field label={label}>
-        <GrowingTextarea value={text} rows={3} maxLength={3800} onChange={(_, d) => setText(d.value)} />
+        <GrowingTextarea
+          ref={fieldRef}
+          value={text}
+          rows={3}
+          maxLength={3800}
+          aria-describedby={tried && !text.trim() ? reasonId : undefined}
+          onChange={(_, d) => {
+            setText(d.value);
+            if (d.value.trim()) setTried(false);
+          }}
+        />
       </Field>
       <div className={cls.composerRow}>
         <Button
           ref={sendRef}
-          appearance={text.trim() ? 'primary' : 'secondary'}
+          appearance="primary"
           icon={<Send20Regular />}
-          disabledFocusable={!text.trim()}
-          aria-describedby={!text.trim() ? reasonId : undefined}
           onClick={send}
         >
           {kind === 'dpsAnswer' ? s('sendAnswer') : s('send')}
@@ -425,8 +441,8 @@ export function Composer({
         </Button>
         <ProvenanceChip source="own" />
       </div>
-      {!text.trim() && (
-        <p className={cls.reason} id={reasonId}>
+      {tried && !text.trim() && (
+        <p className={cls.reason} id={reasonId} role="alert">
           {s('composerEmpty')}
         </p>
       )}

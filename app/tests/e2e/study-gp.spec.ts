@@ -142,7 +142,9 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await expect(page.getByRole('heading', { level: 1, name: 'Avslutning' })).toBeVisible();
   await sendForm(page);
   await page.getByRole('button', { name: 'Avslutt', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Hvorfor ATLAS ser slik ut' })).toBeVisible();
+  // 3.9.7 (B-24): the reasons stay in review mode; the study ends with the thank-you and a contact line.
+  await expect(page.getByText('Spørsmål om studien? Kontakt Jishnu Das', { exact: false })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Hvorfor ATLAS ser slik ut' })).toHaveCount(0);
 
   const sent = await submissions(page);
   // The order of the forms is the v3.1 order: the overall impression after the cases.

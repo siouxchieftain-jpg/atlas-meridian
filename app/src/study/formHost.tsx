@@ -37,6 +37,8 @@ export interface OpenForm {
   timedOut: boolean;
   pageChanges: number;
   height: number;
+  /** 3.9.7 (B-24): the practice form's page, 0-based (preview only). */
+  pageIndex?: number;
   /** Review form: section and page context. */
   review?: boolean;
   /** S9, the study's feedback form: no step, never in the ledger, never the pending form sendt.html marks. */
@@ -75,7 +77,7 @@ export interface FormHostApi {
   setAtlasInline: (on: boolean) => void;
   atlasInline: boolean;
   /** Events from the preview form. */
-  previewPageChanged: () => void;
+  previewPageChanged: (page?: number) => void;
   previewSent: () => void;
   markFailed: () => void;
   register: (events: FormEvents) => () => void;
@@ -267,7 +269,7 @@ export function FormHostProvider({ children }: { children: ReactNode }) {
       },
       setAtlasInline,
       atlasInline,
-      previewPageChanged: () => setForm((f) => (f ? { ...f, pageChanges: f.pageChanges + 1 } : f)),
+      previewPageChanged: (page?: number) => setForm((f) => (f ? { ...f, pageChanges: f.pageChanges + 1, pageIndex: page ?? f.pageIndex } : f)),
       previewSent: () => {
         const cur = formRef.current;
         if (cur) emitSent(cur, 'preview');
