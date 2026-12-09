@@ -17,7 +17,7 @@ import { AtlasPanelHead, CaseLayout } from './CaseLayout';
 import { AtlasPlaceholder, AtlasTaskBar, CaseModeBar, OtherSideButton } from './CaseChrome';
 import { CaseTitle } from './CaseTitle';
 import { PlanPanel } from './pages';
-import { ProfileRail, RecordTabs } from './record';
+import { RecordWorkspace } from './record';
 import { ReferralEditor, draftSections } from './ReferralEditor';
 import { Composer, StructuredReturnView, ThreadView } from './Thread';
 import { useCaseStatus } from './useCaseStatus';
@@ -28,9 +28,6 @@ const useStyles = makeStyles({
     ':focus': { outline: 'none' },
     ':focus-visible': { outline: `2px solid ${tokens.colorStrokeFocus2}`, outlineOffset: '2px', borderRadius: tokens.borderRadiusSmall },
   },
-  grid: { display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'flex-start' },
-  profile: { flexGrow: 1, flexShrink: 1, flexBasis: '240px', minWidth: 0 },
-  centre: { flexGrow: 999, flexShrink: 1, flexBasis: '0', minWidth: '58%' },
   h2: { ...typographyStyles.subtitle1, margin: 0 },
   head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalS, flexWrap: 'wrap' },
   caption: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3, margin: 0 },
@@ -52,22 +49,21 @@ function visitLine(caseId: CaseId, t: (x: { nb: string; en: string }) => string)
   return `${t(c.timeliste.visit)} · ${c.timeliste.time}`;
 }
 
-/** Profile rail and the centre tabs (Notat with the self-report, Legemidler, Historikk). */
+/** B-26: the profile with the self-report in one column, Notat, Legemidler and Historikk in the other. */
 function Workspace({ caseId }: { caseId: CaseId }) {
-  const cls = useStyles();
   const work = useWork();
   const c = cases[caseId];
   return (
-    <div className={cls.grid}>
-      <div className={cls.profile}>
-        <ProfileRail content={c} />
-        <DesignNote id="profil" show={work.notes} />
-      </div>
-      <div className={cls.centre}>
-        <RecordTabs content={c} />
-        <DesignNote id="selvrapport" show={work.notes} />
-      </div>
-    </div>
+    <RecordWorkspace
+      content={c}
+      profileAfter={
+        <>
+          <DesignNote id="profil" show={work.notes} />
+          {/* Check 31: the self-report's note goes with the self-report, now in the profile's column. */}
+          <DesignNote id="selvrapport" show={work.notes} />
+        </>
+      }
+    />
   );
 }
 

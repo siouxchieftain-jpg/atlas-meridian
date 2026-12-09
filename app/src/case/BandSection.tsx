@@ -1,5 +1,5 @@
 import { Button, makeStyles, tokens, typographyStyles } from '@fluentui/react-components';
-import { ChevronDown16Regular, ChevronRight16Regular } from '@fluentui/react-icons';
+import { ChevronDown20Regular, ChevronRight20Regular } from '@fluentui/react-icons';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { Role, SystemReading } from '../content/types';
 import { vocab } from '../content';
@@ -42,7 +42,28 @@ const useStyles = makeStyles({
   readingText: { ...typographyStyles.body1, margin: 0 },
   illustration: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3, margin: 0 },
   toggle: { alignSelf: 'flex-start', paddingInline: 0, minWidth: 0 },
-  toggleBtn: { alignSelf: 'flex-start' },
+  // B-26: «Les begrunnelsen» as a clear, larger button in ATLAS's colour, not a quiet outline.
+  toggleBtn: {
+    alignSelf: 'flex-start',
+    border: `2px solid ${band.systemMarker.colour}`,
+    color: '#4B3DB8',
+    fontWeight: tokens.fontWeightSemibold,
+    ':hover': { border: '2px solid #4B3DB8', color: '#3A2E99', backgroundColor: '#F1EFFD' },
+    '@media (forced-colors: active)': { border: '2px solid ButtonText', color: 'ButtonText' },
+  },
+  placeQuiet: { maxWidth: '520px' },
+  // B-26: while the case is not placed, the field in a box that draws the eye (ATLAS's colour, tinted).
+  placeBox: {
+    alignSelf: 'stretch',
+    maxWidth: '520px',
+    paddingInline: tokens.spacingHorizontalL,
+    paddingBlock: tokens.spacingVerticalM,
+    borderRadius: tokens.borderRadiusLarge,
+    border: `2px solid ${band.systemMarker.colour}`,
+    backgroundColor: '#F1EFFD',
+    boxShadow: tokens.shadow4,
+    '@media (forced-colors: active)': { border: '2px solid Highlight' },
+  },
   reasoningText: { ...typographyStyles.body1, margin: 0, padding: '8px 12px', borderRadius: tokens.borderRadiusMedium, backgroundColor: tokens.colorNeutralBackground2 },
   waits: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3, margin: 0 },
   sentences: { display: 'flex', flexDirection: 'column', gap: '2px' },
@@ -63,9 +84,9 @@ export function ReadingBlock({ reading, notes }: { reading: SystemReading; notes
       {/* 3.8: an outlined button, not a quiet link, so the reasoning is not missed. */}
       <Button
         appearance="outline"
-        size="medium"
+        size="large"
         className={cls.toggleBtn}
-        icon={open ? <ChevronDown16Regular /> : <ChevronRight16Regular />}
+        icon={open ? <ChevronDown20Regular /> : <ChevronRight20Regular />}
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen(!open)}
@@ -156,7 +177,13 @@ export function BandSection({
         sentence={sentence}
         onTrackClick={!readOnly && onPlace ? (f) => onPlace(snapFraction(f)) : undefined}
       />
-      {!readOnly && onPlace && <PlacementControl value={own} onChange={onPlace} hint={placed || inCard ? undefined : s('bandPlaceHint')} />}
+      {/* B-26: while the case is not placed, the field stands in a highlighted box, large. No «Trykk her»: that mark is
+          only for moving on, never on a placement (3.8). One element throughout, so focus stays on the field after the choice. */}
+      {!readOnly && onPlace && (
+        <div className={placed ? cls.placeQuiet : cls.placeBox} data-place-box={placed ? undefined : ''}>
+          <PlacementControl value={own} onChange={onPlace} hint={placed || inCard ? undefined : s('bandPlaceHint')} prominent={!placed} />
+        </div>
+      )}
       <DesignNote id={viewer === 'gp' ? 'band' : 'dps-band'} show={!!notes} />
       {showSystem && <ReadingBlock reading={reading!} notes={notes} />}
     </section>
