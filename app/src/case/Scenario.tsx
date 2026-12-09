@@ -1,4 +1,3 @@
-import { useFormHostOptional } from '../study/formHost';
 import { makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
 import { cases } from '../content';
 import type { CaseId, Role } from '../content/types';
@@ -40,7 +39,7 @@ type Phase = 'briefing' | 'uten' | 'atlas' | 'page2' | 'reply' | 'debrief' | 'do
 type RemainKey =
   | 'remainStart'
   | 'remainPage1'
-  | 'remainRest' | 'remainRestTab'
+  | 'remainRest'
   | 'remainAtlasGpKari'
   | 'remainAtlasGpErlend'
   | 'remainAtlasGpAstrid'
@@ -108,23 +107,17 @@ const useRemainStyles = makeStyles({
   label: { fontWeight: tokens.fontWeightSemibold },
 });
 
-/** 3.9.7 (B-24): the case's four steps, the same in every case. */
-const STEP_OF: Partial<Record<Phase, number>> = { uten: 1, atlas: 2, page2: 3, reply: 4, debrief: 4 };
 
 /** «Gjenstår: …» under a case's title in the study, while the case is not done (3.8, F107). */
 export function CaseRemaining({ caseId, role, phase, className }: { caseId: CaseId; role: Role; phase: Phase; className?: string }) {
   const cls = useRemainStyles();
   const { s } = useLang();
   const status = useCaseStatus(caseId);
-  const host = useFormHostOptional();
-  const seen = host?.form?.caseId === caseId ? host.form.route === 'preview' : false;
-  const found = remainingKey(caseId, role, phase, status);
-  // 3.9.7: only the practice form is seen; in Nettskjema the line says to press «Jeg har svart» at «Takk», as the card does.
-  const key = found === 'remainRest' && !seen ? 'remainRestTab' : found;
+  const key = remainingKey(caseId, role, phase, status);
   if (!key) return null;
   return (
     <p className={mergeClasses(cls.line, className)} data-case-remaining={caseId}>
-      <span className={cls.label}>{STEP_OF[phase] ? s('nowStep', { n: STEP_OF[phase]! }) : s('remainLabel')}:</span> {s(key)}.
+      <span className={cls.label}>{s('nowLabel')}:</span> {s(key)}.
     </p>
   );
 }

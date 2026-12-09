@@ -520,8 +520,8 @@
               "en": "Assessment"
             },
             "body": {
-              "nb": "Vurderingen har tre utfall i fast rekkefølge og samme farge: «Avklare først», «Rett til nødvendig helsehjelp» og «Ikke rett til nødvendig helsehjelp». Ingen er forhåndsvalgt. Ved vurderingen står «Du har det endelige kliniske ansvaret».",
-              "en": "The assessment has three outcomes in a fixed order and the same colour: ‘Clarify first’, ‘Right to necessary health care’ and ‘No right to necessary health care’. None is pre-selected. Beside the assessment is the line ‘You have the final clinical responsibility’."
+              "nb": "Vurderingen har fire utfall i fast rekkefølge og samme farge: «Rett til nødvendig helsehjelp, med frist», to måter å «Avklare først» på, og «Ikke rett til nødvendig helsehjelp». Ingen er forhåndsvalgt. Ved vurderingen står «Du har det endelige kliniske ansvaret».",
+              "en": "The assessment has four outcomes in a fixed order and the same colour: ‘Right to necessary health care, with a deadline’, two ways to ‘Clarify first’, and ‘No right to necessary health care’. None is pre-selected. Beside the assessment is the line ‘You have the final clinical responsibility’."
             },
             "tryIt": {
               "nb": "Prøv: velg et utfall.",

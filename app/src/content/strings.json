@@ -2704,8 +2704,8 @@
     "en": "Sorted by time."
   },
   "listSortedDps": {
-    "nb": "Sortert etter mottatt dato, nyeste først. Avsenderen vises som rolle.",
-    "en": "Sorted by date received, newest first. The sender is shown as a role."
+    "nb": "I den rekkefølgen studien går gjennom sakene. Avsenderen vises som rolle.",
+    "en": "In the order the study goes through the cases. The sender is shown as a role."
   },
   "queueDeadlinesTitle": {
     "nb": "Frister",
@@ -4236,8 +4236,8 @@
     "en": "answer the first part of the form, and press ‘Show ATLAS’"
   },
   "remainRest": {
-    "nb": "svar på spørsmålene om beslutningen din i skjemaet. ATLAS går videre av seg selv når du er ferdig",
-    "en": "answer the questions on your decision in the form. ATLAS moves on by itself when you are done"
+    "nb": "svar på spørsmålene om beslutningen din i skjemaet. Når skjemaet viser «Takk», trykker du «Jeg har svart»",
+    "en": "answer the questions on your decision in the form. When the form shows ‘Takk’, press ‘I have answered’"
   },
   "remainAtlasGpKari": {
     "nb": "velg «Ikke henvis» eller «Henvis» under «Din beslutning» og lagre. Henviser du, skriver og sender du henvisningen",
@@ -4636,8 +4636,8 @@
     "en": "Choose an outcome"
   },
   "guideStepDecideText": {
-    "nb": "De siste spørsmålene kommer på oppsummeringen.",
-    "en": "The last questions come on the summary."
+    "nb": "Spørsmålene om beslutningen din kommer rett etter den. Resten av skjemaet kommer på oppsummeringen.",
+    "en": "The questions on your decision come right after it. The rest of the form comes on the summary."
   },
   "guideListGp": {
     "nb": "Dine pasienter",
@@ -4663,25 +4663,9 @@
     "nb": "Vedlagt henvisningen",
     "en": "Attached to the referral"
   },
-  "nowStep": {
-    "nb": "Nå, steg {{n}} av 4",
-    "en": "Now, step {{n}} of 4"
-  },
-  "decisionPauseAuto": {
-    "nb": "Svar på spørsmålene om beslutningen din i skjemaet, og trykk «Neste side». ATLAS går videre av seg selv når du er ferdig.",
-    "en": "Answer the questions on your decision in the form, and press ‘Next page’. ATLAS moves on by itself when you are done."
-  },
-  "decisionAutoNext": {
-    "nb": "Takk. Svarene om beslutningen din er gitt. ATLAS går videre.",
-    "en": "Thank you. Your answers on your decision are given. ATLAS moves on."
-  },
   "takkContact": {
     "nb": "Spørsmål om studien? Kontakt Jishnu Das, jishnu.das@uia.no.",
     "en": "Questions about the study? Contact Jishnu Das, jishnu.das@uia.no."
-  },
-  "remainRestTab": {
-    "nb": "svar på spørsmålene om beslutningen din i skjemaet. Når skjemaet viser «Takk», trykker du «Jeg har svart»",
-    "en": "answer the questions on your decision in the form. When the form shows ‘Takk’, press ‘I have answered’"
   },
   "decisionPauseNotMoved": {
     "nb": "Viser skjemaet «Takk»? Trykk på knappen igjen bare når du har svart på spørsmålene om beslutningen din og skjemaet viser «Takk».",
@@ -4690,5 +4674,13 @@
   "decisionPauseDoneAgain": {
     "nb": "Ja, skjemaet viser «Takk»",
     "en": "Yes, the form shows ‘Takk’"
+  },
+  "nowLabel": {
+    "nb": "Nå",
+    "en": "Now"
+  },
+  "summaryFormIsOpen": {
+    "nb": "Skjemaet er åpent ved siden av. Svar der, og send det.",
+    "en": "The form is open beside this. Answer there, and send it."
   }
 }

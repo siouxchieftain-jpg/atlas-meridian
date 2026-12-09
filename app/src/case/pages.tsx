@@ -27,6 +27,7 @@ import { atlasLine, draftSections } from './ReferralEditor';
 import { ScenarioLine } from './Scenario';
 import { useCaseStatus } from './useCaseStatus';
 import { CaseEndPrompt } from '../study/CaseEndPrompt';
+import { useFormHostOptional } from '../study/formHost';
 
 const isCore = (c: CaseId): c is CoreCaseId => c === 'kari' || c === 'erlend' || c === 'astrid' || c === 'torbjorn';
 
@@ -426,6 +427,9 @@ function fill(text: string, vars: Record<string, string>): string {
 }
 
 export function DebriefPage({ caseId }: { caseId: CaseId }) {
+  // 3.9.8: the rest of this case's form is open in the panel.
+  const formHost = useFormHostOptional();
+  const restOpen = !!formHost?.visible && formHost.form?.caseId === caseId && formHost.form.stage === 'rest';
   const cls = useStyles();
   const { s, t, lang } = useLang();
   const work = useWork();
@@ -593,13 +597,18 @@ export function DebriefPage({ caseId }: { caseId: CaseId }) {
             <section className={cls.bandBox} data-summary-form={caseId}>
               <p className={cls.h2} style={{ margin: 0 }}>{s('summaryFormTitle')}</p>
               <Body>{s('summaryFormLead')}</Body>
-              <Actions>
-                <NextMark on>
-                  <SheenButton icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => work.openRest?.(caseId)} data-summary-open-form="">
-                    {s('summaryFormOpen')}
-                  </SheenButton>
-                </NextMark>
-              </Actions>
+              {/* 3.9.8 (B-24, walkthrough 9 Dec): once the form is open here, no second marked press beside the form's own. */}
+              {restOpen ? (
+                <Body data-summary-form-open="">{s('summaryFormIsOpen')}</Body>
+              ) : (
+                <Actions>
+                  <NextMark on>
+                    <SheenButton icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => work.openRest?.(caseId)} data-summary-open-form="">
+                      {s('summaryFormOpen')}
+                    </SheenButton>
+                  </NextMark>
+                </Actions>
+              )}
             </section>
           ) : work.mode === 'study' && isCore(caseId) ? (
             <CaseEndPrompt caseId={caseId} onContinue={() => work.finishCase(caseId)} />

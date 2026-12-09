@@ -1,9 +1,8 @@
-import { decisionStopPossible, decisionStopReached } from '../study/decisionStop';
+import { decisionStopPossible } from '../study/decisionStop';
 import { findForm } from '../study/PreviewForm';
-import { useAtlasAnnounce } from '../patterns/announce';
 import { Button, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
 import { ArrowRight16Regular, Beaker16Regular, Clock16Regular } from '@fluentui/react-icons';
-import { useRef, useState, type ReactNode, useEffect } from 'react';
+import { useState, type ReactNode } from 'react';
 import type { CaseId } from '../content/types';
 import { cases } from '../content';
 import { CaseRemaining } from './Scenario';
@@ -254,36 +253,25 @@ function CaseFacts({ caseId, wide }: { caseId: CaseId; wide: boolean }) {
 /**
  * 3.9.1 (ruling B-11): after the participant's own decision, the form opens at the two questions on the decision with
  * ATLAS (D2, B2), before the other side's reply; the rest of the form waits for the summary (D-3).
- * 3.9.7 (ruling B-24): one voice, one marked press at a time. In the practice form ATLAS sees the page and moves on by
- * itself. In Nettskjema it cannot (`decisionStop.ts`): the participant presses «Jeg har svart», which is marked only
- * once the form has moved far enough to be at its «Takk» page; a press before that asks once. In a new tab the press is
- * marked from the start (ATLAS sees nothing there).
+ * 3.9.8 (ruling B-24): one flow and one marked press at a time. The participant answers in the form, which ends on a
+ * «Takk» page that says to press «Jeg har svart»; that press is marked only once the form is (practice form) or can be
+ * (Nettskjema, by its page count) on that page, and a press before that asks once. In a new tab it is marked at once.
  */
 function DecisionPauseCard({ caseId }: { caseId: CaseId }) {
   const { s } = useLang();
   const work = useWork();
   const host = useFormHostOptional();
-  const announce = useAtlasAnnounce();
   const form = host?.form?.caseId === caseId ? host.form : undefined;
-  const def = form ? findForm(form.formKey) : undefined;
-  const sig = form ? { route: form.route, pageIndex: form.pageIndex, pageChanges: form.pageChanges } : undefined;
-  const auto = form?.route === 'preview';
-  const reached = !!form && !!sig && form.stage === 'mid' && decisionStopReached(sig, def);
-  const possible = !!form && !!sig && decisionStopPossible(sig, def);
-  const went = useRef(false);
-  useEffect(() => {
-    if (!reached || went.current) return;
-    went.current = true;
-    announce(s('decisionAutoNext'));
-    work.decisionPause?.(caseId, false);
-  }, [reached, caseId, work, announce, s]);
+  const watched = form?.route === 'panel' || form?.route === 'preview';
+  const possible = !!form && decisionStopPossible({ route: form.route, pageIndex: form.pageIndex, pageChanges: form.pageChanges }, findForm(form.formKey));
   const [asked, setAsked] = useState(false);
   const formShown = !!host?.visible && !!form;
-  const inPanel = form?.route === 'panel';
-  // The press is the next step: in a tab always; in the panel once the form can be at «Takk»; never in the practice form.
-  const marked = !auto && formShown ? !inPanel || possible : !auto && !formShown && !inPanel;
+  // One marked press: «Åpne skjemaet» while a watched form is hidden; else «Jeg har svart» once the form is at «Takk»
+  // (a tab cannot be watched, so there at once).
+  const openMarked = watched && !formShown;
+  const doneMarked = !openMarked && (!watched || possible);
   const done = () => {
-    if (inPanel && !possible && !asked) {
+    if (watched && !possible && !asked) {
       setAsked(true);
       return;
     }
@@ -292,28 +280,20 @@ function DecisionPauseCard({ caseId }: { caseId: CaseId }) {
   return (
     <div data-decision-pause="" role="group" aria-label={s('decisionPauseTitle')} style={{ display: 'grid', gap: 8 }}>
       <strong>{s('decisionPauseTitle')}</strong>
-      <p style={{ margin: 0 }}>{s(auto ? 'decisionPauseAuto' : 'decisionPauseText')}</p>
+      <p style={{ margin: 0 }}>{s('decisionPauseText')}</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-        {!formShown && (inPanel || auto) && (
+        {openMarked && (
           <NextMark on>
             <Button appearance="primary" onClick={() => work.decisionPause?.(caseId, true)}>
               {s('decisionPauseOpen')}
             </Button>
           </NextMark>
         )}
-        {!auto && (
-          <NextMark on={marked}>
-            <Button
-              appearance={marked ? 'primary' : 'secondary'}
-              icon={<ArrowRight16Regular />}
-              iconPosition="after"
-              onClick={done}
-              data-decision-done=""
-            >
-              {asked && !possible ? s('decisionPauseDoneAgain') : s('decisionPauseDone')}
-            </Button>
-          </NextMark>
-        )}
+        <NextMark on={doneMarked}>
+          <Button appearance={doneMarked ? 'primary' : 'secondary'} icon={<ArrowRight16Regular />} iconPosition="after" onClick={done} data-decision-done="">
+            {asked && !possible ? s('decisionPauseDoneAgain') : s('decisionPauseDone')}
+          </Button>
+        </NextMark>
       </div>
       {asked && !possible && (
         <p style={{ margin: 0 }} role="status" data-decision-not-moved="">
