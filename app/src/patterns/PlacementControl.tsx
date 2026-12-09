@@ -11,20 +11,24 @@ export function PlacementControl({
   onChange,
   disabled,
   hint,
+  prominent,
 }: {
   value?: number;
   onChange: (value: number) => void;
   disabled?: boolean;
   hint?: string;
+  /** B-26: large, while the case is not placed, so the field is not missed. */
+  prominent?: boolean;
 }) {
   const { s } = useLang();
   const idx = value === undefined ? -1 : positionIndex(value);
   const selected = idx >= 0 ? POSITIONS[idx] : undefined;
   const label = selected ? s(selected.key) : '';
   return (
-    <Field label={s('bandPlace')} hint={hint}>
+    <Field label={prominent ? { children: s('bandPlace'), style: { fontWeight: 600 } } : s('bandPlace')} hint={hint} size={prominent ? 'large' : 'medium'}>
       <Dropdown
-        style={{ minWidth: 0, maxWidth: '100%' }}
+        size={prominent ? 'large' : 'medium'}
+        style={{ minWidth: prominent ? 'min(320px, 100%)' : 0, maxWidth: '100%' }}
         placeholder={s('bandChoose')}
         value={label ? label.charAt(0).toUpperCase() + label.slice(1) : ''}
         selectedOptions={selected ? [selected.key] : []}

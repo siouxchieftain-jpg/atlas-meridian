@@ -4572,8 +4572,8 @@
     "en": "The questions on your decision"
   },
   "decisionPauseText": {
-    "nb": "Trykk «Neste side» i skjemaet og svar på spørsmålene om beslutningen din. Når skjemaet viser «Takk», trykker du «Jeg har svart» her.",
-    "en": "Press ‘Next page’ in the form and answer the questions on your decision. When the form shows ‘Takk’, press ‘I have answered’ here."
+    "nb": "ATLAS sier fra: trykk nå «Neste side» i skjemaet og svar på spørsmålene om beslutningen din. Når skjemaet viser «Takk», trykker du «Jeg har svart» her.",
+    "en": "ATLAS is telling you now: press ‘Next page’ in the form and answer the questions on your decision. When the form shows ‘Takk’, press ‘I have answered’ here."
   },
   "decisionPauseOpen": {
     "nb": "Åpne skjemaet",

@@ -66,7 +66,8 @@ const useStyles = makeStyles({
   mirror: { transform: 'scaleX(-1)' },
   avatar40: { width: '40px', height: '40px' },
   introGrid: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', columnGap: '32px', rowGap: tokens.spacingVerticalL, alignItems: 'start' },
-  introGridWide: { gridTemplateColumns: 'minmax(0, 560px) minmax(260px, 360px)', justifyContent: 'space-between' },
+  // B-26: the facts sit beside the task, not at the panel's far edge with an empty field between.
+  introGridWide: { gridTemplateColumns: 'minmax(0, 600px) minmax(260px, 400px)', justifyContent: 'start' },
   introText: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalS, minWidth: 0 },
   tags: { display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalS, marginBlockEnd: tokens.spacingVerticalXS },
   tag: {
@@ -278,9 +279,25 @@ function DecisionPauseCard({ caseId }: { caseId: CaseId }) {
     work.decisionPause?.(caseId, false);
   };
   return (
-    <div data-decision-pause="" role="group" aria-label={s('decisionPauseTitle')} style={{ display: 'grid', gap: 8 }}>
-      <strong>{s('decisionPauseTitle')}</strong>
-      <p style={{ margin: 0 }}>{s('decisionPauseText')}</p>
+    // B-26 (Jishnu, 13:39: «what does one do here»): a box that stands out, so the one thing to do now is seen.
+    <div
+      data-decision-pause=""
+      role="group"
+      aria-label={s('decisionPauseTitle')}
+      style={{
+        display: 'grid',
+        gap: 8,
+        padding: '12px 16px',
+        borderRadius: tokens.borderRadiusLarge,
+        border: '2px solid #7160E8',
+        borderLeft: '8px solid #7160E8',
+        backgroundColor: '#F1EFFD',
+        boxShadow: tokens.shadow4,
+        maxWidth: 640,
+      }}
+    >
+      <strong style={{ ...typographyStyles.subtitle2 }}>{s('decisionPauseTitle')}</strong>
+      <p style={{ margin: 0, ...typographyStyles.body1 }}>{s('decisionPauseText')}</p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
         {openMarked && (
           <NextMark on>

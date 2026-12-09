@@ -514,7 +514,8 @@ export function TourView({
             <Button size="large" icon={<ArrowLeft20Regular />} disabled={pos.part === 0 && stepIdx === 0} onClick={prev}>
               {s('previous')}
             </Button>
-            <SheenButton mark={!step.tryIt} icon={<ArrowRight20Regular />} iconPosition="after" onClick={next}>
+            {/* «Trykk her» on every step's «Neste», the try steps too (B-26): the try is optional, the next press is not. */}
+            <SheenButton mark icon={<ArrowRight20Regular />} iconPosition="after" onClick={next}>
               {!lastInPart ? s('next') : !lastPart ? s('tourNextPart') : s('tourFinish')}
             </SheenButton>
           </Actions>

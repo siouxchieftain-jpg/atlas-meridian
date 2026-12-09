@@ -15,7 +15,7 @@ import { StatusChip } from '../patterns/basics';
 import { DecisionSection } from '../case/AtlasPanelGp';
 import { BandSection } from '../case/BandSection';
 import { GpUnsureBlock, DpsOutcomeSection, ReferralLetter, receivedReferral } from '../case/dpsParts';
-import { ProfileRail, RecordTabs } from '../case/record';
+import { RecordWorkspace } from '../case/record';
 import { ReferralEditor } from '../case/ReferralEditor';
 import { StructuredReturnView, ThreadView } from '../case/Thread';
 import { PatternView } from '../overview/PatternView';
@@ -304,14 +304,8 @@ function FrameProfil() {
   return (
     <div className={cls.stack}>
       <PatientLine />
-      <div className={cls.grid}>
-        <div className={cls.profile}>
-          <ProfileRail content={c} />
-        </div>
-        <div className={cls.centre}>
-          <RecordTabs content={c} selfReportOpen={false} />
-        </div>
-      </div>
+      {/* B-26: the same two columns as the case page. */}
+      <RecordWorkspace content={c} selfReportOpen={false} />
     </div>
   );
 }

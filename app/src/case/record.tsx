@@ -31,16 +31,40 @@ const useStyles = makeStyles({
   },
   selfHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalS, flexWrap: 'wrap' },
   selfTitle: { ...typographyStyles.body1Strong, display: 'inline-flex', alignItems: 'center', gap: tokens.spacingHorizontalS, flexWrap: 'wrap' },
+  // B-26: question and answer as two columns in the profile's column, the answer next to its question, not at a far edge.
   selfList: { margin: `${tokens.spacingVerticalS} 0 0`, display: 'flex', flexDirection: 'column' },
   selfRow: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    gap: tokens.spacingHorizontalL,
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 3fr) minmax(0, 2fr)',
+    columnGap: tokens.spacingHorizontalL,
     paddingBlock: tokens.spacingVerticalXS,
     borderTop: `1px solid ${tokens.colorNeutralStroke2}`,
     ...typographyStyles.body1,
+    // Check 31: on a phone the answer goes under its question, not into a narrow column.
+    '@media only screen and (max-width: 479px)': { gridTemplateColumns: '1fr' },
   },
-  selfA: { ...typographyStyles.body1Strong, textAlign: 'end' },
+  selfA: { ...typographyStyles.body1Strong, textAlign: 'start' },
+  // B-26: label and value rows, as on the DPS page's referral (label column, then the text).
+  pList: { margin: 0, display: 'flex', flexDirection: 'column' },
+  pGridRow: {
+    display: 'grid',
+    gridTemplateColumns: 'minmax(120px, 34%) minmax(0, 1fr)',
+    columnGap: tokens.spacingHorizontalL,
+    paddingBlock: tokens.spacingVerticalS,
+    '& + &': { borderTop: `1px solid ${tokens.colorNeutralStroke2}` },
+    '@media only screen and (max-width: 479px)': { gridTemplateColumns: '1fr' },
+  },
+  pLabelCol: { margin: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px' },
+  pValueCol: { margin: 0, minWidth: 0 },
+  // B-26: two columns of equal weight, side by side when there is room for both.
+  workspace: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+    gap: '8px',
+    alignItems: 'start',
+    minWidth: 0,
+  },
+  workCol: { display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 },
   noteHead: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalS, flexWrap: 'wrap' },
   noteTitle: { ...typographyStyles.subtitle2, margin: 0 },
   noteText: {
@@ -74,32 +98,73 @@ const useStyles = makeStyles({
   prevNote: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3, margin: 0 },
 });
 
-export function ProfileRail({ content }: { content: CaseContent }) {
+/**
+ * B-26: the profile as label and value rows, as the referral and the note were shown side by side on the DPS page
+ * (Jishnu: «i think we had it like this once»), with the self-report under it in the same column.
+ */
+export function ProfileRail({ content, selfReportOpen }: { content: CaseContent; /** Set: the self-report sits here, under the profile. */ selfReportOpen?: boolean }) {
   const cls = useStyles();
   const { s, t } = useLang();
   return (
     <Panel aria-label={s('profile')}>
       <div className={cls.profile}>
         <h2 style={{ ...typographyStyles.subtitle2, margin: 0 }}>{s('profile')}</h2>
-        <div className={cls.pRow}>
-          <div className={cls.pLabelRow}>
-            <span className={cls.pLabel}>{s('fnr')}</span>
-            <ProvenanceChip source="record" />
+        <dl className={cls.pList}>
+          <div className={cls.pGridRow}>
+            <dt className={cls.pLabelCol}>
+              <span className={cls.pLabel}>{s('fnr')}</span>
+              <ProvenanceChip source="record" />
+            </dt>
+            <dd className={cls.pValueCol}>
+              <span className={cls.mono}>{content.patient.fnr}</span>
+            </dd>
           </div>
-          <span className={cls.mono}>{content.patient.fnr}</span>
-        </div>
-        {content.gp.profile.map((row, i) => (
-          <div key={i} className={cls.pRow}>
-            <div className={cls.pLabelRow}>
-              <span className={cls.pLabel}>{t(row.label)}</span>
-              <ProvenanceChip source={row.source} />
+          {content.gp.profile.map((row, i) => (
+            <div key={i} className={cls.pGridRow}>
+              <dt className={cls.pLabelCol}>
+                <span className={cls.pLabel}>{t(row.label)}</span>
+                <ProvenanceChip source={row.source} />
+              </dt>
+              <dd className={cls.pValueCol}>
+                <p className={cls.pValue}>{t(row.value)}</p>
+              </dd>
             </div>
-            <p className={cls.pValue}>{t(row.value)}</p>
-          </div>
-        ))}
+          ))}
+        </dl>
         <p className={cls.context}>{s('profileContext')}</p>
+        {selfReportOpen !== undefined && <SelfReport content={content} defaultOpen={selfReportOpen} />}
       </div>
     </Panel>
+  );
+}
+
+/**
+ * B-26: the consultation as two columns of equal weight, the profile with the self-report in one and the note, medicines
+ * and history in the other; one column under the other where the page is narrow. No half-empty rail, no stretched rows.
+ */
+export function RecordWorkspace({
+  content,
+  selfReportOpen = true,
+  profileAfter,
+  recordAfter,
+}: {
+  content: CaseContent;
+  selfReportOpen?: boolean;
+  profileAfter?: ReactNode;
+  recordAfter?: ReactNode;
+}) {
+  const cls = useStyles();
+  return (
+    <div className={cls.workspace} data-record-workspace="">
+      <div className={cls.workCol}>
+        <ProfileRail content={content} selfReportOpen={selfReportOpen} />
+        {profileAfter}
+      </div>
+      <div className={cls.workCol}>
+        <RecordTabs content={content} withSelfReport={false} />
+        {recordAfter}
+      </div>
+    </div>
   );
 }
 
@@ -146,7 +211,7 @@ export function SelfReport({ content, defaultOpen = false }: { content: CaseCont
 }
 
 /** Notat, Legemidler, Historikk, with the self-report above the note. */
-export function RecordTabs({ content, extraTop, selfReportOpen = true }: { content: CaseContent; extraTop?: ReactNode; /** 3.9.4: the tour asks the participant to open it, so it starts closed there. */ selfReportOpen?: boolean }) {
+export function RecordTabs({ content, extraTop, selfReportOpen = true, withSelfReport = true }: { content: CaseContent; extraTop?: ReactNode; /** 3.9.4: the tour asks the participant to open it, so it starts closed there. */ selfReportOpen?: boolean; /** B-26: false where the self-report sits under the profile. */ withSelfReport?: boolean }) {
   const cls = useStyles();
   const { s, t, lang } = useLang();
   const [tab, setTab] = useState<'note' | 'meds' | 'history'>('note');
@@ -169,7 +234,7 @@ export function RecordTabs({ content, extraTop, selfReportOpen = true }: { conte
         {extraTop}
         {tab === 'note' && (
           <div role="tabpanel" className={cls.tabsWrap}>
-            <SelfReport content={content} defaultOpen={selfReportOpen} />
+            {withSelfReport && <SelfReport content={content} defaultOpen={selfReportOpen} />}
             <div className={cls.noteHead}>
               <h2 className={cls.noteTitle}>{s('noteTitle')}</h2>
               <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>
