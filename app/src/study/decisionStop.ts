@@ -1,15 +1,14 @@
 /**
- * 3.9.7 (ruling B-24): where is a case form, against the stop page after the questions on the decision with ATLAS
- * (D2, B2)? ATLAS cannot see answers, but Nettskjema will not leave a page with a required item unanswered, so
- * reaching that stop page means they are answered.
+ * 3.9.7 to 3.9.8 (ruling B-24): where is a case form, against the stop page after the questions on the decision with
+ * ATLAS (D2, B2)? Nettskjema will not leave a page with a required item unanswered, so reaching that stop page means
+ * they are answered. The participant always presses «Jeg har svart» there (one flow, as the «Takk» page says); this
+ * decides only when that press is marked as the next one.
  *
- * - The practice form (preview) reports the page it shows: the answer is exact, and ATLAS moves on by itself.
- * - Nettskjema reports only a page change («scrollToStart», no direction) and a height. Its heights do not tell its
- *   stop pages apart: measured on 8 Dec in the pilot form, the stop after page 1 was 311 px on one visit and 441 px on
- *   the next, and the stop after the decision questions 389 px (`REVIEWS/v3.9/11-build-record.md`). So in Nettskjema
- *   ATLAS never moves on by itself. The page count can only say whether the form has moved far enough to be there
- *   (back moves only add to it): it decides when «Jeg har svart» is marked, never whether ATLAS goes on.
- * - A form in a new tab cannot be seen at all.
+ * - The practice form (preview) reports the page it shows: exact.
+ * - Nettskjema reports only a page change («scrollToStart», no direction) and a height; its heights do not tell its
+ *   stop pages apart (measured 8 Dec, `REVIEWS/v3.9/11-build-record.md`). The page count says whether the form has
+ *   moved far enough to be there (back moves only add to it).
+ * - A form in a new tab cannot be seen: the press is marked from the start.
  */
 import type { InstrumentForm } from '../content/types';
 
@@ -26,14 +25,10 @@ export interface StopSignal {
   pageChanges: number;
 }
 
-/** The practice form is on the stop page after the decision questions: ATLAS may move on by itself. */
-export function decisionStopReached(sig: StopSignal, def: InstrumentForm | undefined): boolean {
-  const stop = decisionStopIndex(def);
-  return stop >= 0 && sig.route === 'preview' && sig.pageIndex === stop;
-}
-
-/** Nettskjema in the panel has moved at least as many pages as lie before that stop page: it can be there. */
+/** The form is, or (in Nettskjema) can be, on the stop page after the decision questions. */
 export function decisionStopPossible(sig: StopSignal, def: InstrumentForm | undefined): boolean {
   const stop = decisionStopIndex(def);
-  return stop >= 0 && sig.route === 'panel' && sig.pageChanges >= stop;
+  if (stop < 0) return false;
+  if (sig.route === 'preview') return sig.pageIndex === stop;
+  return sig.route === 'panel' && sig.pageChanges >= stop;
 }

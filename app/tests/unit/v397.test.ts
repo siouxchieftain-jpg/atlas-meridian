@@ -1,8 +1,8 @@
-// 3.9.7 (ruling B-24): where a case form stands against the stop page after the decision questions.
+// 3.9.7 to 3.9.8 (ruling B-24): where a case form stands against the stop page after the decision questions.
 import { describe, expect, it } from 'vitest';
 import instrumentJson from '../../src/content/instrument.json';
 import type { InstrumentForm } from '../../src/content/types';
-import { decisionStopIndex, decisionStopPossible, decisionStopReached } from '../../src/study/decisionStop';
+import { decisionStopIndex, decisionStopPossible } from '../../src/study/decisionStop';
 
 const forms = (instrumentJson as unknown as { forms: InstrumentForm[] }).forms;
 const CASE_FORMS = ['S3.fastlege', 'S3.dps', 'S4.fastlege', 'S4.dps', 'S5.fastlege', 'S5.dps', 'S7.fastlege', 'S7.dps'];
@@ -24,21 +24,15 @@ describe('the stop page after the decision questions', () => {
     expect(erlend.text.nb).toMatch(/før du ser «Systemets vurdering»/);
   });
 
-  it('the practice form: ATLAS moves on exactly on that page, and nowhere else', () => {
+  it('the practice form: «Jeg har svart» is marked exactly on that page, and nowhere else', () => {
     const d = def('S3.dps');
     const i = decisionStopIndex(d);
-    expect(decisionStopReached({ route: 'preview', pageIndex: i, pageChanges: 9 }, d)).toBe(true);
-    expect(decisionStopReached({ route: 'preview', pageIndex: i - 1, pageChanges: 9 }, d)).toBe(false);
-    expect(decisionStopReached({ route: 'preview', pageIndex: 1, pageChanges: 9 }, d)).toBe(false);
+    expect(decisionStopPossible({ route: 'preview', pageIndex: i, pageChanges: 9 }, d)).toBe(true);
+    expect(decisionStopPossible({ route: 'preview', pageIndex: i - 1, pageChanges: 9 }, d)).toBe(false);
+    expect(decisionStopPossible({ route: 'preview', pageIndex: 1, pageChanges: 9 }, d)).toBe(false);
   });
 
-  it('Nettskjema: ATLAS never moves on by itself (its heights do not tell the stop pages apart, 8 Dec)', () => {
-    const d = def('S3.fastlege');
-    expect(decisionStopReached({ route: 'panel', pageIndex: decisionStopIndex(d), pageChanges: 99 }, d)).toBe(false);
-    expect(decisionStopReached({ route: 'tab', pageChanges: 99 }, d)).toBe(false);
-  });
-
-  it('Nettskjema: «Jeg har svart» is marked only once the form can be at «Takk»', () => {
+  it('Nettskjema: marked only once the page count allows the form to be at «Takk»', () => {
     const d = def('S3.fastlege');
     const stop = decisionStopIndex(d);
     expect(decisionStopPossible({ route: 'panel', pageChanges: stop - 1 }, d)).toBe(false);
@@ -50,8 +44,7 @@ describe('the stop page after the decision questions', () => {
     expect(decisionStopPossible({ route: 'panel', pageChanges: 8 }, e)).toBe(true);
     // A copy made again (a reload) starts at page 1 with no moves: the mark waits again.
     expect(decisionStopPossible({ route: 'panel', pageChanges: 0 }, d)).toBe(false);
-    // Not for the practice form or a tab (the practice form goes on by itself; a tab is marked from the start).
-    expect(decisionStopPossible({ route: 'preview', pageChanges: 99 }, d)).toBe(false);
+    // A tab is never watched (its press is marked from the start by the card, not here).
     expect(decisionStopPossible({ route: 'tab', pageChanges: 99 }, d)).toBe(false);
   });
 });
