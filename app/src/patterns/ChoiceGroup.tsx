@@ -1,4 +1,5 @@
 import { makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
+import { Checkmark12Filled } from '@fluentui/react-icons';
 import { useId, type ReactNode } from 'react';
 
 /**
@@ -37,8 +38,29 @@ const useStyles = makeStyles({
     whiteSpace: 'nowrap',
   },
   grid: { display: 'grid', gap: tokens.spacingHorizontalS },
-  row: { gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))' },
-  column: { gridTemplateColumns: '1fr' },
+  // 3.10 (B-27, 1): button-sized, not stretched across the page: side by side up to 260 px each, a column no wider than
+  // 560 px.
+  row: { gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 260px))' },
+  column: { gridTemplateColumns: 'minmax(0, 1fr)', maxWidth: '560px' },
+  // A round mark that fills when chosen, so each option reads as something to press and the choice is seen.
+  dot: {
+    flexShrink: 0,
+    width: '18px',
+    height: '18px',
+    boxSizing: 'border-box',
+    borderRadius: tokens.borderRadiusCircular,
+    border: `2px solid ${tokens.colorNeutralStrokeAccessible}`,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    color: tokens.colorNeutralForegroundOnBrand,
+    '@media (forced-colors: active)': { border: '2px solid CanvasText' },
+  },
+  dotOn: {
+    border: `2px solid ${tokens.colorBrandBackground}`,
+    backgroundColor: tokens.colorBrandBackground,
+    '@media (forced-colors: active)': { border: '2px solid Highlight', backgroundColor: 'Highlight', forcedColorAdjust: 'none' },
+  },
   // An ordered scale (Din trygghet nå): the steps in one row, equal widths, in the order of the scale.
   scaleRow: { gap: tokens.spacingHorizontalXS },
   card: {
@@ -53,6 +75,7 @@ const useStyles = makeStyles({
     border: `1px solid ${tokens.colorNeutralStroke1}`,
     backgroundColor: tokens.colorNeutralBackground1,
     color: tokens.colorNeutralForeground1,
+    boxShadow: tokens.shadow2,
     cursor: 'pointer',
     ...typographyStyles.body1Strong,
     ':hover': { backgroundColor: tokens.colorNeutralBackground1Hover, border: `1px solid ${tokens.colorNeutralStroke1Hover}` },
@@ -157,6 +180,11 @@ export function ChoiceGroup<V extends string>({
                   if (!disabled) onChange(c.value);
                 }}
               />
+              {layout !== 'scale' && (
+                <span className={mergeClasses(cls.dot, checked && cls.dotOn)} aria-hidden="true" data-choice-dot={checked ? 'on' : 'off'}>
+                  {checked && <Checkmark12Filled />}
+                </span>
+              )}
               {c.icon && (
                 <span className={cls.icon} aria-hidden="true">
                   {c.icon}
