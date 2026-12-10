@@ -30,7 +30,8 @@ import { useAtlasAnnounce } from './announce';
 /* ---------- Informasjonsguiden ---------- */
 
 const useGuide = makeStyles({
-  root: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXS },
+  // 3.10 (B-27, 2): the whole guide at a reading width, its lead text too.
+  root: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXS, maxWidth: '720px' },
   head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalS, flexWrap: 'wrap' },
   count: { ...typographyStyles.body1Strong, color: tokens.colorNeutralForeground1 },
   hint: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3 },

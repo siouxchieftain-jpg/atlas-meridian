@@ -37,11 +37,12 @@ describe('GP: where a case continues', () => {
     expect(next('kari', { gp: { decision: 'henvis', decisionSaved: true } })).toBe('henvisning');
   });
 
-  it('waits on the sent page while the reply is held (page 2 not yet sent)', () => {
-    expect(next('kari', { phase: 'page2', held: true, gp: { decision: 'henvis', decisionSaved: true, referral: 'sent' } })).toBe('sendt');
+  // 3.10 (B-27, 9): no «Sendt» page in the study; the case waits on the page where it was sent.
+  it('waits on its own page while the reply is held (page 2 not yet sent)', () => {
+    expect(next('kari', { phase: 'page2', held: true, gp: { decision: 'henvis', decisionSaved: true, referral: 'sent' } })).toBe('henvisning');
     expect(next('kari', { phase: 'page2', held: true, gp: { decision: 'behold', decisionSaved: true } })).toBe('konsultasjon');
     expect(next('erlend', { phase: 'page2', held: true, gp: { referral: 'draft' } })).toBe('henvisning');
-    expect(next('astrid', { phase: 'page2', held: true, gp: { messages: [question] } })).toBe('sendt');
+    expect(next('astrid', { phase: 'page2', held: true, gp: { messages: [question] } })).toBe('konsultasjon');
     expect(next('astrid', { phase: 'page2', held: true, gp: { skippedMessage: true } })).toBe('konsultasjon');
   });
 
@@ -118,7 +119,7 @@ describe('DPS: where a case continues', () => {
   it('assesses first, waits while held, then the dialogue and the summary', () => {
     expect(dps({ phase: 'briefing' })).toBe('orientering');
     expect(dps({ phase: 'atlas' })).toBe('vurdering');
-    expect(dps({ phase: 'page2', held: true, dps: { sent: true, outcome: 'info', question: 'Søvn?' } })).toBe('sendt');
+    expect(dps({ phase: 'page2', held: true, dps: { sent: true, outcome: 'info', question: 'Søvn?' } })).toBe('vurdering');
     expect(dps({ phase: 'reply', dps: { sent: true, outcome: 'info', question: 'Søvn?' } })).toBe('dialog');
     const finalDone = { sent: true, outcome: 'info' as const, question: 'Søvn?', finalSent: true, finalOutcome: 'rett' as const };
     expect(dps({ phase: 'reply', dps: finalDone })).toBe('dialog');
@@ -128,7 +129,7 @@ describe('DPS: where a case continues', () => {
 
   it('Astrid: stays on the assessment until the answer is sent or skipped', () => {
     expect(next('astrid', { viewer: 'dps', phase: 'page2', held: true })).toBe('vurdering');
-    expect(next('astrid', { viewer: 'dps', phase: 'page2', held: true, dps: { answerSent: true, answer: 'Ja.' } })).toBe('sendt');
+    expect(next('astrid', { viewer: 'dps', phase: 'page2', held: true, dps: { answerSent: true, answer: 'Ja.' } })).toBe('vurdering');
     expect(next('astrid', { viewer: 'dps', phase: 'reply', dps: { answerSkipped: true } })).toBe('oppsummering');
   });
 });
@@ -162,9 +163,9 @@ describe('views a study participant may open', () => {
     expect(allowed('oppsummering', 'kari', 'debrief', { gp: sent })).toBe(true);
   });
 
-  it('DPS: the sent page only after the own assessment', () => {
+  it('DPS: no sent page in the study, before or after the own assessment (3.10, B-27, 9)', () => {
     expect(allowed('sendt', 'kari', 'atlas', { viewer: 'dps' })).toBe(false);
-    expect(allowed('sendt', 'kari', 'atlas', { viewer: 'dps', dps: { sent: true, outcome: 'rett' } })).toBe(true);
+    expect(allowed('sendt', 'kari', 'atlas', { viewer: 'dps', dps: { sent: true, outcome: 'rett' } })).toBe(false);
     expect(allowed('konsultasjon', 'kari', 'atlas', { viewer: 'dps' })).toBe(false);
   });
 });

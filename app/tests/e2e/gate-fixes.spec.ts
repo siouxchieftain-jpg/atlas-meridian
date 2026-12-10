@@ -205,11 +205,7 @@ test('R2GP-01: Astrid «Henvis på nytt» then «Send henvisning» leads on to t
   // The new draft says what «Lagre utkast» means too (R2GP-07).
   await expect(page.getByText(/sendes ikke den nye henvisningen nå/)).toBeVisible();
   await page.getByRole('button', { name: 'Send henvisning' }).click();
-  await expect(page).toHaveURL(/#\/studie\/sak\/astrid\/sendt$/);
-  // The sent page names only what went with the new referral (R2GP-04).
-  await expect(page.getByText('Den nye henvisningen er sendt. Saken slutter her i studien, uten svar fra DPS.')).toBeVisible();
-  await maybePastDecisionPause(page);
-  await page.getByRole('button', { name: 'Fortsett' }).click();
+  // 3.10 (B-27, 9): no «Sendt» page; the new referral ends the case, so the summary is next.
   await expect(page).toHaveURL(/#\/studie\/sak\/astrid\/oppsummering$/);
   await expect(page.getByText(/henvis på nytt/i).first()).toBeVisible();
   await answerOnSummary(page);
@@ -686,10 +682,12 @@ test('r5F-05: Astrid’s new referral is dated after the last message in the thr
   await page.getByRole('button', { name: 'Lagre plan' }).click();
   await page.getByRole('button', { name: 'Skriv den nye henvisningen' }).click();
   await page.getByRole('button', { name: 'Send henvisning' }).click();
-  await expect(page).toHaveURL(/#\/studie\/sak\/astrid\/sendt$/);
+  // 3.10 (B-27, 9): no «Sendt» page; the referral page keeps the sent line with its date.
+  await expect(page).toHaveURL(/#\/studie\/sak\/astrid\/oppsummering$/);
+  await page.goto('/#/studie/sak/astrid/henvisning');
   // The DPS reply in the thread is dated 19 March; the new referral is not dated before it.
   expect(dates.join(' ')).toContain('19. mars 2026');
-  await expect(page.getByText('Sendt 19. mars 2026')).toBeVisible();
+  await expect(page.locator('[data-referral-sent-line]')).toContainText('19. mars 2026');
 });
 
 test('r5F-06: a DPS summary without DPS’s own placement does not speak of three placements', async ({ page }) => {
