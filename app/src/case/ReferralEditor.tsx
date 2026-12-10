@@ -1,5 +1,5 @@
-import { Button, Field, makeStyles, tokens, typographyStyles } from '@fluentui/react-components';
-import { ArrowRight16Regular, Attach16Regular, CheckmarkCircle16Regular, Circle16Regular, CircleHalfFill16Regular, Delete20Regular, Send20Regular, Save20Regular } from '@fluentui/react-icons';
+import { Button, Field, Link, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
+import { ArrowRight16Regular, Attach16Regular, CheckmarkCircle16Filled, Circle16Regular, Open16Regular, CircleHalfFill16Regular, Delete20Regular, Send20Regular, Save20Regular } from '@fluentui/react-icons';
 import { useId, useRef, useState } from 'react';
 import type { CaseId, SectionId, T } from '../content/types';
 import type { StringKey } from '../i18n/strings';
@@ -8,7 +8,9 @@ import { formatDate, useLang } from '../i18n/i18n';
 import { GP_TODAY, laterOf } from '../engine/clock';
 import { positionKey } from '../engine/placement';
 import { gpLocked } from '../engine/flow';
-import { sectionStatus } from '../engine/criteria';
+import { CRITERIA_ORDER, referralCriteria, sectionStatus } from '../engine/criteria';
+import { band } from '../theme/constants';
+import { PRIORITY_GUIDELINE_URL } from '../patterns/clinical';
 import { clearedDps, dpsHasWork, type GpWork } from '../state/types';
 import { ConfirmDialog } from '../shell/HeaderParts';
 import { useWork } from '../state/work';
@@ -16,26 +18,25 @@ import { DesignNote, GrowingTextarea, ProvenanceChip, srOnly } from '../patterns
 import { focusAfterOverlay, useAtlasAnnounce } from '../patterns/announce';
 import { Responsibility } from './AtlasPanelGp';
 import { useCaseStatus } from './useCaseStatus';
+import { SentGoOn, afterSend } from './SentGoOn';
 
 const useStyles = makeStyles({
   root: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL },
+  // 3.10 (B-27, 4): each field with «Hva DPS ser etter» under it, at a writing width, not in a far column.
   section: {
     display: 'flex',
-    flexWrap: 'wrap',
-    gap: tokens.spacingHorizontalL,
-    rowGap: tokens.spacingVerticalS,
+    flexDirection: 'column',
+    gap: tokens.spacingVerticalXS,
+    maxWidth: '760px',
     paddingBlockEnd: tokens.spacingVerticalM,
     borderBottom: `1px solid ${tokens.colorNeutralStroke3}`,
   },
-  // On a big screen the field keeps a writing width (960 px) and «Hva DPS ser etter» takes up to 400 px beside it (3.4.1).
-  fieldCol: { flexGrow: 999, flexShrink: 1, flexBasis: '320px', minWidth: 0, maxWidth: '960px', display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXS },
+  fieldCol: { minWidth: 0, display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXS },
+  // The next field to fill: a quiet ring in ATLAS's colour (no «Trykk her»: typing is not moving on).
+  nextField: { borderRadius: tokens.borderRadiusMedium, outline: `2px solid ${band.systemMarker.colour}`, outlineOffset: '4px' },
   margin: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: '200px',
     minWidth: 0,
-    maxWidth: '400px',
-    alignSelf: 'flex-start',
+    alignSelf: 'stretch',
     paddingInline: tokens.spacingHorizontalM,
     paddingBlock: tokens.spacingVerticalS,
     borderRadius: tokens.borderRadiusMedium,
@@ -67,6 +68,56 @@ const useStyles = makeStyles({
   caption: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3, margin: 0 },
   attach: { display: 'inline-flex', alignItems: 'center', gap: tokens.spacingHorizontalXS, ...typographyStyles.body1 },
   buttons: { display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalS, alignItems: 'center' },
+  // 3.10 (B-27, 4): three steps that follow the work.
+  steps: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalS, maxWidth: '760px' },
+  step: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: tokens.spacingHorizontalS,
+    paddingBlock: '4px',
+    paddingInlineStart: '4px',
+    paddingInlineEnd: tokens.spacingHorizontalM,
+    borderRadius: tokens.borderRadiusCircular,
+    border: `1px solid ${tokens.colorNeutralStroke2}`,
+    backgroundColor: tokens.colorNeutralBackground1,
+    color: tokens.colorNeutralForeground2,
+    ...typographyStyles.body1,
+  },
+  stepNow: { border: `2px solid ${band.systemMarker.colour}`, backgroundColor: '#F1EFFD', color: tokens.colorNeutralForeground1, fontWeight: tokens.fontWeightSemibold },
+  stepNum: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    width: '24px',
+    height: '24px',
+    borderRadius: tokens.borderRadiusCircular,
+    backgroundColor: tokens.colorNeutralBackground4,
+    ...typographyStyles.caption1Strong,
+  },
+  stepNumNow: { backgroundColor: band.systemMarker.colour, color: '#FFFFFF' },
+  stepNumDone: { backgroundColor: tokens.colorNeutralForeground2, color: '#FFFFFF' },
+  stepHint: { fontWeight: tokens.fontWeightRegular, color: tokens.colorPaletteRedForeground1 },
+  // 3.10 (B-27, 7): the guide once, in the referral, in the ATLAS card's frame (Astrid's new referral).
+  strip: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: tokens.spacingVerticalXS,
+    maxWidth: '760px',
+    paddingInline: tokens.spacingHorizontalL,
+    paddingBlock: tokens.spacingVerticalS,
+    borderRadius: tokens.borderRadiusXLarge,
+    border: `2px solid ${band.systemMarker.colour}`,
+    borderTop: `6px solid ${band.systemMarker.colour}`,
+    backgroundColor: '#F7F6FE',
+    '@media (forced-colors: active)': { border: '2px solid Highlight' },
+  },
+  stripHead: { display: 'flex', alignItems: 'baseline', gap: tokens.spacingHorizontalM, flexWrap: 'wrap' },
+  stripName: { ...typographyStyles.subtitle1, margin: 0, letterSpacing: '0.06em', color: '#3A2E99' },
+  stripWhat: { ...typographyStyles.body1Strong, margin: 0 },
+  stripList: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', columnGap: tokens.spacingHorizontalL, rowGap: tokens.spacingVerticalXXS },
+  stripItem: { display: 'inline-flex', alignItems: 'center', gap: '6px', ...typographyStyles.body1 },
+  greyMark: { color: tokens.colorNeutralForeground2, flexShrink: 0 },
+  stripLink: { display: 'inline-flex', alignItems: 'center', gap: '4px', ...typographyStyles.caption1 },
   sentLine: {
     ...typographyStyles.body1Strong,
     margin: 0,
@@ -129,7 +180,8 @@ export function FromAtlasPanel({ gp }: { gp: GpWork }) {
   const work = useWork();
   const parts: string[] = [];
   if (gp.placement !== undefined) parts.push(`${t(vocab.band.own)}: ${s(positionKey(gp.placement))}`);
-  if (gp.tags.length) parts.push(`${s('unclearTitle')}: ${gp.tags.map((x) => t(vocab.tags[x].label)).join(', ')}`);
+  // 3.10 (B-27, 5): a label, not the question, before the colon («?:» read wrong).
+  if (gp.tags.length) parts.push(`${s('unclearLabel')}: ${gp.tags.map((x) => t(vocab.tags[x].label)).join(', ')}`);
   if (gp.confidence) parts.push(`${s('fromAtlasConfidence')}: ${t(vocab.confidence[gp.confidence]).toLowerCase()}`);
   const empty = parts.length === 0 && !gp.description.trim();
   return (
@@ -199,7 +251,10 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
     if (second) work.updateGp(caseId, { secondReferral: 'sent', secondReferralDate: laterOf(GP_TODAY, ...caseStat.thread.messages.map((m) => m.date)) });
     else work.updateGp(caseId, { referral: 'sent', referralDate: GP_TODAY });
     if (!second) work.ownDecision(caseId);
-    work.go(work.casePath(caseId, 'sendt'));
+    // 3.10 (B-27, 9): no «Sendt» page in the study. The new referral after «Henvis på nytt» ends the case: the summary
+    // says it was sent. The first stays on this page, which says it was sent and comes back to the case head.
+    if (second && work.mode === 'study' && !work.sandbox) work.toSummary(caseId);
+    else afterSend(work, caseId);
     // The tour's practice frame stays where it is: focus goes to the line that replaced the buttons (r4F-03).
     if (work.sandbox) focusAfterOverlay(() => sentRef.current);
   };
@@ -211,10 +266,42 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
     else work.toSummary(caseId);
   };
 
+  // 3.10 (B-27, 4): three steps on top of the referral in the study: fill in the fields (naming the empty ones), look over
+  // «Fra ATLAS» (the first referral only), send or keep the draft. The next empty field has a quiet ring.
+  const showSteps = work.mode === 'study' && !work.sandbox && !readOnly;
+  const empties = vocab.sectionOrder.filter((sec) => !sectionText(caseId, gp, sec, t, second).trim());
+  const nextEmpty = empties[0];
+  const emptyLabels = empties.map((sec) => t(vocab.sections[sec].label));
+  const steps: { key: 'fill' | 'look' | 'send'; label: string }[] = [
+    { key: 'fill', label: s('refStepFill') },
+    ...(second ? [] : [{ key: 'look' as const, label: s('refStepLook') }]),
+    { key: 'send', label: s('refStepSend') },
+  ];
+  const stepNow: 'fill' | 'send' = empties.length ? 'fill' : 'send';
   return (
     <div className={cls.root}>
       {/* The referral's own heading, so its sections are not heard as part of what stands above them (r10A-02). */}
       <h2 style={srOnly}>{s('secReferral')}</h2>
+      {showSteps && (
+        <ol className={cls.steps} aria-label={s('refStepsLabel')} data-referral-steps={stepNow}>
+          {steps.map((st, i) => {
+            const now = st.key === stepNow;
+            const done = st.key === 'fill' && stepNow !== 'fill';
+            return (
+              <li key={st.key} className={mergeClasses(cls.step, now && cls.stepNow)} aria-current={now ? 'step' : undefined}>
+                <span className={mergeClasses(cls.stepNum, now && cls.stepNumNow, done && cls.stepNumDone)} aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span>
+                  {st.label}
+                  {st.key === 'fill' && emptyLabels.length > 0 && <span className={cls.stepHint}> · {s(emptyLabels.length === 1 ? 'refStepEmptyOne' : 'refStepEmptyMany', { list: emptyLabels.join(', ') })}</span>}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
+      )}
+      {showSteps && second && <GuideStrip mentioned={referralCriteria(draftSections(caseId, gp, t, true))} />}
       {vocab.sectionOrder.map((section) => {
         const meta = vocab.sections[section];
         const init = initialSection(caseId, section, second, t, gp);
@@ -225,7 +312,7 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
         const showChip = !!(init.source || value.trim());
         return (
           <div key={section} className={cls.section} data-section={`henvisning-${section}`}>
-            <div className={cls.fieldCol}>
+            <div className={mergeClasses(cls.fieldCol, showSteps && section === nextEmpty && cls.nextField)} data-next-field={showSteps && section === nextEmpty ? '' : undefined}>
               {readOnly ? (
                 <>
                   <h3 className={cls.blockTitle}>{label}</h3>
@@ -274,7 +361,8 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
               {status && (
                 <span className={cls.marginStatus} data-status={status}>
                   {status === 'mentioned' ? (
-                    <CheckmarkCircle16Regular aria-hidden="true" />
+                    // 3.10 (B-27, 2): the same grey tick as the guide in the ATLAS card.
+                    <CheckmarkCircle16Filled aria-hidden="true" className={cls.greyMark} />
                   ) : status === 'partlyMentioned' ? (
                     <CircleHalfFill16Regular aria-hidden="true" />
                   ) : (
@@ -295,15 +383,19 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
         {s('attachmentNote')}
       </p>
       {readOnly ? (
-        <p className={cls.sentLine} ref={sentRef} tabIndex={-1}>
-          {sent ? s('referralSentOn', { date: formatDate((second ? gp.secondReferralDate : gp.referralDate) ?? GP_TODAY, lang) }) : status === 'draft' ? s('draftSaved') : s('formStepDone')}
-        </p>
+        <>
+          <p className={cls.sentLine} ref={sentRef} tabIndex={-1} data-referral-sent-line={sent ? '' : undefined}>
+            {sent ? s('referralSentOn', { date: formatDate((second ? gp.secondReferralDate : gp.referralDate) ?? GP_TODAY, lang) }) : status === 'draft' ? s('draftSaved') : s('formStepDone')}
+          </p>
+          {sent && !second && <SentGoOn caseId={caseId} />}
+        </>
       ) : (
         <div className={cls.buttons}>
-          <Button ref={sendBtn} icon={<Send20Regular />} onClick={send}>
+          {/* Equal, full size, neither marked: for Erlend, sending or keeping the draft is the decision (B-27, 4). */}
+          <Button ref={sendBtn} size="large" icon={<Send20Regular />} onClick={send}>
             {s('sendReferral')}
           </Button>
-          <Button icon={<Save20Regular />} onClick={keep}>
+          <Button size="large" icon={<Save20Regular />} onClick={keep}>
             {s('saveDraft')}
           </Button>
         </div>
@@ -335,5 +427,39 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
         />
       )}
     </div>
+  );
+}
+
+/** 3.10 (B-27, 7): Informasjonsguiden once, at the top of the new referral, in the ATLAS card's frame; the detail stays under each field. */
+function GuideStrip({ mentioned }: { mentioned: ReturnType<typeof referralCriteria> }) {
+  const cls = useStyles();
+  const { s, t } = useLang();
+  return (
+    <section className={cls.strip} aria-label={s('guideTitle')} data-section="guide" data-guide-strip="">
+      <div className={cls.stripHead}>
+        <h3 className={cls.stripName}>ATLAS</h3>
+        <span className={cls.stripWhat}>
+          {s('guideTitle')} · {s('guideCount', { n: mentioned.length })}
+        </span>
+      </div>
+      <ul className={cls.stripList}>
+        {CRITERIA_ORDER.map((c) => {
+          const on = mentioned.includes(c);
+          return (
+            <li key={c} className={cls.stripItem}>
+              {on ? <CheckmarkCircle16Filled aria-hidden="true" className={cls.greyMark} /> : <Circle16Regular aria-hidden="true" className={cls.greyMark} />}
+              <span>
+                {t(vocab.criteria[c].label)}
+                <span style={srOnly}>: {on ? s('mentioned') : s('notMentionedYet')}</span>
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+      <Link href={PRIORITY_GUIDELINE_URL} target="_blank" rel="noopener noreferrer" className={cls.stripLink}>
+        {s('guideFullGuidelineLink')}
+        <Open16Regular aria-hidden="true" />
+      </Link>
+    </section>
   );
 }

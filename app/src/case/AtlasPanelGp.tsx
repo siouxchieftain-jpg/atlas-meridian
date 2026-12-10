@@ -137,16 +137,20 @@ function FormPauseCard({ caseId }: { caseId: CaseId }) {
   const work = useWork();
   // 3.9 (check 14, C14-09): «Jeg har svart» only after the form has been opened from here.
   const [opened, setOpened] = useState(false);
+  const ready = opened || work.formSent(caseId);
   return (
     <div className={cls.section} data-form-pause="" role="group" aria-label={s('formPauseTitle')}>
       <h4 className={cls.h3}>{s('formPauseTitle')}</h4>
       <p className={cls.status}>{s('formPauseText')}</p>
       <div className={cls.row}>
-        <Button appearance="secondary" onClick={() => { setOpened(true); work.formPause?.(caseId, true); }}>
-          {s('formPauseOpen')}
-        </Button>
-        <NextMark on>
-          <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" disabledFocusable={!opened && !work.formSent(caseId)} onClick={() => (opened || work.formSent(caseId)) && work.formPause?.(caseId, false)}>
+        {/* 3.10 (B-27, 3): one «Trykk her», on the press that is possible now: «Åpne skjemaet» first, then «Jeg har svart». */}
+        <NextMark on={!ready}>
+          <Button appearance={ready ? 'secondary' : 'primary'} onClick={() => { setOpened(true); work.formPause?.(caseId, true); }}>
+            {s('formPauseOpen')}
+          </Button>
+        </NextMark>
+        <NextMark on={ready}>
+          <Button appearance={ready ? 'primary' : 'secondary'} icon={<ArrowRight16Regular />} iconPosition="after" disabledFocusable={!ready} onClick={() => ready && work.formPause?.(caseId, false)}>
             {s('formPauseDone')}
           </Button>
         </NextMark>

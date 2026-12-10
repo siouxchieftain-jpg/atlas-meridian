@@ -101,8 +101,9 @@ export function caseStatus(input: CaseStatusInput): CaseStatus {
       else if (caseId !== 'astrid' && gp.decisionSaved && gp.decision === 'henvis') next = 'henvisning';
       else next = 'konsultasjon';
     } else if (held) {
-      if (caseId === 'astrid') next = gp.messages.some((m) => m.kind === 'question') ? 'sendt' : 'konsultasjon';
-      else next = gp.referral === 'sent' ? 'sendt' : caseId === 'erlend' ? 'henvisning' : 'konsultasjon';
+      // 3.10 (B-27, 9): the case waits on the page where it was sent, not on a «Sendt» page of its own.
+      if (caseId === 'astrid') next = 'konsultasjon';
+      else next = gp.referral === 'sent' || caseId === 'erlend' ? 'henvisning' : 'konsultasjon';
     } else if (gp.planSaved && gp.plan === 'henvisPaNytt' && !!gp.secondReferral) {
       // The new referral ends the case: the summary is next (R2GP-01, G-07), in every case that has one (r10A-07).
       next = 'oppsummering';
@@ -121,7 +122,8 @@ export function caseStatus(input: CaseStatusInput): CaseStatus {
   let next: CaseView;
   if (phase === 'briefing') next = 'orientering';
   else if (withoutAtlas || !ownDone) next = 'vurdering';
-  else if (held) next = caseId === 'astrid' && !dps.answerSent ? 'vurdering' : 'sendt';
+  // 3.10 (B-27, 9): held, the case waits on its own page.
+  else if (held) next = 'vurdering';
   else if (!thread.ended) next = 'dialog';
   else if (phase === 'reply' && thread.messages.some((m) => m.from === 'gp' && (m.outcome === 'reply' || m.outcome === 'ack'))) next = 'dialog';
   else next = 'oppsummering';
@@ -148,7 +150,8 @@ export function viewAllowed(view: CaseView, viewer: Role, caseId: CaseId, phase:
         if (caseId === 'erlend') return true;
         return gp.decision === 'henvis' && gp.decisionSaved === true;
       case 'sendt':
-        return at('atlas') && (status.referralSent && caseId !== 'astrid' ? gp.referral === 'sent' : gp.messages.some((m) => m.kind === 'question') || gp.secondReferral === 'sent');
+        // 3.10 (B-27, 9): no «Sendt» page in the study; an old address goes on to the case's next page.
+        return false;
       case 'dialog':
         return at('reply');
       case 'plan':
@@ -163,7 +166,7 @@ export function viewAllowed(view: CaseView, viewer: Role, caseId: CaseId, phase:
     case 'vurdering':
       return at('uten');
     case 'sendt':
-      return at('atlas') && status.ownDone;
+      return false;
     case 'dialog':
       return at('reply');
     case 'oppsummering':

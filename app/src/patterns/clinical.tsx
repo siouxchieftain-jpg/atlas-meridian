@@ -10,7 +10,7 @@ import {
   typographyStyles,
 } from '@fluentui/react-components';
 import {
-  Circle16Filled,
+  CheckmarkCircle16Filled,
   ChevronDown16Regular,
   ChevronRight16Regular,
   Circle16Regular,
@@ -34,7 +34,8 @@ const useGuide = makeStyles({
   head: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalS, flexWrap: 'wrap' },
   count: { ...typographyStyles.body1Strong, color: tokens.colorNeutralForeground1 },
   hint: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3 },
-  list: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column' },
+  // 3.10 (B-27, 2): a reading width, so «Omtalt» stands near its criterion, not at the far edge of the card.
+  list: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', maxWidth: '640px' },
   item: {
     display: 'grid',
     gridTemplateColumns: '20px 1fr auto',
@@ -112,8 +113,9 @@ export function InfoGuide({
           return (
             <li key={c} className={cls.item}>
               <span className={cls.icon} aria-hidden="true">
-                {/* 3.9.7 (B-24): a neutral dot, not a tick: «omtalt» is not «oppfylt». */}
-                {on ? <Circle16Filled /> : <Circle16Regular />}
+                {/* 3.10 (B-27, 2, Jishnu): a grey dot with a white tick for «Omtalt», not green, so it reads as mentioned,
+                    not met (3.9.7 had a plain dot); an empty circle for not found. */}
+                {on ? <CheckmarkCircle16Filled data-guide-mark="on" /> : <Circle16Regular data-guide-mark="off" />}
               </span>
               <span>{t(vocab.criteria[c].label)}</span>
               {/* The same words as the margin beside a draft: «Ikke funnet ennå» while it is written (r5A-04). */}

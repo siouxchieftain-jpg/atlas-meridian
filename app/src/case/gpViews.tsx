@@ -17,10 +17,11 @@ import { AtlasPanelHead, CaseLayout } from './CaseLayout';
 import { AtlasPlaceholder, AtlasTaskBar, CaseModeBar, OtherSideButton } from './CaseChrome';
 import { CaseTitle } from './CaseTitle';
 import { PlanPanel } from './pages';
-import { RecordWorkspace } from './record';
+import { RecordColumn, RecordWorkspace } from './record';
 import { ReferralEditor, draftSections } from './ReferralEditor';
 import { Composer, StructuredReturnView, ThreadView } from './Thread';
 import { useCaseStatus } from './useCaseStatus';
+import { afterSend } from './SentGoOn';
 
 const useStyles = makeStyles({
   // A line that takes focus after «Ikke spør nå» or «Ikke svar nå», where the composer was (r5F-04).
@@ -42,6 +43,23 @@ const useStyles = makeStyles({
     whiteSpace: 'pre-line',
   },
   subtle: { ...typographyStyles.body1, margin: 0, color: tokens.colorNeutralForeground2 },
+  // 3.10 (B-27, 4): the referral and, beside it, the note and record to copy from; one under the other when narrow.
+  writeRow: { display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'flex-start' },
+  writeMain: { flexGrow: 999, flexShrink: 1, flexBasis: '540px', minWidth: 0 },
+  writeAside: {
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: '340px',
+    maxWidth: '520px',
+    minWidth: 0,
+    position: 'sticky',
+    top: 'calc(var(--atlas-header-h, 48px) + 8px)',
+    maxHeight: 'calc(100vh - var(--atlas-header-h, 48px) - 16px)',
+    overflowY: 'auto',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '8px',
+  },
 });
 
 function visitLine(caseId: CaseId, t: (x: { nb: string; en: string }) => string): string {
@@ -107,7 +125,8 @@ function AstridReturn() {
             thread={status.thread}
             onDone={(sent) => {
               work.ownDecision('astrid');
-              if (sent) navigate(work.casePath('astrid', 'sendt'));
+              // 3.10 (B-27, 9): the question stays on this page, which says it was sent; the head says what is next.
+              if (sent) afterSend(work, 'astrid');
             }}
           />
         )}
@@ -273,7 +292,10 @@ export function GpReferral({ caseId }: { caseId: CaseId }) {
   const inTask = work.mode === 'study' && !second;
   const { modules, summaries } = useGpTaskParts(caseId, 'referral', inTask);
   if (work.withoutAtlas(caseId)) return <GpConsultation caseId={caseId} />;
-  const side = second ? <SecondDraftSide caseId={caseId} /> : inTask ? undefined : <AtlasPanelGp caseId={caseId} variant="referral" />;
+  // 3.10 (B-27, 4 and 7): in the study, no ATLAS side panel on the referral: the guide is in the task box (the first
+  // referral) or at the top of the referral (the new one), and the right side holds the note and record.
+  const writeView = work.mode === 'study';
+  const side = writeView ? undefined : second ? <SecondDraftSide caseId={caseId} /> : inTask ? undefined : <AtlasPanelGp caseId={caseId} variant="referral" />;
   const compact = !second && c.gp.systemReading ? <CompactBand own={gp.placement} reading={readingHeld(work, caseId, c.gp.formPauseBeforeReading) ? undefined : c.gp.systemReading} /> : undefined;
   const ret = c.gp.dpsScript.return;
   const dps = work.dps(caseId);
@@ -306,13 +328,13 @@ export function GpReferral({ caseId }: { caseId: CaseId }) {
           },
         }}
       />
-      {caseId === 'erlend' && (
+      {caseId === 'erlend' && !writeView && (
         <TabList selectedValue={tab} onTabSelect={(_, d) => setTab(d.value as 'draft' | 'record')}>
           <Tab value="draft">{s('newReferral')}</Tab>
           <Tab value="record">{s('noteAndRecord')}</Tab>
         </TabList>
       )}
-      {second && advice.trim() && (
+      {second && advice.trim() && !writeView && (
         <Panel aria-label={s('advice')}>
           <div className={cls.stack}>
             <Body>{s(gp.secondReferral === 'sent' ? 'secondSentIntro' : 'secondDraftIntro')}</Body>
@@ -326,7 +348,34 @@ export function GpReferral({ caseId }: { caseId: CaseId }) {
           </div>
         </Panel>
       )}
-      {tab === 'record' && caseId === 'erlend' ? (
+      {writeView ? (
+        <div className={cls.writeRow}>
+          <div className={cls.writeMain}>
+            <Panel aria-label={s('newReferral')}>
+              <div data-referral-draft="">
+                <ReferralEditor caseId={caseId} second={second} />
+              </div>
+            </Panel>
+          </div>
+          <aside className={cls.writeAside} aria-label={s('noteAndRecordAside')} data-referral-aside="">
+            {second && advice.trim() && (
+              <Panel aria-label={s('advice')}>
+                <div className={cls.stack}>
+                  <Body>{s(gp.secondReferral === 'sent' ? 'secondSentIntro' : 'secondDraftIntro')}</Body>
+                  <div>
+                    <div className={cls.head}>
+                      <h2 className={cls.h2}>{s('advice')}</h2>
+                      <ProvenanceChip source="dps" />
+                    </div>
+                    <Body>{advice}</Body>
+                  </div>
+                </div>
+              </Panel>
+            )}
+            <RecordColumn content={c} />
+          </aside>
+        </div>
+      ) : tab === 'record' && caseId === 'erlend' ? (
         <Workspace caseId={caseId} />
       ) : (
         <Panel aria-label={s('newReferral')}>

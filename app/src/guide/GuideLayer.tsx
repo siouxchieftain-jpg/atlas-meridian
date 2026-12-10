@@ -332,7 +332,7 @@ export function GuideLayer({ role, view }: { role: 'gp' | 'dps'; view: string | 
       const columns = new Map<HTMLElement, number>();
       for (const { m, el } of found) if (m.place !== 'corner' && el.parentElement) columns.set(el.parentElement, (columns.get(el.parentElement) ?? 0) + 1);
       for (const { m, el } of found) {
-        if (m.place === 'corner' || el.closest('[data-task-modules]')) continue;
+        if (m.place === 'corner' || el.closest('[data-task-modules]') || el.closest('[data-referral-draft]')) continue;
         const many = el.parentElement && (columns.get(el.parentElement) ?? 0) >= 2;
         const row = many ? Array.from(el.parentElement!.children).filter((c): c is HTMLElement => c instanceof HTMLElement && c.hasAttribute('data-section')) : [el];
         for (const part of row) {
@@ -342,7 +342,9 @@ export function GuideLayer({ role, view }: { role: 'gp' | 'dps'; view: string | 
         }
       }
       // Parts that live in the task boxes carry their number on the box, not a pin (3.8).
-      const pinned = found.filter((f) => !f.el.closest('[data-task-modules]'));
+      // 3.10 (B-27, 6): none on the referral either: its three steps say where the work is, and the pins hung off the
+      // corners of the boxes there.
+      const pinned = found.filter((f) => !f.el.closest('[data-task-modules]') && !f.el.closest('[data-referral-draft]'));
       setHosts((prev) => (prev.length === pinned.length && prev.every((p, i) => p.el === pinned[i].el) ? prev : pinned));
       const present = found.map((f) => f.m.n);
       if (present.join() !== state.present.join()) set({ present });
@@ -551,11 +553,14 @@ export function TaskParts({
   arrive,
   doneTask,
   finalStep,
+  waiting = false,
 }: {
   caseId: string;
   role: 'gp' | 'dps';
   view: string | undefined;
   task: string;
+  /** 3.10 (B-27, 3): ATLAS waits for the form (a form pause shows): the next-part button keeps its place but not the mark. */
+  waiting?: boolean;
   note?: ReactNode;
   modules: Partial<Record<number, ReactNode>>;
   summaries?: Partial<Record<number, string>>;
@@ -694,8 +699,9 @@ export function TaskParts({
                 {modules[m.n]}
                 {!showAll && next && (
                   <div className={cls.foot}>
-                    <NextMark on>
-                      <Button appearance="primary" size="large" icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => open(next.n, true)}>
+                    {/* The form pause sits in the guide's part: while it waits there, it holds the mark (B-27, 3). */}
+                    <NextMark on={!(waiting && /guide"/.test(m.selector))}>
+                      <Button appearance={waiting && /guide"/.test(m.selector) ? 'secondary' : 'primary'} size="large" icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => open(next.n, true)}>
                         {s('taskNextPart', { part: boxLabel(next) })}
                       </Button>
                     </NextMark>

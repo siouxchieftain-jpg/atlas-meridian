@@ -371,6 +371,10 @@
     "nb": "Hva er uklart i saken?",
     "en": "What is unclear in the case?"
   },
+  "unclearLabel": {
+    "nb": "Uklart i saken",
+    "en": "Unclear in the case"
+  },
   "unclearDescribe": {
     "nb": "Beskriv kort hva som er uklart",
     "en": "Describe briefly what is unclear"
@@ -4262,6 +4266,38 @@
   "remainReplyGpKari": {
     "nb": "se svaret fra DPS, og gå til oppsummeringen",
     "en": "see the reply from DPS, and go to the summary"
+  },
+  "refStepsLabel": {
+    "nb": "Slik skriver du henvisningen",
+    "en": "How to write the referral"
+  },
+  "refStepFill": {
+    "nb": "Fyll ut feltene",
+    "en": "Fill in the fields"
+  },
+  "refStepLook": {
+    "nb": "Se over «Fra ATLAS»",
+    "en": "Look over ‘From ATLAS’"
+  },
+  "refStepSend": {
+    "nb": "Send henvisningen, eller lagre utkastet",
+    "en": "Send the referral, or save the draft"
+  },
+  "refStepEmptyOne": {
+    "nb": "{{list}} er tomt",
+    "en": "{{list}} is empty"
+  },
+  "refStepEmptyMany": {
+    "nb": "tomme: {{list}}",
+    "en": "empty: {{list}}"
+  },
+  "noteAndRecordAside": {
+    "nb": "Notat og journal",
+    "en": "Note and record"
+  },
+  "remainSecondReferral": {
+    "nb": "skriv den nye henvisningen, og send den eller lagre utkastet",
+    "en": "write the new referral, and send it or save the draft"
   },
   "remainReplyGpPlan": {
     "nb": "lagre planen din, og gå til oppsummeringen",

@@ -168,6 +168,20 @@ export function RecordWorkspace({
   );
 }
 
+/**
+ * 3.10 (B-27, 4): the note and record beside a referral, in one column: Notat, Legemidler and Historikk first (what is
+ * copied from), then the profile with the self-report.
+ */
+export function RecordColumn({ content }: { content: CaseContent }) {
+  const cls = useStyles();
+  return (
+    <div className={cls.workCol} data-record-column="">
+      <RecordTabs content={content} withSelfReport={false} />
+      <ProfileRail content={content} selfReportOpen={false} />
+    </div>
+  );
+}
+
 export function SelfReport({ content, defaultOpen = false }: { content: CaseContent; defaultOpen?: boolean }) {
   const cls = useStyles();
   const { s, t, lang } = useLang();

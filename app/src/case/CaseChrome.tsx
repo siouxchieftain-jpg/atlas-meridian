@@ -13,7 +13,7 @@ import { cases } from '../content';
 import { useLang } from '../i18n/i18n';
 import { currentPath, navigate } from '../router/router';
 import { browseFlag } from '../state/persist';
-import { useWork } from '../state/work';
+import { readingHeld, useWork } from '../state/work';
 import { useFormHostOptional } from '../study/formHost';
 import { DesignNote, useSelectedToggle } from '../patterns/basics';
 import { Silent } from '../patterns/announce';
@@ -227,7 +227,7 @@ export function AtlasTaskBar({
     );
   // Once every part is done, the task line says what comes next on the page (review R8).
   const gp = work.gp(caseId);
-  const key = remainingKey(caseId, work.viewer, phase, status);
+  const key = remainingKey(caseId, work.viewer, phase, status, work.viewer === 'gp' ? gp : undefined);
   const next =
     work.viewer === 'gp' && phase === 'atlas' && view === 'konsultasjon' && gp.decisionSaved && gp.decision === 'henvis'
       ? s('nextWriteReferral')
@@ -255,6 +255,8 @@ export function AtlasTaskBar({
         doneTask={next ? `${s('taskNext')}: ${next}.` : undefined}
         finalStep={finalStep}
         note={note}
+        // 3.10 (B-27, 3): while «Systemets vurdering» waits for the form, the form pause carries the one «Trykk her».
+        waiting={work.viewer === 'gp' && readingHeld(work, caseId, c.gp.formPauseBeforeReading)}
       />
     </Silent>
   );

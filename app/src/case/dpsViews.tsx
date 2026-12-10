@@ -17,6 +17,7 @@ import { CaseTitle } from './CaseTitle';
 import { AtlasPanelDps, FinalChoiceSection, GpUnsureBlock, ReferralLetter, receivedReferral } from './dpsParts';
 import { Composer, StructuredReturnView, ThreadView } from './Thread';
 import { useCaseStatus } from './useCaseStatus';
+import { SentGoOn, afterSend } from './SentGoOn';
 import { useWidth } from '../patterns/useWidth';
 import { size } from '../theme/constants';
 
@@ -188,6 +189,7 @@ function AstridDps({ without }: { without: boolean }) {
               <h3 style={{ ...typographyStyles.subtitle2, margin: 0 }}>{s('yourAnswer')}</h3>
               <p className={cls.answered}>{dps.answer}</p>
               <p className={cls.caption}>{s('sentOn', { date: formatDate(dps.sentDate ?? q.date, lang) })}</p>
+              <SentGoOn caseId="astrid" />
             </>
           ) : dps.answerSkipped ? (
             <>
@@ -209,7 +211,8 @@ function AstridDps({ without }: { without: boolean }) {
               thread={status.thread}
               onDone={(sent) => {
                 work.ownDecision('astrid');
-                if (sent) navigate(work.casePath('astrid', 'sendt'));
+                // 3.10 (B-27, 9): the answer stays on this page; the head says what is next.
+                if (sent) afterSend(work, 'astrid');
               }}
             />
           )}
@@ -238,7 +241,8 @@ export function DpsAssessment({ caseId }: { caseId: CaseId }) {
   const [pairRef, pairWidth] = useWidth<HTMLDivElement>();
   const onSent = () => {
     work.ownDecision(caseId);
-    navigate(work.casePath(caseId, 'sendt'));
+    // 3.10 (B-27, 9): the assessment stays on this page, which shows what was sent; the head says what is next.
+    afterSend(work, caseId);
   };
   // 3.8: in the study, the ATLAS parts sit in the boxes under «Oppgaven din»; no side panel (Jishnu, 24 November).
   const inTask = work.mode === 'study' && !without && caseId !== 'astrid';

@@ -1,6 +1,8 @@
 import { makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
 import { cases } from '../content';
 import type { CaseId, Role } from '../content/types';
+import type { GpWork } from '../state/types';
+import { useWork } from '../state/work';
 import { useLang } from '../i18n/i18n';
 import { useCaseStatus } from './useCaseStatus';
 
@@ -48,6 +50,7 @@ type RemainKey =
   | 'remainReplyGpKari'
   | 'remainReplyGpKariReferral'
   | 'remainReplyGpPlan'
+  | 'remainSecondReferral'
   | 'remainReplyDpsKari'
   | 'remainSummary'
   | 'remainSummaryForm';
@@ -61,6 +64,7 @@ export function remainingKey(
   role: Role,
   phase: Phase,
   status?: { complete: boolean; referralSent: boolean },
+  gp?: GpWork,
 ): RemainKey | null {
   if (!ORDER[caseId]) return null;
   switch (phase) {
@@ -80,6 +84,8 @@ export function remainingKey(
       if (status?.complete) return 'remainSummary';
       if (role === 'gp') {
         if (caseId === 'torbjorn') return 'remainSummary';
+        // 3.10 (B-27, 8): on the new referral after «Henvis på nytt», the line names that work, not the plan.
+        if (gp?.planSaved && gp.plan === 'henvisPaNytt' && !gp.secondReferral) return 'remainSecondReferral';
         if (caseId === 'astrid') return 'remainReplyGpPlan';
         if (status && !status.referralSent) return 'remainReplyGpPlan';
         return caseId === 'kari' ? 'remainReplyGpKariReferral' : 'remainReplyGpKari';
@@ -113,7 +119,8 @@ export function CaseRemaining({ caseId, role, phase, className }: { caseId: Case
   const cls = useRemainStyles();
   const { s } = useLang();
   const status = useCaseStatus(caseId);
-  const key = remainingKey(caseId, role, phase, status);
+  const work = useWork();
+  const key = remainingKey(caseId, role, phase, status, role === 'gp' ? work.gp(caseId) : undefined);
   if (!key) return null;
   return (
     <p className={mergeClasses(cls.line, className)} data-case-remaining={caseId}>
