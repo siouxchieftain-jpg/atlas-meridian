@@ -265,7 +265,14 @@ export function AtlasTaskBar({
         waiting={work.viewer === 'gp' && readingHeld(work, caseId, c.gp.formPauseBeforeReading)}
         // Check 32: while the box for the questions on the decision shows (page 2), it holds the one mark.
         quiet={phase === 'page2'}
-        nowText={caseId === 'astrid' ? { 3: s(work.viewer === 'gp' ? 'astridGuideNowGp' : 'astridGuideNowDps') } : undefined}
+        nowText={
+          caseId === 'astrid'
+            ? { 3: s(work.viewer === 'gp' ? 'astridGuideNowGp' : 'astridGuideNowDps') }
+            : // Coherence review: the GP's guide reads the note on the consultation and the referral on its page; say which.
+              work.viewer === 'gp'
+              ? { 3: s(view === 'henvisning' ? 'guideNowReferral' : 'guideNowNote') }
+              : undefined
+        }
       />
     </Silent>
   );

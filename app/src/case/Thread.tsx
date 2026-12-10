@@ -434,7 +434,7 @@ export function Composer({
           icon={<Send20Regular />}
           onClick={send}
         >
-          {kind === 'dpsAnswer' ? s('sendAnswer') : s('send')}
+          {kind === 'dpsAnswer' ? s('sendAnswer') : kind === 'gpQuestion' ? s('sendQuestion') : s('send')}
         </Button>
         <Button appearance="transparent" size="small" ref={skipRef} onClick={skip}>
           {skipLabel}

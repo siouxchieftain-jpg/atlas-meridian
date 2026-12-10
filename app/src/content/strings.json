@@ -516,8 +516,8 @@
     "en": "Save decision"
   },
   "decisionSaveReason": {
-    "nb": "Velg «Ikke henvis» eller «Henvis» for å lagre.",
-    "en": "Choose ‘Do not refer’ or ‘Refer’ to save."
+    "nb": "Velg «Henvis» eller «Ikke henvis» for å lagre.",
+    "en": "Choose ‘Refer’ or ‘Do not refer’ to save."
   },
   "decisionSaved": {
     "nb": "Beslutningen er lagret.",
@@ -4252,8 +4252,8 @@
     "en": "write the referral, and send it or save the draft"
   },
   "remainAtlasGpAstrid": {
-    "nb": "les svaret fra DPS, og velg om du vil sende et spørsmål om det",
-    "en": "read the reply from DPS, and choose whether to send a question about it"
+    "nb": "les returen fra DPS, og velg om du vil sende et spørsmål om den",
+    "en": "read the return from DPS, and choose whether to send a question about it"
   },
   "remainAtlasDps": {
     "nb": "velg et utfall, og send vurderingen",
@@ -4291,13 +4291,25 @@
     "nb": "tomme: {{list}}",
     "en": "empty: {{list}}"
   },
+  "guideNowNote": {
+    "nb": "Kun til informasjon: se hvilke kriterier notatet omtaler. Vil du se mer, trykker du «Vis hva DPS ser etter».",
+    "en": "For information only: see which criteria the note mentions. To see more, press ‘Show what DPS looks for’."
+  },
+  "guideNowReferral": {
+    "nb": "Kun til informasjon: se hvilke kriterier henvisningen omtaler. Vil du se mer, trykker du «Vis hva DPS ser etter».",
+    "en": "For information only: see which criteria the referral mentions. To see more, press ‘Show what DPS looks for’."
+  },
+  "sendQuestion": {
+    "nb": "Send spørsmålet",
+    "en": "Send the question"
+  },
   "astridGuideNowGp": {
     "nb": "Kun til informasjon: se hvilke kriterier den første henvisningen din omtalte, og hva DPS ser etter under hvert. Les så returen under.",
     "en": "For information only: see which criteria your first referral mentioned, and what DPS looks for under each. Then read the return below."
   },
   "astridGuideNowDps": {
-    "nb": "Kun til informasjon: se hvilke kriterier henvisningen omtalte, og hva DPS ser etter under hvert. Les så svaret og spørsmålet under.",
-    "en": "For information only: see which criteria the referral mentioned, and what DPS looks for under each. Then read the answer and the question below."
+    "nb": "Kun til informasjon: se hvilke kriterier henvisningen omtalte, og hva DPS ser etter under hvert. Les så returen og spørsmålet under.",
+    "en": "For information only: see which criteria the referral mentioned, and what DPS looks for under each. Then read the return and the question below."
   },
   "refStepEmptyCount": {
     "nb": "{{n}} felt er tomme",
@@ -4516,8 +4528,8 @@
     "en": "Go through the parts one at a time. Then write the referral, and send it or save the draft."
   },
   "taskPathDps": {
-    "nb": "Gå gjennom delene én om gangen. Den siste er utfallet ditt.",
-    "en": "Go through the parts one at a time. The last is your outcome."
+    "nb": "Gå gjennom delene én om gangen. Den siste er vurderingen din.",
+    "en": "Go through the parts one at a time. The last is your assessment."
   },
   "mapOpen": {
     "nb": "Hvor du er i studien",
@@ -4556,8 +4568,8 @@
     "en": "The patient has been informed of the right to complain and of the right to a renewed assessment."
   },
   "readingAfterForm": {
-    "nb": "«Systemets vurdering» vises når du har svart på to spørsmål i skjemaet (se boks 3).",
-    "en": "The system’s assessment is shown once you have answered two questions in the form (see box 3)."
+    "nb": "«Systemets vurdering» vises når du har svart på to spørsmål i skjemaet (se boks 3, «Mot veilederen»).",
+    "en": "The system’s assessment is shown once you have answered two questions in the form (see box 3, ‘Against the guideline’)."
   },
   "formPauseTitle": {
     "nb": "Svar i skjemaet før du går videre",

@@ -104,7 +104,7 @@ test('a GP completes the whole study on the panel route, with the right locked v
   await caseOnlyThenAtlas(page);
   await expect(page.getByRole('heading', { name: 'Retur med råd fra DPS' })).toBeVisible();
   await page.locator('[data-section="composer"] textarea').fill('Hva manglet i henvisningen?');
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await page.getByRole('button', { name: 'Send spørsmålet', exact: true }).click();
   await pastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await page.getByLabel('Følg opp i allmennpraksis').check({ force: true });

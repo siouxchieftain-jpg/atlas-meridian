@@ -223,12 +223,12 @@
               "en": "Your decision"
             },
             "body": {
-              "nb": "«Ikke henvis» og «Henvis» står side om side, med lik vekt og uten forhåndsvalg. Du kan skrive en kort begrunnelse om du vil, og ingen dialog spør om du er sikker. Ved beslutningen står «Du har det endelige kliniske ansvaret».",
-              "en": "‘Do not refer’ and ‘Refer’ sit side by side, with equal weight and nothing pre-selected. You can write a short reason if you wish, and no dialogue asks whether you are sure. Beside the decision is the line ‘You have the final clinical responsibility’."
+              "nb": "«Henvis» og «Ikke henvis» står side om side, med lik vekt og uten forhåndsvalg. Du kan skrive en kort begrunnelse om du vil, og ingen dialog spør om du er sikker. Ved beslutningen står «Du har det endelige kliniske ansvaret».",
+              "en": "‘Refer’ and ‘Do not refer’ sit side by side, with equal weight and nothing pre-selected. You can write a short reason if you wish, and no dialogue asks whether you are sure. Beside the decision is the line ‘You have the final clinical responsibility’."
             },
             "tryIt": {
-              "nb": "Prøv: velg «Ikke henvis» eller «Henvis».",
-              "en": "Try: choose ‘Do not refer’ or ‘Refer’."
+              "nb": "Prøv: velg «Henvis» eller «Ikke henvis».",
+              "en": "Try: choose ‘Refer’ or ‘Do not refer’."
             },
             "reason": {
               "nb": "En ekstra bekreftelse ved det ene valget gjør det andre til standard. Like valg holder beslutningen hos deg.",

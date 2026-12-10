@@ -196,7 +196,7 @@ const WORK: Record<Role, Record<Case, (page: Page) => Promise<void>>> = {
     astrid: async (page) => {
       await expect(page.getByRole('heading', { name: 'Retur med råd fra DPS' })).toBeVisible();
       await page.locator('[data-section="composer"] textarea').fill('Hva manglet i henvisningen?');
-      await page.getByRole('button', { name: 'Send', exact: true }).click();
+      await page.getByRole('button', { name: 'Send spørsmålet', exact: true }).click();
     },
   },
   'dps-kliniker': {

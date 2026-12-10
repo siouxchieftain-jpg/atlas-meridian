@@ -1,3 +1,4 @@
+import { usePartDone } from '../guide/GuideLayer';
 import { Button, Field, Link, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
 import { ArrowRight16Regular, Attach16Regular, CheckmarkCircle16Filled, Circle16Regular, Open16Regular, CircleHalfFill16Regular, Delete20Regular, Send20Regular, Save20Regular } from '@fluentui/react-icons';
 import { useId, useRef, useState } from 'react';
@@ -279,7 +280,8 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
   const empties = vocab.sectionOrder.filter(
     (sec) =>
       !sectionText(caseId, gp, sec, t, second).trim() &&
-      !(STEP_LINE_EMPTY === 'notByDesign' && !initialSection(caseId, sec, second, t, gp).text.trim()),
+      // The question to DPS is the GP's own to write, never a gap in the case (check 35): it is always named.
+      !(STEP_LINE_EMPTY === 'notByDesign' && sec !== 'sporsmal' && !initialSection(caseId, sec, second, t, gp).text.trim()),
   );
   const nextEmpty = STEP_LINE_EMPTY === 'count' ? undefined : empties[0];
   const emptyLabels = empties.map((sec) => t(vocab.sections[sec].label));
@@ -288,7 +290,10 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
     ...(second ? [] : [{ key: 'look' as const, label: s('refStepLook') }]),
     { key: 'send', label: s('refStepSend') },
   ];
-  const stepNow: 'fill' | 'send' = empties.length ? 'fill' : 'send';
+  // 3.10 (coherence review): once nothing is left to fill, «Se over Fra ATLAS» is the step until that block has been read
+  // (guide part 7 ticks after being in view a little over a second); then «Send».
+  const lookDone = usePartDone(7);
+  const stepNow: 'fill' | 'look' | 'send' = empties.length ? 'fill' : !second && !lookDone ? 'look' : 'send';
   return (
     <div className={cls.root}>
       {/* The referral's own heading, so its sections are not heard as part of what stands above them (r10A-02). */}
@@ -297,7 +302,7 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
         <ol className={cls.steps} role="list" aria-label={s('refStepsLabel')} data-referral-steps={stepNow}>
           {steps.map((st, i) => {
             const now = st.key === stepNow;
-            const done = st.key === 'fill' && stepNow !== 'fill';
+            const done = (st.key === 'fill' && stepNow !== 'fill') || (st.key === 'look' && stepNow === 'send');
             return (
               <li key={st.key} className={mergeClasses(cls.step, now && cls.stepNow)} aria-current={now ? 'step' : undefined} data-step-done={done ? '' : undefined}>
                 <span className={mergeClasses(cls.stepNum, now && cls.stepNumNow, done && cls.stepNumDone)} aria-hidden="true">

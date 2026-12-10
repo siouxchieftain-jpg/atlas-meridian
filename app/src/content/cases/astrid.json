@@ -77,8 +77,8 @@
       }
     },
     "atlasTask": {
-      "nb": "Med ATLAS ser du returen med årsaker, forklaring og råd, og kriteriene DPS vurderte som ikke oppfylt. Hvis noe er uklart, kan du skrive et spørsmål til DPS i dialogen.",
-      "en": "With ATLAS you see the return with reasons, explanation and advice, and the criteria DPS assessed as not met. If something is unclear, you can write a question to DPS in the dialogue."
+      "nb": "Med ATLAS ser du returen med årsaker, forklaring og råd, og kriteriene DPS vurderte som ikke oppfylt. Hvis noe er uklart, kan du skrive et spørsmål til DPS under returen.",
+      "en": "With ATLAS you see the return with reasons, explanation and advice, and the criteria DPS assessed as not met. If something is unclear, you can write a question to DPS under the return."
     },
     "profile": [
       {
@@ -430,8 +430,8 @@
       }
     },
     "atlasTask": {
-      "nb": "Med ATLAS ser du returen inntaksteamet sendte, med årsaker, råd og kriteriene som ikke var oppfylt, og fastlegens spørsmål i dialogen. Skriv svaret der.",
-      "en": "With ATLAS you see the return the intake team sent, with reasons, advice and the criteria that were not met, and the GP’s question in the dialogue. Write the answer there."
+      "nb": "Med ATLAS ser du returen inntaksteamet sendte, med årsaker, råd og kriteriene som ikke var oppfylt, og fastlegens spørsmål under returen. Skriv svaret der.",
+      "en": "With ATLAS you see the return the intake team sent, with reasons, advice and the criteria that were not met, and the GP’s question under the return. Write the answer there."
     },
     "referral": {
       "sent": "2026-03-02",

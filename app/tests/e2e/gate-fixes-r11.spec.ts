@@ -137,7 +137,7 @@ test('r10F-08: before the GP side’s question removes the DPS side’s answer t
   await page.getByRole('button', { name: 'Send svaret' }).click();
   await go(page, '#/gjennomgang/fastlege/sak/astrid/konsultasjon');
   await page.locator('[data-section="composer"] textarea').fill('Hva skal til for at DPS vurderer henne på nytt?');
-  const send = page.getByRole('button', { name: 'Send', exact: true });
+  const send = page.getByRole('button', { name: 'Send spørsmålet', exact: true });
   await send.click();
   const ask = page.getByRole('dialog', { name: 'Fjerne DPS-svaret?' });
   await expect(ask).toBeVisible();
@@ -150,7 +150,7 @@ test('r10F-08: before the GP side’s question removes the DPS side’s answer t
   // Confirm: the GP's question is sent, and DPS answers it afresh.
   await go(page, '#/gjennomgang/fastlege/sak/astrid/konsultasjon');
   await page.locator('[data-section="composer"] textarea').fill('Hva skal til for at DPS vurderer henne på nytt?');
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await page.getByRole('button', { name: 'Send spørsmålet', exact: true }).click();
   await page.getByRole('dialog', { name: 'Fjerne DPS-svaret?' }).getByRole('button', { name: 'Fjern og fortsett' }).click();
   await go(page, '#/gjennomgang/dps/sak/astrid/vurdering');
   await expect(page.getByText('Hva skal til for at DPS vurderer henne på nytt?')).toBeVisible();

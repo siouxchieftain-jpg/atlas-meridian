@@ -196,7 +196,7 @@ test('R2GP-01: Astrid «Henvis på nytt» then «Send henvisning» leads on to t
   await panel(page).getByRole('button', { name: 'Vis ATLAS' }).click();
   await showAllParts(page);
   await page.locator('[data-section="composer"] textarea').fill('Hva skal til for at DPS vurderer henne på nytt?');
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await page.getByRole('button', { name: 'Send spørsmålet', exact: true }).click();
   await maybePastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   await page.getByLabel('Henvis på nytt').check({ force: true });
@@ -655,7 +655,7 @@ test('r5F-04: the GP’s summary says whether the GP replied to DPS, and whether
   await expect(page.locator('dt:has-text("Svar til DPS") + dd')).toHaveText('Svarte ikke');
   await go(page, '#/gjennomgang/fastlege/sak/astrid/konsultasjon');
   await page.locator('[data-section="composer"] textarea').fill('Hva skal til for at DPS vurderer henne på nytt?');
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await page.getByRole('button', { name: 'Send spørsmålet', exact: true }).click();
   await go(page, '#/gjennomgang/fastlege/sak/astrid/oppsummering');
   // Nobody has played DPS's answer, so the row says it rests on an example reply (r6F-02).
   await expect(page.locator('dt:has-text("Svar fra DPS") + dd')).toHaveText('Svarte i tråden (eksempelsvar)');
@@ -672,7 +672,7 @@ test('r5F-05: Astrid’s new referral is dated after the last message in the thr
   await panel(page).getByRole('button', { name: 'Vis ATLAS' }).click();
   await showAllParts(page);
   await page.locator('[data-section="composer"] textarea').fill('Hva skal til for at DPS vurderer henne på nytt?');
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await page.getByRole('button', { name: 'Send spørsmålet', exact: true }).click();
   await maybePastDecisionPause(page);
   await page.getByRole('button', { name: 'Fortsett' }).click();
   // The thread renders after the route change; read it once it is there.
@@ -724,7 +724,7 @@ test('r6F-01: Risikovurdering counts what the GP writes, but not a statement tha
 test('r6F-02: in review, DPS’s «Ikke svar nå» reaches the GP side, with no example answer', async ({ page }) => {
   await page.goto('/#/gjennomgang/fastlege/sak/astrid/konsultasjon');
   await page.locator('[data-section="composer"] textarea').fill('Hva skal til for at DPS vurderer henne på nytt?');
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await page.getByRole('button', { name: 'Send spørsmålet', exact: true }).click();
   await go(page, '#/gjennomgang/dps/sak/astrid/vurdering');
   await expect(page.getByText('Hva skal til for at DPS vurderer henne på nytt?')).toBeVisible();
   await page.getByRole('button', { name: 'Ikke svar nå' }).click();
@@ -749,7 +749,7 @@ test('r6F-02: a question the GP plays after DPS skipped the example question is 
   await page.getByRole('button', { name: 'Ikke svar nå' }).click();
   await go(page, '#/gjennomgang/fastlege/sak/astrid/konsultasjon');
   await page.locator('[data-section="composer"] textarea').fill('Hva manglet i henvisningen?');
-  await page.getByRole('button', { name: 'Send', exact: true }).click();
+  await page.getByRole('button', { name: 'Send spørsmålet', exact: true }).click();
   // What DPS did with the example question goes only after a confirmation (r10F-08).
   await page.getByRole('dialog', { name: 'Fjerne DPS-svaret?' }).getByRole('button', { name: 'Fjern og fortsett' }).click();
   await go(page, '#/gjennomgang/dps/sak/astrid/vurdering');

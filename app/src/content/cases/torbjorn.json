@@ -262,8 +262,8 @@
       }
     },
     "atlasTask": {
-      "nb": "Med ATLAS ser du også fastlegens beskrivelse av hva som er uklart, og hvor sikker fastlegen er (beskrevet med ord). Plasser først saken på skalaen; fastlegens plassering og systemets vurdering kommer etterpå. Velg deretter et utfall.",
-      "en": "With ATLAS you also see the GP’s description of what is unclear, and how sure the GP is (described in words). First place the case on the scale; the GP’s placement and the system’s assessment come afterwards. Then choose an outcome."
+      "nb": "Med ATLAS ser du også fastlegens beskrivelse av hva som er uklart, og hvor sikker fastlegen er (beskrevet med ord). Les først hva fastlegen var usikker på, og plasser så saken på skalaen; fastlegens plassering og systemets vurdering kommer etterpå. Velg deretter et utfall.",
+      "en": "With ATLAS you also see the GP’s description of what is unclear, and how sure the GP is (described in words). First read what the GP was unsure about, then place the case on the scale; the GP’s placement and the system’s assessment come afterwards. Then choose an outcome."
     },
     "referral": {
       "sent": "2026-03-17",

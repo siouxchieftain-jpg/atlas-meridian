@@ -67,6 +67,11 @@ function useGuideState(): GuideState {
   );
 }
 
+/** 3.10 (coherence review): whether a guide part is done, for a page that follows it (the referral's step line). */
+export function usePartDone(n: number): boolean {
+  return isDone(useGuideState(), n);
+}
+
 const useStyles = makeStyles({
   pin: {
     position: 'absolute',
@@ -603,6 +608,14 @@ export function TaskParts({
   const rowRef = useRef<HTMLOListElement>(null);
   // Parts to read (the guide, what the GP was unsure about) tick when left after at least 1.2 s open (review R4).
   const isRead = (m: GuideMarker) => /guide"|gp-usikker|fra-atlas|retur/.test(m.selector);
+  // 3.10 (B-28, check 35): a single part to read (Astrid's guide) has no other box to leave for, so it ticks once it has
+  // been open for the same 1.2 s.
+  const single = parts.length === 1 && isRead(parts[0]) ? parts[0].n : undefined;
+  useEffect(() => {
+    if (single === undefined || isDone(st, single)) return;
+    const id = window.setTimeout(() => set({ auto: { ...state.auto, [doneKey(single)]: true } }), 1200);
+    return () => window.clearTimeout(id);
+  }, [single]);
   const openedAt = useRef<{ n: number; at: number }>({ n: active, at: Date.now() });
   useEffect(() => {
     openedAt.current = { n: active, at: Date.now() };

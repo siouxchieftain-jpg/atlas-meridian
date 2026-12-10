@@ -149,8 +149,8 @@
         "en": "At the bottom of ATLAS."
       },
       "do": {
-        "nb": "Velg «Ikke henvis» eller «Henvis», og lagre.",
-        "en": "Choose ‘Do not refer’ or ‘Refer’, and save."
+        "nb": "Velg «Henvis» eller «Ikke henvis», og lagre.",
+        "en": "Choose ‘Refer’ or ‘Do not refer’, and save."
       },
       "lookFor": {
         "nb": "Neste steg vises når du har lagret.",
@@ -374,8 +374,8 @@
         "en": "Unclear or in the way? ‘Give feedback’, part 4."
       },
       "box": {
-        "nb": "Utfall",
-        "en": "Outcome"
+        "nb": "Vurdering",
+        "en": "Assessment"
       }
     }
   ],

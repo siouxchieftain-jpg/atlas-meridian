@@ -82,7 +82,7 @@ async function ownDecision(page: Page, role: Role, v: Vignette) {
       await page.getByRole('button', { name: 'Lagre utkast' }).click();
     } else {
       await page.locator('[data-section="composer"] textarea').fill('Hva manglet i henvisningen?');
-      await page.getByRole('button', { name: 'Send', exact: true }).click();
+      await page.getByRole('button', { name: 'Send spørsmålet', exact: true }).click();
     }
     return;
   }
