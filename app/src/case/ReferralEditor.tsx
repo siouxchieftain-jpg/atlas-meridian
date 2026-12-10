@@ -20,6 +20,9 @@ import { Responsibility } from './AtlasPanelGp';
 import { useCaseStatus } from './useCaseStatus';
 import { SentGoOn, afterSend } from './SentGoOn';
 
+/** Check 32, point 2: 'all' (as ruled, B-27) | 'count' | 'notByDesign'. Changed only on Jishnu's ruling. */
+const STEP_LINE_EMPTY: 'all' | 'count' | 'notByDesign' = 'all';
+
 const useStyles = makeStyles({
   root: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL },
   // 3.10 (B-27, 4): each field with «Hva DPS ser etter» under it, at a writing width, not in a far column.
@@ -270,8 +273,15 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
   // 3.10 (B-27, 4): three steps on top of the referral in the study: fill in the fields (naming the empty ones), look over
   // «Fra ATLAS» (the first referral only), send or keep the draft. The next empty field has a quiet ring.
   const showSteps = work.mode === 'study' && !work.sandbox && !readOnly;
-  const empties = vocab.sectionOrder.filter((sec) => !sectionText(caseId, gp, sec, t, second).trim());
-  const nextEmpty = empties[0];
+  // Check 32, point 2 (for Jishnu): which empty fields the step line names. 'all' is as ruled (B-27); 'count' names only how
+  // many; 'notByDesign' leaves out the fields the case itself leaves empty (Kari's «Risikovurdering»), so the step line does
+  // not prompt what the guide is there to show (DP2). One switch, so the ruling can go in without other changes.
+  const empties = vocab.sectionOrder.filter(
+    (sec) =>
+      !sectionText(caseId, gp, sec, t, second).trim() &&
+      !(STEP_LINE_EMPTY === 'notByDesign' && !initialSection(caseId, sec, second, t, gp).text.trim()),
+  );
+  const nextEmpty = STEP_LINE_EMPTY === 'count' ? undefined : empties[0];
   const emptyLabels = empties.map((sec) => t(vocab.sections[sec].label));
   const steps: { key: 'fill' | 'look' | 'send'; label: string }[] = [
     { key: 'fill', label: s('refStepFill') },
@@ -296,7 +306,14 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
                 <span>
                   {st.label}
                   {done && <span style={srOnly}> ({s('done')})</span>}
-                  {st.key === 'fill' && emptyLabels.length > 0 && <span className={cls.stepHint}> · {s(emptyLabels.length === 1 ? 'refStepEmptyOne' : 'refStepEmptyMany', { list: emptyLabels.join(', ') })}</span>}
+                  {st.key === 'fill' && emptyLabels.length > 0 && (
+                    <span className={cls.stepHint}>
+                      {' · '}
+                      {STEP_LINE_EMPTY === 'count'
+                        ? s('refStepEmptyCount', { n: emptyLabels.length })
+                        : s(emptyLabels.length === 1 ? 'refStepEmptyOne' : 'refStepEmptyMany', { list: emptyLabels.join(', ') })}
+                    </span>
+                  )}
                 </span>
               </li>
             );

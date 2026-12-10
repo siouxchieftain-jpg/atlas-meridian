@@ -144,7 +144,8 @@ const useStyles = makeStyles({
     margin: 0,
     padding: 0,
     display: 'grid',
-    gridTemplateColumns: 'repeat(auto-fill, minmax(168px, 1fr))',
+    // 3.10 (B-27, walk-through): wide enough for a long Norwegian word («prioriteringsveilederen»), which ran out of its box.
+    gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 260px), 1fr))',
     gap: '8px',
   },
   box: {
@@ -191,7 +192,7 @@ const useStyles = makeStyles({
     backgroundColor: tokens.colorPaletteGreenForeground1,
     color: '#FFFFFF',
   },
-  boxText: { minWidth: 0, display: 'flex', flexDirection: 'column' },
+  boxText: { minWidth: 0, display: 'flex', flexDirection: 'column', overflowWrap: 'break-word', hyphens: 'auto' },
   boxSummary: { ...typographyStyles.caption1, color: tokens.colorPaletteGreenForeground1, overflowWrap: 'anywhere' },
   progressRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalS, flexWrap: 'wrap' },
   moduleNext: { display: 'flex', justifyContent: 'flex-end', paddingTop: tokens.spacingVerticalS, borderTop: `1px solid ${tokens.colorNeutralStroke2}` },
@@ -363,7 +364,7 @@ export function GuideLayer({ role, view }: { role: 'gp' | 'dps'; view: string | 
       }
       if (auto !== state.auto) set({ auto });
     };
-    // Parts to read: done once at least half of the part has been in view for a little over a second.
+    // Parts to read: done once at least half of the part (or half the window) has been in view for a little over a second.
     const timers = new Map<number, number>();
     const watched = new Map<HTMLElement, number>();
     const io = new IntersectionObserver(
@@ -371,7 +372,11 @@ export function GuideLayer({ role, view }: { role: 'gp' | 'dps'; view: string | 
         for (const e of entries) {
           const n = watched.get(e.target as HTMLElement);
           if (n === undefined) continue;
-          if (e.isIntersecting) {
+          // 3.10 (B-27, walk-through): a part taller than twice the window (the guide on a 720 px screen) can never be half in view,
+          // so a part also counts as in view when it fills at least half of the window.
+          const viewH = e.rootBounds?.height ?? window.innerHeight;
+          const seen = e.isIntersecting && (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= viewH * 0.5);
+          if (seen) {
             if (!timers.has(n))
               timers.set(
                 n,
@@ -386,7 +391,7 @@ export function GuideLayer({ role, view }: { role: 'gp' | 'dps'; view: string | 
           }
         }
       },
-      { threshold: 0.5 },
+      { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] },
     );
     function watchRead(n: number, el: HTMLElement) {
       if (watched.has(el) || state.auto[doneKey(n)]) return;

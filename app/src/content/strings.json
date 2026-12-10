@@ -4291,6 +4291,10 @@
     "nb": "tomme: {{list}}",
     "en": "empty: {{list}}"
   },
+  "refStepEmptyCount": {
+    "nb": "{{n}} felt er tomme",
+    "en": "{{n}} fields are empty"
+  },
   "noteAndRecordAside": {
     "nb": "Notat og journal",
     "en": "Note and record"
