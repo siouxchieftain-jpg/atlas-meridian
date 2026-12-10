@@ -244,7 +244,10 @@ export function AtlasTaskBar({
         role={work.viewer}
         view={view}
         task={
-          work.viewer === 'dps'
+          // 3.10 (B-28): Astrid's one part is the guide, not the way to a decision or outcome: her own task line.
+          caseId === 'astrid'
+            ? t(task)
+            : work.viewer === 'dps'
             ? s('taskPathDps')
             : view === 'henvisning'
               ? caseId === 'erlend'
@@ -262,6 +265,7 @@ export function AtlasTaskBar({
         waiting={work.viewer === 'gp' && readingHeld(work, caseId, c.gp.formPauseBeforeReading)}
         // Check 32: while the box for the questions on the decision shows (page 2), it holds the one mark.
         quiet={phase === 'page2'}
+        nowText={caseId === 'astrid' ? { 3: s(work.viewer === 'gp' ? 'astridGuideNowGp' : 'astridGuideNowDps') } : undefined}
       />
     </Silent>
   );

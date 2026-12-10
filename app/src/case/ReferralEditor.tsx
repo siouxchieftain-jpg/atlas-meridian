@@ -20,8 +20,8 @@ import { Responsibility } from './AtlasPanelGp';
 import { useCaseStatus } from './useCaseStatus';
 import { SentGoOn, afterSend } from './SentGoOn';
 
-/** Check 32, point 2: 'all' (as ruled, B-27) | 'count' | 'notByDesign'. Changed only on Jishnu's ruling. */
-const STEP_LINE_EMPTY: 'all' | 'count' | 'notByDesign' = 'all';
+/** Check 32, point 2: 'all' (B-27) | 'count' | 'notByDesign' (Jishnu, B-28a, 10 Dec). Changed only on his ruling. */
+const STEP_LINE_EMPTY: 'all' | 'count' | 'notByDesign' = 'notByDesign'; // B-28a (3)
 
 const useStyles = makeStyles({
   root: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL },

@@ -4291,6 +4291,14 @@
     "nb": "tomme: {{list}}",
     "en": "empty: {{list}}"
   },
+  "astridGuideNowGp": {
+    "nb": "Kun til informasjon: se hvilke kriterier den første henvisningen din omtalte, og hva DPS ser etter under hvert. Les så returen under.",
+    "en": "For information only: see which criteria your first referral mentioned, and what DPS looks for under each. Then read the return below."
+  },
+  "astridGuideNowDps": {
+    "nb": "Kun til informasjon: se hvilke kriterier henvisningen omtalte, og hva DPS ser etter under hvert. Les så svaret og spørsmålet under.",
+    "en": "For information only: see which criteria the referral mentioned, and what DPS looks for under each. Then read the answer and the question below."
+  },
   "refStepEmptyCount": {
     "nb": "{{n}} felt er tomme",
     "en": "{{n}} fields are empty"

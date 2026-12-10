@@ -560,7 +560,10 @@ export function TaskParts({
   finalStep,
   waiting = false,
   quiet = false,
+  nowText,
 }: {
+  /** 3.10 (B-28): the «Nå» line for a part, where a case's part reads differently (Astrid's guide opens with its detail). */
+  nowText?: Partial<Record<number, string>>;
   caseId: string;
   role: 'gp' | 'dps';
   view: string | undefined;
@@ -686,13 +689,16 @@ export function TaskParts({
         </ol>
         <div className={cls.meta}>
           <span className={cls.count}>{allDone ? s('guideAllDone') : s('guideProgress', { n: doneCount, total: parts.length })}</span>
-          <Button appearance="subtle" size="small" icon={showAll ? <ArrowMinimizeVertical20Regular /> : <ArrowMaximizeVertical20Regular />} aria-pressed={showAll} onClick={() => setShowAll(!showAll)}>
-            {showAll ? s('taskShowOne') : s('taskShowAll')}
-          </Button>
+          {/* 3.10 (B-28): one part (Astrid) has nothing to show all of. */}
+          {parts.length > 1 && (
+            <Button appearance="subtle" size="small" icon={showAll ? <ArrowMinimizeVertical20Regular /> : <ArrowMaximizeVertical20Regular />} aria-pressed={showAll} onClick={() => setShowAll(!showAll)}>
+              {showAll ? s('taskShowOne') : s('taskShowAll')}
+            </Button>
+          )}
         </div>
         {!showAll && current && !isDone(st, current.n) && (
           <p className={cls.now}>
-            <span className={cls.nowLabel}>{s('taskNow')}:</span> {t(current.do)}
+            <span className={cls.nowLabel}>{s('taskNow')}:</span> {nowText?.[current.n] ?? t(current.do)}
           </p>
         )}
       </section>

@@ -146,21 +146,29 @@ function AstridReturn() {
 
 /** Astrid's ATLAS panel: what the first referral mentioned, as Informasjonsguiden reads it. */
 function AstridSide() {
+  return (
+    <>
+      <AtlasPanelHead />
+      <AstridGuide />
+      <Responsibility />
+    </>
+  );
+}
+
+/** Astrid's guide: the GP's own first referral against the priority guideline. In the study it is the one ATLAS part in
+ * the boxes under «Oppgaven din», where the other cases show ATLAS (3.10, B-28); in review mode it stays in the panel. */
+function AstridGuide() {
   const cls = useStyles();
   const { s, t, lang } = useLang();
   const first = cases.astrid.gp.firstReferral!;
   const sections = Object.fromEntries(vocab.sectionOrder.map((sec) => [sec, t(first.sections[sec])]));
   return (
-    <>
-      <AtlasPanelHead />
-      <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }} aria-label={s('guideTitle')} data-section="guide">
-        <h3 style={{ ...typographyStyles.subtitle2, margin: 0 }}>{s('guideTitle')}</h3>
-        <p className={cls.caption}>{s('firstReferralGuide', { date: formatDate(first.sent, lang) })}</p>
-        {/* The GP's own first referral: read as it was when «du» sent it, not as DPS received it (r6F-06). */}
-        <InfoGuide mentioned={referralCriteria(sections)} mode="sent" defaultOpen />
-      </section>
-      <Responsibility />
-    </>
+    <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }} aria-label={s('guideTitle')} data-section="guide">
+      <h3 style={{ ...typographyStyles.subtitle2, margin: 0 }}>{s('guideTitle')}</h3>
+      <p className={cls.caption}>{s('firstReferralGuide', { date: formatDate(first.sent, lang) })}</p>
+      {/* The GP's own first referral: read as it was when «du» sent it, not as DPS received it (r6F-06). */}
+      <InfoGuide mentioned={referralCriteria(sections)} mode="sent" defaultOpen />
+    </section>
   );
 }
 
@@ -187,6 +195,8 @@ function useGpTaskParts(caseId: CaseId, variant: 'consult' | 'referral', on: boo
   const c = cases[caseId];
   const gp = work.gp(caseId);
   if (!on) return { modules: undefined, summaries: undefined };
+  // 3.10 (B-28): Astrid's one ATLAS part, her first referral against the guideline, sits in the boxes like the others'.
+  if (caseId === 'astrid') return { modules: { 3: <AstridGuide /> }, summaries: { 3: s('guideCount', { n: referralCriteria(Object.fromEntries(vocab.sectionOrder.map((sec) => [sec, t(cases.astrid.gp.firstReferral!.sections[sec])]))).length }) } };
   const withDecision = variant === 'consult' && caseId !== 'erlend';
   const mentioned =
     variant === 'referral' ? referralCriteria(draftSections(caseId, gp, (x) => t(x))) : mentionedCriteria(t(c.gp.note.text));
@@ -216,15 +226,16 @@ export function GpConsultation({ caseId }: { caseId: CaseId }) {
   const without = work.withoutAtlas(caseId);
   // Study: the case-only bar carries the placeholder, so the form panel can sit inline beside the case.
   // 3.8: in the study, the ATLAS parts sit in the boxes under «Oppgaven din»; no side panel (Jishnu, 24 November).
-  const inTask = work.mode === 'study' && !without && caseId !== 'astrid';
+  // 3.10 (B-28): Astrid too.
+  const inTask = work.mode === 'study' && !without;
   const side = without
     ? work.mode === 'review'
       ? <AtlasPlaceholder caseId={caseId} />
       : undefined
-    : caseId === 'astrid'
-      ? <AstridSide />
-      : inTask
-        ? undefined
+    : inTask
+      ? undefined
+      : caseId === 'astrid'
+        ? <AstridSide />
         : <AtlasPanelGp caseId={caseId} variant="consult" />;
   const { modules, summaries } = useGpTaskParts(caseId, 'consult', inTask);
   const compact = !without && c.gp.systemReading ? <CompactBand own={gp.placement} reading={readingHeld(work, caseId, c.gp.formPauseBeforeReading) ? undefined : c.gp.systemReading} /> : undefined;

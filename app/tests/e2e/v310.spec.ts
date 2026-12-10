@@ -94,12 +94,20 @@ test('3.10: the referral page has three steps, the record beside it, no pins; a 
   await page.getByRole('radio', { name: 'Henvis', exact: true }).filter({ visible: true }).first().check({ force: true });
   await page.getByRole('button', { name: 'Lagre beslutning' }).filter({ visible: true }).first().click();
   await page.getByRole('button', { name: 'Skriv henvisningen' }).filter({ visible: true }).first().click();
-  await expect(page.locator('[data-referral-steps]')).toHaveAttribute('data-referral-steps', 'fill');
+  // B-28a (3): fields the case leaves empty by design (Kari's «Risikovurdering») are not named or ringed.
+  await expect(page.locator('[data-referral-steps]')).toHaveAttribute('data-referral-steps', 'send');
+  await expect(page.locator('[data-next-field]')).toHaveCount(0);
+  await expect(page.locator('[data-referral-steps]')).not.toContainText('Risikovurdering');
   await expect(page.locator('[data-referral-aside] [data-record-column]')).toBeVisible();
   await expect(page.getByRole('tab', { name: 'Notat og journal' })).toHaveCount(0);
   await expect(page.locator('[data-referral-draft] [data-guide-pin]')).toHaveCount(0);
+  // A field the GP empties is named and ringed; filled again, the line moves on.
+  const first = page.locator('[data-referral-draft] textarea').first();
+  const kept = await first.inputValue();
+  await first.fill('');
+  await expect(page.locator('[data-referral-steps]')).toHaveAttribute('data-referral-steps', 'fill');
   await expect(page.locator('[data-next-field]')).toHaveCount(1);
-  for (let i = 0; i < 5 && (await page.locator('[data-next-field]').count()); i++) await page.locator('[data-next-field] textarea').fill('Ber om vurdering.');
+  await first.fill(kept);
   await expect(page.locator('[data-referral-steps]')).toHaveAttribute('data-referral-steps', 'send');
   await page.getByRole('button', { name: /^Send henvisning/ }).click();
   await expect(page).toHaveURL(/\/studie\/sak\/kari\/henvisning$/);
@@ -126,3 +134,18 @@ test('3.10: Astrid’s new referral: the guide once at the top, no side panel, a
   await page.getByRole('button', { name: /^Send henvisning/ }).click();
   await expect(page).toHaveURL(/\/studie\/sak\/astrid\/oppsummering$/);
 });
+
+for (const role of ['fastlege', 'dps-kliniker'] as const) {
+  test(`3.10 (B-28): Astrid’s ATLAS sits in the task boxes, not a side panel (${role})`, async ({ page }) => {
+    await seed(page, role, 'astrid');
+    await toAtlas(page);
+    // No ATLAS side panel; the guide is the one part in «Oppgaven din».
+    await expect(page.locator('aside[aria-label="ATLAS"]')).toHaveCount(0);
+    await expect(page.locator('[data-task-modules] [data-section="guide"]')).toHaveCount(1);
+    await expect(page.locator('[data-guide-step]')).toHaveCount(1);
+    await expect(page.getByRole('button', { name: 'Vis alle delene' })).toHaveCount(0);
+    // Her own task line and a «Nå» line that fits a guide already open.
+    await expect(page.getByText(role === 'fastlege' ? /Med ATLAS ser du returen med årsaker/ : /Med ATLAS ser du returen inntaksteamet sendte/)).toBeVisible();
+    await expect(page.getByText(/og hva DPS ser etter under hvert/)).toBeVisible();
+  });
+}

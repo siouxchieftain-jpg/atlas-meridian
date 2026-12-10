@@ -245,9 +245,18 @@ export function DpsAssessment({ caseId }: { caseId: CaseId }) {
     afterSend(work, caseId);
   };
   // 3.8: in the study, the ATLAS parts sit in the boxes under «Oppgaven din»; no side panel (Jishnu, 24 November).
-  const inTask = work.mode === 'study' && !without && caseId !== 'astrid';
+  // 3.10 (B-28): Astrid too; her one ATLAS part is the guide on the referral DPS received.
+  const inTask = work.mode === 'study' && !without;
   const sheet = work.mode === 'study';
-  const modules = inTask
+  const astridGuide = (
+    <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }} aria-label={s('guideTitle')} data-section="guide">
+      <h3 style={{ ...typographyStyles.subtitle2, margin: 0 }}>{s('guideTitle')}</h3>
+      <InfoGuide mentioned={received.mentioned} mode="received" defaultOpen />
+    </section>
+  );
+  const modules = inTask && caseId === 'astrid'
+    ? { 3: astridGuide }
+    : inTask
     ? {
         // What the GP was unsure about comes with ATLAS, so it is ATLAS's first part, in the card (review R5).
         1: <GpUnsureBlock received={received} inCard />,
@@ -256,7 +265,9 @@ export function DpsAssessment({ caseId }: { caseId: CaseId }) {
         4: <AtlasPanelDps caseId={caseId} received={received} onSent={onSent} withOutcome only="vurdering" />,
       }
     : undefined;
-  const summaries = inTask
+  const summaries = inTask && caseId === 'astrid'
+    ? { 3: s('guideCount', { n: received.mentioned.length }) }
+    : inTask
     ? {
         2: dps.placement !== undefined ? s(positionKey(dps.placement)) : undefined,
         3: s('guideCount', { n: received.mentioned.length }),
@@ -265,14 +276,11 @@ export function DpsAssessment({ caseId }: { caseId: CaseId }) {
     : undefined;
   let side;
   if (without) side = work.mode === 'review' ? <AtlasPlaceholder caseId={caseId} /> : undefined;
-  else if (caseId === 'astrid')
+  else if (caseId === 'astrid' && !inTask)
     side = (
       <>
         <AtlasPanelHead />
-        <section style={{ display: 'flex', flexDirection: 'column', gap: 8 }} aria-label={s('guideTitle')} data-section="guide">
-          <h3 style={{ ...typographyStyles.subtitle2, margin: 0 }}>{s('guideTitle')}</h3>
-          <InfoGuide mentioned={received.mentioned} mode="received" defaultOpen />
-        </section>
+        {astridGuide}
       </>
     );
   else if (!inTask) side = <AtlasPanelDps caseId={caseId} received={received} onSent={onSent} withOutcome />;
