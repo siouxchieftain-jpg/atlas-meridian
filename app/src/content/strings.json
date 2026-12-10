@@ -4244,8 +4244,8 @@
     "en": "answer the questions on your decision in the form. When the form shows ‘Takk’, press ‘I have answered’"
   },
   "remainAtlasGpKari": {
-    "nb": "velg «Ikke henvis» eller «Henvis» under «Din beslutning» og lagre. Henviser du, skriver og sender du henvisningen",
-    "en": "choose ‘Do not refer’ or ‘Refer’ under ‘Your decision’ and save. If you refer, write and send the referral"
+    "nb": "velg «Henvis» eller «Ikke henvis» under «Din beslutning» og lagre. Henviser du, skriver og sender du henvisningen",
+    "en": "choose ‘Refer’ or ‘Do not refer’ under ‘Your decision’ and save. If you refer, write and send the referral"
   },
   "remainAtlasGpErlend": {
     "nb": "skriv henvisningen, og send den eller lagre utkastet",

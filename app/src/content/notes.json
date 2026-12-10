@@ -94,8 +94,8 @@
       "en": "Your decision"
     },
     "text": {
-      "nb": "Ikke henvis og Henvis har lik vekt, fast rekkefølge og ingen forhåndsvalg, og ingen dialog spør «Er du sikker?», fordi en ekstra bekreftelse på det ene valget gjør det andre til standard. Linjen «Du har det endelige kliniske ansvaret» står ved hver beslutning.",
-      "en": "‘Do not refer’ and ‘Refer’ have equal weight, a fixed order and nothing pre-selected, and no dialogue asks ‘Are you sure?’, because an extra confirmation on one choice makes the other the default. The line ‘You have the final clinical responsibility’ sits beside every decision."
+      "nb": "Henvis og Ikke henvis har lik vekt, fast rekkefølge og ingen forhåndsvalg, og ingen dialog spør «Er du sikker?», fordi en ekstra bekreftelse på det ene valget gjør det andre til standard. Linjen «Du har det endelige kliniske ansvaret» står ved hver beslutning.",
+      "en": "‘Refer’ and ‘Do not refer’ have equal weight, a fixed order and nothing pre-selected, and no dialogue asks ‘Are you sure?’, because an extra confirmation on one choice makes the other the default. The line ‘You have the final clinical responsibility’ sits beside every decision."
     }
   },
   "henvisning-margin": {
