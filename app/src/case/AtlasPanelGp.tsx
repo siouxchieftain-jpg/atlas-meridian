@@ -1,6 +1,6 @@
 import { Button, Divider, Field, makeStyles, tokens, typographyStyles } from '@fluentui/react-components';
 import { ArrowForward20Regular, ArrowRight16Regular, PauseCircle20Regular } from '@fluentui/react-icons';
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { CaseId } from '../content/types';
 import { cases } from '../content';
 import { useLang } from '../i18n/i18n';
@@ -138,6 +138,11 @@ function FormPauseCard({ caseId }: { caseId: CaseId }) {
   // 3.9 (check 14, C14-09): «Jeg har svart» only after the form has been opened from here.
   const [opened, setOpened] = useState(false);
   const ready = opened || work.formSent(caseId);
+  // Check 32: the mark moving remounts the buttons; focus goes on to «Jeg har svart» rather than to the page.
+  const doneRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (ready && document.activeElement === document.body) doneRef.current?.focus({ preventScroll: true });
+  }, [ready]);
   return (
     <div className={cls.section} data-form-pause="" role="group" aria-label={s('formPauseTitle')}>
       <h4 className={cls.h3}>{s('formPauseTitle')}</h4>
@@ -150,7 +155,7 @@ function FormPauseCard({ caseId }: { caseId: CaseId }) {
           </Button>
         </NextMark>
         <NextMark on={ready}>
-          <Button appearance={ready ? 'primary' : 'secondary'} icon={<ArrowRight16Regular />} iconPosition="after" disabledFocusable={!ready} onClick={() => ready && work.formPause?.(caseId, false)}>
+          <Button ref={doneRef} appearance={ready ? 'primary' : 'secondary'} icon={<ArrowRight16Regular />} iconPosition="after" disabledFocusable={!ready} onClick={() => ready && work.formPause?.(caseId, false)}>
             {s('formPauseDone')}
           </Button>
         </NextMark>

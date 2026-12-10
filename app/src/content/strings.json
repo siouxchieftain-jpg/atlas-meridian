@@ -4295,6 +4295,10 @@
     "nb": "Notat og journal",
     "en": "Note and record"
   },
+  "nextWriteSend": {
+    "nb": "skriv henvisningen, og send den eller lagre utkastet",
+    "en": "write the referral, and send it or save the draft"
+  },
   "remainSecondReferral": {
     "nb": "skriv den nye henvisningen, og send den eller lagre utkastet",
     "en": "write the new referral, and send it or save the draft"

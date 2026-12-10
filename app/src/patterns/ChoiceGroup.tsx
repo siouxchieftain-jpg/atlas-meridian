@@ -59,7 +59,7 @@ const useStyles = makeStyles({
   dotOn: {
     border: `2px solid ${tokens.colorBrandBackground}`,
     backgroundColor: tokens.colorBrandBackground,
-    '@media (forced-colors: active)': { border: '2px solid Highlight', backgroundColor: 'Highlight', forcedColorAdjust: 'none' },
+    '@media (forced-colors: active)': { border: '2px solid Highlight', backgroundColor: 'Highlight', color: 'HighlightText', forcedColorAdjust: 'none' },
   },
   // An ordered scale (Din trygghet nå): the steps in one row, equal widths, in the order of the scale.
   scaleRow: { gap: tokens.spacingHorizontalXS },

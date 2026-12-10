@@ -46,7 +46,9 @@ test('a GP completes the whole study on the panel route, with the right locked v
   // 3.9.1 (B-11): the form opens at the questions on the decision; the reply waits for «Jeg har svart».
   await expect(panel(page)).toBeVisible();
   await expect(page.getByRole('button', { name: 'Fortsett' })).toHaveCount(0);
-  await expect(page.getByText('Svaret fra DPS vises når du har svart på spørsmålene om beslutningen din', { exact: false }).first()).toBeVisible();
+  // 3.10 (B-27, 9): no «Sendt» page; the referral page says it was sent, and the box in its head asks for the questions.
+  await expect(page.locator('[data-referral-sent-line]')).toBeVisible();
+  await expect(page.locator('[data-decision-pause]')).toBeVisible();
   // Through the decision page to the stop page: one press goes on, with no second question (check 16).
   await frame(page).locator('#next').click();
   await frame(page).locator('#next').click();

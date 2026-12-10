@@ -554,6 +554,7 @@ export function TaskParts({
   doneTask,
   finalStep,
   waiting = false,
+  quiet = false,
 }: {
   caseId: string;
   role: 'gp' | 'dps';
@@ -561,6 +562,8 @@ export function TaskParts({
   task: string;
   /** 3.10 (B-27, 3): ATLAS waits for the form (a form pause shows): the next-part button keeps its place but not the mark. */
   waiting?: boolean;
+  /** Check 32: another box on the page holds the mark (the questions on the decision): no mark in the task parts. */
+  quiet?: boolean;
   note?: ReactNode;
   modules: Partial<Record<number, ReactNode>>;
   summaries?: Partial<Record<number, string>>;
@@ -700,7 +703,7 @@ export function TaskParts({
                 {!showAll && next && (
                   <div className={cls.foot}>
                     {/* The form pause sits in the guide's part: while it waits there, it holds the mark (B-27, 3). */}
-                    <NextMark on={!(waiting && /guide"/.test(m.selector))}>
+                    <NextMark on={!quiet && !(waiting && /guide"/.test(m.selector))}>
                       <Button appearance={waiting && /guide"/.test(m.selector) ? 'secondary' : 'primary'} size="large" icon={<ArrowRight20Regular />} iconPosition="after" onClick={() => open(next.n, true)}>
                         {s('taskNextPart', { part: boxLabel(next) })}
                       </Button>
@@ -709,7 +712,7 @@ export function TaskParts({
                 )}
                 {!showAll && last && (
                   <div className={cls.foot}>
-                    <NextMark on>
+                    <NextMark on={!quiet}>
                       <Button appearance="primary" size="large" icon={<ArrowRight20Regular />} iconPosition="after" onClick={finalStep.onClick}>
                         {finalStep.label}
                       </Button>
@@ -721,7 +724,7 @@ export function TaskParts({
           })}
           {showAll && allDone && finalStep && (
             <div className={cls.foot}>
-              <NextMark on>
+              <NextMark on={!quiet}>
                 <Button appearance="primary" size="large" icon={<ArrowRight20Regular />} iconPosition="after" onClick={finalStep.onClick}>
                   {finalStep.label}
                 </Button>

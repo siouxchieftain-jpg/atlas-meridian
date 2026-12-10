@@ -96,7 +96,8 @@ const useStyles = makeStyles({
   },
   stepNumNow: { backgroundColor: band.systemMarker.colour, color: '#FFFFFF' },
   stepNumDone: { backgroundColor: tokens.colorNeutralForeground2, color: '#FFFFFF' },
-  stepHint: { fontWeight: tokens.fontWeightRegular, color: tokens.colorPaletteRedForeground1 },
+  // Check 32: neutral, not red: an empty field is not an error.
+  stepHint: { fontWeight: tokens.fontWeightRegular, color: tokens.colorNeutralForeground2 },
   // 3.10 (B-27, 7): the guide once, in the referral, in the ATLAS card's frame (Astrid's new referral).
   strip: {
     display: 'flex',
@@ -283,17 +284,18 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
       {/* The referral's own heading, so its sections are not heard as part of what stands above them (r10A-02). */}
       <h2 style={srOnly}>{s('secReferral')}</h2>
       {showSteps && (
-        <ol className={cls.steps} aria-label={s('refStepsLabel')} data-referral-steps={stepNow}>
+        <ol className={cls.steps} role="list" aria-label={s('refStepsLabel')} data-referral-steps={stepNow}>
           {steps.map((st, i) => {
             const now = st.key === stepNow;
             const done = st.key === 'fill' && stepNow !== 'fill';
             return (
-              <li key={st.key} className={mergeClasses(cls.step, now && cls.stepNow)} aria-current={now ? 'step' : undefined}>
+              <li key={st.key} className={mergeClasses(cls.step, now && cls.stepNow)} aria-current={now ? 'step' : undefined} data-step-done={done ? '' : undefined}>
                 <span className={mergeClasses(cls.stepNum, now && cls.stepNumNow, done && cls.stepNumDone)} aria-hidden="true">
                   {i + 1}
                 </span>
                 <span>
                   {st.label}
+                  {done && <span style={srOnly}> ({s('done')})</span>}
                   {st.key === 'fill' && emptyLabels.length > 0 && <span className={cls.stepHint}> · {s(emptyLabels.length === 1 ? 'refStepEmptyOne' : 'refStepEmptyMany', { list: emptyLabels.join(', ') })}</span>}
                 </span>
               </li>

@@ -18,7 +18,6 @@ import { PreviousReferralCard } from './record';
 import { Responsibility } from './AtlasPanelGp';
 import { sectionText } from './ReferralEditor';
 import { useWidth } from '../patterns/useWidth';
-import { SentGoOn } from './SentGoOn';
 
 const useStyles = makeStyles({
   letter: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalM },
@@ -430,8 +429,7 @@ export function DpsOutcomeSection({ caseId, onSent }: { caseId: CaseId; onSent: 
             <ProvenanceChip source="own" />
           </div>
           <SentAssessment outcome={dps.outcome} date={dps.sentDate ?? DPS_TODAY} w={dps} />
-          {/* 3.10 (B-27, 9): the way on from here, once the form no longer waits (no «Sendt» page in the study). */}
-          <SentGoOn caseId={caseId} />
+          {/* 3.10 (B-27, 9): the page's own «Fortsett» (DpsAssessment) is the way on once the form no longer waits. */}
         </>
       ) : (
         <>

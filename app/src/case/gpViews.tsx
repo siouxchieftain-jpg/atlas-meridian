@@ -59,6 +59,8 @@ const useStyles = makeStyles({
     display: 'flex',
     flexDirection: 'column',
     gap: '8px',
+    // Check 32: under the referral (narrow), no own scroll box.
+    '@media (max-width: 1279px)': { position: 'static', maxHeight: 'none', overflowY: 'visible' },
   },
 });
 

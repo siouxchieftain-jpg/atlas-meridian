@@ -231,7 +231,10 @@ export function AtlasTaskBar({
   const next =
     work.viewer === 'gp' && phase === 'atlas' && view === 'konsultasjon' && gp.decisionSaved && gp.decision === 'henvis'
       ? s('nextWriteReferral')
-      : key
+      : // 3.10 (B-27, 8): on the referral page itself, the line names the writing, not the decision before it.
+        work.viewer === 'gp' && phase === 'atlas' && view === 'henvisning' && caseId !== 'erlend' && gp.decisionSaved && gp.decision === 'henvis' && !gp.referral
+        ? s('nextWriteSend')
+        : key
         ? s(key)
         : undefined;
   return (
@@ -257,6 +260,8 @@ export function AtlasTaskBar({
         note={note}
         // 3.10 (B-27, 3): while «Systemets vurdering» waits for the form, the form pause carries the one «Trykk her».
         waiting={work.viewer === 'gp' && readingHeld(work, caseId, c.gp.formPauseBeforeReading)}
+        // Check 32: while the box for the questions on the decision shows (page 2), it holds the one mark.
+        quiet={phase === 'page2'}
       />
     </Silent>
   );

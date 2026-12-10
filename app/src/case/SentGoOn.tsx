@@ -43,12 +43,15 @@ export function afterSend(work: WorkApi, caseId: CaseId) {
     return;
   }
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  window.setTimeout(() => {
-    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    const target = document.querySelector<HTMLElement>('[data-decision-pause]') ?? document.querySelector<HTMLElement>('[data-case-remaining]');
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  // Check 32: the box may draw a moment after the send; look for it for up to a second.
+  let tries = 0;
+  const look = () => {
+    const target = document.querySelector<HTMLElement>('[data-decision-pause]') ?? (tries >= 9 ? document.querySelector<HTMLElement>('[data-case-remaining]') : null);
     if (target) {
       if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
-    }
-  }, 120);
+    } else if (tries++ < 9) window.setTimeout(look, 110);
+  };
+  window.setTimeout(look, 80);
 }
