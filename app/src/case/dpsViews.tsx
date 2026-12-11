@@ -17,7 +17,7 @@ import { CaseTitle } from './CaseTitle';
 import { AtlasPanelDps, FinalChoiceSection, GpUnsureBlock, ReferralLetter, receivedReferral } from './dpsParts';
 import { Composer, StructuredReturnView, ThreadView } from './Thread';
 import { useCaseStatus } from './useCaseStatus';
-import { SentGoOn, afterSend } from './SentGoOn';
+import { afterSend } from './SentGoOn';
 import { useWidth } from '../patterns/useWidth';
 import { size } from '../theme/constants';
 
@@ -189,14 +189,14 @@ function AstridDps({ without }: { without: boolean }) {
               <h3 style={{ ...typographyStyles.subtitle2, margin: 0 }}>{s('yourAnswer')}</h3>
               <p className={cls.answered}>{dps.answer}</p>
               <p className={cls.caption}>{s('sentOn', { date: formatDate(dps.sentDate ?? q.date, lang) })}</p>
-              <SentGoOn caseId="astrid" />
             </>
           ) : dps.answerSkipped ? (
             <>
               <p className={mergeClasses(cls.caption, cls.afterSkip)} data-after-composer="" tabIndex={-1}>
                 {s('answerSkipped')}
               </p>
-              {!work.held('astrid') && (
+              {/* 3.10 (end walk): in the study the task card holds the way on. */}
+              {!work.held('astrid') && work.mode !== 'study' && (
                 <Actions>
                   <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => navigate(work.casePath('astrid', status.next))}>
                     {s('continue')}
@@ -349,9 +349,10 @@ export function DpsAssessment({ caseId }: { caseId: CaseId }) {
               {!without && !inTask && <GpUnsureBlock received={received} />}
             </div>
           )}
-          {dps.sent && !work.held(caseId) && (
+          {dps.sent && !work.held(caseId) && !inTask && (
             <Actions>
-              <NextMark on={work.mode === 'study'}>
+              {/* 3.10 (end walk): in the study the task card holds the marked way on; this one stays for those at the foot. */}
+              <NextMark on={work.mode === 'study' && !inTask}>
                 <Button appearance="primary" size="large" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => navigate(work.casePath(caseId, status.next === 'vurdering' ? 'dialog' : status.next))}>
                   {s('continue')}
                 </Button>

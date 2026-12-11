@@ -112,8 +112,9 @@ export function DecisionSection({ caseId }: { caseId: CaseId }) {
         </p>
       )}
       {gp.decisionSaved && <p className={cls.status}>{savedLine}</p>}
-      {gp.decisionSaved && chosen === 'behold' && !work.held(caseId) && (
+      {gp.decisionSaved && chosen === 'behold' && !work.held(caseId) && work.mode !== 'study' && (
         <div className={cls.row}>
+          {/* 3.10 (end walk): in the study the task card holds the way on, so this shows in review mode only. */}
           <NextMark on>
             <Button appearance="primary" size="large" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.go(work.casePath(caseId, status.next))}>
               {s('continue')}
@@ -138,6 +139,8 @@ function FormPauseCard({ caseId }: { caseId: CaseId }) {
   // 3.9 (check 14, C14-09): «Jeg har svart» only after the form has been opened from here.
   const [opened, setOpened] = useState(false);
   const ready = opened || work.formSent(caseId);
+  // 3.10 (end walk): once the case is past its ATLAS work, the task card holds the one mark.
+  const marks = work.phase(caseId) === 'atlas';
   // Check 32: the mark moving remounts the buttons; focus goes on to «Jeg har svart» rather than to the page.
   const doneRef = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -149,12 +152,12 @@ function FormPauseCard({ caseId }: { caseId: CaseId }) {
       <p className={cls.status}>{s('formPauseText')}</p>
       <div className={cls.row}>
         {/* 3.10 (B-27, 3): one «Trykk her», on the press that is possible now: «Åpne skjemaet» first, then «Jeg har svart». */}
-        <NextMark on={!ready}>
+        <NextMark on={marks && !ready}>
           <Button appearance={ready ? 'secondary' : 'primary'} onClick={() => { setOpened(true); work.formPause?.(caseId, true); }}>
             {s('formPauseOpen')}
           </Button>
         </NextMark>
-        <NextMark on={ready}>
+        <NextMark on={marks && ready}>
           <Button ref={doneRef} appearance={ready ? 'primary' : 'secondary'} icon={<ArrowRight16Regular />} iconPosition="after" disabledFocusable={!ready} onClick={() => ready && work.formPause?.(caseId, false)}>
             {s('formPauseDone')}
           </Button>

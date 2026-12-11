@@ -216,7 +216,8 @@ export function AtlasTaskBar({
   const held = !browseFlag() && host?.form?.caseId === caseId && host.form.stage === 'held';
   const note = held ? (
     <p style={{ margin: 0 }} data-form-held="">
-      {s('formRestLater')}.
+      {/* 3.10 (end walk): once the decision questions are answered, ATLAS asks for the form no more before the summary. */}
+      {phase === 'reply' ? s('formRestOnSummary') : s('formRestLater')}.
     </p>
   ) : undefined;
   if (!modules)
@@ -237,6 +238,18 @@ export function AtlasTaskBar({
         : key
         ? s(key)
         : undefined;
+  // 3.10 (end walk): after «Jeg har svart» the case is past its ATLAS work; the card holds the way on.
+  const goOn =
+    phase === 'reply' && !work.sandbox && !work.held(caseId) && status.next !== view
+      ? {
+          label: s('continue'),
+          onClick: () => {
+            const to = status.next === 'vurdering' ? 'dialog' : status.next;
+            if (to === 'oppsummering') work.toSummary(caseId);
+            else navigate(work.casePath(caseId, to));
+          },
+        }
+      : undefined;
   return (
     <Silent>
       <TaskParts
@@ -264,7 +277,8 @@ export function AtlasTaskBar({
         // 3.10 (B-27, 3): while «Systemets vurdering» waits for the form, the form pause carries the one «Trykk her».
         waiting={work.viewer === 'gp' && readingHeld(work, caseId, c.gp.formPauseBeforeReading)}
         // Check 32: while the box for the questions on the decision shows (page 2), it holds the one mark.
-        quiet={phase === 'page2'}
+        quiet={phase === 'page2' || !!goOn}
+        goOn={goOn}
         nowText={
           caseId === 'astrid'
             ? { 3: s(work.viewer === 'gp' ? 'astridGuideNowGp' : 'astridGuideNowDps') }

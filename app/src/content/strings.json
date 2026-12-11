@@ -1731,6 +1731,10 @@
     "nb": "Kontakt: {{contact}}",
     "en": "Contact: {{contact}}"
   },
+  "formRestOnSummary": {
+    "nb": "Resten av skjemaet svarer du på i oppsummeringen",
+    "en": "You answer the rest of the form on the summary"
+  },
   "formRestLater": {
     "nb": "Skjemaet åpnes igjen når ATLAS ber om det, og resten på oppsummeringen",
     "en": "The form opens again when ATLAS asks you to, and the rest on the summary"

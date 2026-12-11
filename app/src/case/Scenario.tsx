@@ -83,7 +83,7 @@ export function remainingKey(
       // only that; after a referral the GP has DPS's reply, after Behold or a kept draft the GP's plan.
       if (status?.complete) return 'remainSummary';
       if (role === 'gp') {
-        if (caseId === 'torbjorn') return 'remainSummary';
+        // Check 37: Torbjørn's way on follows Kari's (the line must name where «Fortsett» goes).
         // 3.10 (B-27, 8): on the new referral after «Henvis på nytt», the line names that work, not the plan.
         if (gp?.planSaved && gp.plan === 'henvisPaNytt' && !gp.secondReferral) return 'remainSecondReferral';
         if (caseId === 'astrid') return 'remainReplyGpPlan';

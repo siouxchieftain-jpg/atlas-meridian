@@ -357,8 +357,13 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
         await expect(card).toHaveCount(0);
         await expect(form.getByText('Takk. Gå tilbake til ATLAS og trykk «Jeg har svart».')).toBeVisible();
         await expect(pause.locator('[data-next-mark]')).toHaveCount(1);
+        // 3.10 (end walk): at «Takk» the form's «Neste» carries no mark; ATLAS's «Jeg har svart» is the one.
+        await expect(form.locator('[data-next-mark]')).toHaveCount(0);
         await done.click();
         await expect(pause).toHaveCount(0);
+        // 3.10 (end walk): then the task card holds the one way on, marked.
+        await expect(page.locator('[data-task-go-on]')).toBeVisible();
+        await expect(page.locator('[data-next-mark]').filter({ visible: true })).toHaveCount(1);
         await expect(page.locator('[data-case-remaining]').first()).not.toContainText('spørsmålene om beslutningen din');
         return;
       }

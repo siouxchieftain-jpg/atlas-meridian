@@ -15,6 +15,7 @@ import { useLang } from '../i18n/i18n';
 import { guide, size } from '../theme/constants';
 import { NextMark } from '../patterns/basics';
 import { findForm, PreviewForm } from './PreviewForm';
+import { decisionStopPossible } from './decisionStop';
 import { BrowseForm } from './browse';
 import { browseFlag } from '../state/persist';
 import { useFormHost } from './formHost';
@@ -584,7 +585,9 @@ export function FormPanel({ actions }: { actions: FormPanelActions | null }) {
                 locked={form.locked}
                 onPageChange={host.previewPageChanged}
                 onSent={host.previewSent}
-                markForward={!showCard && !showDecisionCard}
+                // 3.10 (end walk): at the decision stop («Takk. Gå tilbake til ATLAS …») the one mark is ATLAS's «Jeg har
+                // svart», not the form's «Neste».
+                markForward={!showCard && !showDecisionCard && !(caseForm && stage === 'mid' && decisionStopPossible({ route: form.route, pageIndex: form.pageIndex, pageChanges: form.pageChanges }, findForm(form.formKey)))}
                 resumed={caseForm && stage === 'rest'}
               />
             </div>

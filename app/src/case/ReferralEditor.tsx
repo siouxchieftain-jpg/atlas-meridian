@@ -19,7 +19,7 @@ import { DesignNote, GrowingTextarea, ProvenanceChip, srOnly } from '../patterns
 import { focusAfterOverlay, useAtlasAnnounce } from '../patterns/announce';
 import { Responsibility } from './AtlasPanelGp';
 import { useCaseStatus } from './useCaseStatus';
-import { SentGoOn, afterSend } from './SentGoOn';
+import { afterSend } from './SentGoOn';
 
 /** Check 32, point 2: 'all' (B-27) | 'count' | 'notByDesign' (Jishnu, B-28a, 10 Dec). Changed only on his ruling. */
 const STEP_LINE_EMPTY: 'all' | 'count' | 'notByDesign' = 'notByDesign'; // B-28a (3)
@@ -411,7 +411,6 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
           <p className={cls.sentLine} ref={sentRef} tabIndex={-1} data-referral-sent-line={sent ? '' : undefined}>
             {sent ? s('referralSentOn', { date: formatDate((second ? gp.secondReferralDate : gp.referralDate) ?? GP_TODAY, lang) }) : status === 'draft' ? s('draftSaved') : s('formStepDone')}
           </p>
-          {sent && !second && <SentGoOn caseId={caseId} />}
         </>
       ) : (
         <div className={cls.buttons}>
@@ -427,7 +426,8 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
       {/* The hold choice says what it means (C2 b): a GP may otherwise read it as «finish later». */}
       {!readOnly && status !== 'draft' && <p className={cls.caption}>{second ? s('draftMeansSecond') : caseId === 'torbjorn' ? s('draftMeansShort') : s('draftMeans')}</p>}
       {!readOnly && status === 'draft' && <p className={cls.caption}>{s('draftSaved')}</p>}
-      {status === 'draft' && !second && !work.held(caseId) && (
+      {/* 3.10 (end walk): in the study the task card holds the way on. */}
+      {status === 'draft' && !second && !work.held(caseId) && work.mode !== 'study' && (
         <div className={cls.buttons}>
           <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.go(work.casePath(caseId, caseStat.next))}>
             {s('continue')}

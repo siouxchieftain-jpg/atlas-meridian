@@ -566,7 +566,11 @@ export function TaskParts({
   waiting = false,
   quiet = false,
   nowText,
+  goOn,
 }: {
+  /** 3.10 (end walk): once the case is past its ATLAS work (the form answered), the card says what is next and holds the
+   * one way on, so no one has to look for «Fortsett» further down the page. */
+  goOn?: { label: string; onClick: () => void };
   /** 3.10 (B-28): the «Nå» line for a part, where a case's part reads differently (Astrid's guide opens with its detail). */
   nowText?: Partial<Record<number, string>>;
   caseId: string;
@@ -654,7 +658,16 @@ export function TaskParts({
         {/* While the strip is on screen, it says what is left; the title's «Gjenstår» would repeat it (review R7, R8). */}
         <style>{'[data-case-remaining]{display:none}'}</style>
         <span className={base.eyebrow}>{s('guideTask')}</span>
-        <p style={{ margin: 0 }}>{(allDone || lastDone) && doneTask ? doneTask : TASKS[`${role}/${view}`] ? t(TASKS[`${role}/${view}`]) : task}</p>
+        <p style={{ margin: 0 }}>{(allDone || lastDone || goOn) && doneTask ? doneTask : TASKS[`${role}/${view}`] ? t(TASKS[`${role}/${view}`]) : task}</p>
+        {goOn && (
+          <div>
+            <NextMark on>
+              <Button appearance="primary" size="large" icon={<ArrowRight20Regular />} iconPosition="after" onClick={goOn.onClick} data-task-go-on="">
+                {goOn.label}
+              </Button>
+            </NextMark>
+          </div>
+        )}
         {note}
         <ol className={cls.row} aria-label={s('guideStepsHere')} ref={rowRef}>
           {parts.map((m) => {
@@ -709,7 +722,7 @@ export function TaskParts({
             </Button>
           )}
         </div>
-        {!showAll && current && !isDone(st, current.n) && (
+        {!showAll && !goOn && current && !isDone(st, current.n) && (
           <p className={cls.now}>
             <span className={cls.nowLabel}>{s('taskNow')}:</span> {nowText?.[current.n] ?? t(current.do)}
           </p>

@@ -132,7 +132,8 @@ function AstridReturn() {
             }}
           />
         )}
-        {(question || gp.skippedMessage) && !work.held('astrid') && (
+        {/* 3.10 (end walk): in the study the task card holds the way on. */}
+        {(question || gp.skippedMessage) && !work.held('astrid') && work.mode !== 'study' && (
           <Actions>
             <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => navigate(work.casePath('astrid', status.next))}>
               {s('continue')}
