@@ -533,7 +533,16 @@ const useParts = makeStyles({
     fontSize: tokens.fontSizeBase200,
     fontWeight: tokens.fontWeightBold,
   },
-  badgeDone: { backgroundImage: 'none', backgroundColor: tokens.colorPaletteGreenForeground1, color: '#FFFFFF' },
+  badgeDone: {
+    backgroundImage: 'none',
+    backgroundColor: tokens.colorPaletteGreenForeground1,
+    color: '#FFFFFF',
+    // 3.10.5 (live test 17 Dec, L2): the tick pops in when a part is done.
+    animationName: { from: { transform: 'scale(0.4)' }, '70%': { transform: 'scale(1.15)' }, to: { transform: 'scale(1)' } },
+    animationDuration: '260ms',
+    animationTimingFunction: 'ease-out',
+    '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
+  },
   // Soft hyphens in the box labels break long words at the joint (review N1); no break inside a word.
   label: { minWidth: 0, display: 'flex', flexDirection: 'column', hyphens: 'manual' },
   tickWide: { display: 'inline-flex', '@media (max-width: 639px)': { display: 'none' } },
@@ -546,6 +555,33 @@ const useParts = makeStyles({
   nowLabel: { fontWeight: tokens.fontWeightSemibold, color: guide.ink },
   parts: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalL },
   part: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalM },
+  // 3.10.5 (L2): the next part slides in from the side it lies on, under half a second; none with reduced motion.
+  slideFwd: {
+    animationName: { from: { opacity: 0, transform: 'translateX(36px)' }, to: { opacity: 1, transform: 'translateX(0)' } },
+    animationDuration: '340ms',
+    animationTimingFunction: 'ease-out',
+    '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
+  },
+  slideBack: {
+    animationName: { from: { opacity: 0, transform: 'translateX(-36px)' }, to: { opacity: 1, transform: 'translateX(0)' } },
+    animationDuration: '340ms',
+    animationTimingFunction: 'ease-out',
+    '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
+  },
+  // 3.10.5 (L2): progress as a segmented bar, one segment a part, filled as parts are done.
+  bar: { display: 'grid', gap: '4px', marginBlock: `${tokens.spacingVerticalXS} 0` },
+  seg: { height: '6px', borderRadius: '3px', backgroundColor: tokens.colorNeutralStroke2, overflow: 'hidden' },
+  segFill: {
+    display: 'block',
+    height: '100%',
+    width: '0%',
+    backgroundColor: tokens.colorBrandBackground,
+    transitionProperty: 'width',
+    transitionDuration: '350ms',
+    transitionTimingFunction: 'ease-out',
+    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0ms' },
+  },
+  segFull: { width: '100%' },
   partAll: { paddingTop: tokens.spacingVerticalL, borderTop: `1px solid ${tokens.colorNeutralStroke2}`, ':first-child': { paddingTop: 0, borderTop: 'none' } },
   foot: { display: 'flex', justifyContent: 'flex-end', paddingTop: tokens.spacingVerticalM, borderTop: `1px solid ${tokens.colorNeutralStroke2}` },
   allDone: { ...typographyStyles.body1Strong, display: 'flex', alignItems: 'center', gap: '8px', margin: 0, color: tokens.colorNeutralForeground1 },
@@ -620,6 +656,8 @@ export function TaskParts({
     const id = window.setTimeout(() => set({ auto: { ...state.auto, [doneKey(single)]: true } }), 1200);
     return () => window.clearTimeout(id);
   }, [single]);
+  // The way the last move went, so the next part slides in from its own side (L2); none before the first move.
+  const [slide, setSlide] = useState<'fwd' | 'back' | null>(null);
   const openedAt = useRef<{ n: number; at: number }>({ n: active, at: Date.now() });
   useEffect(() => {
     openedAt.current = { n: active, at: Date.now() };
@@ -647,7 +685,10 @@ export function TaskParts({
   const open = (n: number, scrollRow: boolean) => {
     if (!showAll) leave();
     setStarted(true);
-    if (!showAll) setActive(n);
+    if (!showAll) {
+      if (n !== active) setSlide(n > active ? 'fwd' : 'back');
+      setActive(n);
+    }
     focusPart(n, scrollRow);
   };
   const current = parts.find((m) => m.n === active);
@@ -669,6 +710,15 @@ export function TaskParts({
           </div>
         )}
         {note}
+        {parts.length > 1 && (
+          <div className={cls.bar} style={{ gridTemplateColumns: `repeat(${parts.length}, minmax(0, 1fr))` }} aria-hidden="true" data-task-bar={doneCount}>
+            {parts.map((m) => (
+              <span key={m.n} className={cls.seg}>
+                <span className={mergeClasses(cls.segFill, isDone(st, m.n) && cls.segFull)} />
+              </span>
+            ))}
+          </div>
+        )}
         <ol className={cls.row} aria-label={s('guideStepsHere')} ref={rowRef}>
           {parts.map((m) => {
             const done = isDone(st, m.n);
@@ -735,7 +785,12 @@ export function TaskParts({
             const next = nextFor(m);
             const last = !next && isDone(st, m.n) && finalStep && allDone;
             return (
-              <div key={m.n} id={`task-part-${m.n}`} className={mergeClasses(cls.part, showAll && cls.partAll)} hidden={!showAll && m.n !== active}>
+              <div
+                key={m.n}
+                id={`task-part-${m.n}`}
+                className={mergeClasses(cls.part, showAll && cls.partAll, !showAll && m.n === active && slide === 'fwd' && cls.slideFwd, !showAll && m.n === active && slide === 'back' && cls.slideBack)}
+                hidden={!showAll && m.n !== active}
+              >
                 {modules[m.n]}
                 {!showAll && next && (
                   <div className={cls.foot}>
