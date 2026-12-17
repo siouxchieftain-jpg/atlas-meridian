@@ -106,7 +106,8 @@ const useStyles = makeStyles({
     borderTop: `1px solid ${tokens.colorNeutralStroke2}`,
   },
   footNote: { ...typographyStyles.caption1, margin: 0, color: tokens.colorNeutralForeground2 },
-  footActions: { display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' },
+  // Live test 17 Dec: the buttons line up at the foot, so the «Trykk her» tag above the first does not push it below «Ikke nå».
+  footActions: { display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'flex-end' },
 });
 
 function Tile({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {

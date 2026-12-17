@@ -76,7 +76,24 @@ const useStyles = makeStyles({
   // B-26: the facts sit beside the task, not at the panel's far edge with an empty field between.
   introGridWide: { gridTemplateColumns: 'minmax(0, 600px) minmax(260px, 400px)', justifyContent: 'start' },
   // 3.10.1: with room, «Slik gjør du det her» takes the head's empty third column.
-  introGridThree: { gridTemplateColumns: 'minmax(0, 600px) minmax(240px, 360px) minmax(240px, 360px)' },
+  // 3.10.3 (Jishnu, 17 Dec): the guide on the head's right edge, apart from the case's facts, on the organza.
+  introGridThree: { gridTemplateColumns: 'minmax(0, 600px) minmax(240px, 400px) minmax(300px, 1fr)', justifyContent: 'stretch' },
+  // The organza comes down the head's right side behind the guide, fading into the white to the left and at the foot.
+  bandSide: {
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    right: 0,
+    width: '46%',
+    zIndex: -1,
+    backgroundImage: `linear-gradient(90deg, ${tokens.colorNeutralBackground1} 0%, rgba(255, 255, 255, 0) 38%), linear-gradient(180deg, rgba(255, 255, 255, 0) 55%, ${tokens.colorNeutralBackground1} 100%), ${guideImage}`,
+    backgroundSize: 'auto, auto, cover',
+    backgroundPosition: '0 0, 0 0, 30% 40%',
+    backgroundRepeat: 'no-repeat',
+    pointerEvents: 'none',
+    '@media (forced-colors: active)': { display: 'none' },
+    '@media print': { display: 'none' },
+  },
   // 3.10.2 (Jishnu, 17 Dec): the guide as a card of its own, apart from the case text.
   pg: {
     minWidth: 0,
@@ -90,12 +107,19 @@ const useStyles = makeStyles({
     position: 'relative',
     zIndex: 1,
   },
-  pgWide: {},
+  pgWide: {
+    justifySelf: 'end',
+    width: '100%',
+    maxWidth: '460px',
+    backgroundColor: 'rgba(255, 255, 255, 0.78)',
+    backdropFilter: 'blur(6px)',
+    boxShadow: tokens.shadow8,
+  },
   pgHead: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, marginBlockEnd: tokens.spacingVerticalS },
   pgIcon: { display: 'inline-flex', color: tokens.colorBrandForeground1 },
-  pgTitle: { ...typographyStyles.body1Strong, margin: 0, color: tokens.colorNeutralForeground1 },
+  pgTitle: { ...typographyStyles.subtitle2, margin: 0, color: tokens.colorNeutralForeground1 },
   pgCount: { ...typographyStyles.caption1, marginInlineStart: 'auto', color: tokens.colorBrandForeground2 },
-  pgList: { margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '2px', ...typographyStyles.body1 },
+  pgList: { margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '4px', ...typographyStyles.body2 },
   pgStep: { display: 'flex', gap: tokens.spacingHorizontalS, alignItems: 'flex-start', paddingBlock: '3px', color: tokens.colorNeutralForeground1 },
   pgDone: { color: tokens.colorNeutralForeground3, textDecorationLine: 'line-through' },
   pgNow: {
@@ -207,6 +231,7 @@ export function CaseTitle({
   return (
     <section className={mergeClasses(cls.card, intro && cls.intro)} aria-label={s('patientLabel')} data-case-head={intro ? caseId : undefined}>
       {intro && <div className={mergeClasses(cls.band, CUT[caseId]?.mirror && cls.mirror)} style={{ backgroundPosition: `0 0, ${CUT[caseId]?.at ?? 'center 42%'}` }} aria-hidden="true" data-case-band={caseId} />}
+      {intro && threeCols && <div className={cls.bandSide} aria-hidden="true" data-case-band-side="" />}
       <div className={cls.crumbRow}>
         <Breadcrumbs items={items} label={s('breadcrumbs')} />
         {work.mode === 'study' && <CaseBack caseId={caseId} />}
