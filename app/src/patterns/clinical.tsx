@@ -10,6 +10,7 @@ import {
   typographyStyles,
 } from '@fluentui/react-components';
 import {
+  BookOpen16Regular,
   CheckmarkCircle16Filled,
   ChevronDown16Regular,
   ChevronRight16Regular,
@@ -36,21 +37,60 @@ const useGuide = makeStyles({
   count: { ...typographyStyles.body1Strong, color: tokens.colorNeutralForeground1 },
   hint: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3 },
   // 3.10 (B-27, 2): a reading width, so «Omtalt» stands near its criterion, not at the far edge of the card.
-  list: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', maxWidth: '640px' },
+  list: { listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', maxWidth: '760px' },
   item: {
     display: 'grid',
     gridTemplateColumns: '20px 1fr auto',
     columnGap: tokens.spacingHorizontalS,
-    alignItems: 'start',
-    paddingBlock: tokens.spacingVerticalXS,
+    alignItems: 'center',
+    paddingBlock: tokens.spacingVerticalS,
     borderTop: `1px solid ${tokens.colorNeutralStroke3}`,
     ...typographyStyles.body1,
   },
-  state: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3, whiteSpace: 'nowrap', '@media (max-width: 400px)': { whiteSpace: 'normal', overflowWrap: 'anywhere' } },
+  // 3.10.4 (live test 17 Dec, L5): the state as a chip, so «Omtalt» and «Ikke funnet» read at a glance.
+  state: {
+    ...typographyStyles.caption1Strong,
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '4px',
+    justifySelf: 'end',
+    paddingInline: tokens.spacingHorizontalS,
+    paddingBlock: '2px',
+    borderRadius: tokens.borderRadiusCircular,
+    whiteSpace: 'nowrap',
+    '@media (max-width: 400px)': { whiteSpace: 'normal', overflowWrap: 'anywhere' },
+  },
+  stateOn: { backgroundColor: tokens.colorNeutralBackground3, color: tokens.colorNeutralForeground1 },
+  stateOff: { border: `1px solid ${tokens.colorNeutralStroke1}`, color: tokens.colorNeutralForeground2 },
+  stateQuiet: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3 },
   looksFor: { gridColumn: '2 / 4', ...typographyStyles.caption1, color: tokens.colorNeutralForeground3 },
-  // 3.9.4: the detail under a criterion: what DPS looks for, where in the guideline it comes from, and the way there.
-  detail: { gridColumn: '2 / 4', display: 'flex', flexDirection: 'column', gap: '2px', ...typographyStyles.caption1, color: tokens.colorNeutralForeground2, paddingBottom: tokens.spacingVerticalXXS },
-  source: { color: tokens.colorNeutralForeground3 },
+  // 3.10.4 (L5, L7): the detail under a criterion opens and closes smoothly, and reads as one block: what DPS looks
+  // for, where in the guideline it comes from, and the way there.
+  detailWrap: {
+    gridColumn: '2 / 4',
+    display: 'grid',
+    gridTemplateRows: '0fr',
+    opacity: 0,
+    transitionProperty: 'grid-template-rows, opacity',
+    transitionDuration: '320ms',
+    transitionTimingFunction: 'ease-out',
+    '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0ms' },
+  },
+  detailWrapOpen: { gridTemplateRows: '1fr', opacity: 1 },
+  detailClip: { overflow: 'hidden', minHeight: 0 },
+  detail: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: tokens.spacingVerticalXS,
+    marginBlockStart: tokens.spacingVerticalS,
+    paddingInline: tokens.spacingHorizontalM,
+    paddingBlock: tokens.spacingVerticalS,
+    borderRadius: tokens.borderRadiusMedium,
+    backgroundColor: tokens.colorNeutralBackground2,
+    borderLeft: `3px solid ${tokens.colorBrandStroke2}`,
+  },
+  detailText: { ...typographyStyles.body1, color: tokens.colorNeutralForeground1, margin: 0 },
+  source: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3, display: 'inline-flex', gap: '6px', alignItems: 'flex-start', margin: 0 },
   icon: { marginTop: '2px', color: tokens.colorNeutralForeground2 },
   toggle: { alignSelf: 'flex-start' },
   more: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground2, margin: 0, paddingTop: tokens.spacingVerticalXS },
@@ -82,6 +122,21 @@ export function InfoGuide({
   const cls = useGuide();
   const { s, t } = useLang();
   const [open, setOpen] = useState(defaultOpen);
+  // The detail stays rendered while it closes, so it can fold away smoothly (L7).
+  const [shown, setShown] = useState(defaultOpen);
+  const closing = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(closing.current), []);
+  const toggleDetail = () => {
+    window.clearTimeout(closing.current);
+    if (!open) {
+      onDetail?.();
+      setShown(true);
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => setOpen(true)));
+    } else {
+      setOpen(false);
+      closing.current = window.setTimeout(() => setShown(false), 340);
+    }
+  };
   const listId = useId();
   const hint =
     mode === 'note' ? s('guideReadsNote') : mode === 'draft' ? s('guideReadsDraft') : mode === 'sent' ? s('guideAsSent') : s('guideAsReceived');
@@ -120,16 +175,23 @@ export function InfoGuide({
               </span>
               <span>{t(vocab.criteria[c].label)}</span>
               {/* The same words as the margin beside a draft: «Ikke funnet ennå» while it is written (r5A-04). */}
-              <span className={cls.state}>{on ? s('mentioned') : mode === 'draft' ? s('notMentionedYet') : s('notMentioned')}</span>
-              {showLooksFor && open && (
-                <span className={cls.detail} data-guide-detail-row={c}>
-                  <span>{t(vocab.criteria[c].dpsLooksFor)}</span>
-                  <span className={cls.source}>{t(vocab.criteria[c].source)}</span>
-                  <Link href={vocab.criteria[c].sourceUrl} target="_blank" rel="noopener noreferrer" className={cls.moreLink}>
-                    {s('guideSourceLink')}
-                    <Open16Regular aria-hidden="true" />
-                  </Link>
-                </span>
+              <span className={mergeClasses(cls.state, on ? cls.stateOn : cls.stateOff)}>{on ? s('mentioned') : mode === 'draft' ? s('notMentionedYet') : s('notMentioned')}</span>
+              {showLooksFor && shown && (
+                <div className={mergeClasses(cls.detailWrap, open && cls.detailWrapOpen)} inert={!open} aria-hidden={!open || undefined}>
+                  <div className={cls.detailClip}>
+                    <div className={cls.detail} data-guide-detail-row={open ? c : undefined}>
+                      <p className={cls.detailText}>{t(vocab.criteria[c].dpsLooksFor)}</p>
+                      <p className={cls.source}>
+                        <BookOpen16Regular aria-hidden="true" style={{ flex: 'none', marginTop: '2px' }} />
+                        <span>{t(vocab.criteria[c].source)}</span>
+                      </p>
+                      <Link href={vocab.criteria[c].sourceUrl} target="_blank" rel="noopener noreferrer" className={cls.moreLink}>
+                        {s('guideSourceLink')}
+                        <Open16Regular aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </div>
+                </div>
               )}
             </li>
           );
@@ -139,7 +201,7 @@ export function InfoGuide({
             <People16Regular />
           </span>
           <span>{t(vocab.behandlingsnytte.label)}</span>
-          <span className={cls.state}>{t(vocab.behandlingsnytte.text)}</span>
+          <span className={mergeClasses(cls.state, cls.stateQuiet)}>{t(vocab.behandlingsnytte.text)}</span>
           {/* Not a sixth criterion (3.8, F2). */}
           <span className={cls.looksFor}>{s('behandlingsnytteNote')}</span>
         </li>
@@ -153,10 +215,7 @@ export function InfoGuide({
           aria-expanded={open}
           aria-controls={listId}
           data-guide-detail-toggle=""
-          onClick={() => {
-            if (!open) onDetail?.();
-            setOpen(!open);
-          }}
+          onClick={toggleDetail}
         >
           {open ? s('guideHideDetail') : s('guideShowDetail')}
         </Button>

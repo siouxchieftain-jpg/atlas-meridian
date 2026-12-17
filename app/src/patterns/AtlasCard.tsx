@@ -1,5 +1,5 @@
 import { makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
-import { Eye16Regular, LockClosed16Regular, LockClosed20Regular } from '@fluentui/react-icons';
+import { Eye20Regular, LockClosed16Regular, LockClosed20Regular } from '@fluentui/react-icons';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
 import { vocab } from '../content';
 import { useLang } from '../i18n/i18n';
@@ -75,16 +75,18 @@ const useStyles = makeStyles({
   },
   titleLocked: { color: tokens.colorNeutralForeground3 },
   caption: { ...typographyStyles.caption1Strong, color: tokens.colorBrandForeground1 },
+  // 3.10.4 (live test 17 Dec, L6): «Med ATLAS» as a filled badge that is seen at once, not a faint caption.
   pill: {
     marginInlineStart: 'auto',
     display: 'inline-flex',
     alignItems: 'center',
-    gap: '6px',
-    padding: '2px 10px',
+    gap: '8px',
+    padding: '6px 14px',
     borderRadius: tokens.borderRadiusCircular,
-    ...typographyStyles.caption1Strong,
-    backgroundColor: tokens.colorBrandBackground2,
-    color: tokens.colorBrandForeground1,
+    ...typographyStyles.body1Strong,
+    backgroundColor: tokens.colorBrandBackground,
+    color: tokens.colorNeutralForegroundOnBrand,
+    boxShadow: `0 0 0 3px ${tokens.colorBrandBackground2}`,
   },
   pillLocked: { backgroundColor: tokens.colorNeutralBackground4, color: tokens.colorNeutralForeground2 },
   arrived: { ...typographyStyles.body1Strong, margin: 0, color: tokens.colorBrandForeground1 },
@@ -258,7 +260,7 @@ export function AtlasCard({
         {/* Locked, the card names nothing of what ATLAS shows (review R1). */}
         {on && <span className={cls.caption}>{t(vocab.band.caption)}</span>}
         <span className={mergeClasses(cls.pill, !on && cls.pillLocked)}>
-          {on ? <Eye16Regular aria-hidden="true" /> : <LockClosed16Regular aria-hidden="true" />}
+          {on ? <Eye20Regular aria-hidden="true" /> : <LockClosed16Regular aria-hidden="true" />}
           {on ? s('medAtlas') : s('utenAtlas')}
         </span>
       </div>
