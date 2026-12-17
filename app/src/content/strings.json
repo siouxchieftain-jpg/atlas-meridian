@@ -4918,5 +4918,9 @@
   "nextStepBarGo": {
     "nb": "Vis meg",
     "en": "Show me"
+  },
+  "savedPart": {
+    "nb": "Lagret: {{part}}",
+    "en": "Saved: {{part}}"
   }
 }

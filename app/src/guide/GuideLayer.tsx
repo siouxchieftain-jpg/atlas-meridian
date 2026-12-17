@@ -557,15 +557,17 @@ const useParts = makeStyles({
   part: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalM },
   // 3.10.5 (L2): the next part slides in from the side it lies on, under half a second; none with reduced motion.
   slideFwd: {
-    animationName: { from: { opacity: 0, transform: 'translateX(36px)' }, to: { opacity: 1, transform: 'translateX(0)' } },
-    animationDuration: '340ms',
-    animationTimingFunction: 'ease-out',
+    // 3.10.7 (L8): a clearer move: further, a little longer, easing out softly.
+    animationName: { from: { opacity: 0, transform: 'translateX(64px) scale(0.985)' }, '60%': { opacity: 1 }, to: { opacity: 1, transform: 'translateX(0) scale(1)' } },
+    animationDuration: '480ms',
+    animationTimingFunction: 'cubic-bezier(0.22, 0.8, 0.24, 1)',
     '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
   },
   slideBack: {
-    animationName: { from: { opacity: 0, transform: 'translateX(-36px)' }, to: { opacity: 1, transform: 'translateX(0)' } },
-    animationDuration: '340ms',
-    animationTimingFunction: 'ease-out',
+    // 3.10.7 (L8): a clearer move: further, a little longer, easing out softly.
+    animationName: { from: { opacity: 0, transform: 'translateX(-64px) scale(0.985)' }, '60%': { opacity: 1 }, to: { opacity: 1, transform: 'translateX(0) scale(1)' } },
+    animationDuration: '480ms',
+    animationTimingFunction: 'cubic-bezier(0.22, 0.8, 0.24, 1)',
     '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
   },
   // 3.10.5 (L2): progress as a segmented bar, one segment a part, filled as parts are done.
@@ -582,6 +584,31 @@ const useParts = makeStyles({
     '@media (prefers-reduced-motion: reduce)': { transitionDuration: '0ms' },
   },
   segFull: { width: '100%' },
+  // 3.10.7 (live test 17 Dec): a short «Lagret» at the foot of the window when a part is done.
+  saved: {
+    position: 'fixed',
+    right: '24px',
+    bottom: '76px',
+    zIndex: 870,
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: tokens.spacingHorizontalS,
+    paddingInline: tokens.spacingHorizontalM,
+    paddingBlock: tokens.spacingVerticalS,
+    borderRadius: tokens.borderRadiusMedium,
+    backgroundColor: tokens.colorNeutralBackground1,
+    border: `1px solid ${tokens.colorNeutralStroke2}`,
+    borderLeft: `4px solid ${tokens.colorPaletteGreenForeground1}`,
+    boxShadow: tokens.shadow8,
+    ...typographyStyles.body1,
+    pointerEvents: 'none',
+    animationName: { from: { opacity: 0, transform: 'translateY(8px)' }, to: { opacity: 1, transform: 'translateY(0)' } },
+    animationDuration: '200ms',
+    animationTimingFunction: 'ease-out',
+    '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
+    '@media print': { display: 'none' },
+  },
+  savedTick: { color: tokens.colorPaletteGreenForeground1, display: 'inline-flex' },
   partAll: { paddingTop: tokens.spacingVerticalL, borderTop: `1px solid ${tokens.colorNeutralStroke2}`, ':first-child': { paddingTop: 0, borderTop: 'none' } },
   foot: { display: 'flex', justifyContent: 'flex-end', paddingTop: tokens.spacingVerticalM, borderTop: `1px solid ${tokens.colorNeutralStroke2}` },
   allDone: { ...typographyStyles.body1Strong, display: 'flex', alignItems: 'center', gap: '8px', margin: 0, color: tokens.colorNeutralForeground1 },
@@ -633,6 +660,20 @@ export function TaskParts({
   const st = useGuideState();
   const parts = markersFor(role, view).filter((m) => modules[m.n]);
   const doneCount = parts.filter((m) => isDone(st, m.n)).length;
+  // 3.10.7: when a part is done here, «Lagret: …» shows for a moment. Shown only, never read out: the page already says it.
+  const [savedPart, setSavedPart] = useState<string | null>(null);
+  const doneBefore = useRef<Set<number>>(new Set(parts.filter((m) => isDone(st, m.n)).map((m) => m.n)));
+  useEffect(() => {
+    const now = parts.filter((m) => isDone(st, m.n));
+    const fresh = now.find((m) => !doneBefore.current.has(m.n));
+    doneBefore.current = new Set(now.map((m) => m.n));
+    if (!fresh) return;
+    setSavedPart(t(fresh.box ?? fresh.part).replace(/\?$/, ''));
+    const id = window.setTimeout(() => setSavedPart(null), 1800);
+    return () => window.clearTimeout(id);
+    // Runs when the count of done parts changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [doneCount]);
   const allDone = parts.length > 0 && doneCount === parts.length;
   // The last part (the decision, or the last before the draft) done: the page's next step is what is left.
   const lastDone = parts.length > 0 && isDone(st, parts[parts.length - 1].n);
@@ -778,6 +819,14 @@ export function TaskParts({
           </p>
         )}
       </section>
+      {savedPart && (
+        <div className={cls.saved} aria-hidden="true" data-saved-toast="">
+          <span className={cls.savedTick}>
+            <Checkmark16Filled />
+          </span>
+          {s('savedPart', { part: savedPart })}
+        </div>
+      )}
       <AtlasCard on arrive={arrive} arriveLine={arrive && !started && doneCount === 0}>
         <div className={cls.parts} data-task-modules="" data-show-all={showAll ? '' : undefined}>
           {/* Every part stays in the page, so each can tick itself; one at a time shows, or all. */}
