@@ -259,7 +259,7 @@ export function StudyMeta({ meta, className }: { meta: StudyStep['meta']; classN
  * The study card beside the list: the next step with its one sheen action, which opens the case here (the start page's
  * greeting leads to the list instead), and the three cases.
  */
-export function StudyCard({ onStartTour }: { onStartTour: () => void }) {
+export function StudyCard({ onStartTour, tourOpen }: { onStartTour: () => void; tourOpen?: boolean }) {
   const cls = useStyles();
   const { s } = useLang();
   const study = useStudy();
@@ -270,7 +270,7 @@ export function StudyCard({ onStartTour }: { onStartTour: () => void }) {
   let action: ReactNode;
   if (step.kind === 'tour') {
     action = (
-      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={onStartTour} data-start-tour="">
+      <SheenButton mark={!tourOpen} className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={onStartTour} data-start-tour="">
         {s('studyCardStartTour')}
       </SheenButton>
     );

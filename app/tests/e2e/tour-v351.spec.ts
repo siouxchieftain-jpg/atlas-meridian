@@ -185,7 +185,7 @@ test('GP before case 1: the tour shows the pattern and Kalibrering as layouts, w
   await expect(page.getByRole('button', { name: 'Nullstill eksempelet' })).toHaveCount(0);
   await axe(page);
 
-  const kal = await tourTo(page, 'Delt oversikt: Kalibrering');
+  const kal = await tourTo(page, 'Delt oversikt: Tall for området');
   await expectKalibreringHeld(kal);
   await expect(page.getByText('Ingen enkeltklinikere vises, og tallene er fiktive.', { exact: false })).toBeVisible();
   // 3.8 (F8): the tour has no bridge lines to the forms' words.
@@ -196,7 +196,7 @@ test('GP before case 1: the tour shows the pattern and Kalibrering as layouts, w
 
 test('DPS before case 1: the tour shows Kalibrering as a layout, with no figure and no return reason', async ({ page }) => {
   await startTour(page, 'DPS-kliniker');
-  const kal = await tourTo(page, 'Delt oversikt: Kalibrering');
+  const kal = await tourTo(page, 'Delt oversikt: Tall for området');
   await expectKalibreringHeld(kal);
   await expect(page.getByText('Ingen enkeltfastlege vises, og tallene er fiktive.', { exact: false })).toBeVisible();
   // 3.8 (F8): the tour has no bridge lines to the forms' words.
@@ -211,7 +211,7 @@ test('English: both held windows say the same as the Norwegian', async ({ page }
   await expect(pattern.locator('[data-held]')).toHaveText(HELD_EN);
   await expect(pattern.getByRole('heading', { name: 'Referrals per quarter' })).toBeVisible();
   await expect(page.getByText('The figures are fictional for the prototype.', { exact: false })).toBeVisible();
-  const kal = await tourTo(page, 'Shared overview: Calibration', 'Live example', /^(Next|Next part)$/);
+  const kal = await tourTo(page, 'Shared overview: Area figures', 'Live example', /^(Next|Next part)$/);
   await expect(kal.locator('[data-held]')).toHaveText(HELD_EN);
   await expect(kal.getByRole('region', { name: 'The catchment area' })).toContainText('Referrals received');
   await expect(kal.getByRole('region', { name: 'Common reasons for return' }).getByRole('listitem')).toHaveCount(0);
@@ -226,7 +226,7 @@ test('the held windows at 320 px and in forced colours: no sideways scroll, and 
   const pattern = await tourTo(page, 'Mitt henvisningsmønster');
   await expectPatternHeld(pattern);
   await noHorizontalScroll(page);
-  const kal = await tourTo(page, 'Delt oversikt: Kalibrering');
+  const kal = await tourTo(page, 'Delt oversikt: Tall for området');
   await expectKalibreringHeld(kal);
   await noHorizontalScroll(page);
   await page.emulateMedia({ forcedColors: 'active' });
@@ -263,7 +263,7 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
     await page.goto('/#/studie/omvisning?igjen');
     await expect(page.locator('[data-tour-frame]')).toBeVisible();
     if (gp) await expectPatternOpen(await tourTo(page, 'Mitt henvisningsmønster'));
-    await expectKalibreringOpen(await tourTo(page, 'Delt oversikt: Kalibrering'));
+    await expectKalibreringOpen(await tourTo(page, 'Delt oversikt: Tall for området'));
   });
 }
 
@@ -273,14 +273,14 @@ test('after one case the tour seen again still holds the figures back', async ({
   await page.goto('/#/studie/omvisning?igjen');
   await expect(page.locator('[data-tour-frame]')).toBeVisible();
   await expectPatternHeld(await tourTo(page, 'Mitt henvisningsmønster'));
-  await expectKalibreringHeld(await tourTo(page, 'Delt oversikt: Kalibrering'));
+  await expectKalibreringHeld(await tourTo(page, 'Delt oversikt: Tall for området'));
 });
 
 test('review mode: the tour mirrors the held state and says when the study shows the figures; the review’s own pages show them', async ({ page }) => {
   await page.goto('/#/gjennomgang/fastlege/omvisning');
   await expect(page.locator('[data-tour-frame]')).toBeVisible();
   await expectPatternHeld(await tourTo(page, 'Mitt henvisningsmønster'), HELD_REVIEW);
-  await expectKalibreringHeld(await tourTo(page, 'Delt oversikt: Kalibrering'), HELD_REVIEW);
+  await expectKalibreringHeld(await tourTo(page, 'Delt oversikt: Tall for området'), HELD_REVIEW);
   await page.goto('/#/gjennomgang/dps/delt');
   await expect(page.locator('main h1')).toBeVisible();
   await expectKalibreringOpen(page.locator('main'));

@@ -573,7 +573,7 @@ export function HomePage() {
   };
   return (
     <div className={cls.page} data-start-page="">
-      <Hero onStartTour={() => setTourCard(true)} />
+      <Hero onStartTour={() => setTourCard(true)} tourOpen={tourCard} />
       <div ref={gridRef} className={cls.parts} data-columns={cols}>
         {((role === 'gp' && !open && GP_LOCKED[cols]) || LAYOUT[role][cols]).map(([key, span]) => (
           <div key={key} className={cls.cell} style={{ gridColumn: `span ${span} / span ${span}` }} data-cell={key}>
@@ -605,7 +605,7 @@ export function HomePage() {
 
 /* ---------- The greeting ---------- */
 
-function Hero({ onStartTour }: { onStartTour: () => void }) {
+function Hero({ onStartTour, tourOpen }: { onStartTour: () => void; /** 3.10.1: the dialog's own button holds the one mark while it is open. */ tourOpen?: boolean }) {
   const cls = useStyles();
   const { s } = useLang();
   const study = useStudy();
@@ -621,7 +621,7 @@ function Hero({ onStartTour }: { onStartTour: () => void }) {
   let action: ReactNode;
   if (step.kind === 'tour') {
     action = (
-      <SheenButton mark className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={onStartTour} data-start-tour="">
+      <SheenButton mark={!tourOpen} className={cls.start} icon={<ArrowRight20Regular />} iconPosition="after" onClick={onStartTour} data-start-tour="">
         {s('studyCardStartTour')}
       </SheenButton>
     );

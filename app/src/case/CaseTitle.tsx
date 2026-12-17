@@ -1,7 +1,11 @@
 import { decisionStopPossible } from '../study/decisionStop';
 import { findForm } from '../study/PreviewForm';
 import { Button, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
-import { ArrowRight16Regular, Beaker16Regular, Clock16Regular } from '@fluentui/react-icons';
+import { ArrowLeft16Regular, ArrowRight16Regular, Beaker16Regular, Clock16Regular } from '@fluentui/react-icons';
+import { navigate, useRoute } from '../router/router';
+import { viewAllowed, type CaseView } from '../engine/flow';
+import { useCaseStatus } from './useCaseStatus';
+import type { StringKey } from '../i18n/strings';
 import { useState, type ReactNode } from 'react';
 import type { CaseId } from '../content/types';
 import { cases } from '../content';
@@ -29,6 +33,7 @@ const useStyles = makeStyles({
     minWidth: 0,
     '@media (forced-colors: active)': { border: '1px solid CanvasText' },
   },
+  crumbRow: { display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: tokens.spacingHorizontalM, flexWrap: 'wrap' },
   row: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, flexWrap: 'wrap', rowGap: tokens.spacingVerticalS },
   avatar: {
     width: '44px',
@@ -68,6 +73,11 @@ const useStyles = makeStyles({
   introGrid: { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', columnGap: '32px', rowGap: tokens.spacingVerticalL, alignItems: 'start' },
   // B-26: the facts sit beside the task, not at the panel's far edge with an empty field between.
   introGridWide: { gridTemplateColumns: 'minmax(0, 600px) minmax(260px, 400px)', justifyContent: 'start' },
+  // 3.10.1: with room, «Slik gjør du det her» takes the head's empty third column.
+  introGridThree: { gridTemplateColumns: 'minmax(0, 600px) minmax(240px, 360px) minmax(240px, 360px)' },
+  pg: { minWidth: 0, maxWidth: '560px' },
+  pgWide: { borderLeft: `1px solid ${tokens.colorNeutralStroke2}`, paddingInlineStart: tokens.spacingHorizontalXXL },
+  pgList: { margin: 0, paddingInlineStart: '1.4em', display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXXS, ...typographyStyles.body1 },
   introText: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalS, minWidth: 0 },
   tags: { display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalS, marginBlockEnd: tokens.spacingVerticalXS },
   tag: {
@@ -149,7 +159,10 @@ export function CaseTitle({
   return (
     <section className={mergeClasses(cls.card, intro && cls.intro)} aria-label={s('patientLabel')} data-case-head={intro ? caseId : undefined}>
       {intro && <div className={mergeClasses(cls.band, CUT[caseId]?.mirror && cls.mirror)} style={{ backgroundPosition: `0 0, ${CUT[caseId]?.at ?? 'center 42%'}` }} aria-hidden="true" data-case-band={caseId} />}
-      <Breadcrumbs items={items} label={s('breadcrumbs')} />
+      <div className={cls.crumbRow}>
+        <Breadcrumbs items={items} label={s('breadcrumbs')} />
+        {work.mode === 'study' && <CaseBack caseId={caseId} />}
+      </div>
       <div className={cls.row}>
         <span className={mergeClasses(cls.avatar, intro && cls.avatar40)} aria-hidden="true">
           {c.patient.initials}
@@ -162,19 +175,21 @@ export function CaseTitle({
         {side && <div className={cls.side}>{side}</div>}
       </div>
       {intro ? (
-        <div ref={gridRef} className={mergeClasses(cls.introGrid, wide && cls.introGridWide)}>
+        <div ref={gridRef} className={mergeClasses(cls.introGrid, wide && cls.introGridWide, gridWidth >= 1300 && work.mode === 'study' && work.phase(caseId) !== 'briefing' && cls.introGridThree)}>
           <div className={cls.introText}>
             <CaseIntroText caseId={caseId} />
             {work.mode === 'study' && work.phase(caseId) !== 'briefing' && <CaseRemaining caseId={caseId} role={work.viewer} phase={work.phase(caseId)} />}
             {work.mode === 'study' && work.phase(caseId) === 'page2' && !browseFlag() && !work.formSent(caseId) && <DecisionPauseCard caseId={caseId} />}
           </div>
           <CaseFacts caseId={caseId} wide={wide} />
+          {work.mode === 'study' && <PageGuide caseId={caseId} wide={wide} />}
         </div>
       ) : (
         <>
           {/* Where the case stands, while it is not done (3.8, F107): the study only, never on the briefing (its button says it). */}
           {work.mode === 'study' && work.phase(caseId) !== 'briefing' && <CaseRemaining caseId={caseId} role={work.viewer} phase={work.phase(caseId)} />}
           {work.mode === 'study' && work.phase(caseId) === 'page2' && !browseFlag() && !work.formSent(caseId) && <DecisionPauseCard caseId={caseId} />}
+          {work.mode === 'study' && <PageGuide caseId={caseId} wide={false} />}
         </>
       )}
       {/* A note for reviewers that a case's clinical details still await a clinician's check; never in the study. */}
@@ -318,5 +333,79 @@ function DecisionPauseCard({ caseId }: { caseId: CaseId }) {
         </p>
       )}
     </div>
+  );
+}
+
+const VIEW_ORDER: Record<'gp' | 'dps', CaseView[]> = {
+  gp: ['orientering', 'konsultasjon', 'henvisning', 'dialog', 'plan', 'oppsummering'],
+  dps: ['orientering', 'vurdering', 'dialog', 'oppsummering'],
+};
+
+/**
+ * 3.10.1 (batch note 9; pilot of 11 Dec): ATLAS's own way back to the case's previous page. The browser's back button
+ * also steps through the form's pages, so it cannot be relied on; this always goes to the page before, as the
+ * participant left it.
+ */
+function CaseBack({ caseId }: { caseId: CaseId }) {
+  const work = useWork();
+  const { s } = useLang();
+  const route = useRoute();
+  const status = useCaseStatus(caseId);
+  const here = route.path[3] as CaseView | undefined;
+  const order = VIEW_ORDER[work.viewer === 'gp' ? 'gp' : 'dps'];
+  const at = here ? order.indexOf(here) : -1;
+  if (at <= 0) return null;
+  const phase = work.phase(caseId);
+  const gp = work.gp(caseId);
+  const prev = order
+    .slice(0, at)
+    .reverse()
+    .find((v) => viewAllowed(v, work.viewer, caseId, phase, status, gp));
+  if (!prev) return null;
+  return (
+    <Button appearance="subtle" size="small" icon={<ArrowLeft16Regular />} onClick={() => navigate(work.casePath(caseId, prev))} data-case-back={prev}>
+      {s('back')}
+    </Button>
+  );
+}
+
+/**
+ * 3.10.1 (batch notes 3 and 5; pilot of 11 Dec): «Slik gjør du det her», the page's steps in order. It names actions
+ * only, never what to decide or look for, so it cannot steer an answer.
+ */
+function PageGuide({ caseId, wide }: { caseId: CaseId; wide: boolean }) {
+  const cls = useStyles();
+  const { s } = useLang();
+  const work = useWork();
+  const route = useRoute();
+  const view = route.path[3] as CaseView | undefined;
+  const phase = work.phase(caseId);
+  const gp = work.viewer === 'gp';
+  let keys: StringKey[] = [];
+  if ((view === 'konsultasjon' || view === 'vurdering') && phase === 'uten') {
+    keys = gp
+      ? ['pgGpUten1', caseId === 'astrid' ? 'pgGpUten2Astrid' : 'pgGpUten2', 'pgGpUten3', 'pgUten4', 'pgUten5', 'pgUten6']
+      : ['pgDpsUten1', 'pgDpsUten2', 'pgDpsUten3', 'pgUten4', 'pgUten5', 'pgUten6'];
+  } else if ((view === 'konsultasjon' || view === 'vurdering') && (phase === 'atlas' || phase === 'page2')) {
+    keys = ['pgAtlas1', gp ? 'pgAtlas2Gp' : 'pgAtlas2Dps', 'pgAtlas3', 'pgAtlas4', 'pgGoOn'];
+  } else if (view === 'henvisning') {
+    keys = ['pgRef1', 'pgRef2', 'pgRef3', 'pgRef4'];
+  } else if (view === 'dialog') {
+    keys = ['pgDialog1', 'pgDialog2', 'pgGoOn'];
+  } else if (view === 'plan') {
+    keys = ['pgPlan1', 'pgGoOn'];
+  } else if (view === 'oppsummering') {
+    keys = ['pgSum1', 'pgSum2', 'pgGoOn'];
+  }
+  if (!keys.length) return null;
+  return (
+    <section className={mergeClasses(cls.pg, wide && cls.pgWide)} aria-label={s('pgTitle')} data-page-guide={view}>
+      <h2 className={cls.factsTitle}>{s('pgTitle')}</h2>
+      <ol className={cls.pgList}>
+        {keys.map((k) => (
+          <li key={k}>{s(k)}</li>
+        ))}
+      </ol>
+    </section>
   );
 }

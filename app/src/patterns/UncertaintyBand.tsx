@@ -1,4 +1,5 @@
 import { makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
+import { POSITIONS, positionIndex } from '../engine/placement';
 import { useId, type ReactNode } from 'react';
 import type { Role } from '../content/types';
 import { vocab } from '../content';
@@ -101,6 +102,14 @@ const useStyles = makeStyles({
 
 const clamp = (v: number) => Math.min(99, Math.max(1, v));
 
+/**
+ * 3.10.1 (pilot of 11 Dec): every marker is drawn at one of the seven named positions, the same steps the participant
+ * can choose, so a participant can always land where the other clinician or the system sits. Markers on the same
+ * step are set a little apart so each stays visible.
+ */
+const snap = (v: number) => POSITIONS[positionIndex(v)].value;
+const NUDGE = 1.6;
+
 function Marker({ value, kind, cls }: { value: number; kind: 'own' | 'other' | 'system'; cls: ReturnType<typeof useStyles> }) {
   const x = `${clamp(value)}%`;
   const h = band.markerHeight;
@@ -167,9 +176,9 @@ export function UncertaintyBand({ own, other, system, sentence, legend, onTrackC
             width={`${(band.greyZoneEnd - band.greyZoneStart) * 100}%`}
             height={band.trackHeight}
           />
-          {other && <Marker value={other.value} kind="other" cls={cls} />}
-          {system !== undefined && <Marker value={system} kind="system" cls={cls} />}
-          {own !== undefined && <Marker value={own} kind="own" cls={cls} />}
+          {other && <Marker value={snap(other.value) - (snap(other.value) === (own !== undefined ? snap(own) : NaN) || snap(other.value) === (system !== undefined ? snap(system) : NaN) ? NUDGE : 0)} kind="other" cls={cls} />}
+          {system !== undefined && <Marker value={snap(system) + (snap(system) === (own !== undefined ? snap(own) : NaN) || snap(system) === (other ? snap(other.value) : NaN) ? NUDGE : 0)} kind="system" cls={cls} />}
+          {own !== undefined && <Marker value={snap(own)} kind="own" cls={cls} />}
         </svg>
       </div>
       <div className={cls.ends}>

@@ -47,8 +47,8 @@
               "en": "The stop pages in the form"
             },
             "body": {
-              "nb": "Skjemaet for hver sak har stoppsider. På den første går du tilbake til ATLAS og trykker «Vis ATLAS». ATLAS sier fra hver gang du skal tilbake til skjemaet, blant annet etter beslutningen din og på oppsummeringen.",
-              "en": "The form for each case has stop pages. At the first one you go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you each time you are to go back to the form, among other times after your decision and on the summary."
+              "nb": "Skjemaet for hver sak har stoppsider. På den første går du tilbake til ATLAS og trykker «Vis ATLAS». ATLAS sier fra hver gang du skal tilbake til skjemaet, blant annet etter beslutningen din og på oppsummeringen. Vil du gå tilbake, bruker du «Tilbake» øverst i saken, ikke nettleserens tilbakeknapp.",
+              "en": "The form for each case has stop pages. At the first one you go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you each time you are to go back to the form, among other times after your decision and on the summary. To go back, use ‘Back’ at the top of the case, not the browser’s back button."
             },
             "reason": {
               "nb": "Stoppsidene holder svarene uten ATLAS adskilt fra svarene med ATLAS.",
@@ -303,12 +303,12 @@
           {
             "id": "gp-kalibrering",
             "title": {
-              "nb": "Delt oversikt: Kalibrering",
-              "en": "Shared overview: Calibration"
+              "nb": "Delt oversikt: Tall for området",
+              "en": "Shared overview: Area figures"
             },
             "body": {
-              "nb": "Her betyr kalibrering at fastlegene og DPS ser de samme tallene for hvordan henvisningene i området blir vurdert. Når sakene er ferdige, viser Kalibrering anonymiserte tall for opptaksområdet til DPS Skjærgården og de vanligste returårsakene. Ingen enkeltklinikere vises, og tallene er fiktive.",
-              "en": "Here, calibration means that the GPs and DPS see the same figures for how the referrals in the area are assessed. When the cases are done, Calibration shows anonymised figures for the catchment area of DPS Skjærgården and the most common return reasons. No individual clinicians are shown, and the figures are fictional."
+              "nb": "I delt oversikt ser fastlegene og DPS de samme tallene for hvordan henvisningene i området blir vurdert. Når sakene er ferdige, viser «Tall for området» anonymiserte tall for opptaksområdet til DPS Skjærgården og de vanligste returårsakene. Ingen enkeltklinikere vises, og tallene er fiktive.",
+              "en": "In the shared overview, the GPs and DPS see the same figures for how the referrals in the area are assessed. When the cases are done, ‘Area figures’ shows anonymised figures for the catchment area of DPS Skjærgården and the most common return reasons. No individual clinicians are shown, and the figures are fictional."
             },
             "reason": {
               "nb": "Kriterier som endres uten at det synes, blir et mål som flytter seg. Felles tall og en felles logg gir begge sider samme bilde, uten å vise enkeltpersoner.",
@@ -388,8 +388,8 @@
               "en": "The stop pages in the form"
             },
             "body": {
-              "nb": "Skjemaet for hver sak har stoppsider. På den første går du tilbake til ATLAS og trykker «Vis ATLAS». ATLAS sier fra hver gang du skal tilbake til skjemaet, blant annet etter beslutningen din og på oppsummeringen.",
-              "en": "The form for each case has stop pages. At the first one you go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you each time you are to go back to the form, among other times after your decision and on the summary."
+              "nb": "Skjemaet for hver sak har stoppsider. På den første går du tilbake til ATLAS og trykker «Vis ATLAS». ATLAS sier fra hver gang du skal tilbake til skjemaet, blant annet etter beslutningen din og på oppsummeringen. Vil du gå tilbake, bruker du «Tilbake» øverst i saken, ikke nettleserens tilbakeknapp.",
+              "en": "The form for each case has stop pages. At the first one you go back to ATLAS and press ‘Show ATLAS’. ATLAS tells you each time you are to go back to the form, among other times after your decision and on the summary. To go back, use ‘Back’ at the top of the case, not the browser’s back button."
             },
             "reason": {
               "nb": "Stoppsidene holder svarene uten ATLAS adskilt fra svarene med ATLAS.",
@@ -509,47 +509,27 @@
       },
       {
         "title": {
-          "nb": "Vurdering",
-          "en": "Assessment"
+          "nb": "Vurdering og tilbakemelding",
+          "en": "Assessment and feedback"
         },
         "steps": [
           {
             "id": "dps-vurdering",
             "title": {
-              "nb": "Vurdering",
-              "en": "Assessment"
+              "nb": "Vurdering og tilbakemelding",
+              "en": "Assessment and feedback"
             },
             "body": {
-              "nb": "Vurderingen har fire utfall i fast rekkefølge og samme farge: «Rett til nødvendig helsehjelp, med frist», to måter å «Avklare først» på, og «Ikke rett til nødvendig helsehjelp». Ingen er forhåndsvalgt. Ved vurderingen står «Du har det endelige kliniske ansvaret».",
-              "en": "The assessment has four outcomes in a fixed order and the same colour: ‘Right to necessary health care, with a deadline’, two ways to ‘Clarify first’, and ‘No right to necessary health care’. None is pre-selected. Beside the assessment is the line ‘You have the final clinical responsibility’."
+              "nb": "Vurderingen har fire utfall i fast rekkefølge og samme farge: «Rett til nødvendig helsehjelp, med frist», to måter å «Avklare først» på, og «Ikke rett til nødvendig helsehjelp». Ingen er forhåndsvalgt. Et avslag trenger minst én årsak fra en fast liste og et råd til fastlegen. Fastlegen ser utfallet, årsakene og rådet i tråden for henvisningen. Ved vurderingen står «Du har det endelige kliniske ansvaret».",
+              "en": "The assessment has four outcomes in a fixed order and the same colour: ‘Right to necessary health care, with a deadline’, two ways to ‘Clarify first’, and ‘No right to necessary health care’. None is pre-selected. A rejection needs at least one reason from a fixed list and advice for the GP. The GP sees the outcome, the reasons and the advice in the thread for the referral. Beside the assessment is the line ‘You have the final clinical responsibility’."
             },
             "tryIt": {
-              "nb": "Prøv: velg et utfall.",
-              "en": "Try: choose an outcome."
+              "nb": "Prøv et utfall, for eksempel «Ikke rett til nødvendig helsehjelp», og velg én årsak.",
+              "en": "Try an outcome, for example ‘No right to necessary health care’, and choose one reason."
             },
             "reason": {
-              "nb": "Utfall som skiller seg i ord og ikon, ikke i farge, legger ikke mer vekt på ett av dem. «Rett til nødvendig helsehjelp» krever ikke flere felt.",
-              "en": "Outcomes that differ in word and icon, not colour, put no extra weight on any one of them. ‘Right to necessary health care’ needs no extra fields."
-            },
-            "frame": "outcome"
-          },
-          {
-            "id": "dps-retur",
-            "title": {
-              "nb": "Den strukturerte tilbakemeldingen",
-              "en": "The structured feedback"
-            },
-            "body": {
-              "nb": "Et avslag trenger minst én årsak fra en fast liste og et råd til fastlegen. Årsakene er Situasjonsbetinget krise (livsbelastning, ikke psykisk lidelse), Funksjonsnedgang for kort varighet, Kommunalt tilbud ikke utprøvd, Utilstrekkelig informasjon og Annen årsak. Fastlegen ser utfallet, årsakene og rådet i tråden for henvisningen.",
-              "en": "A rejection needs at least one reason from a fixed list and advice for the GP. The reasons are Situational crisis (a life stressor, not a mental disorder), Functional decline of short duration, Municipal services not tried, Insufficient information and Other reason. The GP sees the outcome, the reasons and the advice in the thread for the referral."
-            },
-            "tryIt": {
-              "nb": "Prøv: velg «Ikke rett til nødvendig helsehjelp» og én årsak.",
-              "en": "Try: choose ‘No right to necessary health care’ and one reason."
-            },
-            "reason": {
-              "nb": "Et avslag uten begrunnelse gir fastlegen ingenting å bygge på neste gang. En fast liste med årsaker gjør en begrunnelse rask å gi.",
-              "en": "A rejection without reasons gives the GP nothing to build on next time. A fixed list of reasons makes a reason quick to give."
+              "nb": "Utfall som skiller seg i ord og ikon, ikke i farge, legger ikke mer vekt på ett av dem. Et avslag uten begrunnelse gir fastlegen ingenting å bygge på neste gang, og en fast liste gjør en begrunnelse rask å gi.",
+              "en": "Outcomes that differ in word and icon, not colour, put no extra weight on any one of them. A rejection without reasons gives the GP nothing to build on next time, and a fixed list makes a reason quick to give."
             },
             "frame": "outcomeReturn"
           }
@@ -564,12 +544,12 @@
           {
             "id": "dps-kalibrering",
             "title": {
-              "nb": "Delt oversikt: Kalibrering",
-              "en": "Shared overview: Calibration"
+              "nb": "Delt oversikt: Tall for området",
+              "en": "Shared overview: Area figures"
             },
             "body": {
-              "nb": "Her betyr kalibrering at fastlegene og DPS ser de samme tallene for hvordan henvisningene i området blir vurdert. Det er noe annet enn kalibreringen mellom inntaksteam. Når sakene er ferdige, viser Kalibrering anonymiserte tall for opptaksområdet til DPS Skjærgården og de vanligste returårsakene. Ingen enkeltfastlege vises, og tallene er fiktive.",
-              "en": "Here, calibration means that the GPs and DPS see the same figures for how the referrals in the area are assessed. It is not the calibration between intake teams. When the cases are done, Calibration shows anonymised figures for the catchment area of DPS Skjærgården and the most common return reasons. No individual GP is shown, and the figures are fictional."
+              "nb": "I delt oversikt ser fastlegene og DPS de samme tallene for hvordan henvisningene i området blir vurdert. Når sakene er ferdige, viser «Tall for området» anonymiserte tall for opptaksområdet til DPS Skjærgården og de vanligste returårsakene. Ingen enkeltfastlege vises, og tallene er fiktive.",
+              "en": "In the shared overview, the GPs and DPS see the same figures for how the referrals in the area are assessed. When the cases are done, ‘Area figures’ shows anonymised figures for the catchment area of DPS Skjærgården and the most common return reasons. No individual GP is shown, and the figures are fictional."
             },
             "reason": {
               "nb": "Tall for hele området gir et felles bilde uten å gjøre enkeltfastleger synlige. Loggen viser når kriteriene er endret.",

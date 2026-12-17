@@ -48,8 +48,8 @@
         "en": "What is unclear in the case"
       },
       "where": {
-        "nb": "Under skalaen.",
-        "en": "Under the scale."
+        "nb": "Rett nedenfor usikkerhetsskalaen på siden.",
+        "en": "Just below the uncertainty scale on the page."
       },
       "do": {
         "nb": "Velg hva usikkerheten gjelder, og skriv en linje om du vil.",
@@ -325,8 +325,8 @@
         "en": "The referral against the priority-setting guideline"
       },
       "where": {
-        "nb": "Under skalaen.",
-        "en": "Under the scale."
+        "nb": "Rett nedenfor usikkerhetsskalaen på siden.",
+        "en": "Just below the uncertainty scale on the page."
       },
       "do": {
         "nb": "Kun til informasjon: se hvilke kriterier henvisningen omtaler. Vil du se mer, trykker du «Vis hva DPS ser etter».",

@@ -175,7 +175,7 @@ export function ListPage() {
       </div>
       <div className={cls.body}>
         <div className={cls.studyCol}>
-          <StudyCard onStartTour={() => setTourCard(true)} />
+          <StudyCard onStartTour={() => setTourCard(true)} tourOpen={tourCard} />
         </div>
         <div className={cls.cardsCol}>
           {role === 'gp' ? <GpCards query={query} /> : <DpsCards query={query} />}

@@ -297,7 +297,7 @@ export function FramedWindow({ title, children, coach, tryId }: { title: string;
   );
 }
 
-const COACH: Record<string, string> = { 'gp-lesning': 'reading', 'dps-markorer': 'reading', 'gp-margin': 'margin', 'dps-retur': 'return' };
+const COACH: Record<string, string> = { 'gp-lesning': 'reading', 'dps-markorer': 'reading', 'gp-margin': 'margin' };
 
 /**
  * Where each «Prøv» is tried (3.8, F5, F64, F66): the target in the window carries an outline in the «Prøv» box's own

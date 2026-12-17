@@ -228,7 +228,7 @@ async function tourTo(page: Page, role: 'fastlege' | 'dps', title: string) {
 }
 
 test('R2DPS-01: the structured return in the tour stays on screen after «Send vurderingen», with focus on it', async ({ page }) => {
-  await tourTo(page, 'dps', 'Den strukturerte tilbakemeldingen');
+  await tourTo(page, 'dps', 'Vurdering og tilbakemelding');
   const frame = page.locator('[data-tour-frame]');
   await frame.getByLabel('Ikke rett til nødvendig helsehjelp: tilbake til fastlegen med begrunnelse og råd').check({ force: true });
   await frame.getByLabel('Kommunalt tilbud ikke utprøvd').check({ force: true });
