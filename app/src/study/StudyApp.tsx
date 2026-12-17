@@ -48,6 +48,7 @@ import { HOME_PATH, LIST_PATH, STEP_PATH, StudyControllerProvider, stepReachable
 import { ListPage } from './ListPage';
 import { EkstraPage, HelhetPage, OmDegPage, StepperPage, TakkPage, V5Page, VelkommenPage } from './pages';
 import { HomePage } from './HomePage';
+import { NextStepBar } from './NextStepBar';
 import { RoleLabel, StudyAccount, StudyProgress } from './StudyHeader';
 import { StudyFeedbackTab, feedbackOpened, useStudyFeedback } from './StudyFeedback';
 import { StudyNoticeProvider, useStudyNotice } from './notice';
@@ -304,6 +305,8 @@ function StudyShell() {
           <StudyRoutes path={route.path} igjen={route.query.has('igjen')} />
         </AppShell>
         {route.path[1] === 'sak' && <GuideLayer role={study.role ?? 'gp'} view={route.path[3]} />}
+        {/* 3.10.6: the page's one marked step, named at the foot of the window when it is out of view. */}
+        <NextStepBar />
         {!studyClosed() && !browse && <StudyFeedbackTab path={route.path} onResult={(r) => feedbackResult(r, feedbackNotice)} />}
         <ConfirmDialog
           open={confirmReset}

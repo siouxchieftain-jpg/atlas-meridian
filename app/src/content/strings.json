@@ -4902,5 +4902,21 @@
   "pgStepDone": {
     "nb": "ferdig",
     "en": "done"
+  },
+  "nextStepBarLabel": {
+    "nb": "Neste steg",
+    "en": "Next step"
+  },
+  "nextStepBarTag": {
+    "nb": "Neste steg",
+    "en": "Next step"
+  },
+  "nextStepBarText": {
+    "nb": "Trykk «{{what}}»",
+    "en": "Press ‘{{what}}’"
+  },
+  "nextStepBarGo": {
+    "nb": "Vis meg",
+    "en": "Show me"
   }
 }
