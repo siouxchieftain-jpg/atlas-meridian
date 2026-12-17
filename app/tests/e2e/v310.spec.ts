@@ -155,3 +155,32 @@ for (const role of ['fastlege', 'dps-kliniker'] as const) {
     await expect(page.locator('[data-task-modules]')).toHaveCount(0);
   });
 }
+
+test('3.10.8 (L9, L10): the referral and the record share the width, and «Gå til» takes the cursor to the empty field', async ({ page }) => {
+  await seed(page, 'fastlege', 'kari');
+  await toAtlas(page);
+  await showAllParts(page);
+  await place(page, 3);
+  await page.getByRole('radio', { name: 'Henvis', exact: true }).filter({ visible: true }).first().check({ force: true });
+  await page.getByRole('button', { name: 'Lagre beslutning' }).filter({ visible: true }).first().click();
+  await page.getByRole('button', { name: 'Skriv henvisningen' }).filter({ visible: true }).first().click();
+  const draft = (await page.locator('[data-referral-draft]').boundingBox())!;
+  const aside = (await page.locator('[data-referral-aside]').boundingBox())!;
+  // L9: no wide empty band between the referral and the record, and the referral keeps the larger share.
+  expect(aside.x - (draft.x + draft.width)).toBeLessThan(48);
+  expect(draft.width).toBeGreaterThan(aside.width);
+  const field = (await page.locator('[data-next-field] textarea').boundingBox())!;
+  expect(field.width).toBeGreaterThan(draft.width * 0.8);
+  await page.locator('[data-referral-steps]').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'test-results/v3108-referral.png' });
+  // L10: one press takes the cursor to the empty field.
+  const go = page.locator('[data-go-next-field]');
+  await expect(go).toHaveText('Gå til «Spørsmål til DPS»');
+  await go.click();
+  await expect(page.locator('[data-next-field] textarea')).toBeFocused();
+  await expect(page.locator('[data-next-field] textarea')).toBeInViewport();
+  await page.waitForTimeout(700);
+  await page.screenshot({ path: 'test-results/v3108-gofield.png' });
+  await page.locator('[data-next-field] textarea').fill('Ber om vurdering.');
+  await expect(go).toHaveCount(0);
+});

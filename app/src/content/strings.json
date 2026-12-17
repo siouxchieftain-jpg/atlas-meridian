@@ -4922,5 +4922,9 @@
   "savedPart": {
     "nb": "Lagret: {{part}}",
     "en": "Saved: {{part}}"
+  },
+  "refGoField": {
+    "nb": "Gå til «{{field}}»",
+    "en": "Go to ‘{{field}}’"
   }
 }

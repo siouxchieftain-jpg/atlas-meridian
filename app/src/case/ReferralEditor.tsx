@@ -31,13 +31,37 @@ const useStyles = makeStyles({
     display: 'flex',
     flexDirection: 'column',
     gap: tokens.spacingVerticalXS,
-    maxWidth: '760px',
+    // 3.10.8 (L9): the fields fill the referral's column.
     paddingBlockEnd: tokens.spacingVerticalM,
     borderBottom: `1px solid ${tokens.colorNeutralStroke3}`,
   },
   fieldCol: { minWidth: 0, display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXS },
   // The next field to fill: a quiet ring in ATLAS's colour (no «Trykk her»: typing is not moving on).
-  nextField: { borderRadius: tokens.borderRadiusMedium, outline: `2px solid ${band.systemMarker.colour}`, outlineOffset: '4px' },
+  nextField: {
+    borderRadius: tokens.borderRadiusMedium,
+    outline: `2px solid ${band.systemMarker.colour}`,
+    outlineOffset: '4px',
+    // 3.10.8 (L10): the ring pulses three times when the field becomes the next to fill, then stays still.
+    animationName: {
+      '0%': { boxShadow: `0 0 0 0 ${band.systemMarker.colour}66` },
+      '70%': { boxShadow: `0 0 0 12px ${band.systemMarker.colour}00` },
+      '100%': { boxShadow: `0 0 0 0 ${band.systemMarker.colour}00` },
+    },
+    animationDuration: '1.2s',
+    animationIterationCount: 3,
+    '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
+  },
+  goField: {
+    ...typographyStyles.body1Strong,
+    marginInlineStart: tokens.spacingHorizontalS,
+    padding: 0,
+    border: 'none',
+    background: 'none',
+    color: tokens.colorBrandForeground1,
+    textDecorationLine: 'underline',
+    cursor: 'pointer',
+    ':hover': { color: tokens.colorBrandForeground2Hover },
+  },
   margin: {
     minWidth: 0,
     alignSelf: 'stretch',
@@ -297,6 +321,17 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
   // (guide part 7 ticks after being in view a little over a second); then «Send».
   const lookDone = usePartDone(7);
   const stepNow: 'fill' | 'look' | 'send' = empties.length ? 'fill' : !second && !lookDone ? 'look' : 'send';
+  const goToNext = () => {
+    const field = document.querySelector<HTMLElement>('[data-next-field]');
+    if (!field) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    field.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    field.querySelector<HTMLElement>('textarea, input')?.focus({ preventScroll: true });
+    // The ring pulses again, so the eye lands on it after the scroll.
+    field.style.animation = 'none';
+    void field.offsetWidth;
+    field.style.animation = '';
+  };
   return (
     <div className={cls.root}>
       {/* The referral's own heading, so its sections are not heard as part of what stands above them (r10A-02). */}
@@ -321,6 +356,12 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
                         ? s('refStepEmptyCount', { n: emptyLabels.length })
                         : s(emptyLabels.length === 1 ? 'refStepEmptyOne' : 'refStepEmptyMany', { list: emptyLabels.join(', ') })}
                     </span>
+                  )}
+                  {/* 3.10.8 (L10): one press takes the participant to the next empty field, with the cursor in it. */}
+                  {st.key === 'fill' && now && nextEmpty && (
+                    <button type="button" className={cls.goField} onClick={goToNext} data-go-next-field="">
+                      {s('refGoField', { field: t(vocab.sections[nextEmpty].label) })}
+                    </button>
                   )}
                 </span>
               </li>

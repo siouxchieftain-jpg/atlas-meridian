@@ -45,12 +45,13 @@ const useStyles = makeStyles({
   subtle: { ...typographyStyles.body1, margin: 0, color: tokens.colorNeutralForeground2 },
   // 3.10 (B-27, 4): the referral and, beside it, the note and record to copy from; one under the other when narrow.
   writeRow: { display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'flex-start' },
-  writeMain: { flexGrow: 999, flexShrink: 1, flexBasis: '540px', minWidth: 0 },
+  // 3.10.8 (live test 17 Dec, L9): the referral and the record share the width, about three to two, with no empty field.
+  writeMain: { flexGrow: 3, flexShrink: 1, flexBasis: '540px', minWidth: 0 },
   writeAside: {
-    flexGrow: 1,
+    flexGrow: 2,
     flexShrink: 1,
-    flexBasis: '340px',
-    maxWidth: '520px',
+    flexBasis: '360px',
+    maxWidth: '760px',
     minWidth: 0,
     position: 'sticky',
     top: 'calc(var(--atlas-header-h, 48px) + 8px)',
