@@ -1,7 +1,9 @@
 import { decisionStopPossible } from '../study/decisionStop';
 import { findForm } from '../study/PreviewForm';
 import { Button, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
-import { ArrowLeft16Regular, ArrowRight16Regular, Beaker16Regular, Clock16Regular } from '@fluentui/react-icons';
+import { ArrowLeft16Regular, ArrowRight16Regular, Beaker16Regular, Checkmark12Regular, Clock16Regular, Map20Regular } from '@fluentui/react-icons';
+import { useRecordSeen } from './record';
+import { useStudyOptional } from '../state/study';
 import { navigate, useRoute } from '../router/router';
 import { isSecondReferral, pastDecision, viewAllowed, type CaseView } from '../engine/flow';
 import { useCaseStatus } from './useCaseStatus';
@@ -75,9 +77,52 @@ const useStyles = makeStyles({
   introGridWide: { gridTemplateColumns: 'minmax(0, 600px) minmax(260px, 400px)', justifyContent: 'start' },
   // 3.10.1: with room, «Slik gjør du det her» takes the head's empty third column.
   introGridThree: { gridTemplateColumns: 'minmax(0, 600px) minmax(240px, 360px) minmax(240px, 360px)' },
-  pg: { minWidth: 0, maxWidth: '560px' },
-  pgWide: { borderLeft: `1px solid ${tokens.colorNeutralStroke2}`, paddingInlineStart: tokens.spacingHorizontalXXL },
-  pgList: { margin: 0, paddingInlineStart: '1.4em', display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalXXS, ...typographyStyles.body1 },
+  // 3.10.2 (Jishnu, 17 Dec): the guide as a card of its own, apart from the case text.
+  pg: {
+    minWidth: 0,
+    maxWidth: '560px',
+    backgroundColor: tokens.colorBrandBackground2,
+    border: `1px solid ${tokens.colorBrandStroke2}`,
+    borderRadius: tokens.borderRadiusXLarge,
+    paddingInline: tokens.spacingHorizontalL,
+    paddingBlock: tokens.spacingVerticalM,
+    color: tokens.colorBrandForeground2,
+    position: 'relative',
+    zIndex: 1,
+  },
+  pgWide: {},
+  pgHead: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalS, marginBlockEnd: tokens.spacingVerticalS },
+  pgIcon: { display: 'inline-flex', color: tokens.colorBrandForeground1 },
+  pgTitle: { ...typographyStyles.body1Strong, margin: 0, color: tokens.colorNeutralForeground1 },
+  pgCount: { ...typographyStyles.caption1, marginInlineStart: 'auto', color: tokens.colorBrandForeground2 },
+  pgList: { margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '2px', ...typographyStyles.body1 },
+  pgStep: { display: 'flex', gap: tokens.spacingHorizontalS, alignItems: 'flex-start', paddingBlock: '3px', color: tokens.colorNeutralForeground1 },
+  pgDone: { color: tokens.colorNeutralForeground3, textDecorationLine: 'line-through' },
+  pgNow: {
+    backgroundColor: tokens.colorNeutralBackground1,
+    border: `1px solid ${tokens.colorBrandStroke2}`,
+    borderRadius: tokens.borderRadiusMedium,
+    paddingInline: tokens.spacingHorizontalS,
+    paddingBlock: tokens.spacingVerticalXS,
+    marginInline: `calc(-1 * ${tokens.spacingHorizontalS})`,
+  },
+  pgNum: {
+    width: '20px',
+    height: '20px',
+    flex: 'none',
+    borderRadius: '50%',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    ...typographyStyles.caption1Strong,
+    border: `1px solid ${tokens.colorBrandStroke1}`,
+    color: tokens.colorBrandForeground1,
+    marginBlockStart: '1px',
+  },
+  pgNumDone: { backgroundColor: tokens.colorBrandBackground, border: 'none', color: tokens.colorNeutralForegroundOnBrand },
+  pgNumNow: { backgroundColor: tokens.colorBrandBackground, border: 'none', color: tokens.colorNeutralForegroundOnBrand },
+  pgNowLabel: { fontWeight: tokens.fontWeightSemibold },
+  srOnly: { position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' },
   introText: { display: 'flex', flexDirection: 'column', gap: tokens.spacingVerticalS, minWidth: 0 },
   tags: { display: 'flex', flexWrap: 'wrap', gap: tokens.spacingHorizontalS, marginBlockEnd: tokens.spacingVerticalXS },
   tag: {
@@ -185,14 +230,14 @@ export function CaseTitle({
             {work.mode === 'study' && work.phase(caseId) === 'page2' && !browseFlag() && !work.formSent(caseId) && <DecisionPauseCard caseId={caseId} />}
           </div>
           <CaseFacts caseId={caseId} wide={wide} />
-          <PageGuide keys={guideKeys} wide={wide && threeCols} />
+          <PageGuide caseId={caseId} keys={guideKeys} wide={wide && threeCols} />
         </div>
       ) : (
         <>
           {/* Where the case stands, while it is not done (3.8, F107): the study only, never on the briefing (its button says it). */}
           {work.mode === 'study' && work.phase(caseId) !== 'briefing' && <CaseRemaining caseId={caseId} role={work.viewer} phase={work.phase(caseId)} />}
           {work.mode === 'study' && work.phase(caseId) === 'page2' && !browseFlag() && !work.formSent(caseId) && <DecisionPauseCard caseId={caseId} />}
-          <PageGuide keys={guideKeys} wide={false} />
+          <PageGuide caseId={caseId} keys={guideKeys} wide={false} />
         </>
       )}
       {/* A note for reviewers that a case's clinical details still await a clinician's check; never in the study. */}
@@ -463,17 +508,57 @@ export function usePageGuideKeys(caseId: CaseId): StringKey[] {
   return [];
 }
 
-function PageGuide({ keys, wide }: { keys: StringKey[]; wide: boolean }) {
+function PageGuide({ caseId, keys, wide }: { caseId: CaseId; keys: StringKey[]; wide: boolean }) {
   const cls = useStyles();
   const { s } = useLang();
+  const work = useWork();
+  const study = useStudyOptional();
+  const host = useFormHostOptional();
+  const seen = useRecordSeen(caseId);
   if (!keys.length) return null;
+  // 3.10.2: before ATLAS the guide follows the participant. A step ATLAS can see is done when it sees it; a step it
+  // cannot see (reading) counts as done once a later step is. Elsewhere the steps are shown without a «Nå».
+  const tracked = work.phase(caseId) === 'uten';
+  const form = host?.form?.caseId === caseId ? host.form : undefined;
+  const page1 = (study?.state.page1 as Partial<Record<string, boolean>> | undefined)?.[caseId] === true;
+  const observed = keys.map((k): boolean | undefined => {
+    // Opening the medicines or the history means «Om saken» is behind the participant.
+    if (k === 'pgGpUten1') return work.viewer === 'gp' && seen.length > 1 ? true : undefined;
+    if (k === 'pgGpUten2' || k === 'pgGpUten2Astrid' || k === 'pgGpUten2Erlend') return work.viewer === 'gp' ? seen.length >= 3 : undefined;
+    if (k === 'pgUten4') return page1 || (form?.pageChanges ?? 0) > 0;
+    if (k === 'pgUten5') return page1;
+    return undefined;
+  });
+  // Only a step ATLAS cannot see is ticked on the strength of a later one; a step it can see is ticked only when seen.
+  const lastSeen = observed.lastIndexOf(true);
+  const done = observed.map((o, i) => o === true || (o === undefined && i < lastSeen));
+  const current = tracked ? done.findIndex((d, i) => !d && i > lastSeen) : -1;
   return (
     <section className={mergeClasses(cls.pg, wide && cls.pgWide)} aria-label={s('pgTitle')} data-page-guide="">
-      <h2 className={cls.factsTitle}>{s('pgTitle')}</h2>
+      <div className={cls.pgHead}>
+        <span className={cls.pgIcon} aria-hidden="true">
+          <Map20Regular />
+        </span>
+        <h2 className={cls.pgTitle}>{s('pgTitle')}</h2>
+        {tracked && current >= 0 && <span className={cls.pgCount}>{s('pgStepOf', { n: String(current + 1), total: String(keys.length) })}</span>}
+      </div>
       <ol className={cls.pgList}>
-        {keys.map((k) => (
-          <li key={k}>{s(k)}</li>
-        ))}
+        {keys.map((k, i) => {
+          const isDone = tracked && done[i];
+          const isNow = i === current;
+          return (
+            <li key={k} className={mergeClasses(cls.pgStep, isDone && cls.pgDone, isNow && cls.pgNow)} aria-current={isNow ? 'step' : undefined} data-pg-step={isNow ? 'now' : isDone ? 'done' : 'todo'}>
+              <span className={mergeClasses(cls.pgNum, isDone && cls.pgNumDone, isNow && cls.pgNumNow)} aria-hidden="true">
+                {isDone ? <Checkmark12Regular /> : i + 1}
+              </span>
+              <span>
+                {isNow && <span className={cls.pgNowLabel}>{s('nowLabel')}: </span>}
+                {s(k)}
+                {isDone && <span className={cls.srOnly}> ({s('pgStepDone')})</span>}
+              </span>
+            </li>
+          );
+        })}
       </ol>
     </section>
   );

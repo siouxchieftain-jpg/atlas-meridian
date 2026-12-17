@@ -37,7 +37,7 @@ test('3.9.9: the record is two columns side by side (profile with the self-repor
   expect(b, 'record column').not.toBeNull();
   expect(Math.abs(a!.y - b!.y)).toBeLessThan(4);
   expect(b!.x).toBeGreaterThan(a!.x + a!.width - 4);
-  await expect(record.getByRole('tab', { name: /Notat/ })).toBeVisible();
+  await expect(record.getByRole('heading', { name: 'Konsultasjonsnotat' })).toBeVisible();
   // The self-report sits under the profile, not in the note's tab.
   await expect(profile.getByRole('button', { name: /selvrapporten/ })).toBeVisible();
   await page.getByRole('radio', { name: 'Ikke henvis' }).filter({ visible: true }).first().click();

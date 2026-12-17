@@ -4764,8 +4764,8 @@
     "en": "Read ‘About the case’ up here."
   },
   "pgGpUten2": {
-    "nb": "Les konsultasjonsnotatet under. Legemidler og historikk ligger i fanene ved siden av.",
-    "en": "Read the consultation note below. Medicines and history are in the tabs beside it."
+    "nb": "Les konsultasjonsnotatet under, og åpne legemidlene og historikken.",
+    "en": "Read the consultation note below, and open the medicines and the history."
   },
   "pgGpUten2Astrid": {
     "nb": "Les det som står under: svaret fra DPS, notatet og journalen.",
@@ -4836,8 +4836,8 @@
     "en": "Answer the rest of the form, and send it."
   },
   "pgGpUten2Erlend": {
-    "nb": "Les konsultasjonsnotatet og det tidligere svaret fra DPS under. Legemidler og historikk ligger i fanene ved siden av.",
-    "en": "Read the consultation note and the earlier reply from DPS below. Medicines and history are in the tabs beside it."
+    "nb": "Les konsultasjonsnotatet og det tidligere svaret fra DPS under, og åpne legemidlene og historikken.",
+    "en": "Read the consultation note and the earlier reply from DPS below, and open the medicines and the history."
   },
   "pgDpsUten2Astrid": {
     "nb": "Les svaret teamet sendte og spørsmålet fra fastlegen under.",
@@ -4874,5 +4874,33 @@
   "pgAtlas2AstridDps": {
     "nb": "Så svarer du på spørsmålet fra fastlegen, eller trykker «Ikke svar nå».",
     "en": "Then you answer the GP’s question, or press ‘Do not reply now’."
+  },
+  "recordSeenCount": {
+    "nb": "Journalen: {{n}} av {{total}} åpnet",
+    "en": "The record: {{n}} of {{total}} opened"
+  },
+  "recordSeen": {
+    "nb": "Åpnet",
+    "en": "Opened"
+  },
+  "recordNotSeen": {
+    "nb": "Ikke åpnet ennå",
+    "en": "Not opened yet"
+  },
+  "recordShowAll": {
+    "nb": "Vis alt ({{n}})",
+    "en": "Show all ({{n}})"
+  },
+  "recordHide": {
+    "nb": "Skjul",
+    "en": "Hide"
+  },
+  "pgStepOf": {
+    "nb": "Steg {{n}} av {{total}}",
+    "en": "Step {{n}} of {{total}}"
+  },
+  "pgStepDone": {
+    "nb": "ferdig",
+    "en": "done"
   }
 }

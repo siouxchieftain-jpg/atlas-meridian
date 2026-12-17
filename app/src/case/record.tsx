@@ -1,14 +1,12 @@
 import {
   Button,
-  Tab,
-  TabList,
   makeStyles,
   mergeClasses,
   tokens,
   typographyStyles,
 } from '@fluentui/react-components';
-import { ChevronDown16Regular, ChevronRight16Regular, History20Regular, Note16Regular, Pill20Regular } from '@fluentui/react-icons';
-import { useId, useState, type ReactNode } from 'react';
+import { Checkmark12Regular, ChevronDown16Regular, ChevronRight16Regular, Eye16Regular, History20Regular, Note20Regular, Pill20Regular } from '@fluentui/react-icons';
+import { useEffect, useId, useState, type ReactNode } from 'react';
 import type { CaseContent, PreviousReferral } from '../content/types';
 import { formatDate, useLang } from '../i18n/i18n';
 import { Panel, ProvenanceChip, StatusChip } from '../patterns/basics';
@@ -224,94 +222,269 @@ export function SelfReport({ content, defaultOpen = false }: { content: CaseCont
   );
 }
 
-/** Notat, Legemidler, Historikk, with the self-report above the note. */
+/** The record's three parts and which of them the participant has opened (3.10.2). */
+export type RecordPart = 'note' | 'meds' | 'history';
+const PARTS: RecordPart[] = ['note', 'meds', 'history'];
+export const SEEN_EVENT = 'atlas-record-seen';
+
+function seenKey(caseId: string) {
+  // Under «atlas.study», so «Start på nytt» clears it with the rest of the study.
+  return `atlas.study.seen.${caseId}`;
+}
+export function readSeen(caseId: string): RecordPart[] {
+  try {
+    const v = JSON.parse(window.sessionStorage.getItem(seenKey(caseId)) ?? '[]');
+    return Array.isArray(v) ? (v.filter((x) => PARTS.includes(x)) as RecordPart[]) : [];
+  } catch {
+    return [];
+  }
+}
+function markSeen(caseId: string, part: RecordPart) {
+  const list = readSeen(caseId);
+  if (list.includes(part)) return;
+  try {
+    window.sessionStorage.setItem(seenKey(caseId), JSON.stringify([...list, part]));
+  } catch {
+    /* storage may be blocked; the marks then last for this view only */
+  }
+  window.dispatchEvent(new CustomEvent(SEEN_EVENT, { detail: { caseId } }));
+}
+
+/** The record parts seen in a case, kept up to date as parts are opened. */
+export function useRecordSeen(caseId: string): RecordPart[] {
+  const [seen, setSeen] = useState<RecordPart[]>(() => readSeen(caseId));
+  useEffect(() => {
+    const on = () => setSeen(readSeen(caseId));
+    on();
+    window.addEventListener(SEEN_EVENT, on);
+    return () => window.removeEventListener(SEEN_EVENT, on);
+  }, [caseId]);
+  return seen;
+}
+
+const useCards = makeStyles({
+  wrap: { display: 'flex', flexDirection: 'column', gap: '8px', minWidth: 0 },
+  count: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3, display: 'inline-flex', alignItems: 'center', gap: '6px', margin: 0 },
+  card: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: tokens.spacingVerticalS,
+    paddingInline: tokens.spacingHorizontalL,
+    paddingBlock: tokens.spacingVerticalM,
+    backgroundColor: tokens.colorNeutralBackground1,
+    border: `1px solid ${tokens.colorNeutralStroke2}`,
+    borderRadius: tokens.borderRadiusXLarge,
+    minWidth: 0,
+  },
+  cardUnseen: { border: `1px solid ${tokens.colorBrandStroke2}` },
+  head: { display: 'flex', alignItems: 'center', gap: tokens.spacingHorizontalM, flexWrap: 'wrap' },
+  tile: {
+    width: '36px',
+    height: '36px',
+    flex: 'none',
+    borderRadius: tokens.borderRadiusLarge,
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: tokens.colorBrandBackground2,
+    color: tokens.colorBrandForeground1,
+    fontSize: '20px',
+  },
+  titleBox: { display: 'flex', flexDirection: 'column', minWidth: 0, flex: '1 1 160px' },
+  title: { ...typographyStyles.subtitle2, margin: 0 },
+  sub: { ...typographyStyles.caption1, color: tokens.colorNeutralForeground3, display: 'inline-flex', gap: tokens.spacingHorizontalS, alignItems: 'center', flexWrap: 'wrap' },
+  badge: {
+    ...typographyStyles.caption1Strong,
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '5px',
+    borderRadius: tokens.borderRadiusCircular,
+    paddingInline: tokens.spacingHorizontalS,
+    paddingBlock: '2px',
+    whiteSpace: 'nowrap',
+  },
+  badgeSeen: { backgroundColor: tokens.colorPaletteGreenBackground1, color: tokens.colorPaletteGreenForeground1 },
+  badgeNew: { backgroundColor: tokens.colorBrandBackground2, color: tokens.colorBrandForeground2 },
+  dot: { width: '8px', height: '8px', borderRadius: '50%', backgroundColor: tokens.colorBrandForeground1, flex: 'none' },
+  preview: { ...typographyStyles.body1, color: tokens.colorNeutralForeground2, margin: 0 },
+  toggle: { alignSelf: 'flex-start' },
+  // 3.10.2: an unopened part's button pulses three times when the page opens, then rests; never with reduced motion.
+  pulse: {
+    animationName: {
+      '0%': { boxShadow: `0 0 0 0 ${tokens.colorBrandStroke2}` },
+      '60%': { boxShadow: `0 0 0 6px transparent` },
+      '100%': { boxShadow: `0 0 0 0 transparent` },
+    },
+    animationDuration: '1.6s',
+    animationIterationCount: '3',
+    animationTimingFunction: 'ease-out',
+    '@media (prefers-reduced-motion: reduce)': { animationName: 'none' },
+  },
+});
+
+function SeenBadge({ seen }: { seen: boolean }) {
+  const c = useCards();
+  const { s } = useLang();
+  return seen ? (
+    <span className={mergeClasses(c.badge, c.badgeSeen)} data-record-seen="">
+      <Checkmark12Regular aria-hidden="true" />
+      {s('recordSeen')}
+    </span>
+  ) : (
+    <span className={mergeClasses(c.badge, c.badgeNew)} data-record-unseen="">
+      <span className={c.dot} aria-hidden="true" />
+      {s('recordNotSeen')}
+    </span>
+  );
+}
+
+/**
+ * 3.10.2 (pilot of 11 Dec, Jishnu 17 Dec): the note, the medicines and the history as three cards, one under the
+ * other, in place of tabs that were missed. The note is open; the medicines and the history show a line and open on
+ * «Vis alt». Each card says whether it has been opened, and the count above says how many of the three have.
+ */
 export function RecordTabs({ content, extraTop, selfReportOpen = true, withSelfReport = true }: { content: CaseContent; extraTop?: ReactNode; /** 3.9.4: the tour asks the participant to open it, so it starts closed there. */ selfReportOpen?: boolean; /** B-26: false where the self-report sits under the profile. */ withSelfReport?: boolean }) {
   const cls = useStyles();
+  const c = useCards();
   const { s, t, lang } = useLang();
-  const [tab, setTab] = useState<'note' | 'meds' | 'history'>('note');
   const g = content.gp;
+  const caseId = content.id;
+  const seen = useRecordSeen(caseId);
+  const [open, setOpen] = useState<Record<RecordPart, boolean>>({ note: true, meds: false, history: false });
+  const medsId = useId();
+  const histId = useId();
+  const noMeds = g.meds.rows.length === 0;
+  useEffect(() => {
+    markSeen(caseId, 'note');
+    // Nothing to open when the patient has no medicines: the card says so and counts as opened.
+    if (noMeds) markSeen(caseId, 'meds');
+  }, [caseId, noMeds]);
+  const toggle = (part: RecordPart) => {
+    setOpen((o) => ({ ...o, [part]: !o[part] }));
+    markSeen(caseId, part);
+  };
+  const firstMed = g.meds.rows[0];
+  const lastHist = g.history[0];
   return (
-    <Panel aria-label={s('consultation')}>
-      <div className={cls.tabsWrap}>
-        {/* 3.8: tabs as large pills with what each holds, so «Legemidler» and «Historikk» are not missed. */}
-        <TabList className={cls.tabs} selectedValue={tab} onTabSelect={(_, d) => setTab(d.value as typeof tab)} size="large" appearance="filled-circular">
-          <Tab value="note" icon={<Note16Regular />}>
-            {s('tabNote')}
-          </Tab>
-          <Tab value="meds" icon={<Pill20Regular />}>
-            {s('tabMeds')} ({g.meds.rows.length})
-          </Tab>
-          <Tab value="history" icon={<History20Regular />}>
-            {s('tabHistory')} ({g.history.length})
-          </Tab>
-        </TabList>
-        {extraTop}
-        {tab === 'note' && (
-          <div role="tabpanel" className={cls.tabsWrap}>
-            {withSelfReport && <SelfReport content={content} defaultOpen={selfReportOpen} />}
-            <div className={cls.noteHead}>
-              <h2 className={cls.noteTitle}>{s('noteTitle')}</h2>
-              <span style={{ display: 'inline-flex', gap: 8, alignItems: 'center' }}>
-                <ProvenanceChip source="note" />
-                <span style={{ ...typographyStyles.caption1, color: tokens.colorNeutralForeground3 }}>{formatDate(g.note.date, lang)}</span>
-              </span>
-            </div>
-            <p className={cls.noteText}>{t(g.note.text)}</p>
+    <section className={c.wrap} aria-label={s('consultation')} data-record-cards="">
+      <p className={c.count} data-record-count={seen.length}>
+        <Eye16Regular aria-hidden="true" />
+        {s('recordSeenCount', { n: String(seen.length), total: '3' })}
+      </p>
+      {extraTop}
+      <div className={mergeClasses(c.card)} data-record-part="note">
+        <div className={c.head}>
+          <span className={c.tile} aria-hidden="true">
+            <Note20Regular />
+          </span>
+          <div className={c.titleBox}>
+            <h2 className={c.title}>{s('noteTitle')}</h2>
+            <span className={c.sub}>
+              <ProvenanceChip source="note" />
+              {formatDate(g.note.date, lang)}
+            </span>
           </div>
-        )}
-        {tab === 'meds' && (
-          <div role="tabpanel" className={cls.tabsWrap}>
-            <div className={cls.noteHead}>
-              <h2 className={cls.noteTitle}>{s('tabMeds')}</h2>
-              <ProvenanceChip source="record" />
-            </div>
-            {g.meds.rows.length ? (
-              <div className={cls.tableWrap} role="region" aria-label={s('tabMeds')} tabIndex={0}>
-                <table className={cls.table}>
-                  <thead>
-                    <tr>
-                      <th className={cls.th}>{s('medsColName')}</th>
-                      <th className={cls.th}>{s('medsColDose')}</th>
-                      <th className={cls.th}>{s('medsColPeriod')}</th>
-                      <th className={cls.th}>{s('medsColStatus')}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {g.meds.rows.map((m, i) => (
-                      <tr key={i}>
-                        <td className={cls.td}>{t(m.name)}</td>
-                        <td className={cls.td}>{t(m.dose)}</td>
-                        <td className={cls.td}>{t(m.period)}</td>
-                        <td className={cls.td}>{t(m.status)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <p className={cls.prevText}>{s('none')}</p>
-            )}
-            <p className={cls.prevNote}>{t(g.meds.note)}</p>
-          </div>
-        )}
-        {tab === 'history' && (
-          <div role="tabpanel" className={cls.tabsWrap}>
-            <div className={cls.noteHead}>
-              <h2 className={cls.noteTitle}>{s('tabHistory')}</h2>
-              <ProvenanceChip source="record" />
-            </div>
-            <ul className={cls.hist}>
-              {g.history.map((h, i) => (
-                <li key={i} className={cls.histItem}>
-                  <span className={cls.histDate}>{formatDate(h.date, lang)}</span>
-                  <span>{t(h.text)}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+          <SeenBadge seen={seen.includes('note')} />
+        </div>
+        {withSelfReport && <SelfReport content={content} defaultOpen={selfReportOpen} />}
+        <p className={cls.noteText}>{t(g.note.text)}</p>
       </div>
-    </Panel>
+      <div className={mergeClasses(c.card, !seen.includes('meds') && c.cardUnseen)} data-record-part="meds">
+        <div className={c.head}>
+          <span className={c.tile} aria-hidden="true">
+            <Pill20Regular />
+          </span>
+          <div className={c.titleBox}>
+            <h2 className={c.title}>
+              {s('tabMeds')} ({g.meds.rows.length})
+            </h2>
+            <span className={c.sub}>
+              <ProvenanceChip source="record" />
+            </span>
+          </div>
+          <SeenBadge seen={seen.includes('meds')} />
+        </div>
+        {!open.meds && <p className={c.preview}>{firstMed ? `${t(firstMed.name)}, ${t(firstMed.status)}` : t(g.meds.note)}</p>}
+        {!noMeds && (
+        <Button
+          className={mergeClasses(c.toggle, !seen.includes('meds') && c.pulse)}
+          appearance="outline"
+          icon={open.meds ? <ChevronDown16Regular /> : <ChevronRight16Regular />}
+          aria-expanded={open.meds}
+          aria-controls={medsId}
+          onClick={() => toggle('meds')}
+          data-record-open="meds"
+        >
+          {open.meds ? s('recordHide') : s('recordShowAll', { n: String(g.meds.rows.length) })}
+        </Button>
+        )}
+        <div id={medsId} hidden={!open.meds} className={cls.tabsWrap}>
+          {g.meds.rows.length ? (
+            <div className={cls.tableWrap} role="region" aria-label={s('tabMeds')} tabIndex={0}>
+              <table className={cls.table}>
+                <thead>
+                  <tr>
+                    <th className={cls.th}>{s('medsColName')}</th>
+                    <th className={cls.th}>{s('medsColDose')}</th>
+                    <th className={cls.th}>{s('medsColPeriod')}</th>
+                    <th className={cls.th}>{s('medsColStatus')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {g.meds.rows.map((m, i) => (
+                    <tr key={i}>
+                      <td className={cls.td}>{t(m.name)}</td>
+                      <td className={cls.td}>{t(m.dose)}</td>
+                      <td className={cls.td}>{t(m.period)}</td>
+                      <td className={cls.td}>{t(m.status)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <p className={cls.prevText}>{s('none')}</p>
+          )}
+          <p className={cls.prevNote}>{t(g.meds.note)}</p>
+        </div>
+      </div>
+      <div className={mergeClasses(c.card, !seen.includes('history') && c.cardUnseen)} data-record-part="history">
+        <div className={c.head}>
+          <span className={c.tile} aria-hidden="true">
+            <History20Regular />
+          </span>
+          <div className={c.titleBox}>
+            <h2 className={c.title}>
+              {s('tabHistory')} ({g.history.length})
+            </h2>
+            <span className={c.sub}>
+              <ProvenanceChip source="record" />
+            </span>
+          </div>
+          <SeenBadge seen={seen.includes('history')} />
+        </div>
+        {!open.history && <p className={c.preview}>{lastHist ? `${formatDate(lastHist.date, lang)}: ${t(lastHist.text)}` : s('none')}</p>}
+        <Button
+          className={mergeClasses(c.toggle, !seen.includes('history') && c.pulse)}
+          appearance="outline"
+          icon={open.history ? <ChevronDown16Regular /> : <ChevronRight16Regular />}
+          aria-expanded={open.history}
+          aria-controls={histId}
+          onClick={() => toggle('history')}
+          data-record-open="history"
+        >
+          {open.history ? s('recordHide') : s('recordShowAll', { n: String(g.history.length) })}
+        </Button>
+        <ul id={histId} hidden={!open.history} className={cls.hist}>
+          {g.history.map((h, i) => (
+            <li key={i} className={cls.histItem}>
+              <span className={cls.histDate}>{formatDate(h.date, lang)}</span>
+              <span>{t(h.text)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }
 
