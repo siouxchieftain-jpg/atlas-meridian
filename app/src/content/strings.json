@@ -4926,5 +4926,17 @@
   "refGoField": {
     "nb": "Gå til «{{field}}»",
     "en": "Go to ‘{{field}}’"
+  },
+  "decisionStep1": {
+    "nb": "Trykk «Neste side» i skjemaet.",
+    "en": "Press ‘Neste side’ in the form."
+  },
+  "decisionStep2": {
+    "nb": "Svar på spørsmålene om beslutningen din i skjemaet.",
+    "en": "Answer the questions on your decision in the form."
+  },
+  "decisionStep3": {
+    "nb": "Når skjemaet viser «Takk», trykk «Jeg har svart» her.",
+    "en": "When the form shows ‘Takk’, press ‘I have answered’ here."
   }
 }

@@ -23,6 +23,8 @@ export interface StopSignal {
   /** Preview: the page shown, 0-based. */
   pageIndex?: number;
   pageChanges: number;
+  /** 3.10.9: the count when the decision questions were asked; from there the form needs two moves (questions, stop). */
+  midAt?: number;
 }
 
 /** The form is, or (in Nettskjema) can be, on the stop page after the decision questions. */
@@ -30,5 +32,7 @@ export function decisionStopPossible(sig: StopSignal, def: InstrumentForm | unde
   const stop = decisionStopIndex(def);
   if (stop < 0) return false;
   if (sig.route === 'preview') return sig.pageIndex === stop;
-  return sig.route === 'panel' && sig.pageChanges >= stop;
+  // 3.10.9 (live test 17 Dec): moves made earlier (back and on through page 1) must not mark «Jeg har svart» early, so
+  // the count also runs from when the questions were asked.
+  return sig.route === 'panel' && sig.pageChanges >= stop && (sig.midAt === undefined || sig.pageChanges - sig.midAt >= 2);
 }

@@ -347,12 +347,17 @@ function CaseFacts({ caseId, wide }: { caseId: CaseId; wide: boolean }) {
  * (Nettskjema, by its page count) on that page, and a press before that asks once. In a new tab it is marked at once.
  */
 function DecisionPauseCard({ caseId }: { caseId: CaseId }) {
+  const cls = useStyles();
   const { s } = useLang();
   const work = useWork();
   const host = useFormHostOptional();
   const form = host?.form?.caseId === caseId ? host.form : undefined;
   const watched = form?.route === 'panel' || form?.route === 'preview';
-  const possible = !!form && decisionStopPossible({ route: form.route, pageIndex: form.pageIndex, pageChanges: form.pageChanges }, findForm(form.formKey));
+  const possible = !!form && decisionStopPossible({ route: form.route, pageIndex: form.pageIndex, pageChanges: form.pageChanges, midAt: form.midAt }, findForm(form.formKey));
+  // 3.10.9 (live test 17 Dec, «where do they click»): the three things to do, in order, with the one to do now marked.
+  // A form in a new tab cannot be watched, so there the steps stand without «Nå».
+  const moves = form && form.midAt !== undefined ? form.pageChanges - form.midAt : 0;
+  const now = !watched ? -1 : possible ? 2 : moves >= 1 ? 1 : 0;
   const [asked, setAsked] = useState(false);
   const formShown = !!host?.visible && !!form;
   // One marked press: «Åpne skjemaet» while a watched form is hidden; else «Jeg har svart» once the form is at «Takk»
@@ -385,7 +390,24 @@ function DecisionPauseCard({ caseId }: { caseId: CaseId }) {
       }}
     >
       <strong style={{ ...typographyStyles.subtitle2 }}>{s('decisionPauseTitle')}</strong>
-      <p style={{ margin: 0, ...typographyStyles.body1 }}>{s('decisionPauseText')}</p>
+      <ol className={cls.pgList} data-decision-steps={now}>
+        {(['decisionStep1', 'decisionStep2', 'decisionStep3'] as const).map((k, i) => {
+          const isNow = i === now;
+          const isDone = now > i;
+          return (
+            <li key={k} className={mergeClasses(cls.pgStep, isDone && cls.pgDone, isNow && cls.pgNow)} aria-current={isNow ? 'step' : undefined} data-decision-step={isNow ? 'now' : isDone ? 'done' : 'todo'}>
+              <span className={mergeClasses(cls.pgNum, isDone && cls.pgNumDone, isNow && cls.pgNumNow)} aria-hidden="true">
+                {isDone ? <Checkmark12Regular /> : i + 1}
+              </span>
+              <span>
+                {isNow && <span className={cls.pgNowLabel}>{s('nowLabel')}: </span>}
+                {s(k)}
+                {isDone && <span className={cls.srOnly}> ({s('pgStepDone')})</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
         {openMarked && (
           <NextMark on>
@@ -507,6 +529,8 @@ export function usePageGuideKeys(caseId: CaseId): StringKey[] {
   const phase = work.phase(caseId);
   const gpRole = work.viewer === 'gp';
   const gp = work.gp(caseId);
+  // 3.10.9: while the questions on the decision are asked, their card is the guide; a second list would compete with it.
+  if (phase === 'page2' && !work.formSent(caseId) && !browseFlag()) return [];
   if ((view === 'konsultasjon' || view === 'vurdering') && phase === 'uten') {
     if (gpRole) {
       const read: StringKey = caseId === 'astrid' ? 'pgGpUten2Astrid' : caseId === 'erlend' ? 'pgGpUten2Erlend' : 'pgGpUten2';

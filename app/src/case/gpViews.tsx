@@ -331,7 +331,7 @@ export function GpReferral({ caseId }: { caseId: CaseId }) {
       {/* Notices sit under the title (G-16). */}
       <CaseModeBar caseId={caseId} />
       <AtlasTaskBar caseId={caseId} modules={modules} summaries={summaries}
-        finalStep={{
+        finalStep={(second ? gp.secondReferral : gp.referral) === 'sent' || (second ? gp.secondReferral : gp.referral) === 'draft' || work.phase(caseId) === 'page2' ? undefined : {
           label: s('taskNextWrite'),
           onClick: () => {
             setTab('draft');

@@ -42,5 +42,9 @@ test('3.9.9: the record is two columns side by side (profile with the self-repor
   await expect(profile.getByRole('button', { name: /selvrapporten/ })).toBeVisible();
   await page.getByRole('radio', { name: 'Ikke henvis' }).filter({ visible: true }).first().click();
   await page.getByRole('button', { name: 'Lagre beslutning' }).filter({ visible: true }).first().click();
-  await expect(page.locator('[data-decision-pause]')).toContainText('ATLAS sier fra: trykk nå «Neste side» i skjemaet');
+  // 3.10.9 (live test 17 Dec): the card lists the three things to do, the first marked as now, and is the only guide.
+  await expect(page.locator('[data-decision-pause]')).toContainText('Trykk «Neste side» i skjemaet.');
+  await expect(page.locator('[data-decision-steps]')).toHaveAttribute('data-decision-steps', '0');
+  await expect(page.locator('[data-decision-step="now"]')).toContainText('Neste side');
+  await expect(page.locator('[data-pg-step]')).toHaveCount(0);
 });

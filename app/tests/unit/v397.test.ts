@@ -44,6 +44,11 @@ describe('the stop page after the decision questions', () => {
     expect(decisionStopPossible({ route: 'panel', pageChanges: 8 }, e)).toBe(true);
     // A copy made again (a reload) starts at page 1 with no moves: the mark waits again.
     expect(decisionStopPossible({ route: 'panel', pageChanges: 0 }, d)).toBe(false);
+    // 3.10.9 (live test 17 Dec): moves made before the questions were asked (back and on through page 1) do not count
+    // on their own; from the hold the form needs two moves (the questions, then «Takk»).
+    expect(decisionStopPossible({ route: 'panel', pageChanges: stop + 2, midAt: stop + 1 }, d)).toBe(false);
+    expect(decisionStopPossible({ route: 'panel', pageChanges: stop + 3, midAt: stop + 1 }, d)).toBe(true);
+    expect(decisionStopPossible({ route: 'panel', pageChanges: stop - 1, midAt: stop - 3 }, d)).toBe(false);
     // A tab is never watched (its press is marked from the start by the card, not here).
     expect(decisionStopPossible({ route: 'tab', pageChanges: 99 }, d)).toBe(false);
   });

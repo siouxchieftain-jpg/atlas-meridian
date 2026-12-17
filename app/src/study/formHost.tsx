@@ -36,6 +36,8 @@ export interface OpenForm {
   sent?: boolean;
   timedOut: boolean;
   pageChanges: number;
+  /** 3.10.9: the page count when the questions on the decision were asked (stage set to «mid»); unset for a form made afresh. */
+  midAt?: number;
   height: number;
   /** 3.9.7 (B-24): the practice form's page, 0-based (preview only). */
   pageIndex?: number;
@@ -265,7 +267,7 @@ export function FormHostProvider({ children }: { children: ReactNode }) {
       setStage: (stage) => {
         // «Vis ATLAS» holds the panel out of sight; focus must not stay in it.
         if (stage === 'held') returnFocus();
-        setForm((f) => (f ? { ...f, stage } : f));
+        setForm((f) => (f ? { ...f, stage, midAt: stage === 'mid' ? f.pageChanges : f.midAt } : f));
       },
       setAtlasInline,
       atlasInline,
