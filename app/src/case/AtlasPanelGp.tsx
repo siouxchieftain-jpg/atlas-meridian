@@ -5,7 +5,7 @@ import type { CaseId } from '../content/types';
 import { cases } from '../content';
 import { useLang } from '../i18n/i18n';
 import { mentionedCriteria, referralCriteria } from '../engine/criteria';
-import { gpLocked } from '../engine/flow';
+import { gpLocked, pastDecision } from '../engine/flow';
 import { readingHeld, useWork } from '../state/work';
 import { ChoiceGroup } from '../patterns/ChoiceGroup';
 import { DesignNote, GrowingTextarea, NextMark, ProvenanceChip } from '../patterns/basics';
@@ -55,7 +55,7 @@ export function DecisionSection({ caseId }: { caseId: CaseId }) {
   const status = useCaseStatus(caseId);
   const reasonId = useId();
   const announce = useAtlasAnnounce();
-  const locked = gpLocked(caseId, gp, work.formSent(caseId));
+  const locked = gpLocked(caseId, gp, work.formSent(caseId), work.mode === 'study' && pastDecision(work.phase(caseId)));
   const chosen = gp.decision;
   const savedLine = s('decisionSavedAs', { v: chosen === 'behold' ? s('decisionHold') : s('decisionRefer') });
   return (
@@ -185,7 +185,7 @@ export function AtlasPanelGp({ caseId, variant, only }: { caseId: CaseId; varian
   const work = useWork();
   const content = cases[caseId];
   const gp = work.gp(caseId);
-  const locked = gpLocked(caseId, gp, work.formSent(caseId));
+  const locked = gpLocked(caseId, gp, work.formSent(caseId), work.mode === 'study' && pastDecision(work.phase(caseId)));
   const readsDraft = variant === 'referral';
   // A referral is read section by section, a note as one text (r4F-02).
   const mentioned = readsDraft ? referralCriteria(draftSections(caseId, gp, (x) => t(x))) : mentionedCriteria(t(content.gp.note.text));

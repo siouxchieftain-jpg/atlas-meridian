@@ -108,7 +108,7 @@ const clamp = (v: number) => Math.min(99, Math.max(1, v));
  * step are set a little apart so each stays visible.
  */
 const snap = (v: number) => POSITIONS[positionIndex(v)].value;
-const NUDGE = 1.6;
+const NUDGE = 2.5;
 
 function Marker({ value, kind, cls }: { value: number; kind: 'own' | 'other' | 'system'; cls: ReturnType<typeof useStyles> }) {
   const x = `${clamp(value)}%`;

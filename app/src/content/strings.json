@@ -4784,16 +4784,16 @@
     "en": "Read the GP’s referral below."
   },
   "pgDpsUten3": {
-    "nb": "Se på notatet og journalen under.",
-    "en": "Look at the note and the record below."
+    "nb": "Se på konsultasjonsnotatet som er vedlagt henvisningen.",
+    "en": "Look at the consultation note attached to the referral."
   },
   "pgUten4": {
-    "nb": "Svar på første side av skjemaet, ut fra det du ser her.",
-    "en": "Answer the first page of the form, from what you see here."
+    "nb": "Svar på første del av skjemaet, ut fra det du ser her.",
+    "en": "Answer the first part of the form, from what you see here."
   },
   "pgUten5": {
-    "nb": "Trykk «Neste side» nederst i skjemaet.",
-    "en": "Press ‘Next page’ at the foot of the form."
+    "nb": "Følg skjemaet til det ber deg gå tilbake til ATLAS.",
+    "en": "Follow the form until it asks you to go back to ATLAS."
   },
   "pgUten6": {
     "nb": "Trykk «Vis ATLAS». Da åpner ATLAS seg her på siden.",
@@ -4803,29 +4803,9 @@
     "nb": "Gå gjennom delene i «Oppgaven din», én om gangen. Trykk på en del for å åpne den.",
     "en": "Go through the parts in ‘Your task’, one at a time. Press a part to open it."
   },
-  "pgAtlas2Gp": {
-    "nb": "Så tar du beslutningen din og lagrer den.",
-    "en": "Then you make your decision and save it."
-  },
-  "pgAtlas2Dps": {
-    "nb": "Så velger du utfall og sender vurderingen.",
-    "en": "Then you choose an outcome and send the assessment."
-  },
-  "pgAtlas3": {
-    "nb": "Svar på spørsmålene om beslutningen i skjemaet.",
-    "en": "Answer the questions on the decision in the form."
-  },
-  "pgAtlas4": {
-    "nb": "Trykk «Jeg har svart» når skjemaet viser «Takk».",
-    "en": "Press ‘I have answered’ when the form shows ‘Thank you’."
-  },
-  "pgGoOn": {
-    "nb": "Trykk knappen som er merket «Trykk her».",
-    "en": "Press the button marked ‘Press here’."
-  },
   "pgRef1": {
-    "nb": "Fyll ut feltene i henvisningen. Notatet og journalen står ved siden av.",
-    "en": "Fill in the fields of the referral. The note and the record are beside it."
+    "nb": "Fyll ut feltene i henvisningen. Notatet og journalen står også på siden.",
+    "en": "Fill in the fields of the referral. The note and the record are on the page too."
   },
   "pgRef2": {
     "nb": "Se over «Fra ATLAS» under feltene.",
@@ -4835,17 +4815,13 @@
     "nb": "Send henvisningen, eller lagre utkastet.",
     "en": "Send the referral, or save the draft."
   },
-  "pgRef4": {
-    "nb": "Svar på spørsmålene i skjemaet når ATLAS ber om det.",
-    "en": "Answer the questions in the form when ATLAS asks you to."
-  },
   "pgDialog1": {
     "nb": "Les meldingene i tråden.",
     "en": "Read the messages in the thread."
   },
   "pgDialog2": {
-    "nb": "Svar hvis du vil.",
-    "en": "Reply if you wish."
+    "nb": "Svar eller velg i tråden når den ber om det.",
+    "en": "Reply or choose in the thread when it asks you to."
   },
   "pgPlan1": {
     "nb": "Skriv planen din, og lagre den.",
@@ -4858,5 +4834,45 @@
   "pgSum2": {
     "nb": "Svar på resten av skjemaet, og send det.",
     "en": "Answer the rest of the form, and send it."
+  },
+  "pgGpUten2Erlend": {
+    "nb": "Les konsultasjonsnotatet og det tidligere svaret fra DPS under. Legemidler og historikk ligger i fanene ved siden av.",
+    "en": "Read the consultation note and the earlier reply from DPS below. Medicines and history are in the tabs beside it."
+  },
+  "pgDpsUten2Astrid": {
+    "nb": "Les svaret teamet sendte og spørsmålet fra fastlegen under.",
+    "en": "Read the reply the team sent and the GP’s question below."
+  },
+  "pgAtlas2": {
+    "nb": "Den siste delen er ditt eget valg i saken. Gjør det der.",
+    "en": "The last part is your own choice in the case. Make it there."
+  },
+  "pgFollowMark": {
+    "nb": "Gå videre der det står «Trykk her». ATLAS sier fra når du skal svare i skjemaet.",
+    "en": "Go on where it says ‘Press here’. ATLAS tells you when to answer in the form."
+  },
+  "pgRefDone": {
+    "nb": "Henvisningen er sendt eller lagret som utkast.",
+    "en": "The referral is sent or saved as a draft."
+  },
+  "pgDialog3": {
+    "nb": "Når saken kan gå videre, trykker du knappen nederst i tråden.",
+    "en": "When the case can go on, press the button at the foot of the thread."
+  },
+  "backInCase": {
+    "nb": "Tilbake til forrige side i saken",
+    "en": "Back to the previous page in the case"
+  },
+  "pgUten6Erlend": {
+    "nb": "Trykk «Vis ATLAS». Da åpner ATLAS seg på siden for henvisningen.",
+    "en": "Press ‘Show ATLAS’. ATLAS then opens on the referral page."
+  },
+  "pgAtlas2Astrid": {
+    "nb": "Så skriver du et spørsmål til DPS, eller trykker «Ikke spør nå».",
+    "en": "Then you write a question to DPS, or press ‘Do not ask now’."
+  },
+  "pgAtlas2AstridDps": {
+    "nb": "Så svarer du på spørsmålet fra fastlegen, eller trykker «Ikke svar nå».",
+    "en": "Then you answer the GP’s question, or press ‘Do not reply now’."
   }
 }

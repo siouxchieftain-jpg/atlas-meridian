@@ -397,9 +397,11 @@ export function DpsDialog({ caseId }: { caseId: CaseId }) {
           )}
           {status.complete && (
             <Actions>
-              <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.toSummary(caseId)}>
-                {s('toSummary')}
-              </Button>
+              <NextMark on={work.mode === 'study'}>
+                <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.toSummary(caseId)}>
+                  {s('toSummary')}
+                </Button>
+              </NextMark>
             </Actions>
           )}
         </div>

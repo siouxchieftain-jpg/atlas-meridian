@@ -8,7 +8,7 @@ import { cases, vocab } from '../content';
 import { formatDate, useLang } from '../i18n/i18n';
 import { GP_TODAY, laterOf } from '../engine/clock';
 import { positionKey } from '../engine/placement';
-import { gpLocked } from '../engine/flow';
+import { gpLocked, pastDecision } from '../engine/flow';
 import { CRITERIA_ORDER, referralCriteria, sectionStatus } from '../engine/criteria';
 import { band } from '../theme/constants';
 import { PRIORITY_GUIDELINE_URL } from '../patterns/clinical';
@@ -234,7 +234,10 @@ export function ReferralEditor({ caseId, second = false }: { caseId: CaseId; sec
   const status = second ? gp.secondReferral : gp.referral;
   const sent = status === 'sent';
   // The first referral is read-only once sent or once the case's form is sent; the new draft after «Henvis på nytt» comes after the form.
-  const readOnly = sent || (!second && gpLocked(caseId, gp, work.formSent(caseId)));
+  const past = work.mode === 'study' && pastDecision(work.phase(caseId));
+  // 3.10.1 review: the second referral closes with the case's summary, as the plan does.
+  const secondClosed = second && work.mode === 'study' && (work.phase(caseId) === 'debrief' || work.phase(caseId) === 'done');
+  const readOnly = sent || secondClosed || (!second && gpLocked(caseId, gp, work.formSent(caseId), past));
   const setSection = (section: SectionId, value: string) =>
     work.updateGp(caseId, (w) => (second ? { secondDraft: { ...(w.secondDraft ?? {}), [section]: value } } : { draft: { ...(w.draft ?? {}), [section]: value } }));
 

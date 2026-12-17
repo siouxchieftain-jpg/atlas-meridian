@@ -62,8 +62,11 @@ export function gpOwnDone(caseId: CaseId, gp: GpWork): boolean {
  * case's form is sent after the GP's own decision. A form sent before «Vis
  * ATLAS» leaves the ATLAS work open (Appendix A (4)).
  */
-export function gpLocked(caseId: CaseId, gp: GpWork, formSent: boolean): boolean {
+export function gpLocked(caseId: CaseId, gp: GpWork, formSent: boolean, afterDecision = false): boolean {
   if (gp.referral === 'sent') return true;
+  // Review of 17 Dec (3.10.1): once the questions on the decision are answered («Jeg har svart»), the decision and the
+  // first referral stay as the form recorded them, whichever way the page is reached.
+  if (afterDecision) return true;
   return formSent && gpOwnDone(caseId, gp);
 }
 
@@ -174,4 +177,14 @@ export function viewAllowed(view: CaseView, viewer: Role, caseId: CaseId, phase:
     default:
       return false;
   }
+}
+
+/** The case's phase is past «Jeg har svart» (3.10.1 review): the decision and the first referral are recorded. */
+export function pastDecision(phase: CasePhase): boolean {
+  return phase === 'reply' || phase === 'debrief' || phase === 'done';
+}
+
+/** The referral page holds the second referral: Astrid's, or the new one after «Henvis på nytt». */
+export function isSecondReferral(caseId: CaseId, gp: GpWork): boolean {
+  return caseId === 'astrid' || (gp.referral === 'sent' && gp.planSaved === true && gp.plan === 'henvisPaNytt');
 }

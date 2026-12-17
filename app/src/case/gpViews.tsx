@@ -8,7 +8,7 @@ import { mentionedCriteria, referralCriteria } from '../engine/criteria';
 import { positionKey } from '../engine/placement';
 import { navigate } from '../router/router';
 import { readingHeld, useWork } from '../state/work';
-import { DesignNote, Panel, ProvenanceChip } from '../patterns/basics';
+import { DesignNote, NextMark, Panel, ProvenanceChip } from '../patterns/basics';
 import { InfoGuide, PlainLetter } from '../patterns/clinical';
 import { Actions, Body } from '../patterns/layout';
 import { AtlasPanelGp, AtlasPartGp, Responsibility } from './AtlasPanelGp';
@@ -432,13 +432,17 @@ export function GpDialog({ caseId }: { caseId: CaseId }) {
           {!awaiting && !status.thread.heldReply && status.planKind !== 'both' && (status.complete || planPending) && (
             <Actions>
               {status.complete ? (
-                <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.toSummary(caseId)}>
-                  {s('toSummary')}
-                </Button>
+                <NextMark on={work.mode === 'study'}>
+                  <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => work.toSummary(caseId)}>
+                    {s('toSummary')}
+                  </Button>
+                </NextMark>
               ) : (
-                <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => navigate(work.casePath(caseId, 'plan'))}>
-                  {s('toPlan')}
-                </Button>
+                <NextMark on={work.mode === 'study'}>
+                  <Button appearance="primary" icon={<ArrowRight16Regular />} iconPosition="after" onClick={() => navigate(work.casePath(caseId, 'plan'))}>
+                    {s('toPlan')}
+                  </Button>
+                </NextMark>
               )}
             </Actions>
           )}

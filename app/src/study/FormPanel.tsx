@@ -544,7 +544,7 @@ export function FormPanel({ actions }: { actions: FormPanelActions | null }) {
               {/* The forms are in Norwegian only (3.8, part C, F17): in English, say so once above the form. */}
               {lang === 'en' && <p className={cls.notice} style={{ margin: 0 }} data-forms-norwegian="">{s('formsInNorwegian')}</p>}
               {/* 3.10.1 (batch note 9): the form's pages join the browser's history, so its back button steps the form. */}
-              <p className={cls.info} style={{ margin: 0 }} data-form-back-hint="">{s('formBackHint')}</p>
+              {caseForm && <p className={cls.info} style={{ margin: 0 }} data-form-back-hint="">{s('formBackHint')}</p>}
               <iframe
                 key={form.id}
                 data-form-frame=""

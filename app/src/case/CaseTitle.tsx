@@ -3,10 +3,10 @@ import { findForm } from '../study/PreviewForm';
 import { Button, makeStyles, mergeClasses, tokens, typographyStyles } from '@fluentui/react-components';
 import { ArrowLeft16Regular, ArrowRight16Regular, Beaker16Regular, Clock16Regular } from '@fluentui/react-icons';
 import { navigate, useRoute } from '../router/router';
-import { viewAllowed, type CaseView } from '../engine/flow';
+import { isSecondReferral, pastDecision, viewAllowed, type CaseView } from '../engine/flow';
 import { useCaseStatus } from './useCaseStatus';
 import type { StringKey } from '../i18n/strings';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import type { CaseId } from '../content/types';
 import { cases } from '../content';
 import { CaseRemaining } from './Scenario';
@@ -156,6 +156,9 @@ export function CaseTitle({
   // The head's two columns side by side when its panel is wide enough; the facts under the task otherwise.
   const [gridRef, gridWidth] = useWidth<HTMLDivElement>();
   const wide = gridWidth >= 852;
+  const guideKeys = usePageGuideKeys(caseId);
+  // The guide takes a third column only when it shows and there is room for it.
+  const threeCols = gridWidth >= 1300 && guideKeys.length > 0;
   return (
     <section className={mergeClasses(cls.card, intro && cls.intro)} aria-label={s('patientLabel')} data-case-head={intro ? caseId : undefined}>
       {intro && <div className={mergeClasses(cls.band, CUT[caseId]?.mirror && cls.mirror)} style={{ backgroundPosition: `0 0, ${CUT[caseId]?.at ?? 'center 42%'}` }} aria-hidden="true" data-case-band={caseId} />}
@@ -175,21 +178,21 @@ export function CaseTitle({
         {side && <div className={cls.side}>{side}</div>}
       </div>
       {intro ? (
-        <div ref={gridRef} className={mergeClasses(cls.introGrid, wide && cls.introGridWide, gridWidth >= 1300 && work.mode === 'study' && work.phase(caseId) !== 'briefing' && cls.introGridThree)}>
+        <div ref={gridRef} className={mergeClasses(cls.introGrid, wide && cls.introGridWide, threeCols && cls.introGridThree)}>
           <div className={cls.introText}>
             <CaseIntroText caseId={caseId} />
             {work.mode === 'study' && work.phase(caseId) !== 'briefing' && <CaseRemaining caseId={caseId} role={work.viewer} phase={work.phase(caseId)} />}
             {work.mode === 'study' && work.phase(caseId) === 'page2' && !browseFlag() && !work.formSent(caseId) && <DecisionPauseCard caseId={caseId} />}
           </div>
           <CaseFacts caseId={caseId} wide={wide} />
-          {work.mode === 'study' && <PageGuide caseId={caseId} wide={wide} />}
+          <PageGuide keys={guideKeys} wide={wide && threeCols} />
         </div>
       ) : (
         <>
           {/* Where the case stands, while it is not done (3.8, F107): the study only, never on the briefing (its button says it). */}
           {work.mode === 'study' && work.phase(caseId) !== 'briefing' && <CaseRemaining caseId={caseId} role={work.viewer} phase={work.phase(caseId)} />}
           {work.mode === 'study' && work.phase(caseId) === 'page2' && !browseFlag() && !work.formSent(caseId) && <DecisionPauseCard caseId={caseId} />}
-          {work.mode === 'study' && <PageGuide caseId={caseId} wide={false} />}
+          <PageGuide keys={guideKeys} wide={false} />
         </>
       )}
       {/* A note for reviewers that a case's clinical details still await a clinician's check; never in the study. */}
@@ -341,10 +344,32 @@ const VIEW_ORDER: Record<'gp' | 'dps', CaseView[]> = {
   dps: ['orientering', 'vurdering', 'dialog', 'oppsummering'],
 };
 
+/** The pages a participant has opened in this case, in order (this browser tab only). */
+function visitedKey(caseId: CaseId) {
+  // Under «atlas.study», so «Start på nytt» and «Nullstill» clear it with the rest of the study.
+  return `atlas.study.visited.${caseId}`;
+}
+function readVisited(caseId: CaseId): CaseView[] {
+  try {
+    const v = JSON.parse(window.sessionStorage.getItem(visitedKey(caseId)) ?? '[]');
+    return Array.isArray(v) ? (v as CaseView[]) : [];
+  } catch {
+    return [];
+  }
+}
+function writeVisited(caseId: CaseId, list: CaseView[]) {
+  try {
+    window.sessionStorage.setItem(visitedKey(caseId), JSON.stringify(list.slice(-20)));
+  } catch {
+    /* storage may be off; the button then falls back to the fixed order */
+  }
+}
+
 /**
  * 3.10.1 (batch note 9; pilot of 11 Dec): ATLAS's own way back to the case's previous page. The browser's back button
- * also steps through the form's pages, so it cannot be relied on; this always goes to the page before, as the
- * participant left it.
+ * also steps through the form's pages, so it cannot be relied on. Review of 17 Dec: it follows the pages the
+ * participant actually opened, and once the questions on the decision are answered («Jeg har svart») it never leads
+ * back to the decision's own page, so a decision cannot be changed after the form recorded it.
  */
 function CaseBack({ caseId }: { caseId: CaseId }) {
   const work = useWork();
@@ -352,18 +377,48 @@ function CaseBack({ caseId }: { caseId: CaseId }) {
   const route = useRoute();
   const status = useCaseStatus(caseId);
   const here = route.path[3] as CaseView | undefined;
-  const order = VIEW_ORDER[work.viewer === 'gp' ? 'gp' : 'dps'];
-  const at = here ? order.indexOf(here) : -1;
-  if (at <= 0) return null;
+  useEffect(() => {
+    if (!here) return;
+    const list = readVisited(caseId);
+    if (list[list.length - 1] === here) return;
+    writeVisited(caseId, [...list.filter((v) => v !== here), here]);
+  }, [caseId, here]);
+  if (!here || here === 'orientering') return null;
   const phase = work.phase(caseId);
   const gp = work.gp(caseId);
-  const prev = order
-    .slice(0, at)
-    .reverse()
-    .find((v) => viewAllowed(v, work.viewer, caseId, phase, status, gp));
+  const role = work.viewer === 'gp' ? 'gp' : 'dps';
+  const afterDecision = pastDecision(phase);
+  const second = isSecondReferral(caseId, gp);
+  const ok = (v: CaseView) => {
+    if (v === here) return false;
+    if (!viewAllowed(v, work.viewer, caseId, phase, status, gp)) return false;
+    if (afterDecision && (v === 'konsultasjon' || v === 'vurdering' || v === 'orientering')) return false;
+    if (afterDecision && v === 'henvisning' && !second) return false;
+    return true;
+  };
+  const visited = readVisited(caseId).filter((v) => v !== here);
+  let prev = [...visited].reverse().find(ok);
+  if (!prev) {
+    const order = VIEW_ORDER[role];
+    const at = order.indexOf(here);
+    prev = at > 0 ? order.slice(0, at).reverse().find(ok) : undefined;
+  }
   if (!prev) return null;
   return (
-    <Button appearance="subtle" size="small" icon={<ArrowLeft16Regular />} onClick={() => navigate(work.casePath(caseId, prev))} data-case-back={prev}>
+    <Button
+      appearance="subtle"
+      size="small"
+      icon={<ArrowLeft16Regular />}
+      onClick={() => {
+        // Step back through the list: the page left behind drops off, so «Tilbake» never swings between two pages.
+        const list = readVisited(caseId);
+        const i = list.lastIndexOf(prev);
+        writeVisited(caseId, i >= 0 ? list.slice(0, i + 1) : list);
+        navigate(work.casePath(caseId, prev));
+      }}
+      data-case-back={prev}
+      aria-label={s('backInCase')}
+    >
       {s('back')}
     </Button>
   );
@@ -371,35 +426,49 @@ function CaseBack({ caseId }: { caseId: CaseId }) {
 
 /**
  * 3.10.1 (batch notes 3 and 5; pilot of 11 Dec): «Slik gjør du det her», the page's steps in order. It names actions
- * only, never what to decide or look for, so it cannot steer an answer.
+ * only, never what to decide or look for, so it cannot steer an answer. Review of 17 Dec: every step is worded so it
+ * is true for each case, role, decision and form route on that page.
  */
-function PageGuide({ caseId, wide }: { caseId: CaseId; wide: boolean }) {
-  const cls = useStyles();
-  const { s } = useLang();
+export function usePageGuideKeys(caseId: CaseId): StringKey[] {
   const work = useWork();
   const route = useRoute();
+  if (work.mode !== 'study') return [];
   const view = route.path[3] as CaseView | undefined;
   const phase = work.phase(caseId);
-  const gp = work.viewer === 'gp';
-  let keys: StringKey[] = [];
+  const gpRole = work.viewer === 'gp';
+  const gp = work.gp(caseId);
   if ((view === 'konsultasjon' || view === 'vurdering') && phase === 'uten') {
-    keys = gp
-      ? ['pgGpUten1', caseId === 'astrid' ? 'pgGpUten2Astrid' : 'pgGpUten2', 'pgGpUten3', 'pgUten4', 'pgUten5', 'pgUten6']
+    if (gpRole) {
+      const read: StringKey = caseId === 'astrid' ? 'pgGpUten2Astrid' : caseId === 'erlend' ? 'pgGpUten2Erlend' : 'pgGpUten2';
+      return ['pgGpUten1', read, 'pgGpUten3', 'pgUten4', 'pgUten5', caseId === 'erlend' ? 'pgUten6Erlend' : 'pgUten6'];
+    }
+    return caseId === 'astrid'
+      ? ['pgDpsUten1', 'pgDpsUten2Astrid', 'pgUten4', 'pgUten5', 'pgUten6']
       : ['pgDpsUten1', 'pgDpsUten2', 'pgDpsUten3', 'pgUten4', 'pgUten5', 'pgUten6'];
-  } else if ((view === 'konsultasjon' || view === 'vurdering') && (phase === 'atlas' || phase === 'page2')) {
-    keys = ['pgAtlas1', gp ? 'pgAtlas2Gp' : 'pgAtlas2Dps', 'pgAtlas3', 'pgAtlas4', 'pgGoOn'];
-  } else if (view === 'henvisning') {
-    keys = ['pgRef1', 'pgRef2', 'pgRef3', 'pgRef4'];
-  } else if (view === 'dialog') {
-    keys = ['pgDialog1', 'pgDialog2', 'pgGoOn'];
-  } else if (view === 'plan') {
-    keys = ['pgPlan1', 'pgGoOn'];
-  } else if (view === 'oppsummering') {
-    keys = ['pgSum1', 'pgSum2', 'pgGoOn'];
   }
+  if ((view === 'konsultasjon' || view === 'vurdering') && (phase === 'atlas' || phase === 'page2')) {
+    if (caseId === 'astrid') return ['pgAtlas1', gpRole ? 'pgAtlas2Astrid' : 'pgAtlas2AstridDps', 'pgFollowMark'];
+    if (caseId === 'erlend' && gpRole) return ['pgAtlas1', 'pgFollowMark'];
+    return ['pgAtlas1', 'pgAtlas2', 'pgFollowMark'];
+  }
+  if (view === 'henvisning') {
+    const second = isSecondReferral(caseId, gp);
+    const status = second ? gp.secondReferral : gp.referral;
+    if (status === 'sent' || status === 'draft') return ['pgRefDone', 'pgFollowMark'];
+    return second ? ['pgRef1', 'pgRef3', 'pgFollowMark'] : ['pgRef1', 'pgRef2', 'pgRef3', 'pgFollowMark'];
+  }
+  if (view === 'dialog') return ['pgDialog1', 'pgDialog2', 'pgDialog3'];
+  if (view === 'plan') return ['pgPlan1', 'pgFollowMark'];
+  if (view === 'oppsummering') return ['pgSum1', 'pgSum2', 'pgFollowMark'];
+  return [];
+}
+
+function PageGuide({ keys, wide }: { keys: StringKey[]; wide: boolean }) {
+  const cls = useStyles();
+  const { s } = useLang();
   if (!keys.length) return null;
   return (
-    <section className={mergeClasses(cls.pg, wide && cls.pgWide)} aria-label={s('pgTitle')} data-page-guide={view}>
+    <section className={mergeClasses(cls.pg, wide && cls.pgWide)} aria-label={s('pgTitle')} data-page-guide="">
       <h2 className={cls.factsTitle}>{s('pgTitle')}</h2>
       <ol className={cls.pgList}>
         {keys.map((k) => (

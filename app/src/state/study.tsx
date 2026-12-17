@@ -274,6 +274,14 @@ export function StudyProvider({ children }: { children: ReactNode }) {
       setPreviewRun: () => update((s) => (s.previewRun ? s : { ...s, previewRun: true })),
       resetUnsent: () =>
         update((s) => {
+          // 3.10.1 review: the case pages' «Tilbake» lists go with the unsent work.
+          try {
+            Object.keys(window.sessionStorage)
+              .filter((k) => k.startsWith('atlas.study.visited.'))
+              .forEach((k) => window.sessionStorage.removeItem(k));
+          } catch {
+            /* storage may be blocked */
+          }
           // Keep: the sent ledger, the «Vis ATLAS» record, and the role answers once S1 is sent.
           const fresh = initialStudy();
           const kept: StudyState = {
